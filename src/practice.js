@@ -1,3 +1,4 @@
+import { methods } from "./methods.js";
 import { icon, num, art, esc } from "./ui.js";
 import {
   choices,
@@ -25,13 +26,20 @@ const optionButtons = (l, apply) =>
 export const quiz = (l) =>
   `<section class="panel quiz" data-quiz="${l.id}"><div class="eyebrow">Knowledge check</div><h2>${esc(l.question)}</h2>${optionButtons(l, false)}<p role="status"></p></section>`;
 
-export function application(l, solved = false) {
+export function application(l, solved = false, session = false) {
   const t = l.task;
   return `<form class="panel application" data-apply="${l.id}" autocomplete="off">
   <div class="eyebrow">${icon(t.unit ? "Calculator" : "Lightbulb", 16)} Apply the idea ${solved ? '<span class="solved">Previously solved</span>' : ""}</div>
   <h2>${esc(t.prompt)}</h2>
   ${t.unit ? `<div class="calculation"><label><input type="text" name="number" aria-label="Answer in ${esc(t.unit)}" inputmode="${t.value < 0 ? "text" : "decimal"}" placeholder="Answer" maxlength="40"><span>${esc(t.unit)}</span></label><button class="btn primary" type="submit">Check answer</button></div>` : `<div class="quiz options">${optionButtons(l, true)}</div>`}
-  <p role="status"></p><button type="button" class="text-btn solution" data-solution>Show reasoning</button>
+  <p role="status"></p>
+  ${
+    t.start
+      ? `<details class="math-tip"><summary>Get a hint</summary><p>${esc(t.start)}</p>
+  ${session ? `<p><strong>${esc(methods[t.method].title)}</strong> · ${esc(methods[t.method].example)}</p>` : `<a href="#math/${t.method}">${esc(methods[t.method].title)} · Worked example ${icon("ArrowRight", 16)}</a>`}</details>`
+      : ""
+  }
+  <button type="button" class="text-btn solution" data-solution>Show reasoning</button>
   </form>`;
 }
 function hint(value, t) {
@@ -152,6 +160,7 @@ export function practiceHub(st) {
  <aside><div class="panel"><div class="eyebrow">Due today</div><h2>${q} concept check${q === 1 ? "" : "s"}</h2><p>${q ? "Revisit the questions that are ready for another attempt." : "New questions enter your review queue when you answer a concept check."}</p>
  ${q ? '<a class="btn primary" href="#review">Begin review</a>' : ""}
  ${retries ? `<a class="side-link" href="#practice/apply/retry">Retry ${retries} application${retries === 1 ? "" : "s"} ${icon("ArrowRight", 17)}</a>` : ""}</div>
+ <a class="side-link" href="#math">${icon("Calculator")} Math toolkit</a>
  <a class="side-link" href="#code">${icon("CodeXml")} JavaScript exercises</a>
  <a class="side-link" href="#glossary">${icon("BookMarked")} Browse definitions</a>
  <a class="side-link" href="#atlas">${icon("Eye")} Identify structures</a>
@@ -202,7 +211,7 @@ export function mountSession(host, mode, scope, st) {
    <button data-flip class="btn primary">Turn over</button>
    <div hidden data-back><p>${l.definition}</p><div class="actions"><button data-grade="0" class="btn secondary">Study again</button><button data-grade="1" class="btn primary">I knew it</button></div></div></div>`;
     host.innerHTML = `<div class="eyebrow">${m.title} · ${pos + 1} of ${queue.length}</div>${h1}<progress max="${queue.length}" value="${pos}" aria-label="Questions completed"></progress>
-   ${kind === "cards" ? card : kind === "apply" ? application(l) : quiz(l)}
+   ${kind === "cards" ? card : kind === "apply" ? application(l, false, true) : quiz(l)}
    <div class="actions"><button class="btn primary" data-advance hidden>${pos + 1 === queue.length ? "See results" : "Next question"} ${icon("ArrowRight", 17)}</button>
    <a class="text-btn" href="#lesson/${l.id}">Read the lesson</a></div>`;
   }

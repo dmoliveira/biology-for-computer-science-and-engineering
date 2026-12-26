@@ -5,6 +5,7 @@ import {
   exportJournal,
   nextModule,
 } from "./projects.js";
+import { mathPage, mountMath } from "./math.js";
 import { cellPage, mountCell, disposeCell } from "./cell.js";
 import { offlinePanel } from "./offline.js";
 import { download } from "./files.js";
@@ -73,6 +74,14 @@ window.addEventListener("storage", (event) => {
   if (event.key !== key) return;
   try {
     st = event.newValue ? restore(JSON.parse(event.newValue)) : fresh();
+    for (const button of document.querySelectorAll("[data-save]"))
+      button.setAttribute(
+        "aria-pressed",
+        String(st.saved.includes(button.dataset.save)),
+      );
+    const notes = $("#notes");
+    if (notes && document.activeElement !== notes)
+      notes.value = st.notes[route()[1]] || "";
     if (
       !dialog.open &&
       !document.activeElement.matches("textarea,input,select") &&
@@ -133,6 +142,7 @@ function header(page) {
       review: "progress",
       practice: "practice",
       code: "practice",
+      math: "practice",
     }[page] || page;
   $("header").innerHTML =
     `<div class="wrap top">${brand}<nav aria-label="Main">${[
@@ -271,6 +281,9 @@ function render(scroll = true) {
         html = lessonPage(l, st);
       }
       break;
+    case "math":
+      html = mathPage(st, id, back);
+      break;
     case "code":
       if (!id || m) html = m ? codePage(m, st) : codeIndex(st);
       break;
@@ -299,6 +312,8 @@ function render(scroll = true) {
     '<section class="wrap page"><h1>Page not found</h1>' +
       link("#learn", "Go to course") +
       "</section>";
+  if ($("#math-drill"))
+    mountMath($("#math-drill"), id, back, () => st, save, copyLink);
   if ($(".anatomy")) mountCell($(".anatomy"), id);
   if ($("#offline")) offlinePanel($("#offline"));
   if ($(".outline-maker")) mountCommunity($(".outline-maker"), toast);

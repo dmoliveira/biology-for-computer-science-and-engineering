@@ -1,3 +1,4 @@
+import { mathStats } from "./math-state.js";
 import { reviewDays } from "./resources.js";
 import {
   modules,
@@ -18,6 +19,7 @@ import "./dashboard.css";
 const nav = (url, symbol, title) =>
   `<a class="side-link" href="#${url}">${icon(symbol)}${esc(title)}${icon("ChevronRight", 16)}</a>`;
 function reviewPanel(st) {
+  const math = mathStats(st);
   const queue = due(st),
     upcoming = reviewDays(st),
     { retry } = totals(st);
@@ -38,7 +40,7 @@ function reviewPanel(st) {
  }
  <p>Concept checks return after 1, 3, 7, 14 and then 30 days. A missed check returns immediately.</p>
  ${retry ? nav("practice/apply/retry", "RotateCcw", "Retry " + retry + " application" + (retry === 1 ? "" : "s")) : ""}
- ${nav("practice", "Brain", "Practice by topic")}</div>`;
+ ${nav("practice", "Brain", "Practice by topic")}${nav("math", "Calculator", "Math toolkit · " + math.solved + " / " + math.total)}</div>`;
 }
 function backups() {
   return `<div class="panel backups" id="backups" tabindex="-1"><div class="eyebrow">${icon("Download", 16)} Study data</div>

@@ -1,0 +1,387 @@
+.math-guide > .eyebrow {
+  text-wrap: balance;
+}
+.math-intro,
+.math-title,
+.math-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.math-intro h1,
+.math-title h1 {
+  margin: 10px 0 15px;
+  line-height: 1.09;
+}
+.math-intro h1 {
+  font-size: clamp(42px, 5vw, 65px);
+}
+.math-title h1 {
+  font-size: clamp(36px, 4.2vw, 55px);
+}
+.math-intro p {
+  max-width: 60ch;
+  font-size: 1.13rem;
+  margin: 0;
+}
+.math-counter {
+  display: grid;
+  gap: 7px;
+  min-width: 268px;
+  align-content: center;
+}
+.math-counter strong {
+  font: 650 1.9rem/1.25 var(--serif);
+  letter-spacing: -0.04em;
+}
+.math-counter span:last-child,
+.math-count {
+  font-size: 0.93rem;
+  color: var(--sub);
+}
+.math-counter progress {
+  height: 7px;
+  width: 100%;
+  margin: 3px 0;
+}
+.page .math-group h2 {
+  font-size: clamp(27px, 3vw, 34px);
+  margin: 45px 0 18px;
+}
+.math-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.math-card.panel {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.math-card:hover {
+  border-color: var(--accent);
+}
+.math-card.panel > div:not(.math-picture) {
+  padding: 19px 23px 0;
+}
+.math-picture {
+  background: #f6f6eb;
+  border-bottom: 1px solid #e7e8d9;
+  padding: 17px;
+}
+.math-group:nth-of-type(2n) .math-picture {
+  background: #f0f6f1;
+  border-color: #e4ebe4;
+}
+.math-figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 410px;
+  margin: 0 auto;
+}
+.math-card .math-figure {
+  max-width: 280px;
+}
+.page .math-card h3 {
+  font: 630 1.46rem/1.2 var(--serif);
+  margin: 0;
+  letter-spacing: -0.038em;
+}
+.page .math-card p {
+  font-size: 1rem;
+  margin: 8px 0 14px;
+  line-height: 1.48;
+}
+.math-card.panel .math-count {
+  margin-top: auto;
+  padding: 8px 23px 20px !important;
+  color: var(--accent);
+  font-weight: 600;
+}
+.math-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.89fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 80px);
+  margin-top: 19px;
+}
+.math-title [data-jump] {
+  display: none;
+}
+.math-lesson .math-explain {
+  margin: 0;
+  font-size: 1.09rem;
+}
+.math-lesson .rule {
+  font-size: 1.11rem;
+  color: var(--ink);
+  line-height: 1.55;
+  background: var(--mint);
+  padding: 14px 20px;
+  font-weight: 600;
+  border-radius: 12px;
+  margin: 21px 0 26px;
+}
+.math-worked .math-figure {
+  margin: 19px auto 22px;
+}
+.math-worked p,
+.math-pitfall p {
+  margin-bottom: 0;
+}
+.math-pitfall {
+  padding-left: 18px;
+  border-left: 3px solid #d79751;
+  margin: 25px 0 0;
+}
+.page .math-pitfall h2 {
+  margin: 0;
+  font-size: 1.42rem;
+}
+.page .math-pitfall p {
+  margin-top: 6px;
+  font-size: 1.02rem;
+}
+#math-drill {
+  scroll-margin-top: 20px;
+  padding: clamp(20px, 2.55vw, 34px);
+}
+#math-problem h2 {
+  margin: 8px 0 22px;
+  font-size: clamp(21px, 2.1vw, 25px);
+  line-height: 1.32;
+  letter-spacing: -0.03em;
+}
+#math-problem h2:focus {
+  outline: none;
+}
+#math-problem [role="status"]:empty {
+  display: none;
+}
+#math-problem .calculation label {
+  max-width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+#math-problem .calculation input {
+  width: 116px;
+}
+#math-problem .calculation .btn {
+  font-size: 15px;
+  padding: 11px 16px;
+}
+#math-problem details,
+.application .math-tip {
+  font-size: 0.94rem;
+  padding: 12px 0;
+  border-bottom: 0;
+  margin: 6px 0 0;
+}
+#math-problem details p,
+.application .math-tip p {
+  font-size: 1rem;
+  line-height: 1.58;
+  margin: 8px 0 0;
+}
+#math-problem .actions {
+  margin: 16px 0 0;
+}
+[data-math-answer] {
+  font-size: 0.94rem;
+}
+#math-numbers {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 22px;
+}
+#math-numbers .math-count {
+  gap: 4px;
+  flex-wrap: wrap;
+  font-size: 0.89rem;
+  font-weight: 570;
+}
+.math-picker {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 13px;
+}
+.math-picker button {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  background: #f4f5f0;
+  min-height: 41px;
+  font-weight: 570;
+  font-size: 14px;
+  color: #446056;
+  border: 1px solid transparent;
+  font-variant-numeric: tabular-nums;
+}
+.math-picker svg,
+.math-picker b {
+  position: absolute;
+  right: 3px;
+  top: 2px;
+}
+.math-picker svg {
+  stroke-width: 3;
+}
+.math-picker b {
+  font-size: 25px;
+  line-height: 10px;
+}
+.math-picker .mark-1 {
+  background: #fcf0dc;
+  color: #74411e;
+}
+.math-picker .mark-2,
+.math-picker .mark-3 {
+  background: #deefe3;
+  color: #1c614d;
+}
+.math-picker button[aria-current],
+.math-picker button:hover {
+  border-color: var(--accent);
+}
+.math-picker button[aria-current] {
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.page #math-numbers .small {
+  margin: 12px 0 0;
+  font-size: 0.87rem;
+  line-height: 1.48;
+}
+.math-exercises details .side-link {
+  font-size: 1rem;
+  padding: 15px 0;
+}
+.math-exercises .cell-entry {
+  margin-bottom: 5px;
+}
+.application .math-tip {
+  margin-bottom: 0;
+  padding-bottom: 5px;
+}
+.application .math-tip a {
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin: 12px 0 8px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.application .math-tip a svg {
+  flex-shrink: 0;
+}
+@media (max-width: 980px) {
+  .math-cards {
+    gap: 12px;
+  }
+  .math-card.panel > div:not(.math-picture) {
+    padding: 16px 16px 0;
+  }
+  .math-card.panel .math-count {
+    padding: 8px 16px 20px !important;
+  }
+  .math-card.panel h3 {
+    font-size: 1.27rem;
+  }
+  .math-picture {
+    padding: 13px;
+  }
+}
+@media (max-width: 790px) {
+  .math-page,
+  .math-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .math-title {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+  }
+  .math-title [data-jump] {
+    display: inline-flex;
+  }
+  .math-intro {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .math-counter {
+    min-width: 0;
+    gap: 5px;
+  }
+  .math-title h1 {
+    margin-bottom: 12px;
+  }
+  .math-card.panel {
+    display: grid;
+    grid-template-columns: minmax(145px, 0.75fr) 1fr;
+  }
+  .math-picture {
+    grid-row: span 2;
+    display: flex;
+    height: 100%;
+    border: 0;
+  }
+  .math-card.panel .math-count {
+    padding: 0 16px 16px !important;
+  }
+  .math-card.panel p {
+    font-size: 0.94rem;
+    margin-top: 5px;
+  }
+  .math-lesson .math-explain {
+    font-size: 1.01rem;
+  }
+  .math-pitfall {
+    padding-left: 14px;
+  }
+  .math-worked.panel {
+    padding: 18px;
+  }
+  .math-page {
+    margin-top: 22px;
+  }
+  .page .math-group h2 {
+    margin: 33px 0 15px;
+  }
+}
+@media (max-width: 545px) {
+  .math-card.panel {
+    display: flex;
+  }
+  .math-picture {
+    aspect-ratio: 2.5;
+  }
+  .math-card.panel h3 {
+    font-size: 1.38rem;
+  }
+  .math-cards {
+    gap: 18px;
+  }
+  #math-drill {
+    padding: 17px;
+  }
+  .math-lesson .rule {
+    font-size: 1rem;
+  }
+  .math-picker {
+    gap: 7px;
+  }
+}
+@media (max-width: 370px) {
+  .math-picker {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

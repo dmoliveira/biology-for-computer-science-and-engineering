@@ -1,3 +1,5 @@
+import { mathStats } from "./math-state.js";
+import { methods } from "./methods.js";
 import { modules, findModule, findLesson, labFor } from "./study.js";
 import { cases } from "./cases.js";
 import { labs } from "./labs.js";
@@ -181,6 +183,24 @@ export async function learningJournal(st, rubric) {
         ),
         quote(st.programs[m.id].source),
       );
+  }
+  if (Object.keys(st.math).length) {
+    parts.push("## Math toolkit");
+    for (const id of Object.keys(st.math)) {
+      const stats = mathStats(st, id);
+      parts.push(
+        publicLink("math/" + id, methods[id].title) +
+          " · " +
+          stats.solved +
+          " / " +
+          stats.total +
+          " solved · " +
+          stats.first +
+          " on the first try · " +
+          stats.revisit +
+          " to revisit",
+      );
+    }
   }
   parts.push("## Term case studies");
   cases.forEach((c, i) => {

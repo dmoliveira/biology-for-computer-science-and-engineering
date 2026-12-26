@@ -304,7 +304,7 @@ kbd {
 .eyebrow {
   gap: 11px;
 }
-.eyebrow span {
+.copy .eyebrow > span:empty {
   height: 2px;
   width: 29px;
   background: var(--accent);
