@@ -4,23 +4,95 @@ const prefix = "lifestack:" + scope + ":";
 const cacheName = prefix + revision;
 const urls = files.map((name) => new URL(name, scope).href);
 const mainDocument = new URL("index.html", scope).href;
+// Accept a resource only when its bytes match this exact release. Completed
+// files remain reusable after interruption. The browser activates the new
+// worker only when all files have passed. A prior release keeps its own cache.
+async function matchesFile(response, index) {
+  if (!response || response.status !== 200) return false;
+  const data = await response.clone().arrayBuffer();
+  const digest = await crypto.subtle.digest("SHA-256", data);
+  return (
+    btoa(String.fromCharCode(...new Uint8Array(digest))) === checksums[index]
+  );
+}
+async function download(index, retry) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 120000);
+  try {
+    const url = urls[index] + (retry ? "?edition=" + revision : "");
+    const response = await fetch(url, {
+      credentials: "omit",
+      cache: retry ? "reload" : "force-cache",
+      signal: controller.signal,
+    });
+    if (!(await matchesFile(response, index)))
+      throw Error("Unexpected contents");
+    return response;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+async function progress(count, reused) {
+  const windows = await self.clients.matchAll({
+    type: "window",
+    includeUncontrolled: true,
+  });
+  for (const client of windows)
+    if (client.url.startsWith(scope))
+      client.postMessage({
+        type: "lifestack:progress",
+        revision,
+        count,
+        total: urls.length,
+        reused,
+      });
+}
 async function storeCourse() {
   const cache = await caches.open(cacheName);
-  // addAll is atomic. An unsuccessful download cannot replace the previous build.
-  await cache.addAll(
-    urls.map(
-      (url) => new Request(url, { cache: "reload", credentials: "omit" }),
-    ),
+  const otherNames = (await caches.keys()).filter(
+    (name) => name.startsWith(prefix) && name !== cacheName,
   );
-  // A stale Pages edge may briefly return a different index during a deployment.
-  const html = await (await cache.match(mainDocument)).text();
-  if (
-    files.some(
-      (path) =>
-        /^assets\/index-.*\.(js|css)$/.test(path) && !html.includes(path),
-    )
-  )
-    throw Error("Inconsistent build");
+  const sources = [
+    cache,
+    ...(await Promise.all(otherNames.map((n) => caches.open(n)))),
+  ];
+  let cursor = 0,
+    completed = 0,
+    reused = 0;
+  const failures = [];
+  async function save(index) {
+    const url = urls[index];
+    for (const from of sources) {
+      const stored = await from.match(url, { ignoreVary: true });
+      if (await matchesFile(stored, index)) {
+        if (from !== cache) await cache.put(url, stored);
+        reused++;
+        return;
+      }
+      if (stored && from === cache)
+        await cache.delete(url, { ignoreVary: true });
+    }
+    const response = await download(index, false).catch(() =>
+      download(index, true),
+    );
+    await cache.put(url, response);
+  }
+  async function next() {
+    while (cursor < urls.length) {
+      const index = cursor++;
+      try {
+        await save(index);
+        completed++;
+        if (completed % 3 === 0 || completed === urls.length)
+          await progress(completed, reused).catch(() => {});
+      } catch {
+        failures.push(files[index]);
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: 6 }, next));
+  if (failures.length)
+    throw Error("Course files unavailable: " + failures.join(", "));
 }
 async function intact() {
   if (!(await caches.has(cacheName))) return false;
@@ -29,12 +101,7 @@ async function intact() {
   return urls.every((url) => keys.has(url));
 }
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    storeCourse().catch(async (err) => {
-      await caches.delete(cacheName);
-      throw err;
-    }),
-  );
+  event.waitUntil(storeCourse());
 });
 self.addEventListener("activate", (event) => {
   event.waitUntil(

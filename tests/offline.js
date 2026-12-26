@@ -31,7 +31,7 @@ const types = {
 };
 test(
   "Install, reload offline under a Pages subpath, seek media, run code and remove just this course",
-  { timeout: 240000 },
+  { timeout: remote ? 780000 : 240000 },
   async (t) => {
     const dist = new URL("../dist/", import.meta.url);
     const paths = readdirSync(dist, { recursive: true, withFileTypes: true })
@@ -44,6 +44,8 @@ test(
       ]),
     );
     let url = remote,
+      incomplete = !remote,
+      requests = [],
       version = 1,
       server;
     if (!remote) {
@@ -54,7 +56,11 @@ test(
           res.writeHead(404).end();
           return;
         }
+        requests.push(path);
         let body = readFileSync(asset);
+        // Simulate an edge returning a successful but stale or corrupt resource.
+        if (incomplete && asset.endsWith("penguins.csv"))
+          body = Buffer.from("Invalid edition");
         if (version === 2 && asset.endsWith("offline-worker.js"))
           body = Buffer.from(
             body
@@ -77,12 +83,33 @@ test(
     const ctx = await browser.newContext();
     const page = await ctx.newPage();
     const issues = [];
+    if (remote) {
+      const start = Date.now();
+      let completed = 0;
+      ctx.on("requestfinished", (req) => {
+        if (req.serviceWorker() && ++completed % 15 === 0)
+          console.log(
+            "Fetched",
+            completed,
+            "worker resources in",
+            Math.round((Date.now() - start) / 1000),
+            "seconds",
+          );
+      });
+      ctx.on("requestfailed", (req) =>
+        console.log(
+          "Failed",
+          new URL(req.url()).pathname,
+          req.failure()?.errorText,
+        ),
+      );
+    }
     page.on("pageerror", (e) => issues.push(e.message));
     page.setDefaultTimeout(30000);
     const action = (s) => '[data-offline="' + s + '"]';
     const wait = async (s) => {
       await page
-        .waitForSelector(action(s), { timeout: remote ? 90000 : 30000 })
+        .waitForSelector(action(s), { timeout: remote ? 610000 : 45000 })
         .catch(async (e) => {
           throw Error(
             e.message + " · " + (await page.locator("#offline").innerText()),
@@ -104,8 +131,45 @@ test(
     );
     await page.goto(url + "#progress");
     await wait("install");
+    await page.evaluate(() => {
+      window.latestProgress = [];
+      navigator.serviceWorker.addEventListener("message", (e) => {
+        if (e.data?.type === "lifestack:progress")
+          window.latestProgress.push(e.data);
+      });
+    });
     await page.click(action("install"));
+    if (!remote) {
+      await wait("retry");
+      const partial = await page.evaluate(async () => {
+        const name = (await caches.keys()).find((n) =>
+          n.startsWith("lifestack:"),
+        );
+        return (await (await caches.open(name)).keys()).map((r) => r.url);
+      });
+      assert.equal(partial.length, assets.size - 2);
+      assert.ok(!partial.some((url) => url.endsWith("/penguins.csv")));
+      await page.click(action("retry"));
+      await wait("install");
+      assert.match(await page.innerText("#offline"), /Resume download/);
+      requests = [];
+      incomplete = false;
+      await page.click(action("install"));
+    }
     await wait("remove");
+    const reported = await page.evaluate(() => window.latestProgress);
+    assert.ok(reported.length > 1);
+    assert.equal(reported.at(-1).count, reported.at(-1).total);
+    if (!remote) {
+      assert.equal(reported.at(-1).reused, assets.size - 2);
+      assert.deepEqual(
+        requests.filter((p) => !p.endsWith("/offline-worker.js")),
+        [base + "data/penguins.csv"],
+      );
+      console.log(
+        "PASS wrong bytes rejected and only the missing asset requested on resume",
+      );
+    }
     assert.match(await page.innerText("#offline"), /Ready offline/);
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
     const stored = await page.evaluate(async () => {
@@ -169,6 +233,9 @@ test(
     await page.click("[data-run-code]");
     await page.waitForSelector("#code-result.pass,#code-result.fail");
     assert.match(await page.innerText("#code-result"), /4 \/ 4 passed/);
+    await page.goto(url + "#scenario/energy-6");
+    await page.click('[data-decision="0"]');
+    await page.waitForSelector(".dilemma .good");
     await page.goto(url + "#math/steps/2");
     await page.fill("#math-problem input", "-1");
     await page.press("#math-problem input", "Enter");

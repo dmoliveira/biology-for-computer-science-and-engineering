@@ -19,6 +19,9 @@ async function lookup() {
     throw Error("Another app is using this location.");
   return reg;
 }
+async function localCopies() {
+  return (await caches.keys()).filter((name) => name.startsWith(prefix));
+}
 function contact(worker, operation) {
   return new Promise((resolve, reject) => {
     const pair = new MessageChannel();
@@ -31,7 +34,7 @@ function contact(worker, operation) {
         finish();
         reject(Error("Request timed out"));
       },
-      operation === "repair" ? 120000 : 10000,
+      operation === "repair" ? 600000 : 30000,
     );
     pair.port1.onmessage = (e) => {
       finish();
@@ -59,7 +62,7 @@ function installed(worker, hasPrior) {
     }
     const timer = setTimeout(
       () => finish(Error("The download took too long.")),
-      150000,
+      600000,
     );
     worker.addEventListener("statechange", changed);
     changed();
@@ -80,13 +83,64 @@ export async function offlinePanel(host) {
     return;
   }
   let pending = false;
+  // Listen only while this panel is waiting for its own worker. Progress
+  // events contain public asset counts, never a learner's data.
+  async function track(worker, run) {
+    let last = 0,
+      partial;
+    // Keep a page-side handle to the cache for this install. WebKit may
+    // otherwise discard in-flight writes when a failed worker terminates.
+    const progress = (e) => {
+      if (
+        e.source !== worker ||
+        e.data?.type !== "lifestack:progress" ||
+        !host.isConnected
+      )
+        return;
+      const { count, total, reused } = e.data;
+      if (
+        ![count, total, reused].every(Number.isSafeInteger) ||
+        count < last ||
+        total <= 0 ||
+        count > total ||
+        reused < 0 ||
+        reused > count
+      )
+        return;
+      last = count;
+      if (!partial && /^[a-z0-9-]{1,48}$/.test(e.data.revision))
+        partial = caches.open(prefix + e.data.revision).catch(() => null);
+      draw(
+        "Verified " +
+          count +
+          " of " +
+          total +
+          " files. " +
+          (reused ? reused + " reused. " : "") +
+          "Keep this tab open until the download finishes.",
+        '<progress aria-label="Verified course files" max="' +
+          total +
+          '" value="' +
+          count +
+          '"></progress>',
+      );
+    };
+    navigator.serviceWorker.addEventListener("message", progress);
+    try {
+      return await run();
+    } finally {
+      navigator.serviceWorker.removeEventListener("message", progress);
+      await partial;
+    }
+  }
   async function refresh(note = "") {
     const reg = await lookup();
     if (reg?.installing) {
       draw(
         "Saving the course. Leave this tab open until the download finishes.",
       );
-      await installed(reg.installing, !!reg.active);
+      const incoming = reg.installing;
+      await track(incoming, () => installed(incoming, !!reg.active));
     }
     if (reg?.waiting && reg.active) {
       draw(
@@ -114,6 +168,14 @@ export async function offlinePanel(host) {
         );
       return;
     }
+    if ((await localCopies()).length) {
+      draw(
+        "There is an incomplete download on this device. Resume to check the saved files and download what is missing.",
+        button("install", "Resume download", true) +
+          button("remove", "Remove partial copy"),
+      );
+      return;
+    }
     draw(
       note +
         "Save all lessons, data, labs, code exercises and films on this device. About 14 MB. Your study backup is separate.",
@@ -122,7 +184,7 @@ export async function offlinePanel(host) {
   }
   const fail = () =>
     draw(
-      "Could not verify the download. Check your connection, available storage and browser settings. Your study records are unchanged.",
+      "Could not verify the download. Check your connection and storage, then check again to resume. Your study records are unchanged.",
       button("retry", "Check again"),
     );
   host.onclick = async (event) => {
@@ -142,15 +204,13 @@ export async function offlinePanel(host) {
         });
         const w = download.installing || download.waiting || download.active;
         if (!w) throw Error("Unable to start.");
-        await installed(w, false);
-      } else if (action === "remove" && reg) {
+        await track(w, () => installed(w, false));
+      } else if (action === "remove") {
         draw("Removing the offline edition…");
-        if (!(await reg.unregister()))
+        if (reg && !(await reg.unregister()))
           throw Error("Unable to remove the offline copy.");
         await Promise.all(
-          (await caches.keys())
-            .filter((name) => name.startsWith(prefix))
-            .map((name) => caches.delete(name)),
+          (await localCopies()).map((name) => caches.delete(name)),
         );
         note = "Offline copy removed. Your work is unchanged. ";
       } else if (action === "check" && reg) {
@@ -163,7 +223,7 @@ export async function offlinePanel(host) {
         }
       } else if (action === "repair" && reg?.active) {
         draw("Downloading missing files…");
-        await contact(reg.active, "repair");
+        await track(reg.active, () => contact(reg.active, "repair"));
       } else if (action === "activate" && reg?.waiting) {
         const w = reg.waiting;
         draw("Updating the offline course…");
