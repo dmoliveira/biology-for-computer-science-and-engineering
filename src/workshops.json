@@ -1,0 +1,300 @@
+{
+  "scale": {
+    "title": "When a cell doubles",
+    "lesson": "life-3",
+    "question": "A cell keeps its cubic shape while every edge doubles. Will each unit of interior volume have more or less exchange surface available?",
+    "values": [
+      [2, 32],
+      [4, 32]
+    ],
+    "observe": "Record surface area, volume and surface area per volume. Include the unit for each quantity.",
+    "reason": "By what factors do the three measurements change? Which one best represents the amount of membrane available per unit of interior?",
+    "answer": "Surface area grows fourfold and volume eightfold. The ratio falls from 3 to 1.5 inverse micrometres. The larger cube has more total surface, yet each unit of its interior has access to only half as much surface.",
+    "pitfall": "This geometric ratio cannot set a universal upper limit on cell size. Shape, folded surfaces and internal transport also matter.",
+    "extend": "Set the edge length to 8 micrometres. Predict the ratio before running the model.",
+    "check": "The ratio for an edge of length s is 6 divided by s. At 8 micrometres it is 0.75 inverse micrometres."
+  },
+  "molecule": {
+    "title": "A bond disappears",
+    "lesson": "chemistry-2",
+    "question": "Can a flat projection hide one of the two hydrogen atoms in the water model? Predict what a quarter turn will do.",
+    "values": [
+      [0, 0, 0],
+      [0, 90, 0]
+    ],
+    "observe": "Count the distinct projected hydrogen positions. Open the data table and record X and Z for both hydrogen atoms.",
+    "reason": "Which measurement explains the overlap? How can you distinguish two atoms along the same line of sight from one missing atom?",
+    "answer": "The initial view separates the hydrogen atoms in X. After rotation they share X and Y, while their Z coordinates are about +0.791 and −0.791. The table still contains both atoms and the bond angle stays at 104.5 degrees.",
+    "pitfall": "Occlusion in a projection tells you about the viewpoint. It does not establish that the molecule lost a bond or changed shape.",
+    "extend": "Keep rotation at 90 degrees and increase tilt to 45 degrees. What should become visible?",
+    "check": "The difference in depth now contributes to the vertical projection. Two hydrogen positions become visible again."
+  },
+  "diffusion": {
+    "title": "A crowd spreads out",
+    "lesson": "cells-3",
+    "question": "The center of a box is open. All 240 particles start on the left. Do you expect exactly half on the right by the later snapshot?",
+    "values": [
+      [15, 42],
+      [15, 42]
+    ],
+    "steps": [50, 500],
+    "observe": "Record the left and right counts and the fraction on the right. Verify that both snapshots have the same total.",
+    "reason": "What do these snapshots tell you about mixing? Can they establish a time when every later count must equal 120?",
+    "answer": "Five particles are on the right at step 50 and 57 at step 500. In both snapshots the counts sum to 240. The distribution is spreading, and this run is still uneven. With enough mixing, symmetry gives an expected right count of 120.",
+    "pitfall": "The expected count is an average over possible outcomes. Individual particles continue moving and the observed number can fluctuate.",
+    "extend": "Keep the seed and step limit fixed. Compare the 500-step snapshot with one at 2,000 steps.",
+    "check": "Use the actual counts to discuss how close each is to half. An occasional move away from half is compatible with a random walk."
+  },
+  "inheritance": {
+    "title": "Which chance changes?",
+    "lesson": "heredity-4",
+    "question": "In a one-locus model, the second parent changes from Aa to aa. Which offspring genotypes become more likely, less likely or equally likely?",
+    "values": [
+      [0, 0],
+      [0, 2]
+    ],
+    "observe": "Record the proportions of AA, Aa and aa. For each square, name the allele received from each parent.",
+    "reason": "Why can the chance of Aa stay the same when the second parent changes? Which combination becomes impossible?",
+    "answer": "Two of the four squares are Aa in each grid. An aa parent always supplies a, so only the A from the first parent produces Aa. AA becomes impossible. The chance of aa rises from one quarter to one half.",
+    "pitfall": "The squares are equally likely combinations under the stated assumptions. Four actual offspring need not occupy four different squares.",
+    "extend": "Set the first parent to AA and keep the second at aa. Predict the entire grid.",
+    "check": "Every pairing receives A from the first parent and a from the second. All four squares are Aa."
+  },
+  "flow": {
+    "title": "Two energy transfers",
+    "lesson": "ecology-4",
+    "question": "A food chain starts with 1,000 energy units. Compare two efficiencies at its second transfer. Which level should remain unchanged?",
+    "values": [
+      [20, 10],
+      [20, 30]
+    ],
+    "observe": "Copy the three energy amounts from each table. Express top-level production as a percentage of the original input.",
+    "reason": "Why does an increase of 20 percentage points at the second transfer add only 40 energy units at the top?",
+    "answer": "The first transfer always supplies 200 units. The second stage receives that smaller pool and passes on 10% or 30% of it, giving 20 or 60 units. Overall efficiencies are the products of the two fractions.",
+    "pitfall": "Adding the two efficiencies treats them as shares of the same input. Their denominators differ. These are illustrative production efficiencies.",
+    "extend": "Swap the two settings in trial B. Does the entire pyramid stay the same?",
+    "check": "The middle level becomes 300 units. The top remains 60 because both products use the same two factors."
+  },
+  "signal": {
+    "title": "More input, more spikes?",
+    "lesson": "neural-5",
+    "question": "A leaky threshold model receives a steady input. If that input increases by half, how will the spike count change over 100 ticks?",
+    "values": [
+      [2, 13],
+      [3, 13]
+    ],
+    "observe": "Count spikes and use the table to find the first two spike times. Record the interval between them for each run.",
+    "reason": "What happens between spikes that explains the difference in rate? Is the count exactly proportional to input?",
+    "answer": "With input 2 the first spikes occur at ticks 9 and 18. With input 3 they occur at 6 and 12. The stronger input reaches threshold sooner. Counts are 11 and 16 over the fixed window, with a partial interval at the end.",
+    "pitfall": "The tall spike marker denotes an event. Its height is a plotting choice. The model omits many features of a real neuron.",
+    "extend": "Set the input to 1 with the same threshold. Can the signal ever reach 13?",
+    "check": "With no reset the update approaches 1 divided by 0.08, or 12.5. That fixed point is below the threshold."
+  },
+  "circulation": {
+    "title": "Two paths, one pressure",
+    "lesson": "physiology-2",
+    "question": "Two identical resistances connect the same pressure source and outlet. Which arrangement, parallel or series, allows greater total flow?",
+    "values": [
+      [12, 3, 3, 0],
+      [12, 3, 3, 1]
+    ],
+    "observe": "Record effective resistance, total flow, and the pressure drop across path A. Check the second path too.",
+    "reason": "Explain the ratio of the two total flows. What quantity must the paths share in series? What do they share in parallel?",
+    "answer": "In parallel each path gets the full pressure drop of 12 and carries 4, so total flow is 8. In series the resistances add to 6, giving a common flow of 2. The pressure drops of 6 each add to 12.",
+    "pitfall": "The source maintains a fixed pressure drop in this model. Holding total flow fixed instead would change the comparison.",
+    "extend": "Keep the series layout and increase only resistance B to 9. Predict total flow and the pressure drop across B.",
+    "check": "The new resistance is 12 and total flow is 1. The pressure drop across B is 9, leaving 3 for A."
+  },
+  "feedback": {
+    "title": "The endpoint hides a cycle",
+    "lesson": "systems-4",
+    "question": "Two controllers use the same gain. One sees the current error and the other sees an older error. Can the same final reading conceal different behavior?",
+    "values": [
+      [1, 0],
+      [1, 1]
+    ],
+    "observe": "Record errors at ticks 0, 1, 2, 3, 4 and 16. Inspect the whole trace, including the values after each zero.",
+    "reason": "Which controller settles? Why is an error of zero at tick 16 insufficient evidence of stability?",
+    "answer": "Both start at 8 and reach zero after the first correction. The immediate controller stays there. The delayed controller uses 8 once more and overshoots to −8. It cycles through positive, zero and negative values, returning to zero at tick 16.",
+    "pitfall": "An instant at the target does not imply that future updates vanish. A delayed controller also carries a memory of previous errors.",
+    "extend": "Try an immediate response with gain 1.5. Compare the sizes of successive errors.",
+    "check": "Each update multiplies the error by −0.5. Its sign alternates while its absolute size halves, so the errors approach zero."
+  },
+  "drift": {
+    "title": "Two neutral histories",
+    "lesson": "evolution-3",
+    "question": "Two token populations start equally divided. All tokens have equal sampling weight. Does that force the populations to stay close to half dark?",
+    "values": [
+      [40, 7, 1],
+      [40, 8, 1]
+    ],
+    "observe": "Read the dark fraction at generations 0, 10 and 40. Note whether either color has disappeared by the end.",
+    "reason": "Can you attribute the difference between these two runs to a selective advantage? Identify what actually changed.",
+    "answer": "Only the random seed changes. With equal weights the two histories end at 100% and 25% dark. Repeated sampling can shift a fraction and can remove a color entirely even in the absence of a fitness difference.",
+    "pitfall": "Two chosen seeds cannot estimate the probability of fixation. A seed replays a random stream and has no biological meaning.",
+    "extend": "Repeat the comparison across at least five other seeds and a larger population. Compare the spread of final fractions.",
+    "check": "Look for lower sampling variation in larger populations across many runs. A small collection of seeds can give exceptions."
+  },
+  "seasons": {
+    "title": "When flowering shifts",
+    "lesson": "ecology-6",
+    "question": "Flowering starts five days earlier while insect activity stays fixed. Does an earlier start guarantee more time together?",
+    "values": [
+      [8, 12, 15, 9],
+      [3, 12, 15, 9]
+    ],
+    "observe": "Record the start and excluded end of each interval. Find the number of shared days and the fraction of flowering time shared.",
+    "reason": "Explain how moving one interval earlier can remove the entire overlap even though both durations are unchanged.",
+    "answer": "The first flowering window is [8,20) and the insect window is [15,24), sharing days 15 through 19. Moving the flowers to [3,15) removes the overlap. The endpoint 15 is excluded from that flowering interval.",
+    "pitfall": "Shared dates establish a possible encounter window. They cannot tell you whether a visit occurred or whether pollination succeeded.",
+    "extend": "Set the flower start to day 15 with both durations unchanged. How much of flowering time is shared?",
+    "check": "The 9 insect days all fall inside the 12 flowering days, giving 9 divided by 12, or 75%."
+  },
+  "contacts": {
+    "title": "A map that resists rotation",
+    "lesson": "structure-4",
+    "question": "If the same six-point chain is viewed from another angle, will its list of close pairs change?",
+    "values": [
+      [1.1, 30, -23],
+      [1.1, 90, -23]
+    ],
+    "observe": "Count close pairs in one triangle of each matrix. Check whether points 1 and 6 are in contact and compare their positions in the drawing.",
+    "reason": "Why do the two maps agree even when the projections differ? What does the symmetric entry on the other side of the diagonal represent?",
+    "answer": "Both trials give six distinct contacts among 15 possible pairs. Points 1 and 6 are one unit apart, inside the cutoff. Rotation preserves distances in three dimensions. Entries (1,6) and (6,1) record the same pair.",
+    "pitfall": "The cutoff is a rule for this schematic chain. Apparent overlap on a screen is insufficient evidence for a physical contact.",
+    "extend": "Set the strict cutoff to 1.00 without moving the chain. Which contacts remain?",
+    "check": "The smallest distinct-point distance is 1. The rule requires a smaller distance, so all six contacts disappear."
+  },
+  "euler": {
+    "title": "An impossible negative stock",
+    "lesson": "systems-6",
+    "question": "A store starts at 8 units and loses material continuously at a rate proportional to its size. Can a numerical prediction cross below zero?",
+    "values": [
+      [2, 3],
+      [2, 16]
+    ],
+    "observe": "Record the step size, the first updated value, and both estimates at two hours. Look for sign changes in the numerical trace.",
+    "reason": "Why do the two approximations disagree although the initial amount and loss coefficient match? Use the one-step multiplier to explain the signs.",
+    "answer": "The update multiplies the stock by 1 minus the loss coefficient times the time step. Three steps give a multiplier of −1/3 and the first update is about −2.667. Sixteen steps give 0.75 and a first update of 6. The exact stock stays positive.",
+    "pitfall": "A numerical oscillation can arise from the integration rule. The biological system described by this continuous model never changes sign.",
+    "extend": "Keep the loss rate at 2 per hour and choose four steps. Compare the first step with the continuous solution.",
+    "check": "The step lasts half an hour, making the multiplier zero. The estimate immediately vanishes, while the exact value at half an hour is about 2.943."
+  },
+  "prediction": {
+    "title": "A forecast travels badly",
+    "lesson": "data-4",
+    "question": "Two simple predictors forecast synthetic bird counts at an unseen site. Should a separate average for each quarter always beat one overall average?",
+    "values": [[0], [3]],
+    "observe": "Record mean absolute error for both predictors at each held-out site. Use the table to locate a quarter with a large seasonal error.",
+    "reason": "Which model wins at each site? Why might a site with little seasonal variation be difficult for a model built around the quarter of the year?",
+    "answer": "Seasonal error is lower at A, 2.06 compared with 3.91. At D the baseline wins, 2.00 compared with 4.88. D has a flatter series. The training set also changes each time a different site is held out.",
+    "pitfall": "Choosing a model after inspecting a test site makes that site part of the decision. Reserve new observations for a fresh estimate of performance.",
+    "extend": "Hold out site C. Can you rank the models using their mean absolute errors alone?",
+    "check": "The two reported errors are equal at 4.56. Inspect individual misses and the cost of the mistakes before choosing."
+  },
+  "penguins": {
+    "title": "An association changes",
+    "lesson": "data-3",
+    "question": "In the Palmer penguin observations, how might the relationship between flipper length and body mass change when only one species is included?",
+    "values": [
+      [0, 0, 0, 0, 0],
+      [0, 0, 1, 0, 0]
+    ],
+    "observe": "Record the selected rows, plotted pairs, excluded rows and correlation r in both views. Describe the visible grouping of the points.",
+    "reason": "Why is the pooled correlation stronger than the correlation within Adélie penguins? Name one limitation of a causal interpretation.",
+    "answer": "The pooled sample gives r = 0.871 from 342 pairs. For Adélie penguins it is 0.468 from 151 pairs. Differences in group means contribute to the pooled pattern. A change of population also changes the range of measurements.",
+    "pitfall": "A correlation alone cannot explain a cause. These observations come from particular places and years. The species filter changes the sample as well as the coefficient.",
+    "extend": "Keep Adélie selected and switch the year among 2007, 2008 and 2009. Do the plotted counts sum to the Adélie total?",
+    "check": "The years partition the same observations. With axes and other filters fixed, the three complete-pair counts sum to 151."
+  },
+  "leaf": {
+    "title": "The price of carbon",
+    "lesson": "plants-4",
+    "question": "A model leaf holds pore opening and light fixed. What happens to simulated carbon gain and water loss as the surrounding air becomes more humid?",
+    "values": [
+      [50, 25, 100],
+      [50, 75, 100]
+    ],
+    "observe": "Record carbon gain and water loss. Calculate carbon gained per unit of water lost in each trial and check both targets.",
+    "reason": "Which quantity drives the change in the ratio? Does this model give humidity a direct effect on carbon gain?",
+    "answer": "Carbon gain stays at 6 while water loss falls from 3.75 to 1.25. The carbon-to-water ratio rises from 1.6 to 4.8. In these equations humidity affects water loss while carbon gain depends on light and opening.",
+    "pitfall": "These are model units. An actual leaf may adjust its pores, and temperature and air movement also influence exchange.",
+    "extend": "In trial B reduce light to 50% while holding humidity and opening fixed. Will both targets still be met?",
+    "check": "Water loss stays at 1.25 while carbon gain falls to 3. That misses the carbon target of 6."
+  },
+  "lineage": {
+    "title": "A family tree of cells",
+    "lesson": "development-2",
+    "question": "One cell in a branching tree divides while its neighbors do not. How should the counts of living cells and recorded identities change?",
+    "values": [
+      [3, 800],
+      [4, 800]
+    ],
+    "observe": "Record present cells, total recorded identities and total volume. Identify the parent of H and I and list the cells that remain after the final division.",
+    "reason": "Why does one division add two records but only one current cell? What happened to the volume held in the parent?",
+    "answer": "D leaves the active list and daughters H and I enter it. E, F, G, H and I are now present. D remains in the historical record, so two new identities raise that count from seven to nine. Each daughter receives 100 volume units.",
+    "pitfall": "The model splits volume equally and omits growth. A real lineage can include unequal divisions, cell loss and growth between events.",
+    "extend": "Trace E and I toward the root. What is their most recent common ancestor?",
+    "check": "E descends from B. I descends from D, which descends from B. Their most recent shared ancestor is B."
+  },
+  "sampling": {
+    "title": "Invisible stripes",
+    "lesson": "senses-3",
+    "question": "An array measures a repeating striped pattern. If every sensor gives the same reading, can you conclude that the surface is uniform?",
+    "values": [
+      [4, 4, 0],
+      [4, 16, 0]
+    ],
+    "observe": "Record the minimum and maximum sampled values and their difference. Locate the sensor positions relative to the pattern peaks.",
+    "reason": "Why do four sensors miss the contrast? What changes when sixteen equally spaced sensors observe the same pattern?",
+    "answer": "With four cycles and four sensors, each sample lands at the same phase, giving 100 every time. Sixteen sensors place four samples per cycle. They include peaks at 100 and troughs at 0, revealing the full range.",
+    "pitfall": "A single sampled array can be consistent with different underlying patterns. Increasing the displayed size of the samples cannot recover the missing values.",
+    "extend": "Return to four sensors and change phase to 180 degrees. Predict the range and the readings.",
+    "check": "Every sensor now sits at a trough and reads 0. The range remains zero even though the common value changed."
+  },
+  "lever": {
+    "title": "A muscle pulls at an angle",
+    "lesson": "motion-3",
+    "question": "A joint balances the same external load at the same distance. If the muscle pulls at a shallower angle, will it need a larger or smaller force?",
+    "values": [
+      [10, 30, 6, 90],
+      [10, 30, 6, 30]
+    ],
+    "observe": "Record load torque, muscle moment arm and balancing muscle force. Calculate the product of arm and force in metres and newtons.",
+    "reason": "How can the required force double while the attachment stays 6 cm from the pivot?",
+    "answer": "At 90 degrees the perpendicular arm is 6 cm. At 30 degrees it falls to 3 cm because sin(30 degrees) is one half. Both torques must match 3 N·m, so the required force rises from 50 to 100 N.",
+    "pitfall": "The model assumes static balance with a single muscle force. It omits inertia, co-contraction and the changing geometry of a moving joint.",
+    "extend": "With a 30 degree pull, increase the attachment radius to 12 cm. Predict the required muscle force.",
+    "check": "The new perpendicular arm is 6 cm. The balancing force is 3 divided by 0.06, or 50 N."
+  },
+  "diversity": {
+    "title": "Equal richness, different odds",
+    "lesson": "conservation-2",
+    "question": "Two fish communities have the same total count and the same number of species. Will two independent draws be equally likely to give different species?",
+    "values": [
+      [9, 1, 0, 0],
+      [5, 5, 0, 0]
+    ],
+    "observe": "Record total fish, observed richness, shares of A and B, and the probability of drawing different species. Assume replacement.",
+    "reason": "Use the chances of drawing the same species twice to explain the difference. Which feature does richness alone miss?",
+    "answer": "For the 9-to-1 community the same-species probability is 0.9² + 0.1² = 0.82. Its complement is 18%. For equal shares the sum of squares is 0.50, leaving 50%. Richness misses how evenly the fish are distributed.",
+    "pitfall": "Sampling without replacement gives a different probability in a finite community. This calculation treats observed shares as probabilities on independent draws.",
+    "extend": "Set all four species to a count of five. What is the new chance of drawing different species?",
+    "check": "Each species has share 0.25. Subtract four times 0.25² from 1 to get 0.75, or 75%."
+  },
+  "pixels": {
+    "title": "A shadow becomes a wing",
+    "lesson": "imaging-6",
+    "question": "An image mask labels dark pixels as wing. If the shadow deepens while the reference wing stays fixed, what will happen to estimated area?",
+    "values": [
+      [150, 35, 0],
+      [150, 80, 0]
+    ],
+    "observe": "Record area, precision, recall and the two error counts. Compare the error overlay against the reference mask.",
+    "reason": "How can recall improve while the area estimate becomes less accurate? Identify the pixels that account for the extra area.",
+    "answer": "True positives rise from 393 to 404 and false negatives fall from 13 to 2. Deeper shadow also creates 107 false positives. Area rises from 3.93 to 5.11 mm² even though the 406 reference pixels represent 4.06 mm².",
+    "pitfall": "High recall only says that most reference pixels were captured. Report precision and a reference area as well. The wing and shadow are synthetic.",
+    "extend": "Keep shadow at 80 and lower the threshold. Which count cannot increase under this rule?",
+    "check": "A lower cutoff can only remove predicted pixels from the current mask. Both true positives and false positives can stay constant or decrease."
+  }
+}
