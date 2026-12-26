@@ -45,4 +45,56 @@ export const films = [
       [21.5, 23.7, "That’s natural selection."],
     ],
   },
+
+  {
+    name: "stripe",
+    title: "The invisible stripes",
+    lesson: "senses-3",
+    summary:
+      "Put sensors on a striped wing to see how fine detail can disappear.",
+    length: 32,
+    cues: [
+      [0.25, 3.7, "Can a striped wing look perfectly plain?"],
+      [4, 8.4, "Put one sensor on each bright stripe of this pattern."],
+      [8.8, 12.2, "Every reading is the same."],
+      [12.7, 17, "The dark stripes have slipped between the sensors."],
+      [17.4, 21.4, "Now move the sensors closer together."],
+      [21.8, 26.4, "The light and dark bands come back into view."],
+      [26.7, 30.6, "What you see depends on how you sample."],
+    ],
+  },
+  {
+    name: "lever",
+    title: "A short lever",
+    lesson: "motion-3",
+    summary:
+      "Move a weight toward a pivot and compare the force needed to hold it.",
+    length: 30,
+    cues: [
+      [0.25, 4, "Imagine a small weight at the end of your arm."],
+      [4.4, 6.1, "Your elbow is the pivot."],
+      [6.6, 10.9, "The weight pulls down, quite far from that pivot."],
+      [11.3, 15.4, "The muscle pulls up, much closer in."],
+      [15.6, 20.2, "To balance the turning effect, the muscle pulls harder."],
+      [20.6, 24, "Bring the weight closer to your elbow."],
+      [24.4, 28.5, "The same weight now needs less muscle force."],
+    ],
+  },
+  {
+    name: "reef",
+    title: "Two reefs, twenty fish",
+    lesson: "conservation-2",
+    summary:
+      "Compare the odds of drawing two different species from each community.",
+    length: 32,
+    cues: [
+      [1.4, 3.6, "Look at these two patches of reef."],
+      [4, 8.3, "Both have ten fish, from two different species."],
+      [8.6, 12.3, "On the left, nine are the same kind."],
+      [12.6, 16.5, "On the right, there are five of each."],
+      [16.9, 21.5, "Imagine picking a fish at random, and putting it back."],
+      [22, 26.3, "Where is the next pick more likely to be different?"],
+      [26.7, 30.7, "On the right, where the numbers are more even."],
+    ],
+  },
 ];

@@ -1,4 +1,4 @@
-// Render the three short lessons locally. Requires ffmpeg and the published narration tracks.
+// Render the short lessons locally. Requires ffmpeg and the published narration tracks.
 import { createCanvas } from "@napi-rs/canvas";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
@@ -169,8 +169,243 @@ function selection(t) {
     );
   }
 }
+function ease(t, s, d) {
+  const x = fraction(t, s, d);
+  return x * x * (3 - 2 * x);
+}
+function stroke(x1, y1, x2, y2, w = 3, c = ink) {
+  ctx.strokeStyle = c;
+  ctx.lineWidth = w;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+}
+function box(x, y, w, h, r, color) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function stripe(t) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(106, 232);
+  ctx.bezierCurveTo(230, 95, 492, 92, 680, 127);
+  ctx.bezierCurveTo(860, 158, 916, 244, 766, 267);
+  ctx.bezierCurveTo(548, 303, 215, 282, 106, 232);
+  ctx.closePath();
+  ctx.fillStyle = ink;
+  ctx.fill();
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = ink;
+  ctx.stroke();
+  ctx.clip();
+  const light = "#f6ca78";
+  ctx.fillStyle = light;
+  for (let i = 0; i < 8; i++) ctx.fillRect(180 + i * 80, 100, 40, 207);
+  ctx.strokeStyle = "rgba(90,115,103,0.5)";
+  ctx.lineWidth = 3;
+  for (let k = 0; k < 5; k++) {
+    ctx.beginPath();
+    ctx.moveTo(104, 232);
+    ctx.quadraticCurveTo(360, 180 - 32 * k, 604 + k * 60, 113 + 46 * k);
+    ctx.stroke();
+  }
+  ctx.restore();
+  // Insert a second row of samples halfway between the existing sensors.
+  const f = ease(t, 17.8, 3.3);
+  for (let i = 0; i < 15; i++) {
+    const additional = i % 2;
+    const x = 200 + 40 * i;
+    ctx.save();
+    ctx.globalAlpha = additional ? f : ease(t, 3.75 + i * 0.22, 0.55);
+    stroke(x, 202, x, 332, 2, "#9d582d");
+    disk(x, 202, 13, paper);
+    disk(x, 202, 10, ochre);
+    disk(x, 202, 5, additional ? ink : light);
+    const width = additional ? 32 : 70 - f * 38;
+    box(x - width / 2, 326, width, 53, 5, additional ? ink : light);
+    ctx.restore();
+  }
+  label(
+    t < 4
+      ? "What does the sensor see?"
+      : t < 17.8
+        ? "One sample per stripe pair"
+        : t < 21.4
+          ? "Add samples in the gaps"
+          : "Half the spacing reveals both bands",
+    480,
+    435,
+    27,
+    green,
+  );
+}
+function verticalArrow(x, y, length, color) {
+  const target = y + length,
+    d = Math.sign(length);
+  stroke(x, y, x, target - 10 * d, 8, color);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(x, target);
+  ctx.lineTo(x - 12, target - 16 * d);
+  ctx.lineTo(x + 12, target - 16 * d);
+  ctx.fill();
+}
+function lever(t) {
+  const position = 30 - 15 * ease(t, 20.6, 3.3),
+    load = 10;
+  const pivot = 194,
+    anchor = pivot + 17 * 6,
+    weight = pivot + 17 * position,
+    arm = 280;
+  const pull = (load * position) / 6;
+  // The force-line spacing and arrow lengths use separate consistent scales.
+  box(164, 263, 609, 34, 17, "#c9b392");
+  box(182, 270, 579, 20, 10, "#f2e2bf");
+  disk(pivot, arm, 29, ink);
+  disk(pivot, arm, 17, paper);
+  disk(pivot, arm, 8, ink);
+  ctx.save();
+  ctx.globalAlpha = ease(t, 4.2, 0.6);
+  label("Pivot", 115, arm + 9, 24);
+  ctx.restore();
+  box(weight - 34, 218, 68, 45, 8, "#b15124");
+  label("10 N", weight, 248, 20, "#fff6de");
+  ctx.save();
+  ctx.globalAlpha = ease(t, 6.25, 0.55);
+  verticalArrow(weight, arm + 18, 3 * load, ochre);
+  stroke(pivot, 359, weight, 359, 3, ochre);
+  for (const x of [pivot, weight]) stroke(x, 351, x, 367, 3, ochre);
+  label(position.toFixed(1) + " cm", (pivot + weight) / 2, 390, 23, ochre);
+  ctx.restore();
+  ctx.save();
+  ctx.globalAlpha = ease(t, 11.1, 0.65);
+  verticalArrow(anchor, 265, -3 * pull, green);
+  label(+pull.toFixed(1) + " N", anchor + 62, 282 - 3 * pull, 25, green);
+  stroke(pivot, 207, anchor - 6, 207, 3, green);
+  stroke(pivot, 198, pivot, 215, 3, green);
+  label("6 cm", 245, 191, 22, green);
+  ctx.restore();
+  label(
+    t < 6.4
+      ? "A simplified forearm"
+      : t < 11.1
+        ? "A load far from the pivot"
+        : t < 15.5
+          ? "A short muscle moment arm"
+          : t < 20.6
+            ? "50 N × 6 cm   =   10 N × 30 cm"
+            : t < 24.1
+              ? "Reduce the load’s moment arm"
+              : "25 N × 6 cm   =   10 N × 15 cm",
+    480,
+    439,
+    27,
+    green,
+  );
+}
+function fish(x, y, striped, phase) {
+  ctx.save();
+  ctx.translate(x + Math.sin(phase * 0.6) * 7, y + Math.cos(phase) * 5);
+  ctx.rotate(0.065 * Math.sin(phase));
+  const fill = striped ? "#ca531d" : "#096452";
+  ctx.fillStyle = fill;
+  ctx.beginPath();
+  ctx.moveTo(-14, 0);
+  ctx.lineTo(-31, -12 + Math.sin(phase * 4) * 3);
+  ctx.lineTo(-31, 12 + Math.sin(phase * 4) * 3);
+  ctx.closePath();
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(1, 0, striped ? 19 : 23, striped ? 17 : 11, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.save();
+  ctx.clip();
+  if (striped)
+    for (const xp of [-9, 3]) stroke(xp, -20, xp - 4, 20, 5, "#fee2a4");
+  else stroke(-21, 4, 24, 5, 3, "#67a990");
+  ctx.restore();
+  disk(12, -3.5, 4, paper);
+  disk(13, -3.5, 2.4, ink);
+  ctx.restore();
+}
+function reef(t) {
+  for (let j = 0; j < 2; j++) {
+    const x = 51 + 438 * j,
+      mid = x + 210;
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(x, 119, 420, 230, 23);
+    ctx.fillStyle = "#D9EDE8";
+    ctx.fill();
+    ctx.clip();
+    for (let i = 0; i < 26; i++) {
+      const xx = x + 11 + i * 16,
+        y = 355 - 16 * (2 + Math.sin(i * 6.8));
+      stroke(xx, 358, xx + 3 * Math.sin(t * 1.1 + i), y, 7, "#89bca8");
+      stroke(xx, y + 15, xx - 7, y + 8, 5, "#89bca8");
+      disk(
+        xx + Math.cos(t + i) * 4,
+        124 + ((i * 31 + 200 - ((8 * t) % 200)) % 200),
+        2.4,
+        "#fcfff9",
+      );
+    }
+    for (let i = 0; i < 10; i++) {
+      const cx = x + 54 + 79 * (i % 5),
+        cy = 181 + 79 * Math.floor(i / 5),
+        rare = j === 0 ? i === 7 : i % 2 === 1;
+      fish(cx, cy, rare, t * 1.7 + i * 2.4 + j);
+    }
+    ctx.restore();
+    const selected =
+      (t > 8.5 && t < 12.45 && j === 0) ||
+      (t > 12.55 && t < 16.65 && j === 1) ||
+      (t > 26.6 && j === 1);
+    if (selected) {
+      ctx.strokeStyle = green;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(x, 119, 420, 230, 23);
+      ctx.stroke();
+    }
+    label(
+      t < 8.45
+        ? "10 fish"
+        : t > 26.55
+          ? j
+            ? "50% different"
+            : "18% different"
+          : j
+            ? "5 plain   +   5 striped"
+            : "9 plain   +   1 striped",
+      mid,
+      391,
+      24,
+      selected ? green : ink,
+    );
+  }
+  label(
+    t < 8.45
+      ? "Two species in each patch"
+      : t < 16.8
+        ? "Same richness, different proportions"
+        : t < 26.6
+          ? "Draw twice with replacement"
+          : "More even abundances, fewer matches",
+    480,
+    441,
+    25,
+    green,
+  );
+}
+
 const time = (t) => "00:00:" + t.toFixed(3).padStart(6, "0");
 for (const [i, f] of films.entries()) {
+  if (process.argv.length > 2 && !process.argv.slice(2).includes(f.name))
+    continue;
   const path = "public/films/" + f.name;
   writeFileSync(
     path + ".vtt",
@@ -226,10 +461,10 @@ for (const [i, f] of films.entries()) {
       green,
     );
     label(f.title, 480, 85, 38);
-    [walk, scale, selection][i](t);
+    [walk, scale, selection, stripe, lever, reef][i](t);
     ctx.fillStyle = green;
     ctx.fillRect(0, height - 6, (width * t) / f.length, 6);
-    if (j === [240, 243, 200][i])
+    if (j === [240, 243, 200, 540, 415, 350][i])
       writeFileSync(path + ".jpg", canvas.toBuffer("image/jpeg", 90));
     if (!proc.stdin.write(canvas.data())) await once(proc.stdin, "drain");
   }
