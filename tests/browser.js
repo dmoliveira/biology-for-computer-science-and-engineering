@@ -250,6 +250,8 @@ try {
       "glossary",
       "atlas/leaf",
       "cell/route",
+      "cell?view=2d",
+      "cell/route?view=2d",
       "math",
       "math/percent/3",
       "practice",

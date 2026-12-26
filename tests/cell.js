@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
-import { parts, routeSteps } from "../src/cell-syllabus.js";
+import { parts, routeSteps, cargoPin } from "../src/cell-syllabus.js";
 export async function checkCell(page, url) {
+  // Address changes do not depend on a WebGL frame. Watch the browser URL
+  // directly, including on systems where software rendering can delay a frame.
+  const hash = (target) =>
+    page.waitForURL((u) => u.hash === target, {
+      timeout: 2500,
+      waitUntil: "commit",
+    });
   const pick = (id) => page.locator('[data-piece="' + id + '"]');
   const view = (id) => page.locator('[data-view="' + id + '"]');
   const permitted = await page.evaluate(() => {
@@ -8,8 +15,66 @@ export async function checkCell(page, url) {
     if (gl) gl.getExtension("WEBGL_lose_context")?.loseContext();
     return !!gl;
   });
+  // A direct illustrated link should work without any 3D module or context.
+  const base = await page.evaluate(() => performance.now());
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(url + "#cell?view=2d");
+  await page.waitForSelector(".anatomy.flat .cell-spot");
+  assert.equal(await page.locator(".cell-spot").count(), 6);
+  assert.ok(await page.locator(".anatomy canvas").isHidden());
+  for (const [id, p] of Object.entries(parts)) {
+    const spot = page.locator('[data-plate-part="' + id + '"]');
+    await spot.press("Enter");
+    await hash("#cell/" + id + "?view=2d");
+    assert.equal(await page.innerText("#explanation h2"), p.title);
+    assert.equal(await spot.getAttribute("aria-pressed"), "true");
+    assert.equal(await pick(id).getAttribute("aria-pressed"), "true");
+  }
+  await page.click("[data-tour]");
+  for (const [i, [id, title]] of routeSteps.entries()) {
+    await hash("#cell/route?view=2d");
+    const point = await page
+      .locator(".cargo-pin")
+      .evaluate((el) => [
+        parseFloat(el.style.left),
+        parseFloat(el.style.top),
+        Number(el.textContent),
+      ]);
+    assert.deepEqual(point, [...cargoPin(i), i + 1]);
+    assert.match(
+      await page.innerText(".scene-tip"),
+      new RegExp(parts[id].title),
+    );
+    assert.equal(await page.innerText("#explanation h2"), title);
+    await page.click('[data-tour-step="1"]');
+  }
+  await hash("#cell?view=2d");
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth + 1,
+    ),
+  );
+  assert.deepEqual(
+    await page.evaluate(
+      (since) =>
+        performance
+          .getEntriesByType("resource")
+          .filter(
+            (e) =>
+              e.startTime >= since &&
+              /three-(renderer|core)|cell-scene-/.test(e.name),
+          )
+          .map((e) => e.name),
+      base,
+    ),
+    [],
+  );
+  console.log(
+    "PASS illustrated deep link, six keyboard targets and five stops without loading Three.js",
+  );
   await page.setViewportSize({ width: 1040, height: 900 });
-  await page.goto(url + "#cell");
+  await page.click("[data-display]");
+  await hash("#cell");
   await page.waitForSelector(
     permitted ? ".anatomy.interactive" : ".anatomy.flat",
   );
@@ -63,9 +128,7 @@ export async function checkCell(page, url) {
       await page.getAttribute("#explanation a", "href"),
       "#lesson/" + p.lesson,
     );
-    await page.waitForFunction((id) => location.hash === "#cell/" + id, id, {
-      timeout: 2500,
-    });
+    await hash("#cell/" + id);
     if (permitted) {
       await page.waitForSelector(".part-marker");
       await page.click("[data-isolate]");
@@ -83,18 +146,24 @@ export async function checkCell(page, url) {
   assert.ok(await back.isDisabled());
   assert.ok(await page.locator(".part-list").isHidden());
   await forward.click();
+  if (permitted) {
+    await page.click("[data-display]");
+    await hash("#cell/route?view=2d");
+    await page.waitForSelector(".anatomy.flat .cargo-pin");
+    assert.equal(await page.innerText(".cargo-pin"), "2");
+    await page.click("[data-display]");
+    await hash("#cell/route");
+    await page.waitForSelector(".anatomy.interactive .part-marker");
+    assert.equal(await page.innerText("#explanation h2"), routeSteps[1][1]);
+  }
   await back.click();
   for (const [id, title] of routeSteps) {
     assert.equal(await page.innerText("#explanation h2"), title);
     assert.equal(await pick(id).getAttribute("aria-pressed"), "true");
-    await page.waitForFunction(() => location.hash === "#cell/route", null, {
-      timeout: 2500,
-    });
+    await hash("#cell/route");
     await forward.click();
   }
-  await page.waitForFunction(() => location.hash === "#cell", null, {
-    timeout: 2500,
-  });
+  await hash("#cell");
   assert.equal(await page.innerText("#explanation h2"), "Look inside");
   await page.goto(url + "#atlas/cell");
   await page.waitForSelector(".pin-map");
@@ -113,6 +182,11 @@ export async function checkCell(page, url) {
     await flat.goto(url + "#cell/golgi");
     await flat.waitForSelector(".anatomy.flat");
     assert.ok(await flat.locator(".scene-controls").isHidden());
+    assert.equal(await flat.locator(".cell-spot").count(), 6);
+    assert.equal(
+      await flat.getAttribute("[data-plate-part=golgi]", "aria-pressed"),
+      "true",
+    );
     await flat.waitForFunction(
       () => document.querySelector(".cell-poster img").naturalWidth > 0,
     );

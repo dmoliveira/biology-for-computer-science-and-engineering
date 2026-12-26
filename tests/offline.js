@@ -262,6 +262,10 @@ test(
     );
     await page.waitForSelector('[data-piece="er"][aria-pressed="true"]');
     if (supportsGL) await page.waitForSelector(".part-marker");
+    await page.goto(url + "#cell/route?view=2d");
+    await page.waitForSelector(".anatomy.flat .cargo-pin");
+    await page.click('[data-tour-step="1"]');
+    assert.equal(await page.innerText(".cargo-pin"), "2");
     await page.goto(url + "#atlas/eye");
     await page.waitForFunction(
       () => document.querySelector(".pin-map img")?.naturalWidth > 0,

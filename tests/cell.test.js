@@ -2,10 +2,28 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { Box3, Vector3, Raycaster } from "three";
 import { cellGeometry } from "../src/cell-geometry.js";
-import { parts, routeSteps } from "../src/cell-syllabus.js";
+import {
+  parts,
+  routeSteps,
+  platePins,
+  cargoPin,
+} from "../src/cell-syllabus.js";
 import { findLesson } from "../src/study.js";
 import { searchCourse } from "../src/search.js";
 
+test("Illustrated tour pairs all six structures with distinct reachable spots at 320 pixels", () => {
+  assert.deepEqual(Object.keys(platePins).sort(), Object.keys(parts).sort());
+  const points = Object.values(platePins);
+  for (const [i, [x, y]] of points.entries()) {
+    for (const [a, b] of points.slice(i + 1))
+      assert.ok(Math.hypot(2.86 * (x - a), (2.86 * (y - b)) / 1.5) >= 26);
+  }
+  const pins = routeSteps.map((_, i) => cargoPin(i));
+  assert.notDeepEqual(pins[1], pins[3]);
+  for (const [x, y] of [...points, ...pins])
+    assert.ok(x > 5 && x < 95 && y > 7 && y < 93);
+  assert.ok(searchCourse("illustration").some((r) => r.url === "cell?view=2d"));
+});
 test("Cell cutaway contains finite, selectable surfaces for every named structure", () => {
   const cell = cellGeometry();
   try {

@@ -71,7 +71,7 @@ The **[108 scenarios](https://dmoliveira.github.io/biology-for-computer-science-
 
 Select a labeled part, follow its explanation to a lesson or hide the labels and test your recall. These are schematic teaching illustrations. [Illustration notes and GPT Image prompts](docs/art.md) document how they were made.
 
-**[Explore the 3D cell](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#cell)** and choose one of six structures. Rotate the cutaway, isolate a mitochondrion or [follow a protein](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#cell/route) from the rough ER to the cell surface. Arrow keys rotate, **+** and **−** zoom, and **Home** returns to the starting view. The tour and descriptions also work with a static illustration when WebGL 2 is unavailable.
+**[Explore the 3D cell](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#cell)** and choose one of six structures. Rotate the cutaway, isolate a mitochondrion or [follow a protein](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#cell/route) from the rough ER to the cell surface. Arrow keys rotate, **+** and **−** zoom, and **Home** returns to the starting view. On slower devices, [start the illustrated tour](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#cell/route?view=2d) without downloading the 3D renderer. Both views have six selectable structures. Switch between **Illustration** and **3D model** at any stop. The illustration opens automatically if WebGL 2 is unavailable.
 
 ## 🧪 Twenty interactive labs
 

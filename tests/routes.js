@@ -36,6 +36,9 @@ try {
     "learn",
     "review",
     "portfolio/preview",
+    ...["nucleus", "er", "golgi", "mitochondrion", "vesicle", "membrane"].map(
+      (id) => "cell/" + id + "?view=2d",
+    ),
     ...searchCourse("").map((e) => e.url),
   ]);
   for (const m of modules)
