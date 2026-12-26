@@ -805,6 +805,9 @@ main {
   gap: 7%;
   margin: 35px 0;
 }
+.columns > * {
+  min-width: 0;
+}
 .columns h2:first-child {
   margin-top: 0;
 }

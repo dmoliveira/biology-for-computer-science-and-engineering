@@ -53,6 +53,8 @@ function catalog() {
     ],
     ["glossary", "Glossary", "definitions terminology vocabulary"],
     ["practice", "Practice", "flashcards exercises problem sets retrieval"],
+    ["labs/films", "Short films", "audio videos MP3 caption transcripts"],
+    ["labs/trials", "Saved lab trials", "compare data experiment"],
     ["atlas", "Visual atlas", "drawings anatomy labels diagrams"],
     ["labs", "Labs & films", "interactive models videos audio"],
     ["projects", "Project workbook", "portfolio assignments capstones"],

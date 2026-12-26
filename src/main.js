@@ -7,6 +7,8 @@ import {
 } from "./projects.js";
 import { download } from "./files.js";
 import { codePage, codeIndex, mountCode, stopRunner } from "./coding.js";
+import { progress, bookmarks } from "./dashboard.js";
+import { labIndex, community, mountCommunity } from "./hubs.js";
 import { plan, mountPlan, casePage, mountCase } from "./paths.js";
 import { cases } from "./cases.js";
 import { mountGlossary, glossary, searchDialog } from "./library.js";
@@ -47,16 +49,7 @@ import "./reader.css";
 import "./library.css";
 import "./paths.css";
 import { films } from "./films.js";
-import {
-  icon,
-  esc,
-  repo,
-  discussion,
-  donate,
-  num,
-  art,
-  filmPlayer,
-} from "./ui.js";
+import { icon, esc, repo, donate, num, art, filmPlayer } from "./ui.js";
 const $ = (sel) => document.querySelector(sel);
 const main = $("main"),
   dialog = $("dialog");
@@ -156,7 +149,7 @@ function header(page) {
       )}</nav><div class="tools"><button class="search" data-search aria-label="Search course">${icon("Search", 18)} <span>Search</span><kbd>/</kbd></button><a class="icon saved" href="#saved" aria-label="Bookmarks" title="Bookmarks" ${page === "saved" ? 'aria-current="page"' : ""}>${icon("Bookmark", 22)}</a></div></div>`;
 }
 $("footer").innerHTML =
-  `<div class="wrap">${brand}<a href="#plan">Study plan</a><a href="#atlas">Visual atlas</a><a href="#glossary">Glossary</a><a href="#projects">Projects</a><a href="${repo}">GitHub ${icon("ArrowUpRight", 15)}</a><a href="${donate}">${icon("Heart", 16)} Support LifeStack</a></div>`;
+  `<div class="wrap">${brand}<a href="#plan">Study plan</a><a href="#code">Code</a><a href="#atlas">Visual atlas</a><a href="#glossary">Glossary</a><a href="#projects">Projects</a><a href="${repo}">GitHub ${icon("ArrowUpRight", 15)}</a><a href="${donate}">${icon("Heart", 16)} Support LifeStack</a></div>`;
 const card = (m) =>
   `<article class="card shade${m.number % 6}"><div class="cover">${art(m)}<span class="serial">Module ${num(m.number)}</span></div>${book(m.id)}<div class="desc"><div class="meta"><span class="level l${m.level}">${m.level}</span><span>${m.lessons.length} lessons</span></div><h3><a href="#module/${m.id}">${m.title}</a>${icon("ArrowUpRight", 20)}</h3><p>${m.blurb}</p>${count(m) ? bar(count(m), m.lessons.length) : ""}</div></article>`;
 function catalog() {
@@ -205,18 +198,6 @@ function moduleView(m) {
       "",
     )}${reading(m)}</div>${sideLink("community/" + m.id, "Users", "Share your project")}</aside></div></section>`;
 }
-function labIndex() {
-  return `<section class="wrap page">${intro("Interactive library", "Labs & films", "Change a model, check a prediction or watch a short narrated explanation.")}<h2>Interactive labs</h2><div class="cards labs">${Object.entries(
-    labs,
-  )
-    .map(
-      ([id, l]) =>
-        `<a class="panel labcard" href="#lab/${id}">${art(l)}<div><span class="eyebrow">${l.mode} model</span><h3>${l.title}</h3></div>${icon("ArrowUpRight")}</a>`,
-    )
-    .join(
-      "",
-    )}</div><h2>Short films</h2><div class="cards">${films.map((f) => `<a class="card film" href="#film/${f.name}"><img src="./films/${f.name}.jpg" alt=""><div class="desc"><h3>${icon("CirclePlay")}${f.title}</h3><p>${f.length} seconds · Captions &amp; audio</p></div></a>`).join("")}</div></section>`;
-}
 function labView(id, back) {
   const l = labs[id],
     project = modules.find((m) => back === "project-" + m.id),
@@ -228,58 +209,6 @@ function labView(id, back) {
 }
 function filmView(f) {
   return `<section class="wrap page narrow">${crumb("labs", "Labs & films")}${intro("Short film · " + f.length + " seconds", f.title, f.summary)}${filmPlayer(f)}${sideLink("lesson/" + f.lesson, "BookOpen", findLesson(f.lesson).title)}</section>`;
-}
-function progress() {
-  const queue = due(st);
-  const next = Math.min(...Object.values(st.reviews).map((r) => r.due));
-  return `<section class="wrap page">${intro("Study dashboard", "My progress", "Work at your own pace. Mark lessons and projects complete as you finish them.")}
- <div class="stats panel"><div><strong>${st.done.length} / ${lessons.length}</strong>Lessons complete</div><div><strong>${st.projects.length} / ${modules.length}</strong>Projects complete</div><div><strong>${queue.length}</strong>Questions due</div>${resumeLink()}</div>
- <div class="columns"><div><h2>Course modules</h2>${modules.map((m) => `<a class="progressline" href="#module/${m.id}">${art(m)}<span>${m.title}${st.projects.includes(m.id) ? " ✓" : ""}${bar(count(m), m.lessons.length)}</span>${count(m)}/${m.lessons.length} ${icon("ChevronRight", 16)}</a>`).join("")}</div>
- <aside><div class="panel"><h3>Spaced review</h3><p>Checks return after 1, 3, 7, 14 and 30 days. Missed questions return immediately.</p>${queue.length ? link("#review", "Review " + queue.length + " due", "primary") : `<p>${Number.isFinite(next) ? "Next review · " + new Date(next).toLocaleDateString() : "Answer a lesson check to begin."}</p>`}</div>${sideLink("saved", "BookMarked", "Bookmarks & notes")}${sideLink("plan", "Map", "Study plan")}
- <div class="panel"><h3>Take your work with you</h3><p>Saved in this browser on this device. Clearing site data removes your work. Back up before moving devices.</p><button class="btn secondary" data-export>${icon("Download")} Export backup</button><button class="btn secondary" data-import>${icon("Upload")} Import backup</button><input id="file" hidden type="file" accept=".json,application/json"><p id="import-status" role="status"></p></div></aside></div></section>`;
-}
-function bookmarks() {
-  const saved = st.saved.map(findLesson).filter(Boolean);
-  const notes = lessons.filter((l) => st.notes[l.id]);
-  return `<section class="wrap page">${intro("Study library", "Bookmarks & notes", "Use the bookmark on any module or lesson to keep it here.")}
- ${
-   st.saved.length
-     ? `<div class="cards">${modules
-         .filter((m) => st.saved.includes(m.id))
-         .map(card)
-         .join("")}</div>${saved.map(lessonRow).join("")}`
-     : "<p>No bookmarks yet.</p>" + link("#learn", "Browse modules")
- }
- <h2>My notes</h2>${notes.map((l) => `<a class="panel note" href="#lesson/${l.id}"><h3>${l.title}</h3><p>${esc(st.notes[l.id])}</p></a>`).join("") || "<p>Write a note in any lesson to find it here.</p>"}</section>`;
-}
-function community() {
-  return `<section class="wrap page">${intro("LifeStack community", "Learn together", "Use GitHub Discussions to ask questions, swap project ideas and share what you built. Anyone can read. A GitHub account is needed to post.")}
- <div class="cards">${[
-   [
-     "q-a",
-     "BookOpen",
-     "Ask a question",
-     "Link a lesson, show your reasoning and explain where you got stuck.",
-   ],
-   [
-     "show-and-tell",
-     "Microscope",
-     "Share a project",
-     "Present a prediction, a labeled diagram and a result someone else can reproduce.",
-   ],
-   [
-     "ideas",
-     "Compass",
-     "Suggest an idea",
-     "Propose an example, a lab or a better explanation for a difficult concept.",
-   ],
- ]
-   .map(
-     ([id, i, t, p]) =>
-       `<div class="panel">${icon(i, 32)}<h2>${t}</h2><p>${p}</p>${link(discussion + "/categories/" + id, "Open discussion", "secondary", "ArrowUpRight")}</div>`,
-   )
-   .join("")}</div>
- <section class="strip"><div><h2>Help improve LifeStack</h2><p>Be kind, cite sources and keep private data out of public posts. Your notes stay in your browser.</p></div>${link(repo + "/issues/new", "Report an issue", "secondary", "ArrowUpRight")}${link(donate, "Support the course", "primary", "Heart")}</section></section>`;
 }
 function render(scroll = true) {
   stopAudio();
@@ -316,7 +245,7 @@ function render(scroll = true) {
       if (!id || l) html = glossary(l);
       break;
     case "labs":
-      html = labIndex();
+      html = labIndex(st, id);
       break;
     case "lab":
       if (Object.hasOwn(labs, id)) html = labView(id, back);
@@ -344,13 +273,13 @@ function render(scroll = true) {
 
       break;
     case "progress":
-      html = progress();
+      html = progress(st);
       break;
     case "community":
-      html = community();
+      html = community(m);
       break;
     case "saved":
-      html = bookmarks();
+      html = bookmarks(st, card);
       break;
     case "review": {
       const q = due(st);
@@ -364,6 +293,7 @@ function render(scroll = true) {
     '<section class="wrap page"><h1>Page not found</h1>' +
       link("#learn", "Go to course") +
       "</section>";
+  if ($(".outline-maker")) mountCommunity($(".outline-maker"), toast);
   if ($(".planner")) mountPlan($(".planner"), () => st, save);
   if ($(".case-page")) mountCase($(".case-page"), +id, () => st, save);
   if ($("#source")) mountCode(main, m, () => st, save);
@@ -465,7 +395,7 @@ async function loadFile(file) {
     const next = restore(JSON.parse(await file.text()));
     modal(
       "Restore progress?",
-      `<p>This backup contains ${next.done.length} completed lessons and ${next.saved.length} bookmarks. It will replace the study data in this browser.</p><div class="actions"><button data-close class="btn secondary">Cancel</button><button id="restore" class="btn primary">Replace progress</button></div>`,
+      `<p>This backup contains ${next.done.length} completed lessons, ${next.saved.length} bookmarks, ${Object.keys(next.drafts).length} project drafts and ${Object.keys(next.programs).length} code drafts. It will replace the study data in this browser.</p><div class="actions"><button data-close class="btn secondary">Cancel</button><button id="restore" class="btn primary">Replace progress</button></div>`,
     );
     $("#restore").onclick = () => {
       st = next;
