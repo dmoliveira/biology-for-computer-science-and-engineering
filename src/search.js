@@ -1,4 +1,5 @@
 import { modules, lessons, findModule } from "./study.js";
+import { cases } from "./cases.js";
 import { challenges } from "./challenges.js";
 import { labs } from "./labs.js";
 import { films } from "./films.js";
@@ -72,6 +73,15 @@ function catalog() {
     );
     add("Project", "project/" + m.id, m.project, m.brief, m.title);
   }
+  cases.forEach((c, i) =>
+    add(
+      "Case",
+      "case/" + (i + 1),
+      c.title,
+      c.lead + " " + c.setup + " " + c.asks.flat().join(" "),
+      "Term " + (i + 1) + " · " + c.theme,
+    ),
+  );
   for (const [id, lab] of Object.entries(labs))
     add(
       "Lab",

@@ -7,6 +7,8 @@ import {
 } from "./projects.js";
 import { download } from "./files.js";
 import { codePage, codeIndex, mountCode, stopRunner } from "./coding.js";
+import { plan, mountPlan, casePage, mountCase } from "./paths.js";
+import { cases } from "./cases.js";
 import { mountGlossary, glossary, searchDialog } from "./library.js";
 import {
   lessonPage,
@@ -36,7 +38,6 @@ import {
   toggle,
   due,
   resume,
-  terms,
   labFor,
 } from "./study.js";
 import { labs } from "./labs.js";
@@ -44,6 +45,7 @@ import { mountLab } from "./lab-view.js";
 import "./lab.css";
 import "./reader.css";
 import "./library.css";
+import "./paths.css";
 import { films } from "./films.js";
 import {
   icon,
@@ -126,6 +128,7 @@ function header(page) {
       lesson: "learn",
       module: "learn",
       plan: "learn",
+      case: "learn",
       glossary: "learn",
       project: "learn",
       projects: "learn",
@@ -216,38 +219,15 @@ function labIndex() {
 }
 function labView(id, back) {
   const l = labs[id],
-    project = modules.find((m) => back === "project-" + m.id);
-  return `<section class="wrap page">${project ? crumb("project/" + project.id, "Back to project") : findLesson(back) ? crumb("lesson/" + back, "Back to lesson") : crumb("labs", "All labs")}${intro(l.mode + " interactive lab", l.title, l.intro)}<div id="model"></div>${id === "penguins" ? `<div class="lab-links"><a download href="./data/penguins.csv">Download original CSV</a><a href="${repo}/tree/main/public/data">Sources and CC0 license ↗</a><a href="#lesson/data-6">Read the field study</a></div><p class="small">Kristen Gorman and Palmer Station LTER · 2007–2009 · Teaching data by Horst, Hill and Gorman</p>` : id === "prediction" ? '<p><a download href="./counts.csv">Download the synthetic counts (CSV)</a></p>' : ""}<details><summary>Explain the result</summary><p>${l.answer}</p></details><h2>Related modules</h2>${modules
+    project = modules.find((m) => back === "project-" + m.id),
+    caseId = cases.findIndex((_, i) => back === "case-" + (i + 1)) + 1;
+  return `<section class="wrap page">${caseId ? crumb("case/" + caseId, "Back to case study") : project ? crumb("project/" + project.id, "Back to project") : findLesson(back) ? crumb("lesson/" + back, "Back to lesson") : crumb("labs", "All labs")}${intro(l.mode + " interactive lab", l.title, l.intro)}<div id="model"></div>${id === "penguins" ? `<div class="lab-links"><a download href="./data/penguins.csv">Download original CSV</a><a href="${repo}/tree/main/public/data">Sources and CC0 license ↗</a><a href="#lesson/data-6">Read the field study</a></div><p class="small">Kristen Gorman and Palmer Station LTER · 2007–2009 · Teaching data by Horst, Hill and Gorman</p>` : id === "prediction" ? '<p><a download href="./counts.csv">Download the synthetic counts (CSV)</a></p>' : ""}<details><summary>Explain the result</summary><p>${l.answer}</p></details><h2>Related modules</h2>${modules
     .filter((m) => m.lessons.some((l) => labFor(l) === id))
     .map((m) => sideLink("module/" + m.id, "BookOpen", m.title))
     .join("")}</section>`;
 }
 function filmView(f) {
   return `<section class="wrap page narrow">${crumb("labs", "Labs & films")}${intro("Short film · " + f.length + " seconds", f.title, f.summary)}${filmPlayer(f)}${sideLink("lesson/" + f.lesson, "BookOpen", findLesson(f.lesson).title)}</section>`;
-}
-function plan() {
-  return `<section class="wrap page">${intro("Optional three-year path", "Study plan", "Two terms per year, two modules per term. Each module spans seven weeks. Study faster or start at any level. No previous biology is assumed.")}
- <p><a href="${repo}/blob/main/docs/workbook.md">Open the project workbook ↗</a></p>
- <div class="panel cadence"><div><h3>Weeks 1–5</h3><p>Take one lesson a week. Read the linked textbook chapter, solve the exercise from memory and explain it in your own words.</p></div><div><h3>Week 6</h3><p>Predict a lab outcome. Change one input, record three results and connect them to a previous module.</p></div><div><h3>Week 7</h3><p>Build the module project. Ask for a critique, revise one assumption and revisit due questions. Repeat for weeks 8–14.</p></div></div>
- ${[
-   "Life & matter",
-   "Cells & information",
-   "Energy & signals",
-   "Organisms & change",
-   "Ecosystems & structure",
-   "Modeling & evidence",
- ]
-   .map(
-     (s, i) =>
-       `<section class="term"><div class="eyebrow">Year ${1 + Math.floor(i / 2)} · Term ${i + 1}</div><h2>${s}</h2>${modules
-         .slice(i * 2, i * 2 + 2)
-         .map((m) =>
-           sideLink("module/" + m.id, "BookOpen", m.title + " · " + m.project),
-         )
-         .join("")}</section>`,
-   )
-   .join("")}
- <div class="panel"><h2>Final portfolio</h2><p>Choose one project from each year. Revisit your first model using a later technique. Share your predictions, code, figures, checks and a short account of what changed. Describe the limits of your evidence.</p>${link(discussion + "/categories/show-and-tell", "Share your work", "primary", "ArrowUpRight")}</div></section>`;
 }
 function progress() {
   const queue = due(st);
@@ -322,7 +302,10 @@ function render(scroll = true) {
       if (m) html = projectPage(m, st);
       break;
     case "plan":
-      html = plan();
+      html = plan(st);
+      break;
+    case "case":
+      if (cases.some((_, i) => String(i + 1) === id)) html = casePage(+id, st);
       break;
     case "atlas": {
       const plate = id ? plates.find((p) => p.id === id) : plates[0];
@@ -381,6 +364,8 @@ function render(scroll = true) {
     '<section class="wrap page"><h1>Page not found</h1>' +
       link("#learn", "Go to course") +
       "</section>";
+  if ($(".planner")) mountPlan($(".planner"), () => st, save);
+  if ($(".case-page")) mountCase($(".case-page"), +id, () => st, save);
   if ($("#source")) mountCode(main, m, () => st, save);
   if ($("#draft")) mountProject(main, m, () => st, save);
   if ($("#glossary-input")) mountGlossary(main);

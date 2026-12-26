@@ -1,4 +1,5 @@
 import { modules, findModule, findLesson, labFor } from "./study.js";
+import { cases } from "./cases.js";
 import { labs } from "./labs.js";
 import { runLink, describeRun, replay } from "./trials.js";
 import { repo, esc, num } from "./ui.js";
@@ -181,6 +182,12 @@ export async function learningJournal(st, rubric) {
         quote(st.programs[m.id].source),
       );
   }
+  parts.push("## Term case studies");
+  cases.forEach((c, i) => {
+    const log = st.investigations[i + 1];
+    parts.push(line(publicLink("case/" + (i + 1), c.title), log?.done));
+    if (log?.body) parts.push(quote(log.body));
+  });
   const records = await trialsMarkdown(Object.keys(st.trials), st);
   if (records) parts.push("## Lab notebook", records);
   return parts.join("\n\n") + "\n";

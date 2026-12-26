@@ -1,3 +1,4 @@
+import { cases } from "./cases.js";
 import { trialRecords } from "./trials.js";
 import m1 from "./course/life.json" with { type: "json" };
 import m2 from "./course/chemistry.json" with { type: "json" };
@@ -112,6 +113,7 @@ export function fresh() {
     trials: {},
     drafts: {},
     programs: {},
+    investigations: {},
     scores: {},
     attempts: {},
     track: "course",
@@ -163,6 +165,18 @@ export function restore(value) {
   }
   // These fields arrived after the original 60-lesson release. Older backups omit them.
   if ("trials" in value) out.trials = trialRecords(value.trials);
+  if ("investigations" in value)
+    for (const [id, entry] of entries(value.investigations)) {
+      if (
+        !cases.some((_, i) => String(i + 1) === id) ||
+        !record(entry) ||
+        typeof entry.body !== "string" ||
+        entry.body.length > 8000 ||
+        typeof entry.done !== "boolean"
+      )
+        throw Error("Invalid case study");
+      out.investigations[id] = { body: entry.body, done: entry.done };
+    }
   if ("programs" in value)
     for (const [id, item] of entries(value.programs)) {
       if (
