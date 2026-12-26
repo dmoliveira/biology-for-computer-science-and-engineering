@@ -1613,3 +1613,23 @@ body:has(dialog[open]) {
     transition: none !important;
   }
 }
+/* Contain the decorative orbit when the figure appears in a reading column. */
+.reading .cell {
+  overflow: clip;
+  padding: 12px 5%;
+}
+.reading .cell:before {
+  inset: 0;
+}
+.reading .specimen button:nth-of-type(3) {
+  left: 87% !important;
+}
+@media (max-width: 400px) {
+  .reading .specimen button:nth-of-type(3) {
+    left: 83% !important;
+    top: 77% !important;
+  }
+  .reading .specimen button {
+    font-size: 10px;
+  }
+}

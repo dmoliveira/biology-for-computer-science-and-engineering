@@ -1,0 +1,183 @@
+import { chromium, webkit } from "playwright";
+import { preview } from "vite";
+import { AxeBuilder } from "@axe-core/playwright";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { modules, lessons, key } from "../src/study.js";
+import { labs } from "../src/labs.js";
+const remote = process.env.SITE_URL;
+const server = remote
+  ? null
+  : await preview({ preview: { host: "127.0.0.1", port: 4941 } });
+const url = remote || server.resolvedUrls.local[0];
+const browser = await (process.env.WEBKIT ? webkit : chromium).launch();
+const ctx = await browser.newContext();
+const page = await ctx.newPage();
+page.setDefaultTimeout(remote ? 25000 : 12000);
+const errors = [];
+page.on("pageerror", (e) => errors.push(e.message));
+page.on("response", (r) => {
+  if (r.status() >= 400) errors.push(r.status() + " " + r.url());
+});
+const go = async (path) => {
+  await page.goto(url + "#" + path);
+  await page.waitForFunction(
+    (path) =>
+      location.hash === "#" + path &&
+      document.querySelector("main h1") &&
+      !document.querySelector("main h1").textContent.includes("not found"),
+    path,
+  );
+  await page.evaluate(
+    () =>
+      new Promise((done) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => done(true))),
+      ),
+  );
+};
+const study = () =>
+  page.evaluate((key) => JSON.parse(localStorage.getItem(key)), key);
+const click = (s) => page.locator(s).first().click();
+try {
+  await go("learn");
+  assert.equal(await page.locator(".card").count(), 12);
+  await click("[data-part]");
+  await page.keyboard.press("Escape");
+  await click("[data-filter=Advanced]");
+  assert.equal(await page.locator(".card").count(), 3);
+  await click('[data-list="1"]');
+  await click("[data-save=structure]");
+  assert.deepEqual((await study()).saved, ["structure"]);
+  await page.keyboard.press("/");
+  await page.fill("#query", "what makes something alive");
+  await page.keyboard.press("Enter");
+  await page.waitForSelector("#notes");
+  await page.fill("#notes", "check <b> units & signs");
+  await click("[data-save=life-1]");
+  assert.deepEqual((await study()).saved, ["structure", "life-1"]);
+  await click('[data-answer="0"]');
+  assert.equal((await study()).reviews["life-1"].stage, 0);
+  await click("[data-done]");
+  await page.reload();
+  assert.equal(await page.inputValue("#notes"), "check <b> units & signs");
+  assert.deepEqual((await study()).done, ["life-1"]);
+  await go("review");
+  await click('[data-answer="1"]');
+  await click("[data-next]");
+  assert.equal((await study()).reviews["life-1"].stage, 1);
+  await go("module/life");
+  await click("[data-project]");
+  await go("progress");
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    click("[data-export]"),
+  ]);
+  const bytes = readFileSync(await download.path()),
+    before = await study();
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await (
+    await Promise.all([
+      page.waitForEvent("filechooser"),
+      click("[data-import]"),
+    ])
+  )[0].setFiles({
+    name: "bad.json",
+    mimeType: "application/json",
+    buffer: Buffer.from("{}"),
+  });
+  await page.waitForSelector("#toast:not(:empty)");
+  assert.equal(await study(), null);
+  await (
+    await Promise.all([
+      page.waitForEvent("filechooser"),
+      click("[data-import]"),
+    ])
+  )[0].setFiles({
+    name: "work.json",
+    mimeType: "application/json",
+    buffer: bytes,
+  });
+  await click("#restore");
+  assert.deepEqual(await study(), before);
+  await go("saved");
+  assert.equal(await page.locator("main .book").count(), 2);
+  assert.equal(await page.locator(".note b").count(), 0);
+  console.log(
+    "PASS search, decisions, due review, reload and portable progress",
+  );
+  for (const id of Object.keys(labs)) {
+    await go("lab/" + id);
+    await page.waitForSelector("output");
+    const first = page.locator(".controls input,.controls select").first();
+    const old = await page.locator(".stage").innerHTML();
+    if (id === "diffusion") await click("button[type=button]");
+    else if ((await first.evaluate((el) => el.tagName)) === "SELECT")
+      await first.selectOption("1");
+    else await first.press("End");
+    assert((await page.locator(".stage").innerHTML()) !== old, id);
+    await click("button[type=reset]");
+  }
+  console.log("PASS all ten interactive models");
+  for (const id of ["selection", "scale", "diffusion"]) {
+    await go("film/" + id);
+    const ok = await page.locator("video").evaluate(async (v) => {
+      if (!v.canPlayType("video/mp4")) return "unsupported";
+      await v.play();
+      await new Promise((resolve) =>
+        v.addEventListener("timeupdate", resolve, { once: true }),
+      );
+      v.pause();
+      return v.currentTime > 0 && v.duration >= 16 && v.textTracks.length === 1;
+    });
+    if (ok === "unsupported") console.warn("MP4 unsupported in this browser");
+    else assert.equal(ok, true);
+  }
+  console.log("Checked films and caption tracks");
+  if (!remote)
+    for (const l of lessons) {
+      await go("lesson/" + l.id);
+      assert.equal(await page.locator("h1").textContent(), l.title);
+      const buttons = page.locator(".quiz button");
+      const index = (await buttons.allTextContents()).findIndex(
+        (text) => text.slice(1).trim() === l.answer,
+      );
+      assert(index >= 0, l.id);
+      await buttons.nth(index).click();
+      await page.waitForSelector(".quiz .right");
+    }
+  console.log("Checking layout and accessibility");
+  for (const width of [320, 390, 800, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of [
+      "learn",
+      "module/structure",
+      "lesson/cells-1",
+      "labs",
+      "lab/contacts",
+      "lab/diffusion",
+      "progress",
+      "saved",
+      "community",
+      "plan",
+    ]) {
+      await go(path);
+      const extra = await page.evaluate(
+        () => document.documentElement.scrollWidth - innerWidth,
+      );
+      if (extra > 1) errors.push(path + " at " + width + " overflows " + extra);
+      if (width === 1280 && !remote) {
+        const results = await new AxeBuilder({ page })
+          .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+          .analyze();
+        for (const v of results.violations)
+          errors.push([path, v.id, v.nodes.map((n) => n.target).slice(0, 3)]);
+      }
+    }
+  }
+  assert.deepEqual(errors, []);
+  console.log("PASS", url, modules.length, "modules");
+} finally {
+  await browser.close();
+  await server?.close();
+}

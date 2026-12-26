@@ -401,7 +401,10 @@ function search() {
         .join("") || "<p>No matches. Try a shorter term.</p>";
   };
   input.onkeydown = (e) => {
-    if (e.key === "Enter") $("#results a")?.click();
+    if (e.key === "Enter") {
+      e.preventDefault();
+      $("#results a")?.click();
+    }
   };
   input.oninput();
   input.focus();
