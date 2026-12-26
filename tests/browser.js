@@ -242,6 +242,7 @@ try {
       "plan",
       "glossary",
       "atlas/leaf",
+      "cell/route",
       "practice",
       "practice/mixed/plants",
       "projects",
@@ -252,6 +253,8 @@ try {
       "labs/films",
     ]) {
       await go(path);
+      if (path === "cell/route")
+        await page.waitForSelector(".anatomy.interactive,.anatomy.flat");
       const extra = await page.evaluate(
         () => document.documentElement.scrollWidth - innerWidth,
       );

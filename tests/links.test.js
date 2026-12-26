@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { courseURL } from "../src/workbook.js";
 import { findLesson, modules } from "../src/study.js";
+import { parts } from "../src/cell-syllabus.js";
 import { cases } from "../src/cases.js";
 import { labs } from "../src/labs.js";
 import { films } from "../src/films.js";
@@ -52,6 +53,8 @@ test("The README, teaching guide and workbook link to actual public pages and lo
           films.some((f) => f.name === id),
           raw,
         );
+      else if (page === "cell")
+        assert.ok(!id || id === "route" || Object.hasOwn(parts, id), raw);
       else if (page === "atlas" && id)
         assert.ok(
           plates.some((p) => p.id === id),

@@ -1,0 +1,135 @@
+import assert from "node:assert/strict";
+import { parts, routeSteps } from "../src/cell-syllabus.js";
+export async function checkCell(page, url) {
+  const pick = (id) => page.locator('[data-piece="' + id + '"]');
+  const view = (id) => page.locator('[data-view="' + id + '"]');
+  const permitted = await page.evaluate(() => {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    if (gl) gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return !!gl;
+  });
+  await page.setViewportSize({ width: 1040, height: 900 });
+  await page.goto(url + "#cell");
+  await page.waitForSelector(
+    permitted ? ".anatomy.interactive" : ".anatomy.flat",
+  );
+  const canvas = page.locator(".anatomy canvas");
+  if (permitted) {
+    await page.waitForFunction(
+      () => document.querySelector(".anatomy canvas").width !== 300,
+    );
+    const box = await canvas.boundingBox();
+    // On the front-facing cutaway, this point is on the exposed nucleus.
+    await canvas.click({
+      position: { x: box.width * 0.4, y: box.height * 0.427 },
+    });
+    await page.waitForSelector('[data-piece="nucleus"][aria-pressed="true"]');
+    await page.waitForSelector(".part-marker");
+    const x = () => page.locator(".part-marker").evaluate((e) => e.style.left);
+    const before = await x();
+    await canvas.press("ArrowRight");
+    await page.waitForFunction(
+      (before) => document.querySelector(".part-marker").style.left !== before,
+      before,
+    );
+    await canvas.press("=");
+    await page.waitForFunction(
+      () => document.querySelector("#magnification").textContent === "125%",
+    );
+    await canvas.press("Home");
+    await page.waitForFunction(
+      () => document.querySelector("#magnification").textContent === "100%",
+    );
+    const { x: bx, y: by, width: w, height: h } = await canvas.boundingBox();
+    await page.mouse.move(bx + w * 0.45, by + h * 0.5);
+    await page.mouse.down();
+    await page.mouse.move(bx + w * 0.8, by + h * 0.6, { steps: 4 });
+    await page.mouse.up();
+    await page.waitForFunction(
+      (before) => document.querySelector(".part-marker").style.left !== before,
+      before,
+    );
+    await view("spin").click();
+    await page.waitForSelector('[data-view="spin"][aria-pressed="true"]');
+    await view("reset").press("Enter");
+    await page.waitForSelector('[data-view="spin"][aria-pressed="false"]');
+    await pick("nucleus").click();
+  }
+  console.log("PASS navigation controls", permitted ? "3D" : "2D");
+  for (const [id, p] of Object.entries(parts)) {
+    await pick(id).click();
+    assert.equal(await page.innerText("#explanation h2"), p.title);
+    assert.equal(
+      await page.getAttribute("#explanation a", "href"),
+      "#lesson/" + p.lesson,
+    );
+    assert.equal(new URL(page.url()).hash, "#cell/" + id);
+    if (permitted) {
+      await page.waitForSelector(".part-marker");
+      await page.click("[data-isolate]");
+      await page.waitForSelector(".part-marker", { state: "hidden" });
+      assert.equal(await page.textContent("[data-isolate]"), "Whole cell");
+      await page.click("[data-isolate]");
+      await page.waitForSelector(".part-marker");
+    }
+  }
+  console.log("PASS structure selection and lesson targets");
+  await page.setViewportSize({ width: 390, height: 840 });
+  await page.click("[data-tour]");
+  const forward = page.locator('[data-tour-step="1"]'),
+    back = page.locator('[data-tour-step="-1"]');
+  assert.ok(await back.isDisabled());
+  assert.ok(await page.locator(".part-list").isHidden());
+  await forward.click();
+  await back.click();
+  for (const [id, title] of routeSteps) {
+    assert.equal(await page.innerText("#explanation h2"), title);
+    assert.equal(await pick(id).getAttribute("aria-pressed"), "true");
+    assert.equal(new URL(page.url()).hash, "#cell/route");
+    await forward.click();
+  }
+  assert.equal(new URL(page.url()).hash, "#cell");
+  assert.equal(await page.innerText("#explanation h2"), "Look inside");
+  await page.goto(url + "#atlas/cell");
+  await page.waitForSelector(".pin-map");
+  assert.equal(await canvas.count(), 0);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  // No WebGL on this fresh document. The same content and tour must work,
+  // without fetching the renderer. Also covers the pre-render onboarding view.
+  const flat = await page.context().browser().newPage();
+  try {
+    await flat.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
+        return kind === "webgl2" ? null : original.call(this, kind, ...args);
+      };
+    });
+    await flat.goto(url + "#cell/golgi");
+    await flat.waitForSelector(".anatomy.flat");
+    assert.ok(await flat.locator(".scene-controls").isHidden());
+    await flat.waitForFunction(
+      () => document.querySelector(".cell-poster img").naturalWidth > 0,
+    );
+    assert.equal(await flat.innerText("#explanation h2"), parts.golgi.title);
+    await flat.click("[data-piece=er]");
+    assert.equal(await flat.innerText("#explanation h2"), parts.er.title);
+    await flat.click("[data-tour]");
+    await flat.click('[data-tour-step="1"]');
+    assert.equal(await flat.innerText("#explanation h2"), routeSteps[1][1]);
+    assert.equal(
+      await flat.evaluate(() =>
+        performance
+          .getEntriesByType("resource")
+          .some((e) => /three-(renderer|core)|cell-scene-/.test(e.name)),
+      ),
+      false,
+    );
+  } finally {
+    await flat.close();
+  }
+  console.log(
+    "PASS cell cutaway",
+    permitted ? "WebGL2," : "no WebGL2 on host,",
+    "lesson links, tour and illustrated fallback",
+  );
+}

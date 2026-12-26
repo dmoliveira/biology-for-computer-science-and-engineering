@@ -1,3 +1,4 @@
+import { checkCell } from "./cell.js";
 import { checkNavigation } from "./flows.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -45,7 +46,7 @@ try {
       await page.click("[data-run-code]");
       await page.waitForSelector("#code-result.fail");
       const diagnostic = await page.innerText("#code-result");
-      console.log("Syntax diagnostic", diagnostic);
+      console.log("Expected syntax diagnostic", diagnostic);
       assert.match(diagnostic, /SyntaxError/);
       await page.fill("#source", "function stored(){while(true){}}");
       await page.press("#source", "Control+Enter");
@@ -122,6 +123,7 @@ try {
   assert.match(journal, /function stored/);
   assert.match(journal, /\[x\] \[Balance a leaf budget/);
   await checkNavigation(page, url);
+  await checkCell(page, url);
   assert.deepEqual(errors, []);
   console.log(
     "PASS project reports, saved lab evidence, print view and journal",

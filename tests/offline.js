@@ -139,6 +139,17 @@ test(
     await page.click("[data-run-code]");
     await page.waitForSelector("#code-result.pass,#code-result.fail");
     assert.match(await page.innerText("#code-result"), /4 \/ 4 passed/);
+    const supportsGL = await page.evaluate(() => {
+      const gl = document.createElement("canvas").getContext("webgl2");
+      gl?.getExtension("WEBGL_lose_context")?.loseContext();
+      return !!gl;
+    });
+    await page.goto(url + "#cell/er");
+    await page.waitForSelector(
+      supportsGL ? ".anatomy.interactive" : ".anatomy.flat",
+    );
+    await page.waitForSelector('[data-piece="er"][aria-pressed="true"]');
+    if (supportsGL) await page.waitForSelector(".part-marker");
     await page.goto(url + "#atlas/eye");
     await page.waitForFunction(
       () => document.querySelector(".pin-map img")?.naturalWidth > 0,

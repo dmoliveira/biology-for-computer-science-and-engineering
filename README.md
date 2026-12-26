@@ -52,6 +52,8 @@ Each of the **108 lessons** has a worked example, an engineering connection, a c
 
 Select a labeled part, follow its explanation to a lesson or hide the labels and test your recall. These are schematic teaching illustrations. [Illustration notes and GPT Image prompts](docs/art.md) document how they were made.
 
+**[Explore the 3D cell](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#cell)** and choose one of six structures. Rotate the cutaway, isolate a mitochondrion or [follow a protein](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#cell/route) from the rough ER to the cell surface. Arrow keys rotate, **+** and **−** zoom, and **Home** returns to the starting view. The tour and descriptions also work with a static illustration when WebGL 2 is unavailable.
+
 ## 🧪 Twenty interactive labs
 
 | Theme | Lab bench |
@@ -135,4 +137,4 @@ LifeStack is free. Optional contributions help maintain the lessons, add new ill
 
 ## License
 
-[MIT](LICENSE) covers original project materials. [Bundled font, icon and interpreter notices](public/licenses/) apply to their respective assets. The [Palmer penguins data](public/data/) are CC0. External readings retain their own licenses.
+[MIT](LICENSE) covers original project materials. [Bundled font, icon, Three.js and interpreter notices](public/licenses/) apply to their respective assets. The [Palmer penguins data](public/data/) are CC0. External readings retain their own licenses.

@@ -35,6 +35,8 @@ Change the internal transfer to 5 mL while keeping the two external amounts fixe
 
 ## A 14-week course block
 
+For a spatial exercise in term two, open the [3D cell](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#cell). Before starting the [secretion tour](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#cell/route), have students draw a line showing where a soluble protein might go. For each stop, label whether the protein is in the cytosol, inside a membrane-bound compartment or outside the cell. At the final step, trace which membrane surface now faces the exterior. Discuss why the exported protein never has to cross the vesicle membrane. Students can complete this exercise with the text and illustration alone.
+
 Allocate weeks 1–7 to one module and weeks 8–14 to the other. The first five weeks of each module cover one lesson each. For week six combine the synthesis lesson, a linked reading and one lab. Week seven is for a project, peer review and revision. The elective adds a third perspective. The plan is a suggested study rhythm, with independent reading and project time, and carries no academic credit.
 
 | Term | Teach the main pair around this question | End-of-term evidence |
@@ -75,7 +77,7 @@ Ask a peer to try a replay link and compare one row of the exported CSV with the
 ## Study records and accessibility
 
 - The dashboard counts distinct problems solved. Repeated practice does not inflate a total. Concept checks enter spaced review. Application mistakes enter a separate retry queue. Flashcard self-ratings apply to the current practice session.
-- Use **Aa** for larger lesson text, focus mode to hide the chapter column, the speed selector for speech, and **/** or **Ctrl/⌘ K** to search. The lab controls work by keyboard. A data table accompanies every model. The atlas supplies a text clue for each identification question.
+- Use **Aa** for larger lesson text, focus mode to hide the chapter column, the speed selector for speech, and **/** or **Ctrl/⌘ K** to search. The lab controls work by keyboard. A data table accompanies every quantitative lab. The atlas supplies a text clue for each identification question.
 - Save an individual project report to share selectively. It includes the related lab trials. Check its contents before posting. The full journal and JSON backup may contain private notes. Save these privately.
 - A teacher cannot see students’ progress through this site. Students decide what to hand in. A workbook score is a self-assessment. Check a learner’s reasoning in addition to the test results.
 - Use the [community page](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#community) for a public outline or share privately using your course’s normal submission process. A public question can include a course or trial link without naming a student.
