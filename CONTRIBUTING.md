@@ -1,20 +1,45 @@
 # Contributing to LifeStack
 
-For a correction, include the exact [course](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/) link, the statement in question, the reason for the change and a credible source. Use [Discussions](https://github.com/dmoliveira/biology-for-computer-science-and-engineering/discussions) for questions and drafts. Respect other learners and do not post personal records, private backups or sensitive field locations.
+[Report a correction or accessibility barrier](https://github.com/dmoliveira/biology-for-computer-science-and-engineering/issues/new/choose) with the exact course link, evidence and a proposed improvement. For projects and learning questions use [Discussions](https://github.com/dmoliveira/biology-for-computer-science-and-engineering/discussions). Be kind, cite the source and leave private backups, identifying data and sensitive field locations out of posts.
 
-## Lessons and models
+## Make one focused change
 
-- Edit the relevant file in [src/course](src/course). Lesson IDs appear in links and locally saved work. Preserve them when improving wording.
-- Include a concrete observation, one example that shows the reasoning, plausible answer choices, an open problem and an independently checked solution. Point to further reading with the chapter number. Distinguish synthetic counts from observations.
-- Register new modules in [study.js](src/study.js). Update the term plan, counters, assets and tests when changing course size.
-- Keep numerical functions in [models.js](src/models.js), the interactive controls in [labs.js](src/labs.js) and links and views in [main.js](src/main.js). Include a control with a known output and explain what the model omits.
-- Check the site with keyboard navigation and a narrow viewport. Run the commands in the [README](README.md). With Playwright WebKit installed, also run `WEBKIT=1 npm run test:browser`.
-- Submit a small pull request with a reproducible example and screenshots for visual changes. Review changes to links and local data formats for compatibility.
+1. Start with the [study guide](docs/guide.md). State what a student should be able to explain, predict or build after the change.
+2. Preserve lesson IDs and module order. They appear in public links, drafts, backups and the review schedule. Keep older exports readable and test new fields in [study.js](src/study.js).
+3. Use the checks below. Submit a small pull request with a reproducible input, expected output and screenshots for visual changes. Describe any checks you could not run.
 
-## Media
+## Where to edit
 
-The [illustration notes](docs/art.md) contain the GPT Image prompts. The cell is schematic. The decorative molecule on the chemistry cover is a visual motif. Use the interactive geometry lab to reason about the three specified molecules.
+| Material | Files and expectations |
+| --- | --- |
+| Lessons | [Course data](src/course/) and [reading list](src/readings.json). Use a concrete observation, a definition, a mechanism, an engineering connection and an example with units. Include plausible alternatives, a hint, reasoning, an application and a written problem with a worked answer. Check numerical values independently. |
+| Paths | [Study data](src/study.js) defines module order, lesson links and paths. [Planner](src/paths.js) supplies the weekly schedule and [term cases](src/cases.js) integrate each three-module group. Preserve numbering when adding material. |
+| Glossary and search | Terms and definitions come from lesson data. [Search](src/search.js) indexes only public material. Keep student content out of shared URLs, search indexes and template text. |
+| Atlas | [Plates](src/plates.json) include the lesson, alt text, labels and percentage coordinates. Check every pin against its illustration, the mobile labels and the identification clues. Use a source for structural claims. |
+| Models | Put numerical rules in [models](src/models.js) or [experiments](src/experiments.js). Model views in [labs](src/labs.js) and [explorers](src/explorers.js) return SVG, a textual result and table rows. Add a directory question in [resources](src/resources.js). Check the control extrema, replay, labels, units and assumptions. Keep parameters compatible with existing trial links. |
+| Code | [Challenges](src/challenges.js) include starter code, four distinct fixtures, a reference solution and a limitation. Run in the [isolated interpreter](src/runner.js) on an explicit user action. Never send student source to the page’s own JavaScript evaluator, remote services or a URL. |
+| Projects | Edit [the workbook](docs/workbook.md). The site reads this file directly. Preserve each numbered heading and its Check, Extend and Submit bullets. Include data and attribution if a project depends on observations. |
+| Field data | The [penguin source notes](public/data/README.md) describe the CC0 snapshot, attribution and missing values. Keep observation data distinct from synthetic examples. |
 
-The three shorts use original Canvas animations with edited synthetic narration generated in Sound. The MP3s contain the timed narration used by the films, including visual lead-ins. [Film metadata](src/films.js) contains caption cues for each clip. The [renderer](scripts/films.js) uses the published MP3s, Node Canvas and FFmpeg with libx264 and AAC. Run `node scripts/films.js` from the root to rebuild the MP4s, posters and WebVTT files. Review captions and playback after every timing change.
+## Local verification
 
-The app bundles DM Sans, Source Serif 4 and Lucide. Their notices ship with the static site. Leave development logs, personal data and private generation sources out of commits.
+Use Node.js 24 or later and run from the checkout root.
+
+```bash
+npm ci
+npm test
+npm run build
+npx playwright install chromium webkit
+npm run test:browser
+WEBKIT=1 npm run test:browser
+```
+
+The browser suite serves the built files, simulates study and backup flows, opens every lab, plays the films where supported and checks common page widths and accessibility. It exercises student code in a worker. For the live site, set `SITE_URL` to the Pages URL including the trailing slash. Tests use temporary browser profiles. Manually inspect charts, image labels, keyboard focus and print output too.
+
+## Media and licensing
+
+[Illustration notes](docs/art.md) record the GPT Image prompts. Images are schematic. The chemistry cover is decorative. Use the interactive geometry lab for the three specified molecules.
+
+The [six short films](docs/media.md) use original Canvas animation, edited OpenAI Sound narration, captions and transcripts. [Cues](src/films.js) drive both transcripts and WebVTT. [The renderer](scripts/films.js) uses the published MP3s, Canvas and FFmpeg. Check captions and playback after every timing change.
+
+Original contributions use the repository’s [MIT license](LICENSE). Keep notices for fonts, Lucide, QuickJS and any additional licensed assets. Include attribution for datasets. Keep development logs, private recordings, credentials and personal data out of commits.

@@ -1,81 +1,109 @@
-[![LifeStack — Biology for computer science and engineering](docs/banner.webp)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/)
+[![LifeStack · Biology for computer science and engineering](docs/banner.webp)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/)
 
 <div align="center">
 
 [![Course checks and Pages](https://github.com/dmoliveira/biology-for-computer-science-and-engineering/actions/workflows/pages.yml/badge.svg)](https://github.com/dmoliveira/biology-for-computer-science-and-engineering/actions/workflows/pages.yml)
 [![Open the course](https://img.shields.io/badge/GitHub_Pages-Start_learning-16644f?logo=github)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/)
-[![Course](https://img.shields.io/badge/Lessons-60-225856)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#plan)
-[![Interactive labs](https://img.shields.io/badge/Interactive_labs-10-b35424)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#labs)
+[![108 lessons](https://img.shields.io/badge/Lessons-108-225856)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#plan)
+[![Interactive labs](https://img.shields.io/badge/Interactive_labs-20-b35424)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#labs)
+[![JavaScript exercises](https://img.shields.io/badge/JavaScript_exercises-18-d8a542)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#code)
 [![License](https://img.shields.io/badge/License-MIT-517c48)](LICENSE)
 [![Discussions](https://img.shields.io/badge/Community-Discussions-644381)](https://github.com/dmoliveira/biology-for-computer-science-and-engineering/discussions)
 
-**[🌱 Start learning](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lesson/life-1) · [🔬 Open the labs](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#labs) · [🗺️ Study plan](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#plan) · [💬 Join the community](https://github.com/dmoliveira/biology-for-computer-science-and-engineering/discussions)**
+**[🌱 First lesson](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lesson/life-1) · [🗺️ Study paths](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#plan) · [🔬 Labs & films](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#labs) · [🧠 Practice](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#practice) · [📓 Projects](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#projects) · [💬 Community](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#community)**
 
 </div>
 
 # LifeStack
 
-Why does a cell need so much surface area? Why can a delayed correction make a signal oscillate? When does a simple mean beat a more detailed prediction?
+Why does a growing cell run short of surface area? How can a camera miss a striped pattern? Why can a prediction that works beautifully on one island fail on another?
 
-Learn biology from the beginning with examples drawn from geometry, probability, graphs, control systems and data analysis. The site runs in a browser. You can read, practice and save your work without an account.
+**Learn biology through models you can question, change and test.** Start from the basics or follow a path through computer science, engineering or ecology. The entire course runs in a browser. No account is required to study.
 
 ## ⏱️ Try it in ten minutes
 
-1. Open [the cell cutaway](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/). Select **Mitochondrion** and find out why its inner membrane folds.
-2. Predict what happens to area and volume if you double every edge of a cube. [Rotate the model and test your prediction](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/scale).
-3. [Try the exercise](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lesson/life-3). Write an explanation before revealing the worked answer, then mark the lesson complete.
-4. Bookmark a question to revisit. Under [My progress](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#progress), export a backup to keep your notes when you change devices.
+1. Open the [animal cell](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#atlas/cell). Select the mitochondrion, inspect its inner membrane in the [close-up](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#atlas/mitochondrion) and try **Test yourself**.
+2. If every edge of a cube doubles, what happens to its surface and volume? [Rotate the model](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/scale), change the size and save two trials.
+3. [Check your explanation](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lesson/life-3). Try the numerical problem before opening the reasoning. Write a note and bookmark the lesson.
+4. Open [My progress](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#progress) to see what is due, choose a study path and export a backup.
 
-## 🧭 Six terms, at your pace
+## 🧭 Plan a semester or three years
 
-The [optional three-year path](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#plan) has two 14-week terms per year. Short lessons introduce each topic. Most study time goes into linked readings, weekly problems, experiments and projects. You can also jump straight to any module.
+[Select a path](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#plan) to set the order of your next lessons and the default practice pool. **Whole course** covers 18 modules. **Computer science**, **Engineering** and **Ecology & data** each select ten, with shared progress. Download a weekly CSV from the planner.
 
-| Year | Term | Modules | Project question |
+For a three-year rhythm, take two 14-week terms per year. Study two main modules per term and take the elective alongside them or later. Spend six weeks on lessons, source readings and models, then a week on each module’s project. Each term ends with a case that asks you to integrate the evidence.
+
+| Term | Main modules | Elective | Case study |
 | --- | --- | --- | --- |
-| 1 | 1 | [Foundations of life](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/life) · [Chemistry](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/chemistry) | What disappears when you project a molecule onto a screen? |
-| 1 | 2 | [Cell biology](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/cells) · [Inheritance](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/heredity) | How much variation can chance explain? |
-| 2 | 3 | [Metabolism](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/energy) · [Neurons](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/neural) | Can two different signals produce the same spike count? |
-| 2 | 4 | [Physiology](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/physiology) · [Evolution](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/evolution) | What separates a stable response from an oscillation? |
-| 3 | 5 | [Ecology](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/ecology) · [Structure](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/structure) | What does a graph preserve about a physical system? |
-| 3 | 6 | [Systems biology](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/systems) · [Data science](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/data) | Does a prediction still work at a new site? |
+| 1 | [Foundations](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/life) · [Chemistry](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/chemistry) | [Plant transport](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/plants) | [Where did the water go?](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#case/1) |
+| 2 | [Cells](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/cells) · [Inheritance](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/heredity) | [Development](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/development) | [Which cell did the camera follow?](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#case/2) |
+| 3 | [Metabolism](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/energy) · [Neurons](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/neural) | [Sensing](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/senses) | [Can a low-power sensor see the stripes?](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#case/3) |
+| 4 | [Physiology](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/physiology) · [Evolution](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/evolution) | [Biomechanics](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/motion) | [Training, inheritance or a changing sample?](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#case/4) |
+| 5 | [Ecology](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/ecology) · [Structure](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/structure) | [Conservation](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/conservation) | [When does a bridge disappear?](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#case/5) |
+| 6 | [Systems](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/systems) · [Data science](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/data) | [Imaging](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/imaging) | [Is the camera measuring recovery?](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#case/6) |
 
-Each module includes five lessons and one project. Each lesson has a worked example, an automatically checked question and an open exercise with a worked answer. Review questions return after 1, 3, 7, 14 and 30 days. A missed question becomes available for immediate review.
+Each of the **108 lessons** has a worked example, an engineering connection, a concept check, an application problem and a written exercise with a worked answer. That makes **324 lesson exercises**, plus the programming and project work. The [glossary](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#glossary) connects each key term to an example. [Practice](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#practice) mixes six questions or flashcards at a time. Concept checks return after 1, 3, 7, 14 and 30 days. A missed check is immediately available for review.
 
-## 🧪 Ten experiments
+## 🔎 Visual atlas
 
-| Theme | Try a model |
+| [Animal cell](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#atlas/cell) | [Leaf section](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#atlas/leaf) | [Motor neuron](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#atlas/neuron) | [Vertebrate eye](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#atlas/eye) | [Flower](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#atlas/flower) | [Mitochondrion](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#atlas/mitochondrion) |
+| --- | --- | --- | --- | --- | --- |
+| [![Animal cell](public/art/cell.webp)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#atlas/cell) | [![Leaf section](public/art/leaf.webp)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#atlas/leaf) | [![Motor neuron](public/art/neuron.webp)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#atlas/neuron) | [![Vertebrate eye](public/art/eye.webp)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#atlas/eye) | [![Flower](public/art/flower.webp)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#atlas/flower) | [![Mitochondrion](public/art/mitochondrion.webp)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#atlas/mitochondrion) |
+
+Select a labeled part, follow its explanation to a lesson or hide the labels and test your recall. These are schematic teaching illustrations. [Illustration notes and GPT Image prompts](docs/art.md) document how they were made.
+
+## 🧪 Twenty interactive labs
+
+| Theme | Lab bench |
 | --- | --- |
-| Shape and scale | [Surface and volume](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/scale) · [3D molecular geometry](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/molecule) · [Contact maps](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/contacts) |
-| Chance and variation | [Diffusion](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/diffusion) · [Inheritance grid](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/inheritance) · [Genetic drift](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/drift) |
-| Dynamic systems | [Spike train](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/signal) · [Feedback](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/feedback) · [Energy pyramid](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/flow) |
-| Model evaluation | [Held-out predictions](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/prediction) · [Synthetic counts CSV](public/counts.csv) |
+| Spatial reasoning | [Surface & volume](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/scale) · [Molecular geometry](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/molecule) · [Contact maps](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/contacts) |
+| Cells and populations | [Diffusion](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/diffusion) · [Inheritance grid](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/inheritance) · [Cell lineages](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/lineage) · [Genetic drift](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/drift) |
+| Living systems | [Leaf exchange](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/leaf) · [Circulation](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/circulation) · [Joint mechanics](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/lever) · [Spike train](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/signal) |
+| Control and measurement | [Feedback](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/feedback) · [Euler steps](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/euler) · [Sampling](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/sampling) · [Wing segmentation](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/pixels) |
+| Ecology | [Energy pyramid](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/flow) · [Seasonal overlap](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/seasons) · [Community diversity](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/diversity) |
+| Evidence | [Held-out predictions](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/prediction) · [Palmer penguins](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/penguins) |
 
-The [project workbook](docs/workbook.md) connects the simulations to code, includes worked numerical checkpoints and suggests how to review a classmate’s result.
+Rotate 3D models by dragging or using the labeled controls. Save up to six trials per lab, compare their outputs and download CSV tables. A replay link contains only model settings. Try [a half-open leaf on a dry day](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/leaf?run=1,0,50,25,100) and vary humidity.
+
+The [Antarctic field study](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lesson/data-6) uses 344 observations from the Palmer penguins dataset. [Data, provenance and reuse](public/data/) explain missing values and give the original citations. [Quarterly counts](public/counts.csv), model inputs and term case tables are teaching examples.
+
+## 💻 Write code, then defend the model
+
+**[Biology in code](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#code)** pairs each module with an editable JavaScript exercise. Start with [a water ledger](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#code/life), trace [a food web with cycles](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#code/ecology) or score [two image masks](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#code/imaging). Each problem includes starter code, a hint, four test cases, a solution and a question about the model’s limits. The interpreter uses [QuickJS in WebAssembly](https://github.com/justjake/quickjs-emscripten) in a separate worker. It loads when you run a program.
+
+The **[project workbook](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#projects)** includes 18 briefs with numerical checks, extensions and a self-assessment rubric. Save a draft, attach relevant lab trials by saving them in the lab, and download a Markdown report. [Read the full workbook on GitHub](docs/workbook.md) or use the [study and teaching guide](docs/guide.md).
 
 ## 🎬 Watch or listen
 
 | [The random walk](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#film/diffusion) | [Why size matters](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#film/scale) | [Moths in plain sight](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#film/selection) |
 | --- | --- | --- |
-| [![Particle cloud](public/films/diffusion.jpg)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#film/diffusion) | [![Two cubes](public/films/scale.jpg)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#film/scale) | [![Moths on bark](public/films/selection.jpg)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#film/selection) |
-| [17 s · audio](public/films/diffusion.mp3) | [19 s · audio](public/films/scale.mp3) | [24 s · audio](public/films/selection.mp3) |
+| [![The random walk](public/films/diffusion.jpg)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#film/diffusion) | [![Why size matters](public/films/scale.jpg)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#film/scale) | [![Moths in plain sight](public/films/selection.jpg)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#film/selection) |
+| [17 s · MP3](public/films/diffusion.mp3) | [19 s · MP3](public/films/scale.mp3) | [24 s · MP3](public/films/selection.mp3) |
 
-Films include captions, narration and transcripts. **Listen** reads lesson text with your browser’s speech engine when supported. Press **/** to search. Rotate models by dragging or use the labeled controls with a keyboard.
+| [The invisible stripes](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#film/stripe) | [A short lever](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#film/lever) | [Two reefs, twenty fish](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#film/reef) |
+| --- | --- | --- |
+| [![The invisible stripes](public/films/stripe.jpg)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#film/stripe) | [![A short lever](public/films/lever.jpg)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#film/lever) | [![Two reefs, twenty fish](public/films/reef.jpg)](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#film/reef) |
+| [32 s · MP3](public/films/stripe.mp3) | [30 s · MP3](public/films/lever.mp3) | [32 s · MP3](public/films/reef.mp3) |
 
-## 📚 Reading and study data
+The [six short films](docs/media.md) use original Canvas animations, synthetic narration, transcripts and captions. **Listen** reads a lesson at your chosen speed when the browser supports speech. Press **/** or **Ctrl/⌘ K** to search lessons, labels, films, glossary entries, labs, cases and code.
 
-The course links to [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e), the [NHGRI genetics glossary](https://www.genome.gov/genetics-glossary), [OpenStax Introductory Statistics](https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling) and [EMBL-EBI Biostatistics](https://www.ebi.ac.uk/training/online/courses/biostatistics-introduction/). The illustrations and models are simplified for teaching. Corrections with sources are welcome.
+## 📚 Sources and study data
 
-Bookmarks, notes, completion and review dates live in browser local storage. There is no automatic cloud sync. Clearing site data removes them. Importing a backup replaces existing progress after confirmation. Keep backup files private. Speech availability and processing depend on the browser and selected voice.
+Follow the reading links in each lesson. [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e), the [NHGRI genetics glossary](https://www.genome.gov/genetics-glossary), [OpenStax Introductory Statistics](https://openstax.org/details/books/introductory-statistics-2e) and [EMBL-EBI Biostatistics](https://www.ebi.ac.uk/training/online/courses/biostatistics-introduction/) are among the [reading sources](src/readings.json). Corrections with sources are welcome.
 
-## 🤝 Learn in public
+- [Your study library](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#saved) collects bookmarks, notes, trials, code, case analyses and reports. These are private to your browser profile. There is no automatic cloud sync.
+- [Export a JSON backup](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#progress) before clearing site data or switching devices. Import replaces local progress after confirmation. Original 60-lesson backups remain readable. Newly added lessons start unfinished.
+- A Markdown journal is a readable copy, separate from the restorable JSON backup. Keep both files private. Speech processing depends on your browser and chosen voice.
 
-[Ask a question](https://github.com/dmoliveira/biology-for-computer-science-and-engineering/discussions/categories/q-a), [show a project](https://github.com/dmoliveira/biology-for-computer-science-and-engineering/discussions/categories/show-and-tell) or [suggest an improvement](https://github.com/dmoliveira/biology-for-computer-science-and-engineering/discussions/categories/ideas). Anyone can read. Sign in to GitHub to post.
+## 🤝 Learn together
 
-For a useful project post, include your prediction, a link to the model, parameters or seed, a labeled result and one thing you still cannot explain. Please [report errors](https://github.com/dmoliveira/biology-for-computer-science-and-engineering/issues/new) with the lesson link and a reference.
+[Ask a question](https://github.com/dmoliveira/biology-for-computer-science-and-engineering/discussions/categories/q-a), [show a project](https://github.com/dmoliveira/biology-for-computer-science-and-engineering/discussions/categories/show-and-tell) or [suggest an improvement](https://github.com/dmoliveira/biology-for-computer-science-and-engineering/discussions/categories/ideas). Read publicly and sign in to GitHub to post. The [discussion builder](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#community) prepares an outline with public links for you to copy. Share a prediction, a model link and one result you cannot explain.
+
+[Report a course correction or accessibility barrier](https://github.com/dmoliveira/biology-for-computer-science-and-engineering/issues/new/choose). Please leave personal details and study backups out of public posts.
 
 ## 🛠️ Run locally
 
-Use Node.js 24 or newer with npm.
+Use Node.js 24 or newer and npm.
 
 ```bash
 git clone https://github.com/dmoliveira/biology-for-computer-science-and-engineering.git
@@ -91,7 +119,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-Pull requests run the checks. Successful builds on `main` publish only `dist/` through GitHub Pages. [Contributing and media notes](CONTRIBUTING.md) explain the source layout.
+Pull requests run the checks. Successful builds on `main` publish only `dist/` through GitHub Pages. See [Contributing](CONTRIBUTING.md) for the source layout, browser checks and media notes.
 
 ## 💚 Support the project
 
@@ -101,4 +129,4 @@ LifeStack is free. Optional contributions help maintain the lessons, add new ill
 
 ## License
 
-[MIT](LICENSE) for original project materials. [Bundled font and icon notices](public/licenses/) apply to their respective assets. External readings retain their own licenses.
+[MIT](LICENSE) covers original project materials. [Bundled font, icon and interpreter notices](public/licenses/) apply to their respective assets. The [Palmer penguins data](public/data/) are CC0. External readings retain their own licenses.
