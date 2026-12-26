@@ -1,0 +1,200 @@
+{
+  "id": "plants",
+  "number": 13,
+  "title": "Plants & transport",
+  "blurb": "Follow water from soil to air and sugars from leaves to growing tissues.",
+  "source": "30",
+  "lab": "leaf",
+  "project": "Balance a leaf budget",
+  "brief": "Model the trade-off between carbon uptake and water loss on a dry and a humid day. Document the limits of your prediction.",
+  "level": "Foundations",
+  "term": 1,
+  "lessons": [
+    {
+      "id": "plants-1",
+      "title": "Two networks in one stem",
+      "body": "A sunflower connects roots, stem, leaves and flowers through vascular tissue. Xylem carries water and dissolved minerals. Phloem distributes sugars and other substances from regions that supply them to regions that use or store them. Cut across a stem and these two tissues can be neighbors in the same vascular bundle.",
+      "example": "In daylight a mature leaf may receive water while sending sugar toward a growing root. A diagram with one upward arrow along the stem would miss the second flow entirely.",
+      "question": "Which tissue supplies water to the leaf from the roots?",
+      "answer": "Xylem",
+      "distractors": [
+        "Phloem",
+        "Outer waxy cuticle"
+      ],
+      "exercise": "Sketch a plant as four nodes. Add an arrow for water and another for sugar. What information belongs on each arrow?",
+      "solution": "Draw root → stem → mature leaf for water and mature leaf → stem → fruit for sugar. Label the substance, its direction and a rate with units, such as grams per hour.",
+      "refs": [
+        "30.1",
+        "30.2"
+      ],
+      "term": "Vascular bundle",
+      "definition": "A strand of transport tissue containing xylem and phloem.",
+      "heading": "How do the conduits differ?",
+      "detail": "Many water-conducting cells lose their living contents as they mature. Their strengthened walls help keep narrow conduits open under tension. The main sugar-conducting cells of flowering plants remain alive and rely on nearby companion cells for many functions. A cross-section reveals the arrangement of these tissues, but tracing the flow also requires knowing which organs are supplying and using resources.",
+      "bridge": "A road map with a single weight per edge cannot describe both flows. Give water and sugar separate layers in the graph. They can occupy the same organ, travel in different directions and be measured in different units.",
+      "hint": "Think of the conduits with reinforced walls that carry the transpiration stream.",
+      "reason": "Water moves from the roots toward transpiring leaves through xylem. Phloem mainly connects sources and sinks for sugars.",
+      "task": {
+        "prompt": "Three equal xylem bundles together deliver 24 grams of water per hour. What does each carry?",
+        "explain": "With distinct parallel paths and the stated equal split, each receives a third of the total.",
+        "value": 8,
+        "unit": "g per hour"
+      }
+    },
+    {
+      "id": "plants-2",
+      "title": "How roots meet the soil",
+      "body": "Roots anchor the plant, take up water and mineral ions, and sometimes store food. Tiny extensions of individual surface cells called root hairs increase contact with the soil. Between a soil particle and a conducting vessel, water may travel along cell walls or across cell membranes.",
+      "example": "Imagine 100 short hairs, each contributing 0.2 square millimetres of exposed surface. They add 20 square millimetres of contact in this simple additive model. That calculation alone says little about how wet the surrounding soil is.",
+      "question": "What does a root hair directly increase?",
+      "answer": "Surface area in contact with soil",
+      "distractors": [
+        "The light reaching the stem",
+        "The length of a day"
+      ],
+      "exercise": "Why might a plant with twice as much root surface fail to take up twice as much water?",
+      "solution": "Some hairs may reach the same dry patch. Movement farther along the root or stem may also be limiting. Doubling surface increases potential contact while the rest of the pathway still matters.",
+      "refs": [
+        "30.3",
+        "30.5"
+      ],
+      "term": "Root hair",
+      "definition": "An extension of a root epidermal cell that increases its contact area with soil.",
+      "heading": "A checkpoint inside the root",
+      "detail": "Near the central conducting tissue, an inner cell layer called the endodermis forms a boundary. A waterproof band in its walls blocks a continuous shortcut along the walls. Water and dissolved substances following that route must cross a membrane to continue inward. Membrane proteins help determine which ions enter the living cells. This route helps explain how the composition inside the plant differs from the soil solution.",
+      "bridge": "A network diagram can reveal whether every outside-to-inside path crosses a specified boundary. Remove the edges that represent membrane crossings from your diagram. If an uninterrupted wall path remains through a mature endodermis, check what your diagram has left out.",
+      "hint": "Picture how many surfaces touch soil particles when a smooth cylinder grows fine projections.",
+      "reason": "The projections increase contact area and shorten some paths between soil water and a cell surface.",
+      "task": {
+        "prompt": "A model root has 50 mm² of bare surface and 80 hairs adding 0.25 mm² each. What is the total exposed area?",
+        "explain": "The hairs add 80 × 0.25 = 20 mm². Add the original 50 mm².",
+        "value": 70,
+        "unit": "mm²"
+      }
+    },
+    {
+      "id": "plants-3",
+      "title": "How water climbs a tree",
+      "body": "Water evaporates from wet cell walls inside a leaf and diffuses into the air. Evaporation creates tension in the remaining liquid. Attractions between water molecules allow that tension to be transmitted down a continuous water column in xylem. The upward flow can replace water lost above.",
+      "example": "A diagram lists water potentials of −0.2 in soil, −0.5 in root and −1.0 megapascals in leaf. Moving from soil to leaf follows decreasing potential. A larger negative number in magnitude here means a lower potential.",
+      "question": "Which event helps generate tension at the top of a transpiring plant?",
+      "answer": "Evaporation from wet surfaces in the leaf",
+      "distractors": [
+        "Sugar storage in a fruit",
+        "A pollen grain landing on a stigma"
+      ],
+      "exercise": "Draw a chain linking soil, root, stem, leaf and air. Where could a dry afternoon first change the driving force?",
+      "solution": "The air boundary changes the potential for evaporation at the leaf. Greater evaporation can increase tension along the water column, subject to stomatal closure and the ability of roots and xylem to supply water.",
+      "refs": [
+        "30.5",
+        "2.2"
+      ],
+      "term": "Transpiration",
+      "definition": "Loss of water vapor from a plant, chiefly through the stomata of leaves.",
+      "heading": "Water potential gives a direction",
+      "detail": "Water potential combines effects that include dissolved substances, pressure and height. Water tends to move from a higher water potential toward a lower one across a connected, permeable path. Height matters in tall trees. Strong tension also carries a cost. A gas bubble can interrupt a liquid column, and water may have to take a different route through neighboring conduits.",
+      "bridge": "A potential difference gives direction, while the resistance of the path helps set a rate. Keep these variables separate. A large difference across a closed or broken path may yield little flow. A simple steady-flow model also omits water temporarily stored within a stem.",
+      "hint": "Follow the liquid upward until it meets an air space.",
+      "reason": "Evaporation curves the air-water interface in leaf walls and can lower liquid pressure. Cohesion transmits the pull along connected water.",
+      "task": {
+        "prompt": "Soil potential is −0.3 MPa and leaf potential is −1.2 MPa. What is the magnitude of the drop?",
+        "explain": "The soil has the higher value. Subtract −1.2 from −0.3 to find the drop of 0.9.",
+        "value": 0.9,
+        "unit": "MPa"
+      }
+    },
+    {
+      "id": "plants-4",
+      "title": "The pores that trade water for carbon",
+      "body": "A leaf needs carbon dioxide for photosynthesis. Small pores called stomata connect its air spaces to the atmosphere. Each opening is bordered by guard cells that can change shape. A wider pore usually makes it easier for carbon dioxide to enter and for water vapor to escape.",
+      "example": "In a teaching model, a leaf gains 8 carbon units while losing 4 water units. Narrowing its pores gives 6 carbon units for 2 water units. Carbon gained per unit of water increases from 2 to 3 even as total carbon gain falls.",
+      "question": "Which two flows share a stomatal opening during active photosynthesis in dry air?",
+      "answer": "Carbon dioxide entering and water vapor leaving",
+      "distractors": [
+        "Sugar entering and pollen leaving",
+        "Liquid soil water entering and starch leaving"
+      ],
+      "exercise": "Explain why a value of zero water loss makes carbon gained per unit water an awkward score.",
+      "solution": "The ratio requires division by the water loss. At zero, the score is undefined. Display both flows and report the ratio as unavailable, including when both flows stop.",
+      "refs": [
+        "30.4",
+        "30.5"
+      ],
+      "term": "Stoma",
+      "definition": "A pore in a plant surface whose opening is controlled by guard cells. The plural is stomata.",
+      "heading": "Why the weather matters",
+      "detail": "Air inside a hydrated leaf is usually moist. When outside air is drier, the difference in water vapor across the pore tends to be larger. Wind can thin the layer of still air at the leaf surface. Light, carbon dioxide, temperature and water status all influence guard cells. Even a simple-looking opening is part of a changing system.",
+      "bridge": "In the leaf lab, choose a carbon goal and a limit on water loss before moving the controls. The setting with the highest ratio of carbon to water need not meet the carbon goal. Engineers encounter the same distinction between maximizing efficiency and delivering a specified output.",
+      "hint": "Trace the gases exchanged between an illuminated leaf and the air.",
+      "reason": "Carbon dioxide is consumed by photosynthesis while water evaporates from moist internal surfaces. Both gases can move through the same open pore along different gradients.",
+      "task": {
+        "prompt": "A model leaf gains 18 carbon units and loses 6 water units. How much carbon does it gain per water unit?",
+        "explain": "Divide carbon gain by water loss, keeping the order of the units.",
+        "value": 3,
+        "unit": "carbon units per water unit"
+      }
+    },
+    {
+      "id": "plants-5",
+      "title": "Which way does sugar travel?",
+      "body": "A source supplies more sugar than it uses locally. A sink draws in sugar for growth, metabolism or storage. Mature sunlit leaves often act as sources. Developing seeds and young leaves can be sinks. The same organ may switch roles during its life or across seasons.",
+      "example": "Early in spring a storage root supplies a young shoot. Later, mature leaves supply the root as it refills its stores. The direction you draw between these organs depends on when you observe them.",
+      "question": "Which organ is most likely to import sugar during rapid growth?",
+      "answer": "A young shaded leaf",
+      "distractors": [
+        "A mature leaf exporting excess sugar",
+        "A root releasing stored reserves to a shoot"
+      ],
+      "exercise": "Make a daily budget for 40 units of surplus sugar. Assign it to three sinks, then explain what happens if a fourth sink appears.",
+      "solution": "One allocation is 15 to roots, 10 to young leaves and 15 to fruit. With total supply fixed, a new sink receiving 5 requires reducing another allocation or drawing on a separate store.",
+      "refs": [
+        "30.5",
+        "30.4"
+      ],
+      "term": "Source and sink",
+      "definition": "A source exports a substance to other regions. A sink receives it for use or storage.",
+      "heading": "Why water enters the sugar pathway",
+      "detail": "At a source, loading sugar into conducting tissue can lower water potential. Water enters from nearby xylem and raises pressure. Unloading at a sink can reduce that pressure. A pressure difference drives bulk movement along the pathway. Different conducting tubes can serve different pairs of organs at the same time, linking water transport to the distribution of food.",
+      "bridge": "Model this as a flow network with changing supply and demand. Check that the sum of exports equals the sum of imports plus any change in storage inside your boundary. A residual could flag a missing sink or a time interval over which storage changed.",
+      "hint": "Find the organ using resources faster than it can produce them.",
+      "reason": "A young shaded leaf can require more sugar than it makes and receive the difference through phloem.",
+      "task": {
+        "prompt": "A leaf produces 65 sugar units, uses 21 and stores 8. If the remainder is exported, how many units leave?",
+        "explain": "Subtract local use and storage from production. The budget closes because 21 + 8 + 36 = 65.",
+        "value": 36,
+        "unit": "units"
+      }
+    },
+    {
+      "id": "plants-6",
+      "title": "From flowers to seeds",
+      "body": "In flowering plants, pollination moves pollen to a receptive stigma. Fertilization is a later event. A fertilized ovule can develop into a seed, and the ovary often contributes to a fruit. Weather, resource supply and timing can all affect how many flowers eventually yield mature seeds.",
+      "example": "In a simplified species with one potential seed per flower, 100 flowers yield 60 pollinated flowers. Of those, 30 reach mature seed. The second transition succeeds for half the pollinated group, and 30 percent of the original flowers yield seeds.",
+      "question": "What does a count of pollen arrivals measure most directly?",
+      "answer": "One stage before seed production",
+      "distractors": [
+        "The exact number of mature seeds",
+        "The stored energy of future seedlings"
+      ],
+      "exercise": "Why could two years with the same flower count have different seed totals?",
+      "solution": "The timing of pollinator activity could change or the plant may have different resources for developing fruit. Count the outcomes at successive stages to locate where the years diverged.",
+      "refs": [
+        "32.1",
+        "32.2"
+      ],
+      "term": "Pollination",
+      "definition": "Transfer of pollen to a receptive surface, such as the stigma of a flower.",
+      "heading": "What counts as a successful visit?",
+      "detail": "An animal may visit a flower for nectar without transferring compatible pollen. Even when pollen arrives, later events determine whether a seed develops. Flowers often contain several ovules, so the number of fruits and the number of seeds need different denominators. A seed includes an embryo and protective structures, and often a reserve of food that supports early growth.",
+      "bridge": "Represent each transition as a conditional fraction. Multiplying fractions is valid when the denominator at each stage matches the previous stage’s output. If the unit changes from flowers to ovules, include the number of ovules per flower before continuing the calculation.",
+      "hint": "A pollen grain on a stigma has only completed one part of the process.",
+      "reason": "Pollination can precede fertilization and seed maturation. Counting arrivals can reveal a bottleneck early in the sequence.",
+      "task": {
+        "prompt": "In a one-seed model 200 flowers have a 60% pollination rate, and 75% of pollinated flowers yield a seed. How many seeds are expected?",
+        "explain": "Multiply 200 × 0.60 × 0.75. The second fraction applies to 120 pollinated flowers.",
+        "value": 90,
+        "unit": "seeds"
+      }
+    }
+  ]
+}

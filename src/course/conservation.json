@@ -1,0 +1,201 @@
+{
+  "id": "conservation",
+  "number": 17,
+  "title": "Biodiversity & conservation",
+  "blurb": "Compare reef communities, trace habitat connections and weigh evidence for change.",
+  "source": "47",
+  "lab": "diversity",
+  "project": "Choose a pair of reserves",
+  "brief": "Compare three imaginary reef surveys. Defend a pair of sites using species coverage, evenness and uncertainty about missed observations.",
+  "level": "Advanced",
+  "term": 5,
+  "lessons": [
+    {
+      "id": "conservation-1",
+      "title": "What counts as diversity?",
+      "body": "Two reefs can host the same number of fish species and yet look entirely different. On one reef almost every fish belongs to a single species. On the other the species are similarly abundant. Richness counts distinct species. Evenness describes how the individuals are distributed among them.",
+      "example": "Consider counts [9,1] and [5,5]. Each sample has richness two. The second is more even. If the rare fish in the first sample swims out of view, observed richness falls to one.",
+      "question": "Which quantity is identical for [90,5,5] and [34,33,33]?",
+      "answer": "Observed species richness",
+      "distractors": [
+        "The fraction in the largest group",
+        "Evenness"
+      ],
+      "exercise": "Give a reason why counting species alone may overlook a conservation concern.",
+      "solution": "Two sites of equal richness may contain different species, and one may hold the only local population of a particular species. Richness also omits genetic variation within species and differences among habitats.",
+      "refs": [
+        "47.1",
+        "47.2"
+      ],
+      "term": "Species richness",
+      "definition": "The number of distinct species present or observed within a specified area, time and survey.",
+      "heading": "A list needs a boundary",
+      "detail": "Changing the area searched, the time spent or the skill of the observer can change the number recorded. Scattered patches may support different species even when each patch has modest richness. Comparing a local sample with a regional list therefore mixes scales. Keep the place, search effort and definition of a species consistent enough to make a useful comparison.",
+      "bridge": "A set of names gives a fast count of distinct entries. Before forming the set, decide how to handle uncertain identifications and synonyms. Maintain the original label beside any standardized identifier so that a later taxonomic revision can be applied consistently.",
+      "hint": "Count the groups with at least one observation.",
+      "reason": "All three groups are present in both samples. Their relative abundances differ strongly.",
+      "task": {
+        "prompt": "A survey has counts [6,0,12,1,0,7] for six possible species. What is the observed richness?",
+        "explain": "Only four categories have positive counts. A zero count is compatible with an undetected species.",
+        "value": 4,
+        "unit": "species"
+      }
+    },
+    {
+      "id": "conservation-2",
+      "title": "The probability of meeting twice",
+      "body": "Take two independent draws with replacement from the observed proportions of a community. The probability of drawing the same species twice is the sum of the squared proportions. We use its complement, 1 − Σpᵢ², as the Gini–Simpson diversity index. Higher values indicate a greater chance of drawing different species.",
+      "example": "For proportions 0.7 and 0.3 the chance of a match is 0.49 + 0.09 = 0.58. The chance of a difference is 0.42. An equally split pair gives 0.50.",
+      "question": "Why are the proportions squared?",
+      "answer": "Two independent draws must both land in the same group",
+      "distractors": [
+        "Larger fish count twice",
+        "Every species appears exactly twice"
+      ],
+      "exercise": "Compute the index for four equally represented species. Compare it to the two-species equal split.",
+      "solution": "Each proportion is 0.25. Four squares sum to 0.25, giving diversity 0.75. In the equally split pair the result was 0.50.",
+      "refs": [
+        "diversity",
+        "47.1"
+      ],
+      "term": "Gini–Simpson index",
+      "definition": "One minus the sum of squared species proportions, here interpreted using independent draws with replacement.",
+      "heading": "Which version did the report use?",
+      "detail": "Some reports use the probability of a match, some its complement and others the reciprocal of the match probability. Drawing two different individuals without replacement from a finite sample gives another formula. With only one individual of each of two species, two draws without replacement must differ. With replacement the probability of a difference is one half. Always state the convention.",
+      "bridge": "Represent the squared sum as a dot product of the proportion vector with itself. Check two boundary cases. A single occupied category should give zero diversity, and an empty sample should return “undefined” because it has no proportions. Distinguish those cases in the display.",
+      "hint": "Use the multiplication rule for independent events for one species, then sum over species.",
+      "reason": "The probability of drawing species i twice is pᵢ × pᵢ. The possible matching species are mutually exclusive.",
+      "task": {
+        "prompt": "With observed proportions [0.5,0.25,0.25], what is the Gini–Simpson index?",
+        "explain": "The squared shares sum to 0.375. Subtract from one to get 0.625.",
+        "value": 0.625,
+        "unit": "index units"
+      }
+    },
+    {
+      "id": "conservation-3",
+      "title": "How different are two reefs?",
+      "body": "A diversity score can agree even when no species are shared. To compare membership, the Jaccard similarity divides the number shared by the number present in at least one site. Treat each species as present or absent. A rare fish and a common fish then count equally toward membership.",
+      "example": "Reef A has {a,b,c,d}. Reef B has {c,d,e}. The intersection is {c,d} and the union has five species. The similarity is 2/5 = 0.4.",
+      "question": "What happens if a species already recorded at both sites doubles in abundance?",
+      "answer": "Membership similarity stays the same",
+      "distractors": [
+        "Membership similarity doubles",
+        "The union loses one species"
+      ],
+      "exercise": "A third reef C contains {a,b,c,d}. Which of B or C adds more species to an existing reserve at A? Would that settle the decision?",
+      "solution": "B adds e while C adds none. A second location for vulnerable species, habitat quality, costs and connectivity could still favor C.",
+      "refs": [
+        "sets",
+        "47.4"
+      ],
+      "term": "Jaccard similarity",
+      "definition": "The size of the intersection of two sets divided by the size of their union when the union is nonempty.",
+      "heading": "The problem with two empty lists",
+      "detail": "If both lists are empty, the raw ratio is zero divided by zero. A library may assign a conventional value for empty sets. In a field report, two blank survey sheets might mean no visit took place or that the observer found nothing. Coding both as perfect agreement would hide a distinction that matters to the people using the report.",
+      "bridge": "Implement the measures separately as intersection size, union size and similarity. Expose the counts beside the ratio. Two lists sharing one of two species and two lists sharing fifty of a hundred yield the same score but offer very different evidence.",
+      "hint": "Convert each count vector to a set of names before comparing it.",
+      "reason": "A positive count stays positive when doubled. Neither the intersection nor the union changes.",
+      "task": {
+        "prompt": "Sites have 8 and 7 observed species, with 5 in common. What is their Jaccard similarity?",
+        "explain": "The union contains 8 + 7 − 5 = 10 species. Divide 5 shared species by 10.",
+        "value": 0.5,
+        "unit": "index units"
+      }
+    },
+    {
+      "id": "conservation-4",
+      "title": "When islands gain and lose species",
+      "body": "An island may gain species through arrival and establishment, and lose them through local extinction. A simple model predicts that arrivals of new species become less frequent as more of the regional pool is already present. Local losses may rise with the number present. Equal rates can maintain an average richness while membership changes.",
+      "example": "Let arrivals per year be 6 − 0.2S and losses 0.1S, with S the number of species between 0 and 30. At S = 20 both rates are 2. Each year can still bring changes.",
+      "question": "What can remain constant when arrivals and losses balance?",
+      "answer": "Expected richness",
+      "distractors": [
+        "The exact list of species",
+        "The age of every population"
+      ],
+      "exercise": "Compare two islands with identical area but different distances from a source. What could make an isolation prediction fail?",
+      "solution": "A distant island could lie along a strong current or migration route. Habitat suitability and the dispersal abilities of different organisms also affect which arrivals become established.",
+      "refs": [
+        "44.2",
+        "islands"
+      ],
+      "term": "Local extinction",
+      "definition": "Disappearance of a population from one area while the species may persist elsewhere.",
+      "heading": "What the equilibrium omits",
+      "detail": "A large island may contain more types of habitat or support larger populations that are less likely to disappear by chance. Nearby islands may receive more arrivals. These are conditional expectations. Weather, disturbance, interactions and the island’s history can shift both rates. At long time scales, the origin of new species on the island can also matter.",
+      "bridge": "Plot two rate functions against the same state variable. Their intersection predicts a balance. Compare the sign of arrivals minus losses on either side to see whether the model tends toward that point. Keep the functions within a domain that avoids negative rates.",
+      "hint": "Write the change in richness as arrivals minus local losses.",
+      "reason": "Equal expected rates give zero expected net change. The identities of arriving and disappearing species can differ.",
+      "task": {
+        "prompt": "Arrival rate is 8 − 0.2S and loss rate is 0.2S. At what richness are they equal?",
+        "explain": "Solve 8 = 0.4S to obtain 20. Each rate is then 4 species per time unit.",
+        "value": 20,
+        "unit": "species"
+      }
+    },
+    {
+      "id": "conservation-5",
+      "title": "Habitat as a connected graph",
+      "body": "A forest divided by roads may retain a large area while losing routes between feeding and nesting sites. A habitat graph represents patches as nodes and feasible movements as edges. Which paths exist depends on the organism. A gap that a bird can cross may isolate a small ground-dwelling animal.",
+      "example": "In the graph A—B—C with an additional edge B—D, all three outer patches are connected through B. Remove B and each remaining patch is isolated. Adding A—C keeps those two connected after the loss.",
+      "question": "Which patch originally links all three outer patches?",
+      "answer": "B",
+      "distractors": [
+        "A",
+        "D"
+      ],
+      "exercise": "What extra evidence would help you decide whether a proposed green strip functions as a connection?",
+      "solution": "Compare credible movement observations on both sides, account for alternative paths and examine changes over time. A strip drawn on a land-cover map establishes spatial continuity, while use by a species needs evidence.",
+      "refs": [
+        "47.3",
+        "47.4",
+        "connect"
+      ],
+      "term": "Habitat connectivity",
+      "definition": "How readily organisms can move among suitable habitat patches in a landscape.",
+      "heading": "Does the edge mean the same thing for everyone?",
+      "detail": "A corridor may provide shelter and food for one species while exposing another to unfamiliar conditions. Movement can also be seasonal or directional. A model based on patch distance alone leaves out surface type and barriers along the route. Draw a second graph for a species with different needs before assuming that one connectivity result applies to the whole community.",
+      "bridge": "Find connected components after removing a candidate patch. A sharp increase reveals structural dependence on that node under your edge assumptions. Repeat after changing the distance rule. A conclusion that disappears after a small threshold shift deserves a visible uncertainty note.",
+      "hint": "Remove each candidate and count the components left behind.",
+      "reason": "B is the only route connecting A, C and D in the original graph. Its removal splits the remaining graph into three components.",
+      "task": {
+        "prompt": "A network has edges A—B, B—C, C—A and C—D. If C disappears, how many connected groups of remaining patches are there?",
+        "explain": "A and B remain linked. D remains as an isolated node and counts as a separate group.",
+        "value": 2,
+        "unit": "groups"
+      }
+    },
+    {
+      "id": "conservation-6",
+      "title": "How sure is an absence?",
+      "body": "A survey may miss an animal that is present. Under a simple model with a fixed detection probability on each independent visit, the chance of missing a present species every time is the product of the per-visit miss probabilities. This is conditional on presence throughout the survey.",
+      "example": "If detection is 0.5 per visit, three independent visits miss a present species with probability 0.5³ = 0.125. This number alone cannot tell you the probability that the species is present after three misses.",
+      "question": "What quantity does 0.125 describe in this example?",
+      "answer": "The probability of three misses given presence",
+      "distractors": [
+        "The probability of presence given three misses",
+        "The probability that a species is globally extinct"
+      ],
+      "exercise": "Why could three visits on one rainy morning be less informative than the calculation suggests?",
+      "solution": "Weather may suppress activity on all three visits, making the detection events dependent. The fixed independent probability assumption then overstates the benefit of repetition.",
+      "refs": [
+        "45.1",
+        "sampling"
+      ],
+      "term": "Detection probability",
+      "definition": "The chance of recording an organism on a survey given that it is present under the stated conditions.",
+      "heading": "The direction of the condition matters",
+      "detail": "Imagine 100 comparable patches, 80 occupied and 20 empty. With perfect identification and a one-quarter chance of missing an occupied patch, expect 20 occupied patches with no detection plus all 20 empty ones. Among the 40 expected blank reports, half come from occupied patches. Change the initial prevalence and this last fraction changes even if detection stays the same.",
+      "bridge": "A negative result in a monitoring system depends on both the sensor’s sensitivity and the base rate of the event. Keep a small table of true state versus observed report. It is much harder to reverse a conditional probability when you can point to the denominator.",
+      "hint": "What assumption about the species comes before the visits in this model?",
+      "reason": "The calculation starts with a species known to be present. Reversing that condition requires additional information about how common occupied patches are.",
+      "task": {
+        "prompt": "A present species has detection probability 0.8 per independent visit. What is the chance of missing it on both of two visits, in percent?",
+        "explain": "Each miss has probability 0.2. The product is 0.04, or 4 percent.",
+        "value": 4,
+        "unit": "%"
+      }
+    }
+  ]
+}

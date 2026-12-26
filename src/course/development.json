@@ -1,0 +1,206 @@
+{
+  "id": "development",
+  "number": 14,
+  "title": "Development & form",
+  "blurb": "Trace cell lineages, changing tissue shapes and the transformation of a tadpole.",
+  "source": "43",
+  "lab": "lineage",
+  "project": "Reconstruct a lineage",
+  "brief": "Build a division tree from a short observation log. Distinguish ancestry from position and report what a missing observation leaves unresolved.",
+  "level": "Core",
+  "term": 2,
+  "lessons": [
+    {
+      "id": "development-1",
+      "title": "More cells in the same space",
+      "body": "A fertilized egg begins as a single cell. In early cleavage, divisions can divide its contents into a growing number of smaller cells with little increase in total volume. Later development includes growth, movement and specialization. Counting cells and measuring the size of an embryo tell different parts of this story.",
+      "example": "Assume equal divisions and no growth. A starting volume of 800 units becomes two cells of 400, then four of 200. The total remains 800 at each step even as the number of cells doubles.",
+      "question": "Which quantity decreases during equal cleavage without growth?",
+      "answer": "Mean volume per cell",
+      "distractors": [
+        "Total number of cells",
+        "Number of completed divisions"
+      ],
+      "exercise": "Draw the first three rounds of division as partitions of a rectangle. What assumption have you made about early development?",
+      "solution": "Eight equal tiles represent eight cells sharing one starting amount. The drawing assumes synchronous, equal division and uses area for volume. Real embryos can divide unequally and rearrange in three dimensions.",
+      "refs": [
+        "43.6",
+        "10.2"
+      ],
+      "term": "Cleavage",
+      "definition": "The early divisions that partition an embryo into smaller cells, often with little overall growth.",
+      "heading": "Why a radius falls more slowly than volume",
+      "detail": "If an ideal spherical cell halves its volume, its radius scales by the cube root of one half, about 0.79. Three rounds of equal division split volume eight ways. Each cell would then have half the initial radius if its shape stayed similar. Cells packed inside an embryo need not be spherical, and their contacts change as they divide.",
+      "bridge": "Use a conservation test alongside an expected count. A program can produce the right number of daughter cells and still create extra material by copying the parent volume to both daughters. Summing the volumes of the current cells catches this error.",
+      "hint": "Track one cell’s share of a fixed starting volume.",
+      "reason": "The number of cells rises while total volume stays fixed. Dividing that total by the new count gives a smaller mean per cell.",
+      "task": {
+        "prompt": "One cell of volume 960 divides equally for four complete rounds without growth. What volume does each final cell have?",
+        "explain": "Four doublings yield 16 cells. Each receives 960 ÷ 16 = 60.",
+        "value": 60,
+        "unit": "volume units"
+      }
+    },
+    {
+      "id": "development-2",
+      "title": "Reading a family tree of cells",
+      "body": "A cell lineage records descent through divisions. A branch at a division connects one parent to its daughters. Neighboring cells in a final tissue need not be close relatives because developing cells can move. To reconstruct ancestry you need observations through time or other evidence of descent.",
+      "example": "Cell A divides into B and C. Later B divides into D and E while C remains. Three cells are present at the end. The lineage contains five named cells because it also records A and B.",
+      "question": "What do the tips represent when every final cell is observed and no cells have died?",
+      "answer": "Cells present at the end of the record",
+      "distractors": [
+        "Every cell that ever existed",
+        "Only the original parent"
+      ],
+      "exercise": "Can the final positions of C, D and E prove that D and E share parent B? Explain what is missing.",
+      "solution": "A snapshot contains positions. It gives no unique history of divisions and movement. An observation linking the parent to both daughters would support the relationship.",
+      "refs": [
+        "43.6",
+        "10.2"
+      ],
+      "term": "Cell lineage",
+      "definition": "A record of the history of descent of cells through division.",
+      "heading": "Why the count grows by one",
+      "detail": "One parent leaves the set of current cells and two daughters join it. Each binary division therefore adds one current cell. A full round in which every cell divides includes many such events. If death or movement out of the field occurs, the observed increase can be smaller. A missing cell in the next frame is ambiguous until you know its fate.",
+      "bridge": "Store an immutable event log and a separate set of active identifiers. Reject a division if its parent is absent or either daughter ID already exists. Replaying the log should reproduce the same tips at any selected time.",
+      "hint": "Imagine freezing the record immediately after the last division.",
+      "reason": "The tips have no recorded daughters. Under the assumptions in the question these cells make up the current population.",
+      "task": {
+        "prompt": "A record begins with 3 cells and contains 13 individual binary divisions, with no losses. How many cells remain?",
+        "explain": "Each division contributes a net increase of one cell. Add 13 to the original 3.",
+        "value": 16,
+        "unit": "cells"
+      }
+    },
+    {
+      "id": "development-3",
+      "title": "When a sheet becomes a tube",
+      "body": "Developing animal tissues can bend, stretch and move relative to one another. During gastrulation, coordinated movements reorganize cells into layers that give rise to many later tissues. In vertebrates, part of the outer layer later folds to form a neural tube, an early structure of the central nervous system.",
+      "example": "Roll a strip of paper until its long edges touch. The sheet has the same marked grid and area, yet points originally at opposite edges are now neighbors in space. A flat drawing had hidden a possible future contact.",
+      "question": "What can change during folding even if the number of cells stays constant?",
+      "answer": "Which cells are close in three-dimensional space",
+      "distractors": [
+        "How many divisions are in the past",
+        "The identity of the original parent"
+      ],
+      "exercise": "Distinguish two meanings of “nearby” for dots on opposite edges of the strip before those edges fuse.",
+      "solution": "Their straight-line distance through space can be tiny once the strip bends. The path between them along the continuous sheet can still be long.",
+      "refs": [
+        "43.6",
+        "43.7"
+      ],
+      "term": "Morphogenesis",
+      "definition": "The processes that give cells, tissues and organs their shapes and spatial arrangements.",
+      "heading": "Building an organ from layers",
+      "detail": "In vertebrates, ectoderm contributes to the nervous system and the surface epidermis. Mesoderm contributes to structures including muscle and bone. Endoderm contributes much of the lining of the digestive tract. A single organ may bring together contributions from several layers. A list of tissue origins and a map of their eventual arrangement describe complementary aspects of development.",
+      "bridge": "A mesh has both connectivity and coordinates. Bending a mesh can preserve its stored edges while bringing distant vertices very close. To model actual joining you must also change the connectivity. A nearest-neighbor search cannot by itself distinguish touch from fusion.",
+      "hint": "Picture two distant marks on a flat page as it curls.",
+      "reason": "Folding changes the distance through space without requiring a new cell division or a change of ancestry.",
+      "task": {
+        "prompt": "A strip 12 mm wide bends until its edges almost meet, without stretching or joining. What remains about 12 mm at a given cross-section?",
+        "explain": "The material distance is conserved by the ideal bend. The gap through space can approach zero.",
+        "answer": "The distance along the strip between edges",
+        "distractors": [
+          "The direct gap between edges",
+          "The radius of the curved strip"
+        ]
+      }
+    },
+    {
+      "id": "development-4",
+      "title": "One genome, many kinds of cells",
+      "body": "A skin cell and a nerve cell usually carry much the same DNA. Their specialized structures depend on which genes they use, at what times and in what amounts. This gradual acquisition of distinct cell properties is called differentiation. Signals from neighbors and a cell’s previous state can both matter.",
+      "example": "Two cells share the same gene catalog. One produces abundant proteins involved in forming a protective surface. The other invests in machinery for electrical signaling. The difference becomes visible in the tissues they form.",
+      "question": "Which evidence most directly supports a difference in current cell activity?",
+      "answer": "Different sets of abundant RNA messages",
+      "distractors": [
+        "The same list of chromosome names",
+        "Equal amounts of surrounding water"
+      ],
+      "exercise": "Why might a snapshot of RNA messages be insufficient to predict the exact shape of a cell?",
+      "solution": "Proteins made earlier may persist. Neighbors can impose forces and boundaries. Current messages tell only part of the history that produced the present shape.",
+      "refs": [
+        "43.7",
+        "16.1"
+      ],
+      "term": "Differentiation",
+      "definition": "Acquisition of specialized properties by a cell during development.",
+      "heading": "How identical inputs can yield different responses",
+      "detail": "Imagine two cells exposed to the same external signal. If only one has the matching receptor, their responses can diverge. Even with the same receptor, earlier activity may have left different proteins available to carry the signal onward. A cell’s history changes the range of responses open to it. In developing tissues, the changing neighbors provide part of that history.",
+      "bridge": "A state machine can help organize possible transitions. Give each state observable features and allow uncertainty when observations fit several states. The labels are a convenience. Real changes can proceed gradually, and a fixed list of states may hide intermediate cells.",
+      "hint": "Separate information available in the genome from information being used now.",
+      "reason": "Abundant messages provide evidence of gene activity. Their levels also reflect how long those messages persist.",
+      "task": {
+        "prompt": "Two cells have the same external input yet respond differently. Which observation would help explain why?",
+        "explain": "Receptor abundance affects how much of the external signal can be detected and passed onward.",
+        "answer": "Different amounts of the matching receptor",
+        "distractors": [
+          "Equal sampling times",
+          "Identical labels on the image axes"
+        ]
+      }
+    },
+    {
+      "id": "development-5",
+      "title": "Axes and changing coordinates",
+      "body": "A body axis gives an anatomical direction. In a developing vertebrate, the head-to-tail and back-to-belly directions help locate structures even as the body curves. Left and right refer to the animal’s own orientation. Rotating an image changes screen directions and can confuse comparisons between drawings.",
+      "example": "A marker lies 3 mm from the head along a 12 mm body axis. Its fractional position is 0.25. With uniform stretching to 20 mm that position would be 5 mm from the head.",
+      "question": "What is needed to compare fractional positions reliably?",
+      "answer": "The same anatomical endpoints and direction",
+      "distractors": [
+        "The same screen brightness",
+        "The same file name"
+      ],
+      "exercise": "A point moves from 3 to 4 mm as the total axis grows from 12 to 20 mm. Did it move toward the tail in normalized coordinates?",
+      "solution": "Its fraction went from 3/12 = 0.25 to 4/20 = 0.20. The absolute distance increased but its relative position is closer to the head. The result describes geometry and does not prove active cell movement.",
+      "refs": [
+        "43.7"
+      ],
+      "term": "Body axis",
+      "definition": "An anatomical reference direction used to locate structures within a body.",
+      "heading": "When a coordinate system grows",
+      "detail": "Development can lengthen one region faster than another. A landmark attached to the same group of cells can shift in fractional coordinates purely because tissues elsewhere grow. If the animal bends, a straight line from head to tail can shorten even as the path along the body grows. Report whether you measured an arc length or the chord connecting its endpoints.",
+      "bridge": "Treat image orientation, pixel scale and anatomical landmarks as separate metadata. Test the transformation on a reflected drawing as well as a rotated one. A reflection reverses handedness and can exchange apparent left and right even when all pairwise distances match.",
+      "hint": "A fraction is measured from a chosen origin toward a chosen endpoint.",
+      "reason": "Reversing the anatomical origin changes a fractional coordinate u to 1 − u. The same convention is essential.",
+      "task": {
+        "prompt": "A landmark is 6 mm from the head on a 24 mm axis. What percentage of the way from head to tail is it?",
+        "explain": "Divide 6 by 24 and multiply by 100.",
+        "value": 25,
+        "unit": "%"
+      }
+    },
+    {
+      "id": "development-6",
+      "title": "A tadpole changes its body plan",
+      "body": "As a tadpole becomes a frog, limbs develop, the tail recedes and structures used in feeding and breathing change. Thyroid hormones help coordinate this metamorphosis. Tissues can respond differently to a shared signal. Development includes the selective removal of cells as well as their growth and division.",
+      "example": "A drawing shows body length increasing from 12 to 18 mm while tail length falls from 24 to 6 mm. The combined length drops from 36 to 24 mm. A single measurement would miss growth in the body.",
+      "question": "Which record best captures the changes in the drawing?",
+      "answer": "Separate body and tail lengths over time",
+      "distractors": [
+        "Only the final combined length",
+        "The filename of the first drawing"
+      ],
+      "exercise": "Explain why losing tail tissue cannot by itself tell us how the mass of the frog changed.",
+      "solution": "Length gives limited information about volume. Other tissues grow and material may be reused or lost. A mass budget would need the whole animal and exchanges with its surroundings.",
+      "refs": [
+        "frog",
+        "10.3",
+        "43.7"
+      ],
+      "term": "Metamorphosis",
+      "definition": "A major change in form and function between life stages.",
+      "heading": "How can a single signal coordinate opposite changes?",
+      "detail": "Different tissues contain different receptors, regulatory proteins and histories of gene activity. A circulating signal can therefore support growth in one region and remodeling in another. In a receding tail, regulated cell death and removal of cellular material help reshape the body. The timing and extent of these changes differ among species and conditions.",
+      "bridge": "A dashboard that plots only total length would suggest uniform shrinkage. Try a stacked plot and also show each component on a common time axis. Give every stage a meaningful observation time, since equal spacing of pictures in a textbook does not guarantee equal elapsed time.",
+      "hint": "Look for a display in which two components can change in opposite directions.",
+      "reason": "Separate trajectories reveal simultaneous body growth and tail loss. Their sum can conceal either process.",
+      "task": {
+        "prompt": "A body grows from 10 to 17 mm while a tail changes from 20 to 8 mm. What is the signed change in total length?",
+        "explain": "Total length changes from 30 to 25 mm. The 7 mm gain partly offsets the 12 mm loss.",
+        "value": -5,
+        "unit": "mm"
+      }
+    }
+  ]
+}

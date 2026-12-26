@@ -1,0 +1,205 @@
+{
+  "id": "senses",
+  "number": 15,
+  "title": "Sensing the world",
+  "blurb": "Explore how eyes, ears and touch receptors sample patterns in space and time.",
+  "source": "36",
+  "lab": "sampling",
+  "project": "Find a sampling illusion",
+  "brief": "Compare stripe patterns at several receptor spacings. Identify two different scenes that give the same observations.",
+  "level": "Core",
+  "term": 3,
+  "lessons": [
+    {
+      "id": "senses-1",
+      "title": "From a stimulus to a signal",
+      "body": "Pressure on the skin, light at the eye and waves in air start as different physical events. Sensory receptors convert aspects of these events into changes in electrical activity. This conversion is called transduction. The brain also uses the identity and connections of the active cells to interpret the signal.",
+      "example": "A moving object may cause one group of touch receptors to respond and then a neighboring group. Even if both send the same total number of spikes, the order helps reveal the direction of movement.",
+      "question": "Which event is an example of sensory transduction?",
+      "answer": "A light-sensitive cell changes its electrical response to light",
+      "distractors": [
+        "A lens bends a light ray",
+        "A sound wave crosses the air in a room"
+      ],
+      "exercise": "List the information lost if you replace every receptor’s time series with one total for the whole array.",
+      "solution": "You lose which receptors responded, the order in which they responded, the spacing between events and any changes within the interval. Different movements could give the same total.",
+      "refs": [
+        "36.1"
+      ],
+      "term": "Sensory transduction",
+      "definition": "Conversion of energy or a chemical stimulus into a change in a sensory cell’s activity.",
+      "heading": "How do receptors encode intensity?",
+      "detail": "Some receptors produce a graded voltage change. A stronger stimulus within the useful range can lead to more frequent spikes in a connected neuron. More receptors may also join the response. The timing and identity of the active pathways provide additional information. At high intensity a response can saturate, leaving two different stimuli with nearly indistinguishable outputs.",
+      "bridge": "Document the physical quantity at the input and the measurable quantity at the output. A sensor calibration curve can be useful over one interval and almost flat elsewhere. Recovering the original input from a nearly flat part of the curve amplifies measurement noise.",
+      "hint": "Look for the step where a receptor changes its own activity.",
+      "reason": "The light-sensitive cell converts incoming energy to a biological signal. Refraction and travel through air occur before that conversion.",
+      "task": {
+        "prompt": "A receptor produces 18 spikes over 0.3 seconds. What is its average firing rate?",
+        "explain": "Divide the spike count by the observation time in seconds. The rate does not reveal the order of individual spikes.",
+        "value": 60,
+        "unit": "spikes per second"
+      }
+    },
+    {
+      "id": "senses-2",
+      "title": "Following light through the eye",
+      "body": "Light entering the eye is bent by the cornea and lens. The iris adjusts the size of the opening called the pupil. The retina at the back contains photoreceptors and layers of cells that process their signals. Output travels along the optic nerve.",
+      "example": "An image can be bright but blurred. Opening the pupil lets more light in. Where the image is focused depends on the geometry and optical power of the eye, including the lens.",
+      "question": "Where are the light-sensitive rods and cones?",
+      "answer": "In the retina",
+      "distractors": [
+        "In the pupil",
+        "On the front of the cornea"
+      ],
+      "exercise": "Explain why a brighter scene cannot by itself restore every fine detail of a badly defocused image.",
+      "solution": "Defocus spreads light from one point over several positions. Adding light can improve visibility but cannot uniquely separate neighboring features already mixed by optical blur.",
+      "refs": [
+        "36.5",
+        "vision"
+      ],
+      "term": "Retina",
+      "definition": "The light-sensitive neural tissue lining the back of the eye.",
+      "heading": "Why the center sees differently",
+      "detail": "Cones support color comparisons and fine daylight vision. They are densely packed near the center of the human retina in the fovea. Rods are especially sensitive in dim light and are abundant away from the very center. Signals from many receptors can converge on a common output. Pooling weak signals can improve detection while sacrificing precision about where the light arrived.",
+      "bridge": "A camera analogy helps distinguish focusing, light collection and sampling. A uniform rectangular sensor misses important features of the retina, including uneven receptor density, local processing and eye movements that bring successive details into central vision.",
+      "hint": "Trace the light past the transparent parts toward the neural tissue.",
+      "reason": "Photoreceptors occupy the retina, where light initiates electrical changes that feed downstream neural circuits.",
+      "task": {
+        "prompt": "Which change would most directly increase spatial detail for a sharply focused, well-lit image in a simple sensor model?",
+        "explain": "Closer sampling can retain finer variations when the optical image and downstream processing preserve them.",
+        "answer": "Closer spacing between independent receptors",
+        "distractors": [
+          "More blur before detection",
+          "Pooling every receptor into one value"
+        ]
+      }
+    },
+    {
+      "id": "senses-3",
+      "title": "When stripes disappear",
+      "body": "Consider a row of light receptors looking at alternating bright and dark stripes. If every receptor falls on a bright stripe, the sampled pattern is indistinguishable from a uniform bright field. A slight change in spacing can make fine stripes appear as a much coarser pattern. This ambiguity is called aliasing.",
+      "example": "A repeating scene has one full bright-dark cycle every 4 mm on a teaching screen. Sample at positions 0, 4, 8 and 12 mm. Every sample sees the same phase. Shift the scene by half a cycle and all four samples may change together.",
+      "question": "Which change adds new spatial evidence about this pattern?",
+      "answer": "Collect samples at positions between existing samples",
+      "distractors": [
+        "Copy each recorded value twice",
+        "Recolor the same four measurements"
+      ],
+      "exercise": "Find two distinct scenes that yield four identical bright samples. What extra sample could help separate them?",
+      "solution": "Compare a uniform bright screen with a striped screen bright at 0, 4, 8 and 12 mm. A measurement at 2 mm falls on a dark stripe in the second scene and stays bright in the first.",
+      "refs": [
+        "vision",
+        "nyquist"
+      ],
+      "term": "Aliasing",
+      "definition": "Different underlying patterns producing identical samples, sometimes creating a false apparent pattern.",
+      "heading": "Why two samples can still be tricky",
+      "detail": "For a sinusoidal pattern, spatial frequency counts complete cycles per distance. An ideal band-limited signal can be recovered from uniform point samples taken at more than twice its highest frequency under the sampling theorem’s assumptions. At exactly twice the frequency, an unfortunate phase can put every sample on a zero crossing. Real receptors also collect light over an area, which can blur fine detail.",
+      "bridge": "Vary phase as well as frequency in the sampling lab. A fortunate alignment can make a weak sampling scheme look convincing. Test the same input shifted by a fraction of a cycle and compare the measured points with the underlying curve.",
+      "hint": "You need to measure a part of the pattern that the current sample positions miss.",
+      "reason": "Measuring between the original locations can distinguish different scenes. Repetition of stored values cannot add missing spatial evidence.",
+      "task": {
+        "prompt": "A sinusoid has 3 cycles per millimetre. Which uniform point-sampling rate lies strictly above twice its frequency?",
+        "explain": "Twice the frequency is 6 samples per millimetre. Only 8 is strictly higher.",
+        "answer": "8 samples per millimetre",
+        "distractors": [
+          "6 samples per millimetre",
+          "4 samples per millimetre"
+        ]
+      }
+    },
+    {
+      "id": "senses-4",
+      "title": "How a sound becomes a pattern",
+      "body": "Sound is a pressure wave. The eardrum vibrates and small middle-ear bones transmit movement to the inner ear. In the fluid-filled cochlea, different frequencies produce their largest vibrations at different places along the basilar membrane. Hair cells convert mechanical deflection into changes in electrical activity.",
+      "example": "A tone repeating every 0.004 seconds has frequency 1 ÷ 0.004 = 250 hertz. Doubling its amplitude changes the size of the pressure variations, while the period can stay the same.",
+      "question": "Which property gives cycles per second?",
+      "answer": "Frequency",
+      "distractors": [
+        "Amplitude",
+        "Distance from the ear"
+      ],
+      "exercise": "Sketch two waves with matching peaks in time and different heights. What changed and what stayed the same?",
+      "solution": "The amplitudes differ while the period and frequency agree. Perceived loudness depends on frequency and listening conditions as well as pressure amplitude.",
+      "refs": [
+        "36.4",
+        "acoustics"
+      ],
+      "term": "Cochlea",
+      "definition": "A spiral structure in the inner ear that separates and senses vibrations associated with hearing.",
+      "heading": "Why location carries information",
+      "detail": "The basilar membrane varies in stiffness and width along its length. High frequencies produce strong motion near the base. Lower frequencies travel farther toward the apex before reaching their peak. Bending the projections of hair cells alters the release of chemical signals to sensory neurons. A complex sound can recruit many regions at once.",
+      "bridge": "A bank of overlapping frequency filters offers a rough analogy. Each channel reports part of a spectrum. The biological system also has active mechanical feedback, nonlinear responses and timing information that a static spectrum leaves out.",
+      "hint": "Check the units of hertz.",
+      "reason": "Frequency counts cycles per second. Amplitude describes the size of the variation within each cycle.",
+      "task": {
+        "prompt": "A wave completes one cycle every 2 milliseconds. What is its frequency?",
+        "explain": "Two milliseconds is 0.002 seconds. The reciprocal is 500 cycles per second.",
+        "value": 500,
+        "unit": "Hz"
+      }
+    },
+    {
+      "id": "senses-5",
+      "title": "Why fingertips resolve detail",
+      "body": "A sensory neuron responds to stimulation over a region called its receptive field. In parts of the skin with many small receptive fields, nearby touches can produce distinct patterns across neurons. Larger overlapping fields and the way the nervous system combines them can make two touches harder to separate.",
+      "example": "Place ten equally spaced model receptors across 20 mm, one at the center of each 2 mm interval. Now pool each neighboring pair into a single output. You have five numbers for the same length of skin.",
+      "question": "What does pooling neighboring channels directly reduce?",
+      "answer": "The number of independent output values",
+      "distractors": [
+        "The physical length of the skin",
+        "The number of possible objects in the world"
+      ],
+      "exercise": "Give two distinct inputs to a pair of receptors that have the same summed output. How could the pair retain more spatial information?",
+      "solution": "Inputs (1,3) and (3,1) both sum to 4. Keeping the two values separately, or also recording their signed difference, distinguishes the two patterns.",
+      "refs": [
+        "36.2",
+        "36.1"
+      ],
+      "term": "Receptive field",
+      "definition": "The region of sensory space in which a stimulus can change a particular neuron’s activity.",
+      "heading": "Why a steady touch can fade",
+      "detail": "Some touch receptors respond strongly when a pressure starts or stops and weakly during a steady hold. Others maintain activity while the pressure persists. A constant object can therefore produce changing responses in one channel and sustained responses in another. Adaptation helps emphasize change while parallel pathways preserve information about the ongoing contact.",
+      "bridge": "Compare a rolling difference with a raw sensor trace. The difference responds sharply at the edges of a step and then returns to zero. A quiet difference channel alone cannot distinguish a constant high input from a constant low one.",
+      "hint": "Count the values available to the next stage after neighboring inputs are combined.",
+      "reason": "Pooling replaces several values with one summary. Some spatial distinctions disappear even though the area covered stays the same.",
+      "task": {
+        "prompt": "An array has 48 channels. Nonoverlapping groups of four each return one sum. How many output channels remain?",
+        "explain": "There are 48 ÷ 4 groups. Each contributes one value.",
+        "value": 12,
+        "unit": "channels"
+      }
+    },
+    {
+      "id": "senses-6",
+      "title": "Sensing movement and balance",
+      "body": "The inner ear also contains sensors for head motion and orientation. Semicircular canals respond to changes in rotation. The otolith organs respond to gravity and linear acceleration. The brain combines these signals with visual motion and information from muscles and joints to estimate how the body is moving.",
+      "example": "Through a train window, a neighboring train starts to slide backward. The image is compatible with your train moving forward or the other train moving back. A platform fixed to the ground supplies an additional reference.",
+      "question": "What makes the train-window observation ambiguous?",
+      "answer": "The image gives relative motion between two frames",
+      "distractors": [
+        "A moving object cannot reflect light",
+        "The ear only responds to color"
+      ],
+      "exercise": "Explain why a single acceleration reading cannot always distinguish tilt from horizontal acceleration.",
+      "solution": "Gravity contributes to the reading along a tilted sensor axis. Motion can produce the same component. Rotation history and external visual references help distinguish the possibilities.",
+      "refs": [
+        "36.4",
+        "balance"
+      ],
+      "term": "Vestibular system",
+      "definition": "Inner-ear sensory organs and associated pathways that help estimate head motion and orientation.",
+      "heading": "What does constant motion feel like?",
+      "detail": "Fluid inside a semicircular canal initially lags a change in head rotation. Relative motion bends a sensory structure. With sustained rotation the response can diminish as fluid catches up. When rotation stops the fluid can briefly continue moving. This history dependence is one reason a reading from a single moment can be misleading.",
+      "bridge": "An inertial navigation system combines channels with different weaknesses. Integrating a small constant error in angular velocity produces an orientation error that grows with time. A stable external reference can constrain drift when it is trustworthy.",
+      "hint": "Ask whether the window tells you either train’s velocity relative to the ground.",
+      "reason": "Relative velocity constrains the difference between the trains’ velocities. Multiple pairs of ground velocities can give that same difference.",
+      "task": {
+        "prompt": "A rotation sensor has a constant bias of 0.2 degrees per second. How much angular error accumulates in 30 seconds without correction?",
+        "explain": "Multiply the rate error by the elapsed time. The product is an angle.",
+        "value": 6,
+        "unit": "degrees"
+      }
+    }
+  ]
+}

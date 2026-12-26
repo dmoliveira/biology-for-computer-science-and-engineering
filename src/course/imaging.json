@@ -1,0 +1,199 @@
+{
+  "id": "imaging",
+  "number": 18,
+  "title": "Biological imaging",
+  "blurb": "Turn pictures into measurements and test a segmentation against a known reference.",
+  "source": "4",
+  "lab": "pixels",
+  "project": "Measure a wing from pixels",
+  "brief": "Estimate the area of a stylized insect wing. Test several segmentation thresholds, inspect the disagreement and report an uncertainty range.",
+  "level": "Advanced",
+  "term": 6,
+  "lessons": [
+    {
+      "id": "imaging-1",
+      "title": "What do pixels measure?",
+      "body": "A digital image is an array of recorded values. A grayscale pixel might represent light collected over a small region and time interval. Its row and column locate a sample. A calibration connects that grid to distance on the subject. The displayed size of the picture can change independently.",
+      "example": "A 2 mm scale bar spans 100 original pixels. Each pixel is 0.02 mm across on the subject in that direction. A vein spanning 45 pixels along the same axis measures about 0.9 mm.",
+      "question": "What connects pixel counts to a distance on the subject?",
+      "answer": "A known scale in the measured grid",
+      "distractors": [
+        "The physical width of your laptop",
+        "The color used to draw the scale bar"
+      ],
+      "exercise": "An image is resized to half its original width and height, with the scale bar resized alongside it. What happens to the physical length represented by one new pixel?",
+      "solution": "The bar now spans 50 pixels for the same 2 mm. One new pixel spans 0.04 mm. Measure the feature and scale on the same version of the image.",
+      "refs": [
+        "image",
+        "measures"
+      ],
+      "term": "Pixel calibration",
+      "definition": "A mapping from image sample spacing to physical distance on the subject.",
+      "heading": "Why area needs two factors",
+      "detail": "If horizontal spacing is 0.02 mm and vertical spacing is 0.03 mm, one pixel covers 0.0006 square millimetres on a flat subject. Use both spacings when converting area. A tilted wing can project to a smaller area on the sensor. Calibration in the image plane alone cannot reconstruct the true curved surface from one view.",
+      "bridge": "Store array shape, physical spacing per axis, orientation and units beside the data. Many libraries order arrays by row then column while points are written as x then y. Test a rectangular example with unequal spacing to expose an axis swap.",
+      "hint": "Find a distance known in the subject’s own units.",
+      "reason": "The scale bar or equivalent calibration supplies physical distance per pixel. Display magnification changes screen size without changing the subject.",
+      "task": {
+        "prompt": "A scale bar of 3 mm spans 150 pixels. How long is a straight 80-pixel feature in the same plane?",
+        "explain": "Each pixel spans 3 ÷ 150 = 0.02 mm. Multiply by 80.",
+        "value": 1.6,
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "imaging-2",
+      "title": "Brightness is a number and a display choice",
+      "body": "An unsigned 8-bit image can store integers from 0 to 255. A display can map a narrow part of that range to the full range of visible grays. Changing the display window can reveal a faint pattern without modifying the recorded values. Saving a rendered screenshot can make that mapping permanent.",
+      "example": "Under a linear display window from 40 to 140, a value of 90 appears halfway between black and white. A value of 160 appears white, as does 200. The stored values may still differ.",
+      "question": "How many possible integers can one unsigned 8-bit pixel store?",
+      "answer": "256",
+      "distractors": [
+        "255",
+        "8"
+      ],
+      "exercise": "Two regions both look white in a screenshot. Describe a way to determine whether their original intensities differed.",
+      "solution": "Inspect the underlying numeric array or adjust the display window in the original image. If the instrument itself clipped both measurements at its maximum, the lost distinction may be unrecoverable.",
+      "refs": [
+        "bits",
+        "measures"
+      ],
+      "term": "Clipping",
+      "definition": "Mapping all values beyond a limit to that limit, losing distinctions in the clipped result.",
+      "heading": "Can a histogram recognize a wing?",
+      "detail": "An intensity histogram counts how often each value occurs. It can reveal empty ranges, concentrated peaks or many observations at the maximum. It discards location. Shuffling pixels leaves the histogram unchanged while destroying the shape of the wing. A peak at the maximum can flag possible saturation but is insufficient by itself to establish the cause.",
+      "bridge": "Keep a high-precision working array for calculations and create a separate display buffer for the screen. Verify what your library does when an operation exceeds the storage range. Wrapping an unsigned integer around to a low value can turn a bright feature dark.",
+      "hint": "Count both endpoints of the integer range.",
+      "reason": "Eight independent bits represent 2⁸ = 256 patterns. Counting starts at zero and ends at 255.",
+      "task": {
+        "prompt": "For a linear black-to-white window from 20 to 100, what percentage of the way to white is intensity 80?",
+        "explain": "Subtract the lower limit and divide by the window width. The fraction is (80 − 20) ÷ (100 − 20) = 0.75.",
+        "value": 75,
+        "unit": "%"
+      }
+    },
+    {
+      "id": "imaging-3",
+      "title": "Blur and the limits of resolution",
+      "body": "A tiny bright point generally forms a spread-out patch in an optical image. The image of an ideal point is called the point spread function. When two such patches overlap strongly, separating the sources can be difficult. Finer display pixels alone cannot undo the mixing.",
+      "example": "A thin vein occupies a blurred band 6 pixels wide. Resizing the image by a factor of two gives about 12 display pixels across the band. It supplies no independent observation of the vein’s edges.",
+      "question": "Which change creates more displayed pixels without a new observation?",
+      "answer": "Interpolating an existing image",
+      "distractors": [
+        "Collecting another independent view",
+        "Recording the subject at a different focus"
+      ],
+      "exercise": "Explain why a dark line drawn one pixel wide on top of a photo might imply too much precision.",
+      "solution": "The line has a crisp boundary chosen by the annotator. Optical blur and uncertain position can cover several pixels. A shaded band or multiple plausible traces may better communicate the evidence.",
+      "refs": [
+        "psf",
+        "nyquist"
+      ],
+      "term": "Point spread function",
+      "definition": "The image formed by an imaging system in response to an ideal point source.",
+      "heading": "What can a pair of dots teach us?",
+      "detail": "Consider two equal point sources moved progressively closer in a one-dimensional drawing. At first their blurred peaks have a deep valley between them. As the separation decreases the valley becomes shallow and can vanish. Noise can hide the valley even earlier. Any declared resolution needs a criterion for what counts as distinguishable, together with information about contrast and sampling.",
+      "bridge": "A convolution describes a common simplified model in which every point contributes a shifted, scaled copy of the same blur pattern. This assumes a similar response throughout the field. Focus and optical quality can vary across a wide image, making a single kernel inadequate.",
+      "hint": "Which operation uses only the samples already in the file?",
+      "reason": "Interpolation estimates intermediate values from existing samples. A smoother picture can still contain the same underlying uncertainty.",
+      "task": {
+        "prompt": "A blur patch spans 5 pixels at 0.04 mm per pixel. What physical width does that represent?",
+        "explain": "Multiply the number of samples by the calibrated spacing. This width describes the recorded patch.",
+        "value": 0.2,
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "imaging-4",
+      "title": "Filtering a noisy image",
+      "body": "A local mean filter replaces each value with the average in its neighborhood. A median filter uses a middle value after sorting. Both can suppress certain fluctuations. Narrow veins, isolated spots and sharp edges can also change. What counts as noise depends on the measurement you need.",
+      "example": "The neighborhood [20,21,200,22,22] has mean 57 and median 22. A single extreme value shifts the mean substantially. If the bright spot was the feature of interest, the median may have removed useful evidence.",
+      "question": "Which summary is least changed if 200 is replaced by 250 here?",
+      "answer": "Median",
+      "distractors": [
+        "Mean",
+        "Maximum"
+      ],
+      "exercise": "Describe a small synthetic picture that could reveal damage caused by smoothing.",
+      "solution": "Place one thin line, a broader stripe and an isolated point on a uniform background. Compare contrast and measured widths before and after filtering. Repeat near an image border to expose the boundary rule.",
+      "refs": [
+        "filters"
+      ],
+      "term": "Median filter",
+      "definition": "A local operation that replaces each sample by a median of values in a chosen neighborhood.",
+      "heading": "What happens at the image edge?",
+      "detail": "A centered three-by-three neighborhood around a corner extends outside the recorded image. A program might reflect nearby values, repeat the boundary value, assume zeros or use fewer samples. A zero border can darken a uniform bright field near its edges. In a small object, a large fraction of its pixels may be influenced by this choice.",
+      "bridge": "Test a filter on a constant array, an impulse and a clean step. Write filtered output to a second array. Updating values in place while reading neighboring pixels can make results depend on whether the loop runs left to right or right to left.",
+      "hint": "Determine whether the middle rank changes when the largest value becomes larger.",
+      "reason": "Sorting either neighborhood leaves 22 in the central position. The mean and maximum change with the extreme value.",
+      "task": {
+        "prompt": "A three-sample mean filter sees [6,15,9]. What value does it place at the center?",
+        "explain": "The sum is 30 and the sample count is three. A median filter would return 9.",
+        "value": 10,
+        "unit": "intensity units"
+      }
+    },
+    {
+      "id": "imaging-5",
+      "title": "Drawing a boundary with a threshold",
+      "body": "Segmentation assigns pixels to regions. For a dark insect wing against a light background, a simple rule labels every intensity below a chosen cutoff as wing. This produces a binary mask. The number of selected pixels times the area of one pixel estimates projected area.",
+      "example": "For intensities [40,80,100,120,200], a strict threshold below 100 selects two pixels. An inclusive threshold at 100 selects three. The single boundary value changes the count by half relative to the strict version.",
+      "question": "What happens to the selected area if a strict dark-pixel threshold is raised on an unchanged image?",
+      "answer": "It can increase or stay the same",
+      "distractors": [
+        "It must decrease",
+        "It must double"
+      ],
+      "exercise": "A wing has pale membrane between dark veins. Why could a dark-pixel rule underestimate projected wing area?",
+      "solution": "It may select the veins while discarding the pale membrane. A reference trace of the outer contour tests a different definition of the object from a mask of dark material.",
+      "refs": [
+        "threshold",
+        "measures"
+      ],
+      "term": "Binary mask",
+      "definition": "An array with two labels indicating which samples belong to a chosen region and which do not.",
+      "heading": "When a single cutoff travels badly",
+      "detail": "A shadow over the background may be darker than a translucent part of the wing. No single global cutoff separates both correctly. Plot the mask over the original image to locate disagreement, and sweep several thresholds to learn how much the result depends on the rule. A stable area can still be biased if the same region is missed throughout.",
+      "bridge": "For a fixed image, sort intensities once and count values below each threshold with a binary search. An integer histogram and cumulative sum can give the same information. Keep the original coordinates too, because identical counts can describe very different shapes.",
+      "hint": "Consider whether a pixel already below the old cutoff can leave the mask.",
+      "reason": "All previously selected pixels remain below a larger cutoff. Newly included values may add pixels.",
+      "task": {
+        "prompt": "A mask contains 300 square pixels, each 0.1 mm on a side. What is the projected area?",
+        "explain": "Each pixel covers 0.01 mm². Multiply by 300. Multiplying by the side length alone would give the wrong units.",
+        "value": 3,
+        "unit": "mm²"
+      }
+    },
+    {
+      "id": "imaging-6",
+      "title": "How trustworthy is the mask?",
+      "body": "Compare a predicted mask with a reference drawn for the same object definition. True positives are selected pixels also in the reference. False positives are selected background. False negatives are missed reference pixels. Precision describes the purity of the selection and recall describes the fraction of the reference recovered.",
+      "example": "A prediction has 80 correct wing pixels and 20 extra pixels. It misses 40 wing pixels. Precision is 80/100 = 80 percent. Recall is 80/120, about 67 percent. The two calculations divide by different totals.",
+      "question": "Which denominator belongs in recall?",
+      "answer": "All reference wing pixels",
+      "distractors": [
+        "All selected pixels",
+        "Every pixel in the full image"
+      ],
+      "exercise": "Two masks have the same area but overlap only halfway. What would comparing area alone miss?",
+      "solution": "One mask may include as much background as the wing area it misses. A spatial overlap score or colored disagreement overlay reveals this cancellation. Check how trustworthy the reference itself is.",
+      "refs": [
+        "precision",
+        "threshold"
+      ],
+      "term": "Recall",
+      "definition": "The fraction of all reference positives recovered by a prediction when the reference contains positives.",
+      "heading": "Why high accuracy can be hollow",
+      "detail": "If a wing covers one percent of an image, predicting background everywhere labels 99 percent of pixels correctly and finds none of the wing. Recall is zero in that example and precision has no denominator. A hand-drawn reference can also carry ambiguity along a soft edge. Compare independent traces or mark uncertain regions when reporting performance.",
+      "bridge": "Split evaluation by image or specimen before choosing a threshold. Neighboring pixels share lighting and structure, so random pixel splits can exaggerate generalization. The synthetic lab provides a known mask for learning. A good score there gives no guarantee on a new photograph.",
+      "hint": "Ask what fraction of the actual wing you found.",
+      "reason": "The reference positives consist of the true positives plus missed wing pixels. Precision instead uses the predicted positives as its denominator.",
+      "task": {
+        "prompt": "A reference contains 250 wing pixels. A mask recovers 200 of them and adds 50 background pixels. What is recall as a percentage?",
+        "explain": "Divide 200 true positives by 250 reference positives. Extra background pixels affect precision.",
+        "value": 80,
+        "unit": "%"
+      }
+    }
+  ]
+}

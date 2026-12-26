@@ -1,0 +1,474 @@
+{
+  "1.1": [
+    "OpenStax · 1.1 The Science of Biology",
+    "https://openstax.org/books/biology-2e/pages/1-1-the-science-of-biology"
+  ],
+  "1.2": [
+    "OpenStax · 1.2 Themes and Concepts of Biology",
+    "https://openstax.org/books/biology-2e/pages/1-2-themes-and-concepts-of-biology"
+  ],
+  "10.2": [
+    "OpenStax · 10.2 The Cell Cycle",
+    "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
+  ],
+  "10.3": [
+    "OpenStax · 10.3 Control of the Cell Cycle",
+    "https://openstax.org/books/biology-2e/pages/10-3-control-of-the-cell-cycle"
+  ],
+  "11.1": [
+    "OpenStax · 11.1 The Process of Meiosis",
+    "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
+  ],
+  "12.1": [
+    "OpenStax · 12.1 Mendel’s Experiments and the Laws of Probability",
+    "https://openstax.org/books/biology-2e/pages/12-1-mendels-experiments-and-the-laws-of-probability"
+  ],
+  "12.2": [
+    "OpenStax · 12.2 Characteristics and Traits",
+    "https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits"
+  ],
+  "12.3": [
+    "OpenStax · 12.3 Laws of Inheritance",
+    "https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance"
+  ],
+  "14.2": [
+    "OpenStax · 14.2 DNA Structure and Sequencing",
+    "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
+  ],
+  "15.5": [
+    "OpenStax · 15.5 Ribosomes and Protein Synthesis",
+    "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis"
+  ],
+  "16.1": [
+    "OpenStax · 16.1 Regulation of Gene Expression",
+    "https://openstax.org/books/biology-2e/pages/16-1-regulation-of-gene-expression"
+  ],
+  "18.1": [
+    "OpenStax · 18.1 Understanding Evolution",
+    "https://openstax.org/books/biology-2e/pages/18-1-understanding-evolution"
+  ],
+  "18.2": [
+    "OpenStax · 18.2 Formation of New Species",
+    "https://openstax.org/books/biology-2e/pages/18-2-formation-of-new-species"
+  ],
+  "19.1": [
+    "OpenStax · 19.1 Population Evolution",
+    "https://openstax.org/books/biology-2e/pages/19-1-population-evolution"
+  ],
+  "19.2": [
+    "OpenStax · 19.2 Population Genetics",
+    "https://openstax.org/books/biology-2e/pages/19-2-population-genetics"
+  ],
+  "19.3": [
+    "OpenStax · 19.3 Adaptive Evolution",
+    "https://openstax.org/books/biology-2e/pages/19-3-adaptive-evolution"
+  ],
+  "2.1": [
+    "OpenStax · 2.1 Atoms, Isotopes, Ions, and Molecules: The Building Blocks",
+    "https://openstax.org/books/biology-2e/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks"
+  ],
+  "2.2": [
+    "OpenStax · 2.2 Water",
+    "https://openstax.org/books/biology-2e/pages/2-2-water"
+  ],
+  "2.3": [
+    "OpenStax · 2.3 Carbon",
+    "https://openstax.org/books/biology-2e/pages/2-3-carbon"
+  ],
+  "20.1": [
+    "OpenStax · 20.1 Organizing Life on Earth",
+    "https://openstax.org/books/biology-2e/pages/20-1-organizing-life-on-earth"
+  ],
+  "20.2": [
+    "OpenStax · 20.2 Determining Evolutionary Relationships",
+    "https://openstax.org/books/biology-2e/pages/20-2-determining-evolutionary-relationships"
+  ],
+  "3.2": [
+    "OpenStax · 3.2 Carbohydrates",
+    "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
+  ],
+  "3.4": [
+    "OpenStax · 3.4 Proteins",
+    "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+  ],
+  "3.5": [
+    "OpenStax · 3.5 Nucleic Acids",
+    "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids"
+  ],
+  "30.1": [
+    "OpenStax · 30.1 The Plant Body",
+    "https://openstax.org/books/biology-2e/pages/30-1-the-plant-body"
+  ],
+  "30.2": [
+    "OpenStax · 30.2 Stems",
+    "https://openstax.org/books/biology-2e/pages/30-2-stems"
+  ],
+  "30.3": [
+    "OpenStax · 30.3 Roots",
+    "https://openstax.org/books/biology-2e/pages/30-3-roots"
+  ],
+  "30.4": [
+    "OpenStax · 30.4 Leaves",
+    "https://openstax.org/books/biology-2e/pages/30-4-leaves"
+  ],
+  "30.5": [
+    "OpenStax · 30.5 Transport of Water and Solutes in Plants",
+    "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+  ],
+  "32.1": [
+    "OpenStax · 32.1 Reproductive Development and Structure",
+    "https://openstax.org/books/biology-2e/pages/32-1-reproductive-development-and-structure"
+  ],
+  "32.2": [
+    "OpenStax · 32.2 Pollination and Fertilization",
+    "https://openstax.org/books/biology-2e/pages/32-2-pollination-and-fertilization"
+  ],
+  "33.1": [
+    "OpenStax · 33.1 Animal Form and Function",
+    "https://openstax.org/books/biology-2e/pages/33-1-animal-form-and-function"
+  ],
+  "33.3": [
+    "OpenStax · 33.3 Homeostasis",
+    "https://openstax.org/books/biology-2e/pages/33-3-homeostasis"
+  ],
+  "35.1": [
+    "OpenStax · 35.1 Neurons and Glial Cells",
+    "https://openstax.org/books/biology-2e/pages/35-1-neurons-and-glial-cells"
+  ],
+  "35.2": [
+    "OpenStax · 35.2 How Neurons Communicate",
+    "https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate"
+  ],
+  "35.4": [
+    "OpenStax · 35.4 The Peripheral Nervous System",
+    "https://openstax.org/books/biology-2e/pages/35-4-the-peripheral-nervous-system"
+  ],
+  "36.1": [
+    "OpenStax · 36.1 Sensory Processes",
+    "https://openstax.org/books/biology-2e/pages/36-1-sensory-processes"
+  ],
+  "36.2": [
+    "OpenStax · 36.2 Somatosensation",
+    "https://openstax.org/books/biology-2e/pages/36-2-somatosensation"
+  ],
+  "36.4": [
+    "OpenStax · 36.4 Hearing and Vestibular Sensation",
+    "https://openstax.org/books/biology-2e/pages/36-4-hearing-and-vestibular-sensation"
+  ],
+  "36.5": [
+    "OpenStax · 36.5 Vision",
+    "https://openstax.org/books/biology-2e/pages/36-5-vision"
+  ],
+  "37.2": [
+    "OpenStax · 37.2 How Hormones Work",
+    "https://openstax.org/books/biology-2e/pages/37-2-how-hormones-work"
+  ],
+  "37.4": [
+    "OpenStax · 37.4 Regulation of Hormone Production",
+    "https://openstax.org/books/biology-2e/pages/37-4-regulation-of-hormone-production"
+  ],
+  "38.1": [
+    "OpenStax · 38.1 Types of Skeletal Systems",
+    "https://openstax.org/books/biology-2e/pages/38-1-types-of-skeletal-systems"
+  ],
+  "38.3": [
+    "OpenStax · 38.3 Joints and Skeletal Movement",
+    "https://openstax.org/books/biology-2e/pages/38-3-joints-and-skeletal-movement"
+  ],
+  "38.4": [
+    "OpenStax · 38.4 Muscle Contraction and Locomotion",
+    "https://openstax.org/books/biology-2e/pages/38-4-muscle-contraction-and-locomotion"
+  ],
+  "39.2": [
+    "OpenStax · 39.2 Gas Exchange across Respiratory Surfaces",
+    "https://openstax.org/books/biology-2e/pages/39-2-gas-exchange-across-respiratory-surfaces"
+  ],
+  "39.4": [
+    "OpenStax · 39.4 Transport of Gases in Human Bodily Fluids",
+    "https://openstax.org/books/biology-2e/pages/39-4-transport-of-gases-in-human-bodily-fluids"
+  ],
+  "4.1": [
+    "OpenStax · 4.1 Studying Cells",
+    "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
+  ],
+  "4.2": [
+    "OpenStax · 4.2 Prokaryotic Cells",
+    "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells"
+  ],
+  "4.3": [
+    "OpenStax · 4.3 Eukaryotic Cells",
+    "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+  ],
+  "4.4": [
+    "OpenStax · 4.4 The Endomembrane System and Proteins",
+    "https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins"
+  ],
+  "4.5": [
+    "OpenStax · 4.5 The Cytoskeleton",
+    "https://openstax.org/books/biology-2e/pages/4-5-the-cytoskeleton"
+  ],
+  "40.4": [
+    "OpenStax · 40.4 Blood Flow and Blood Pressure Regulation",
+    "https://openstax.org/books/biology-2e/pages/40-4-blood-flow-and-blood-pressure-regulation"
+  ],
+  "42.1": [
+    "OpenStax · 42.1 Innate Immune Response",
+    "https://openstax.org/books/biology-2e/pages/42-1-innate-immune-response"
+  ],
+  "42.2": [
+    "OpenStax · 42.2 Adaptive Immune Response",
+    "https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response"
+  ],
+  "43.6": [
+    "OpenStax · 43.6 Fertilization and Early Embryonic Development",
+    "https://openstax.org/books/biology-2e/pages/43-6-fertilization-and-early-embryonic-development"
+  ],
+  "43.7": [
+    "OpenStax · 43.7 Organogenesis and Vertebrate Axis Formation",
+    "https://openstax.org/books/biology-2e/pages/43-7-organogenesis-and-vertebrate-axis-formation"
+  ],
+  "44.1": [
+    "OpenStax · 44.1 The Scope of Ecology",
+    "https://openstax.org/books/biology-2e/pages/44-1-the-scope-of-ecology"
+  ],
+  "44.2": [
+    "OpenStax · 44.2 Biogeography",
+    "https://openstax.org/books/biology-2e/pages/44-2-biogeography"
+  ],
+  "44.5": [
+    "OpenStax · 44.5 Climate and the Effects of Global Climate Change",
+    "https://openstax.org/books/biology-2e/pages/44-5-climate-and-the-effects-of-global-climate-change"
+  ],
+  "45.1": [
+    "OpenStax · 45.1 Population Demography",
+    "https://openstax.org/books/biology-2e/pages/45-1-population-demography"
+  ],
+  "45.3": [
+    "OpenStax · 45.3 Environmental Limits to Population Growth",
+    "https://openstax.org/books/biology-2e/pages/45-3-environmental-limits-to-population-growth"
+  ],
+  "45.4": [
+    "OpenStax · 45.4 Population Dynamics and Regulation",
+    "https://openstax.org/books/biology-2e/pages/45-4-population-dynamics-and-regulation"
+  ],
+  "45.6": [
+    "OpenStax · 45.6 Community Ecology",
+    "https://openstax.org/books/biology-2e/pages/45-6-community-ecology"
+  ],
+  "46.1": [
+    "OpenStax · 46.1 Ecology of Ecosystems",
+    "https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems"
+  ],
+  "46.2": [
+    "OpenStax · 46.2 Energy Flow through Ecosystems",
+    "https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems"
+  ],
+  "46.3": [
+    "OpenStax · 46.3 Biogeochemical Cycles",
+    "https://openstax.org/books/biology-2e/pages/46-3-biogeochemical-cycles"
+  ],
+  "47.1": [
+    "OpenStax · 47.1 The Biodiversity Crisis",
+    "https://openstax.org/books/biology-2e/pages/47-1-the-biodiversity-crisis"
+  ],
+  "47.2": [
+    "OpenStax · 47.2 The Importance of Biodiversity to Human Life",
+    "https://openstax.org/books/biology-2e/pages/47-2-the-importance-of-biodiversity-to-human-life"
+  ],
+  "47.3": [
+    "OpenStax · 47.3 Threats to Biodiversity",
+    "https://openstax.org/books/biology-2e/pages/47-3-threats-to-biodiversity"
+  ],
+  "47.4": [
+    "OpenStax · 47.4 Preserving Biodiversity",
+    "https://openstax.org/books/biology-2e/pages/47-4-preserving-biodiversity"
+  ],
+  "5.1": [
+    "OpenStax · 5.1 Components and Structure",
+    "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
+  ],
+  "5.2": [
+    "OpenStax · 5.2 Passive Transport",
+    "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+  ],
+  "5.3": [
+    "OpenStax · 5.3 Active Transport",
+    "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
+  ],
+  "6.1": [
+    "OpenStax · 6.1 Energy and Metabolism",
+    "https://openstax.org/books/biology-2e/pages/6-1-energy-and-metabolism"
+  ],
+  "6.2": [
+    "OpenStax · 6.2 Potential, Kinetic, Free, and Activation Energy",
+    "https://openstax.org/books/biology-2e/pages/6-2-potential-kinetic-free-and-activation-energy"
+  ],
+  "6.3": [
+    "OpenStax · 6.3 The Laws of Thermodynamics",
+    "https://openstax.org/books/biology-2e/pages/6-3-the-laws-of-thermodynamics"
+  ],
+  "6.4": [
+    "OpenStax · 6.4 ATP: Adenosine Triphosphate",
+    "https://openstax.org/books/biology-2e/pages/6-4-atp-adenosine-triphosphate"
+  ],
+  "6.5": [
+    "OpenStax · 6.5 Enzymes",
+    "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
+  ],
+  "7.4": [
+    "OpenStax · 7.4 Oxidative Phosphorylation",
+    "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation"
+  ],
+  "8.2": [
+    "OpenStax · 8.2 The Light-Dependent Reactions of Photosynthesis",
+    "https://openstax.org/books/biology-2e/pages/8-2-the-light-dependent-reactions-of-photosynthesis"
+  ],
+  "8.3": [
+    "OpenStax · 8.3 Using Light Energy to Make Organic Molecules",
+    "https://openstax.org/books/biology-2e/pages/8-3-using-light-energy-to-make-organic-molecules"
+  ],
+  "acoustics": [
+    "OpenStax · Sound and hearing",
+    "https://openstax.org/books/college-physics-2e/pages/17-section-summary"
+  ],
+  "balance": [
+    "InformedHealth · The sense of balance",
+    "https://www.ncbi.nlm.nih.gov/books/NBK279394/"
+  ],
+  "bits": [
+    "Bankhead · Types and bit depths",
+    "https://bioimagebook.github.io/chapters/1-concepts/3-bit_depths/bit_depths.html"
+  ],
+  "connect": [
+    "National Park Service · Wildlife connectivity",
+    "https://www.nps.gov/sagu/learn/nature/wildlife-connectivity.htm"
+  ],
+  "coordinates": [
+    "RCSB PDB-101 · Dealing with coordinates",
+    "https://pdb101.rcsb.org/learn/guide-to-understanding-pdb-data/dealing-with-coordinates"
+  ],
+  "cost": [
+    "OpenStax · Work, energy and power",
+    "https://openstax.org/books/college-physics-2e/pages/7-section-summary"
+  ],
+  "diversity": [
+    "Biology LibreTexts · Measuring biodiversity",
+    "https://bio.libretexts.org/Courses/CT_State_Northwestern/General_Ecology_Ecology/Chapter_22%3A_Biodiversity/22.5%3A_Measuring_Biodiveristy"
+  ],
+  "encoding": [
+    "Gerstner et al. · Reading spike trains",
+    "https://neuronaldynamics.epfl.ch/online/Ch10.S2.html"
+  ],
+  "euler": [
+    "Chasnov · The Euler method",
+    "https://math.libretexts.org/Bookshelves/Differential_Equations/Differential_Equations_%28Chasnov%29/03%3A_First-Order_ODEs/3.01%3A_The_Euler_Method"
+  ],
+  "feedback": [
+    "Åström & Murray · Feedback Systems (PDF)",
+    "https://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-complete_20Feb10.pdf"
+  ],
+  "filters": [
+    "Bankhead · Filters",
+    "https://bioimagebook.github.io/chapters/2-processing/4-filters/filters.html"
+  ],
+  "flight": [
+    "NASA Glenn · Lift equation",
+    "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation-2/"
+  ],
+  "frog": [
+    "Frog metamorphosis and tissue responses",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047119/"
+  ],
+  "glide": [
+    "MIT OpenCourseWare · The flight of birds (PDF)",
+    "https://ocw.mit.edu/courses/3-a26-freshman-seminar-the-nature-of-engineering-fall-2005/238cf5d8509b40b0e79b5a8bccd4af3d_flght_of_brdv2ed.pdf#page=14"
+  ],
+  "identifiability": [
+    "Systems biology · Parameter identifiability",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6073654/"
+  ],
+  "image": [
+    "Bankhead · Images and pixels",
+    "https://bioimagebook.github.io/chapters/1-concepts/1-images_and_pixels/images_and_pixels.html"
+  ],
+  "islands": [
+    "University of Georgia · Island biogeography (PDF)",
+    "https://courses.ecology.uga.edu/ecol4000-fall2018/wp-content/uploads/sites/22/2018/11/Chapter-14-Island-biogeography.pdf"
+  ],
+  "joints": [
+    "OpenStax · Forces and torques in muscles and joints",
+    "https://openstax.org/books/college-physics-2e/pages/9-6-forces-and-torques-in-muscles-and-joints"
+  ],
+  "leakage": [
+    "scikit-learn · Data leakage",
+    "https://scikit-learn.org/stable/common_pitfalls.html"
+  ],
+  "levers": [
+    "OpenStax · Simple machines",
+    "https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines"
+  ],
+  "lif": [
+    "Gerstner et al. · Integrate-and-fire models",
+    "https://neuronaldynamics.epfl.ch/online/Ch1.S3.html"
+  ],
+  "measures": [
+    "Bankhead · Measurements and histograms",
+    "https://bioimagebook.github.io/chapters/1-concepts/2-measurements/measurements.html"
+  ],
+  "mechanics": [
+    "OpenStax · Statics and torque",
+    "https://openstax.org/books/college-physics-2e/pages/9-section-summary"
+  ],
+  "median": [
+    "OpenStax · Measures of center",
+    "https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data"
+  ],
+  "missing": [
+    "RCSB PDB-101 · Missing coordinates",
+    "https://pdb101.rcsb.org/learn/guide-to-understanding-pdb-data/missing-coordinates"
+  ],
+  "nyquist": [
+    "MIT Vision Book · Image sampling and aliasing",
+    "https://visionbook.mit.edu/sampling_and_aliasing.html"
+  ],
+  "penguinStudy": [
+    "Gorman, Williams & Fraser · Palmer penguin study",
+    "https://doi.org/10.1371/journal.pone.0090081"
+  ],
+  "penguins": [
+    "Horst, Hill & Gorman · Penguin measurements",
+    "https://allisonhorst.github.io/palmerpenguins/reference/penguins.html"
+  ],
+  "precision": [
+    "scikit-learn · Precision and recall",
+    "https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html"
+  ],
+  "psf": [
+    "Bankhead · Blur and the point spread function",
+    "https://bioimagebook.github.io/chapters/3-fluorescence/2-formation_spatial/formation_spatial.html"
+  ],
+  "repro": [
+    "National Academies · Reproducibility and replicability (PDF)",
+    "https://nap.nationalacademies.org/resource/25303/Combined%20Reproducibility%20Brief%20vs2.pdf#page=1"
+  ],
+  "sampling": [
+    "OpenStax · Data, sampling and variation",
+    "https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling"
+  ],
+  "sets": [
+    "SciPy · Jaccard dissimilarity",
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.jaccard.html"
+  ],
+  "threshold": [
+    "Bankhead · Thresholding",
+    "https://bioimagebook.github.io/chapters/2-processing/3-thresholding/thresholding.html"
+  ],
+  "validation": [
+    "scikit-learn · Cross-validation",
+    "https://scikit-learn.org/stable/modules/cross_validation.html"
+  ],
+  "vision": [
+    "Webvision · Visual acuity",
+    "https://www.ncbi.nlm.nih.gov/books/NBK11509/"
+  ]
+}

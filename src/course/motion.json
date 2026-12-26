@@ -1,0 +1,200 @@
+{
+  "id": "motion",
+  "number": 16,
+  "title": "Animal biomechanics",
+  "blurb": "Model a joint, measure the cost of lifting and discover how a wing supports weight.",
+  "source": "38",
+  "lab": "lever",
+  "project": "Explain a wing and a lever",
+  "brief": "Build a torque diagram and a wing-loading comparison. Predict what changes when an animal doubles in all dimensions.",
+  "level": "Core",
+  "term": 4,
+  "lessons": [
+    {
+      "id": "motion-1",
+      "title": "Trace the forces on an animal",
+      "body": "A resting bird exerts a downward force on a branch. The branch pushes upward on the bird. Gravity also pulls the bird toward Earth. To predict what happens to the bird, draw only the forces acting on it. Forces acting on the branch belong on the branch’s diagram.",
+      "example": "A bird weighs 3 newtons and sits still on two feet. If the vertical forces are shared equally, each foot receives 1.5 newtons of support. Moving the body forward can redistribute the support even if the total stays 3.",
+      "question": "Which force belongs on the bird’s free-body diagram?",
+      "answer": "The upward push of the branch on the bird",
+      "distractors": [
+        "The downward push of the bird on the branch",
+        "The force of the branch on the tree trunk"
+      ],
+      "exercise": "The bird pushes off. For an instant the branch exerts 5 N upward while gravity exerts 3 N downward. What is the net vertical force and its direction?",
+      "solution": "The net is 2 N upward. The bird accelerates upward during that instant even if its starting speed is zero.",
+      "refs": [
+        "38.1",
+        "mechanics"
+      ],
+      "term": "Free-body diagram",
+      "definition": "A drawing that isolates an object and shows the external forces acting on it.",
+      "heading": "Why action and reaction do not erase motion",
+      "detail": "When a foot presses a surface, the matching contact forces have equal magnitude and opposite direction. Each acts on a different object. Inside a system that includes both the bird and the branch, those interaction forces cancel from the total. A system consisting only of the bird still feels the branch’s push. Choosing the boundary changes which forces count as external.",
+      "bridge": "Tag each vector with the object receiving it and the object applying it. A filter on the receiver gives the correct input to a force sum. A data structure storing only magnitude and direction can quietly mix two different free-body diagrams.",
+      "hint": "Identify the recipient of each force.",
+      "reason": "The diagram for the bird contains the forces received by the bird. The reaction it exerts acts on the branch.",
+      "task": {
+        "prompt": "An animal experiences 9 N upward and 12 N downward. With upward positive, what is the net vertical force?",
+        "explain": "Add +9 and −12. The negative sign indicates a downward net force.",
+        "value": -3,
+        "unit": "N"
+      }
+    },
+    {
+      "id": "motion-2",
+      "title": "What makes a joint rotate?",
+      "body": "Bones act as levers around joints. A muscle pulling through a tendon creates a turning effect called torque. Its magnitude is the force times the perpendicular distance from the joint axis to the force’s line of action. That distance is the moment arm.",
+      "example": "A 50 N pull with a perpendicular moment arm of 0.04 m produces 2 N·m of torque. A 100 N pull at 0.02 m produces the same torque. The force alone cannot tell you how strongly the joint tends to turn.",
+      "question": "Which length belongs in the torque calculation?",
+      "answer": "Perpendicular distance from the axis to the force line",
+      "distractors": [
+        "Full body length",
+        "Length along the tendon regardless of direction"
+      ],
+      "exercise": "Suppose a strong tendon pulls along a line passing exactly through the joint axis. What turning effect does it create about that axis?",
+      "solution": "The moment arm is zero, so the torque about that axis is zero. The pull can still load the joint.",
+      "refs": [
+        "38.3",
+        "joints"
+      ],
+      "term": "Moment arm",
+      "definition": "The perpendicular distance between a rotation axis and the line of action of a force in a planar model.",
+      "heading": "Why posture matters",
+      "detail": "A tendon attaches at a particular location on a bone, yet its line of pull can change relative to the joint as the bone rotates. If the attachment is a distance r from the axis and the angle between the radius and force is θ, the moment arm is r sin θ for angles from 0° to 180°. The same muscle force can have different effects across a movement.",
+      "bridge": "A geometry library often expects angles in radians. Verify your conversion with two known cases. A radial pull should give zero moment and a perpendicular pull should give the full product of radius and force. These tests also catch accidental use of cosine.",
+      "hint": "Draw the shortest line from the pivot to the extended force arrow.",
+      "reason": "The perpendicular distance isolates the part of the geometry responsible for turning. A force aimed directly at the pivot has no turning effect in this model.",
+      "task": {
+        "prompt": "A force of 80 N acts with a 5 cm perpendicular moment arm. What torque does it exert in newton metres?",
+        "explain": "Convert 5 cm to 0.05 m before multiplying by 80 N.",
+        "value": 4,
+        "unit": "N·m"
+      }
+    },
+    {
+      "id": "motion-3",
+      "title": "Why muscles can pull so hard",
+      "body": "A short muscle moment arm can require a large pull to hold a modest load far from a joint. For a stationary limb the opposing torques must balance and the total force must vanish. A joint reaction can supply some of the required force while exerting no moment about the ideal pivot.",
+      "example": "A load of 10 N acts 0.30 m from an elbow. An opposing muscle has a 0.03 m moment arm. Ignoring limb weight, 3 N·m divided by 0.03 m gives a required pull of 100 N.",
+      "question": "What happens if the load moves twice as far from the pivot while the muscle moment arm stays fixed?",
+      "answer": "The balancing muscle force doubles",
+      "distractors": [
+        "The balancing muscle force halves",
+        "The load exerts zero torque"
+      ],
+      "exercise": "Add a limb weight of 6 N acting 0.15 m from the elbow in the same direction as the load. Recompute the pull.",
+      "solution": "The limb adds 0.9 N·m. The total resisting moment is 3.9 N·m, requiring 130 N at a 0.03 m moment arm under these assumptions.",
+      "refs": [
+        "joints",
+        "levers"
+      ],
+      "term": "Static equilibrium",
+      "definition": "A resting condition in which both the net force and net torque are zero.",
+      "heading": "What do short moment arms buy?",
+      "detail": "For a small joint rotation, a point far from the axis travels farther than a point close to it. A short muscle excursion can therefore move a limb tip through a large distance. This arrangement trades force for travel and speed at the end of the limb. Real muscles change length and force with posture, and a moving limb also has rotational inertia.",
+      "bridge": "Solve torque balance about the joint first to remove the unknown reaction at the pivot from that equation. Then solve the force balance separately. Check both residuals. A set of forces can have zero net force and still form a couple that turns the limb.",
+      "hint": "Hold one side of the torque equation fixed except for muscle force.",
+      "reason": "Moving the load twice as far doubles its torque for the same force direction. The muscle must double its pull to restore balance.",
+      "task": {
+        "prompt": "A 12 N load acts 25 cm from a pivot. An opposing muscle has a 5 cm moment arm. Ignoring other torques, what force is needed?",
+        "explain": "Use consistent distances. The force is 12 × 25 ÷ 5 = 60 N.",
+        "value": 60,
+        "unit": "N"
+      }
+    },
+    {
+      "id": "motion-4",
+      "title": "Work, power and muscle",
+      "body": "A muscle can consume chemical energy while holding a position. The external mechanical work done on a stationary load is zero, since the load does not move. During a lift, work depends on the force along the motion and the distance moved. Power describes how fast that work is done.",
+      "example": "Raise a 20 N weight vertically at constant speed through 0.4 m. The external work is 8 joules. Completing the lift in 2 seconds gives an average power of 4 watts.",
+      "question": "Why does holding a weight still give zero mechanical work on that weight?",
+      "answer": "Its displacement is zero",
+      "distractors": [
+        "Its mass becomes zero",
+        "The muscle stops using energy"
+      ],
+      "exercise": "Compare the mechanical work and average power of two lifts with the same height and load, one taking twice as long.",
+      "solution": "The mechanical work against gravity is the same. The slower lift delivers half the average power. You cannot infer equal metabolic cost from the external work alone.",
+      "refs": [
+        "38.4",
+        "cost"
+      ],
+      "term": "Mechanical work",
+      "definition": "Energy transferred by a force acting through a displacement along its direction.",
+      "heading": "Where can energy go during a hold?",
+      "detail": "Muscle fibers contain repeating structures in which protein filaments slide relative to one another during shortening. Interactions between these filaments generate tension. Maintaining tension and managing the cell’s internal state can consume ATP even when there is no visible movement at the joint. Energy passes into the surroundings as heat. A force sensor and a motion sensor capture only part of this budget.",
+      "bridge": "A motor supporting a load can draw current while its output shaft stays still. To calculate efficiency over an interval, measure both the energy delivered to the chosen load and the energy supplied. Define whether stored elastic energy at the start or end matters.",
+      "hint": "Mechanical work needs both a force and a change in position.",
+      "reason": "The force can be large while the displacement is zero. The external work and the internal energy cost answer different questions.",
+      "task": {
+        "prompt": "A lift delivers 36 J of work in 1.5 seconds. What is its average power?",
+        "explain": "Divide joules by seconds. One watt is one joule per second.",
+        "value": 24,
+        "unit": "W"
+      }
+    },
+    {
+      "id": "motion-5",
+      "title": "What supports a gliding bird?",
+      "body": "A bird moving through air experiences an aerodynamic force. Lift is the component perpendicular to the oncoming airflow. Drag acts along that airflow. In a shallow steady glide, lift approximately balances weight and the bird gradually loses height in still air, supplying energy to overcome drag.",
+      "example": "In a simplified model lift is proportional to wing area times airspeed squared when air density and lift coefficient stay fixed. Doubling airspeed gives four times the lift at those fixed settings. A real bird can change posture and wing shape.",
+      "question": "Which component of the aerodynamic force is perpendicular to the oncoming airflow?",
+      "answer": "Lift",
+      "distractors": [
+        "Drag",
+        "Weight"
+      ],
+      "exercise": "A bird glides 120 m horizontally while losing 10 m of height in still air. What is its glide ratio and what could change the ground distance?",
+      "solution": "The horizontal distance divided by height loss is 12. Wind can alter distance over the ground even at the same motion relative to the air.",
+      "refs": [
+        "flight",
+        "glide"
+      ],
+      "term": "Wing loading",
+      "definition": "Weight divided by the specified wing reference area.",
+      "heading": "Why compare weight per area?",
+      "detail": "At equal air density and lift coefficient, a greater weight per wing area requires a higher airspeed to support that weight in steady level flight. This follows from the square of speed in the lift relation. The comparison is conditional. Birds vary in body shape, wing posture and how they flap, and the lift coefficient can change as airflow changes.",
+      "bridge": "In a program that estimates lift, label the input speed relative to the air. Feeding it a GPS ground speed silently assumes still air. An animal can move slowly over the ground while meeting a strong headwind.",
+      "hint": "Resolve the force into axes parallel and perpendicular to the flow.",
+      "reason": "Lift is defined by the perpendicular component. It need not be vertical when the bird banks or glides.",
+      "task": {
+        "prompt": "A bird weighs 4 N and has a wing reference area of 0.08 m². What is the wing loading?",
+        "explain": "Divide 4 N by 0.08 m². Specify the same area convention when comparing birds.",
+        "value": 50,
+        "unit": "N per m²"
+      }
+    },
+    {
+      "id": "motion-6",
+      "title": "Scaling up a flying animal",
+      "body": "Imagine doubling every length of a bird while keeping shape, density and gravity fixed. Wing area grows by a factor of four. Volume and weight grow by a factor of eight. The larger animal therefore has twice the weight per unit wing area. Simple enlargement changes the mechanical problem.",
+      "example": "For a length factor of 3, area grows ninefold and weight grows 27-fold. Their ratio changes by 27 ÷ 9 = 3. Real animals can change proportions as they grow.",
+      "question": "Which quantity increases fastest under geometrically similar enlargement?",
+      "answer": "Volume",
+      "distractors": [
+        "Wing area",
+        "Wingspan"
+      ],
+      "exercise": "If wing loading doubles, how must airspeed change to preserve steady level flight in the fixed-coefficient model?",
+      "solution": "Lift per unit area depends on speed squared. A doubled requirement calls for √2 times the speed, about 1.41 times the original. The fixed coefficient is a strong assumption.",
+      "refs": [
+        "33.1",
+        "flight"
+      ],
+      "term": "Allometry",
+      "definition": "A relationship in which a biological feature scales with another measure of size, often as a power law.",
+      "heading": "When does a scaled model fail?",
+      "detail": "The same reasoning applies to supporting a body on land. A geometrically similar bone has a cross-sectional area proportional to length squared and may support a weight proportional to length cubed. Stress from simple compression then rises with length. Changes in posture, material and relative thickness can alter this prediction. A departure from simple scaling can be an important biological finding.",
+      "bridge": "A power law y = axᵇ becomes a straight line on logarithmic axes when x and y are positive. The slope represents the exponent b. Before interpreting a fitted exponent as a mechanism, examine which species and size ranges supplied the observations.",
+      "hint": "Count how many independent lengths enter each formula.",
+      "reason": "Volume scales with three powers of length, area with two and span with one. The comparison assumes the shape is preserved.",
+      "task": {
+        "prompt": "An ideal animal is enlarged by a factor of 1.5 in every length. By what factor does its wing area change?",
+        "explain": "Area grows with the square of the length factor. Multiply 1.5 by itself.",
+        "value": 2.25,
+        "unit": "times"
+      }
+    }
+  ]
+}
