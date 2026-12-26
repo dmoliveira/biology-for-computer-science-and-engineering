@@ -1,0 +1,122 @@
+{
+  "cells-1": {
+    "title": "A cell with no central envelope",
+    "prompt": "A diagram shows a cell membrane, ribosomes and genetic material in the cytoplasm. No membrane surrounds the genetic material. Which interpretation fits the drawing?",
+    "correct": [
+      "It is consistent with a prokaryotic cell",
+      "Prokaryotic cells have genetic material and ribosomes without a membrane-enclosed nucleus."
+    ],
+    "errors": [
+      [
+        "The cell cannot build proteins",
+        "Ribosomes are present. A nucleus and a ribosome play different roles."
+      ],
+      [
+        "Its outer membrane must be the nuclear envelope",
+        "The outer boundary separates the cell from its surroundings. A nuclear envelope would be a separate internal boundary."
+      ]
+    ]
+  },
+  "cells-2": {
+    "title": "Two paths through a membrane",
+    "prompt": "A neutral solute moves passively through a selective channel. Its concentration is higher outside. More identical channels open while the concentrations stay fixed. What changes?",
+    "correct": [
+      "Inward net transport can become faster",
+      "With the same driving difference and more available paths, the total inward rate can increase."
+    ],
+    "errors": [
+      [
+        "Net transport reverses toward the outside",
+        "Opening paths changes how easily a solute moves. Which side still has the higher concentration?"
+      ],
+      [
+        "The channel must now supply energy",
+        "The solute is moving down its concentration difference. A larger number of passive paths can carry more without pumping."
+      ]
+    ]
+  },
+  "cells-3": {
+    "title": "A busy equilibrium",
+    "prompt": "A counter records crossings between equal compartments. Which statement fits the counts during this interval?",
+    "table": [
+      ["Direction", "Crossings"],
+      ["Left to right", 43],
+      ["Right to left", 43]
+    ],
+    "correct": [
+      "Movement continued, with zero net transfer",
+      "The net transfer is the difference, 43 − 43. The number of crossings is the sum, 86."
+    ],
+    "errors": [
+      [
+        "No molecules moved",
+        "A net balance of zero can hide substantial activity. Look at the two directional counts."
+      ],
+      [
+        "86 more molecules ended on the right",
+        "Adding both directions counts events. For the change in the right-hand store, which events are outflows?"
+      ]
+    ]
+  },
+  "cells-4": {
+    "title": "A pressurized plant cell",
+    "prompt": "A plant cell contains more nonpenetrating solute than its surroundings. Water can cross. Which factor could bring net water entry to zero even while this concentration difference persists?",
+    "correct": [
+      "Pressure building inside the cell against its wall",
+      "The solute difference favors entry. Sufficient opposing pressure can bring water potentials into balance."
+    ],
+    "errors": [
+      [
+        "The two solute concentrations becoming equal",
+        "The question keeps the concentration difference in place. Look for another contribution to water potential."
+      ],
+      [
+        "Water molecules stopping their thermal motion",
+        "Random motion persists. Equal average rates in both directions can still give no net change."
+      ]
+    ]
+  },
+  "cells-5": {
+    "title": "An inside surface turns outward",
+    "prompt": "A colored mark sits on the membrane face that touches the interior of a secretory vesicle. The vesicle fuses with the cell surface. Which fluid can touch the mark immediately afterward?",
+    "correct": [
+      "The fluid outside the cell",
+      "Fusion joins the vesicle interior to the exterior. The marked face keeps the same orientation relative to that space."
+    ],
+    "errors": [
+      [
+        "The cytosol",
+        "The opposite face already touched the cytosol. Following the boundary through fusion shows why it stays that way."
+      ],
+      [
+        "The fluid inside the nucleus",
+        "No boundary in this example connects the vesicle to the inside of the nucleus. Follow only the compartments that became continuous."
+      ]
+    ]
+  },
+  "cells-6": {
+    "title": "A moving dot",
+    "prompt": "Positions along a cell projection are recorded at equal intervals. Which conclusion can the measurements support?",
+    "table": [
+      ["Time (s)", "Position (µm)"],
+      [0, 2],
+      [1, 4],
+      [2, 6],
+      [3, 8]
+    ],
+    "correct": [
+      "The dot moved 6 µm along the measured axis in 3 s",
+      "The displacement is 8 − 2 µm. A short series can establish the recorded displacement without identifying its cause."
+    ],
+    "errors": [
+      [
+        "The dot must have been carried by a particular motor",
+        "Several mechanisms can give the same short sequence. Positions alone do not identify a specific molecular motor."
+      ],
+      [
+        "The dot was stationary between recorded frames",
+        "Frame times tell you when a position was sampled. They leave the path between samples unknown."
+      ]
+    ]
+  }
+}

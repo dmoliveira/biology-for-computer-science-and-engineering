@@ -1,0 +1,110 @@
+{
+  "imaging-1": {
+    "title": "Counting squares",
+    "prompt": "A calibrated image uses square pixels with side length 0.2 mm. A region covers 50 whole pixels. What area does it represent?",
+    "correct": [
+      "2 mm²",
+      "Each pixel represents 0.2 × 0.2 = 0.04 mm². Multiplying by 50 gives 2 mm²."
+    ],
+    "errors": [
+      [
+        "10 mm²",
+        "Multiplying 50 by the linear scale uses only one side of the pixel. Convert the scale to an area first."
+      ],
+      [
+        "0.04 mm²",
+        "This is the area of one square pixel. How many of those squares are included?"
+      ]
+    ]
+  },
+  "imaging-2": {
+    "title": "The brighter screen",
+    "prompt": "A viewer displays the same stored grayscale image with two different brightness mappings. The displayed wing appears brighter in the second view. Which comparison tells you whether the underlying measurements changed?",
+    "correct": [
+      "Compare the stored values at corresponding pixels",
+      "The display can change even when the stored measurements match. Inspecting the values directly keeps measurement and rendering separate."
+    ],
+    "errors": [
+      [
+        "Compare screenshots by eye",
+        "Screenshots already include the mapping you changed. They show a display difference without locating its cause."
+      ],
+      [
+        "Count the monitor’s pixels in each view",
+        "The device resolution says little about the values inside the stored image. Identify which data layer you need to compare."
+      ]
+    ]
+  },
+  "imaging-3": {
+    "title": "One fuzzy peak",
+    "prompt": "An optical system recorded two nearby points as a single blurred peak. A viewer doubles the displayed width by interpolating new pixels. What evidence has been added about the separation?",
+    "correct": [
+      "No new independent spatial measurements",
+      "Interpolation estimates values from existing samples. The enlarged display may be easier to see, but the optical evidence is unchanged."
+    ],
+    "errors": [
+      [
+        "Twice as many independent measurements along each row",
+        "The new pixels depend on the old ones. They did not come from a second observation."
+      ],
+      [
+        "Proof that the original object was a single point",
+        "Two sources can merge in a blurred image. A single observed peak does not settle their number."
+      ]
+    ]
+  },
+  "imaging-4": {
+    "title": "An isolated bright pixel",
+    "prompt": "A row of three grayscale measurements is 8, 240, 10. Which replacement for the center pixel would a three-value median filter produce?",
+    "correct": [
+      "10",
+      "Sorting gives 8, 10, 240. The middle rank is 10. A filter like this can also remove a genuine small bright feature."
+    ],
+    "errors": [
+      [
+        "86",
+        "That is the arithmetic mean. A median uses rank rather than the sum of intensities."
+      ],
+      [
+        "240",
+        "The center position in space differs from the middle position after sorting. Which position defines this filter?"
+      ]
+    ]
+  },
+  "imaging-5": {
+    "title": "Right on the boundary",
+    "prompt": "A segmentation rule includes pixels with intensity greater than or equal to 100. The values are 98, 100, 100 and 102. A second rule uses strictly greater than 100. How many pixels change membership?",
+    "correct": [
+      "2",
+      "Both pixels equal to 100 are included by the first rule and excluded by the second. The other two retain their classifications."
+    ],
+    "errors": [
+      [
+        "1",
+        "The threshold is one number, but more than one pixel can take that value."
+      ],
+      [
+        "3",
+        "Three pixels were initially included. The one above 100 still passes the stricter test."
+      ]
+    ]
+  },
+  "imaging-6": {
+    "title": "Which mistakes count?",
+    "prompt": "A wing detector labels 100 pixels as wing. A reference marks 120 wing pixels. The two masks share 90 wing pixels. What is the detector’s recall?",
+    "correct": [
+      "75%",
+      "Recall asks what fraction of the 120 reference positives were found. The overlap is 90, giving 90/120."
+    ],
+    "errors": [
+      [
+        "90%",
+        "This divides the overlap by the 100 predicted positives. That fraction is precision."
+      ],
+      [
+        "83.3%",
+        "The two total areas alone do not tell you which reference pixels were found. Use the overlap in the numerator."
+      ]
+    ]
+  }
+}

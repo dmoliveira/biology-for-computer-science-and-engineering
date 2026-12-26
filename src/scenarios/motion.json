@@ -1,0 +1,115 @@
+{
+  "motion-1": {
+    "title": "The stationary bird",
+    "prompt": "A bird rests on a level perch with no other support. What two external forces on the bird balance vertically in this simplified picture?",
+    "correct": [
+      "Gravity on the bird and the perch’s upward contact force",
+      "Both act on the bird. With zero vertical acceleration, the two forces have equal magnitudes and opposite directions."
+    ],
+    "errors": [
+      [
+        "The bird’s weight and the force its feet exert on the perch",
+        "The force of the feet acts on the perch. First draw a boundary around the bird and keep only forces acting on it."
+      ],
+      [
+        "The perch pushing up on the bird and the bird pushing down on the perch",
+        "These form an interaction pair acting on different bodies. A force balance needs a single target body."
+      ]
+    ]
+  },
+  "motion-2": {
+    "title": "Two pulling directions",
+    "prompt": "Two perpendicular pulls act separately on the same lever. Compare their turning effects around the joint. Which pull creates more torque in magnitude?",
+    "table": [
+      ["Pull", "Force (N)", "Arm (cm)"],
+      ["A", 20, 3],
+      ["B", 10, 8]
+    ],
+    "correct": [
+      "Pull B",
+      "A gives 20 × 0.03 = 0.6 N·m. B gives 10 × 0.08 = 0.8 N·m. The longer moment arm more than compensates for the smaller force."
+    ],
+    "errors": [
+      [
+        "Pull A",
+        "Force alone favors A. Also include the perpendicular distance from each line of action to the joint."
+      ],
+      [
+        "Both give the same torque",
+        "Halving the force would require doubling the distance to keep torque unchanged. Compare 8 cm with twice 3 cm."
+      ]
+    ]
+  },
+  "motion-3": {
+    "title": "A short moment arm",
+    "prompt": "A joint must balance a load torque of 6 N·m. A single muscle supplies the opposing torque with a perpendicular moment arm of 0.02 m. What muscle force is required?",
+    "correct": [
+      "300 N",
+      "Force is torque divided by the perpendicular moment arm. The small moment arm helps explain how large internal forces can arise."
+    ],
+    "errors": [
+      [
+        "0.12 N",
+        "Multiplying torque by length leaves units of N·m². Which operation leaves newtons alone?"
+      ],
+      [
+        "30 N",
+        "That result would use a 0.2 m arm. Check the conversion between two centimeters and meters."
+      ]
+    ]
+  },
+  "motion-4": {
+    "title": "Holding a load",
+    "prompt": "A simplified model has an animal holding a weight stationary for ten seconds. What is the mechanical work done by the supporting force on that stationary weight?",
+    "correct": [
+      "Zero work on the stationary weight",
+      "Mechanical work on the weight depends on its displacement. The tissues maintaining tension can still consume energy."
+    ],
+    "errors": [
+      [
+        "The force multiplied by ten seconds",
+        "Force times time measures impulse. Which physical quantity must replace time to give work?"
+      ],
+      [
+        "The animal’s entire metabolic energy use",
+        "The measured system is the external weight. Internal energy expenditure is a separate part of the budget."
+      ]
+    ]
+  },
+  "motion-5": {
+    "title": "A glide with a cost",
+    "prompt": "A bird glides steadily through still air, losing altitude at constant speed with no flapping. What energy change can balance the energy transferred to the air by drag?",
+    "correct": [
+      "A decrease in gravitational potential energy",
+      "As the bird descends, its gravitational potential energy falls. Constant speed means its kinetic energy stays constant."
+    ],
+    "errors": [
+      [
+        "A steady decrease in kinetic energy",
+        "The speed is constant and the model holds mass fixed. Look for a quantity that changes as the bird descends."
+      ],
+      [
+        "Positive work by lift perpendicular to the flight path",
+        "In the stated still air, a perpendicular force has no component along the displacement."
+      ]
+    ]
+  },
+  "motion-6": {
+    "title": "A scaled wing",
+    "prompt": "An animal is represented by two geometrically similar models of equal density. The second doubles every length. What happens to weight per unit wing area at the same gravity?",
+    "correct": [
+      "It doubles",
+      "Weight scales with volume, increasing eightfold. Wing area increases fourfold. Their ratio therefore doubles."
+    ],
+    "errors": [
+      [
+        "It increases eightfold",
+        "That is the weight change. The wing’s area is also changing."
+      ],
+      [
+        "It is unchanged because the shapes are similar",
+        "Similar shape preserves ratios of corresponding lengths. Weight and surface area scale with different powers."
+      ]
+    ]
+  }
+}

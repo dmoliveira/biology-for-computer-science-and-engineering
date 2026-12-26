@@ -1,0 +1,116 @@
+{
+  "systems-1": {
+    "title": "A feeding loop?",
+    "prompt": "A diagram links light → leaf growth and rainfall → leaf growth. Which addition would create a directed feedback loop?",
+    "correct": [
+      "Leaf growth → local rainfall",
+      "Now one can follow arrows from rainfall to growth and back to rainfall. A loop in a proposed model still needs evidence for its links."
+    ],
+    "errors": [
+      [
+        "Light → rainfall",
+        "This gives light an indirect path to growth as well as a direct one. Can a path return to its starting point?"
+      ],
+      [
+        "Rainfall → nutrient supply",
+        "That adds a downstream branch. Check whether any arrow can carry an effect back to rainfall."
+      ]
+    ]
+  },
+  "systems-2": {
+    "title": "The empty display",
+    "prompt": "Two controllers display the same temperature and see the same current input. One also uses the previous reading. What additional value is needed to predict its next update?",
+    "correct": [
+      "The stored previous reading",
+      "The history-dependent rule needs part of the past in its state. Equal visible readings do not guarantee the same next update."
+    ],
+    "errors": [
+      [
+        "The sum of every earlier reading",
+        "That sum can be identical for histories with different final readings. Use the particular information named in the rule."
+      ],
+      [
+        "The next reading from the sensor",
+        "The next reading is what the controller should help predict. Look for information already available at this tick."
+      ]
+    ]
+  },
+  "systems-3": {
+    "title": "A steady but fragile state",
+    "prompt": "A model leaves zero error unchanged. Near zero its next error equals 1.2 times the current error. What happens after a tiny nonzero perturbation?",
+    "correct": [
+      "The error magnitude grows at first",
+      "Zero is a fixed point, but each small nonzero error grows by 20% per update while the local rule applies."
+    ],
+    "errors": [
+      [
+        "The error returns to zero automatically",
+        "Remaining at zero when undisturbed establishes a fixed point. Stability also asks what happens after a disturbance."
+      ],
+      [
+        "The error alternates sign at every step",
+        "A negative factor would reverse the sign. Here the multiplier is positive and greater than one."
+      ]
+    ]
+  },
+  "systems-4": {
+    "title": "What did the controller see?",
+    "prompt": "A controller applies a correction equal to minus half of the error from one tick ago. At tick 3, which correction does it apply?",
+    "table": [
+      ["Tick", "Error"],
+      [1, 10],
+      [2, 6],
+      [3, "−2"]
+    ],
+    "correct": [
+      "−3",
+      "At tick 3 it reads tick 2’s error of 6. Multiplying by −0.5 gives −3 even though the newest error is negative."
+    ],
+    "errors": [
+      [
+        "+1",
+        "That uses the current error of −2. Follow the one-tick delay back to the value the controller actually uses."
+      ],
+      [
+        "+3",
+        "You used the magnitude of the delayed error. Apply the negative sign in the correction rule."
+      ]
+    ]
+  },
+  "systems-5": {
+    "title": "One difference, many explanations",
+    "prompt": "An ideal reservoir gains 4 L in an hour. Exactly one inflow and one outflow have constant unknown rates. What extra reading makes both rates identifiable?",
+    "correct": [
+      "Measure the outflow during that hour",
+      "Knowing the difference and one of the rates fixes the other. Inflow equals outflow plus 4 L/h."
+    ],
+    "errors": [
+      [
+        "Measure the net change for another identical hour",
+        "Repeating the same constraint can reduce measurement noise, but it does not separate the two rates."
+      ],
+      [
+        "Record the initial amount with twice the precision",
+        "A more precise starting amount does not supply a second independent relation between inflow and outflow."
+      ]
+    ]
+  },
+  "systems-6": {
+    "title": "A calculator makes a negative store",
+    "prompt": "For continuous decay at a rate of 3 per hour, an Euler step multiplies the current amount by 1 − 3h. Starting above zero, which step gives a positive decrease on every update?",
+    "correct": [
+      "0.2 hours",
+      "The multiplier is 0.4. Each update retains a positive fraction smaller than one."
+    ],
+    "errors": [
+      [
+        "0.5 hours",
+        "The multiplier is −0.5. Its magnitude is below one but its sign would make the first estimate negative."
+      ],
+      [
+        "1 hour",
+        "The multiplier is −2. Both sign reversal and increasing magnitude are numerical warnings."
+      ]
+    ]
+  }
+}

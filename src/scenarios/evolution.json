@@ -1,0 +1,115 @@
+{
+  "evolution-1": {
+    "title": "The age of a difference",
+    "prompt": "A bird’s feathers have faded in sunlight since the previous season. What additional evidence would be most relevant to whether a difference in color can respond to selection across generations?",
+    "correct": [
+      "Evidence that some color differences are heritable",
+      "Selection can change a population across generations when heritable differences affect reproductive contribution. Fading within one bird alone supplies neither link."
+    ],
+    "errors": [
+      [
+        "A second photograph of the same faded feather",
+        "A clearer individual record could document fading. It cannot on its own tell us what offspring inherit."
+      ],
+      [
+        "Evidence that all feathers fade eventually",
+        "A change common to every exposed feather says little about inherited variation among individuals."
+      ]
+    ]
+  },
+  "evolution-2": {
+    "title": "Counting descendants",
+    "prompt": "The table gives the entire starting group and the descendants reaching reproductive age in a toy population. Which type has more descendants per starting individual?",
+    "table": [
+      ["Type", "Start", "Descendants"],
+      ["A", 80, 120],
+      ["B", 20, 60]
+    ],
+    "correct": [
+      "Type B",
+      "A contributes 120/80 = 1.5 per individual. B contributes 60/20 = 3, even though its total is smaller."
+    ],
+    "errors": [
+      [
+        "Type A",
+        "The total for A is larger. Compare the descendants with the number of starting individuals of each type."
+      ],
+      [
+        "They contribute equally per starting individual",
+        "Equal contributions per individual would preserve the original 4 to 1 ratio. Compare that with the observed totals."
+      ]
+    ]
+  },
+  "evolution-3": {
+    "title": "Identical rules, divergent runs",
+    "prompt": "Several very small simulated populations begin with the same two colors in equal numbers. Reproduction samples uniformly with replacement. Some runs lose one color. What explains that loss within this model?",
+    "correct": [
+      "Sampling variation accumulated over generations",
+      "Uniform draws can still be uneven. A color lost by chance cannot reappear under these rules."
+    ],
+    "errors": [
+      [
+        "The lost color was always less fit",
+        "The sampling rule gives both colors the same chance per individual. Different outcomes alone do not establish different fitness."
+      ],
+      [
+        "The program must have changed its probability rule",
+        "Repeating a random process with the same rule can give different histories. Distinguish a rule from one realization."
+      ]
+    ]
+  },
+  "evolution-4": {
+    "title": "The visiting flock",
+    "prompt": "Birds move between two islands each year but return home to breed. What would be direct evidence of gene flow between the island populations?",
+    "correct": [
+      "Visitors have offspring that breed locally",
+      "The movement now contributes inherited variants across the boundary. Visits by themselves establish movement only."
+    ],
+    "errors": [
+      [
+        "The number of visitors has doubled",
+        "More visits can create opportunities. Ask whether any inherited material actually enters the other breeding population."
+      ],
+      [
+        "The islands now have similar rainfall",
+        "Shared conditions could make the environments similar without moving any individuals or inherited variants."
+      ]
+    ]
+  },
+  "evolution-5": {
+    "title": "Rotating a branch",
+    "prompt": "In a rooted tree, A and B share a recent branch point. C joins their lineage at an older point. An illustrator swaps the positions of A and B. Which relationship remains true?",
+    "correct": [
+      "A and B remain the closest pair among these three",
+      "The same branch point still connects A and B. The drawing changes while the ancestry remains fixed."
+    ],
+    "errors": [
+      [
+        "Whichever label lies nearest C becomes its closest relative",
+        "Spacing on the page is arbitrary. Trace each path back to the first shared branch point."
+      ],
+      [
+        "The swap makes one of A and B an ancestor of the other",
+        "Both labels remain tips. Reversing their order never moves a tip to an ancestral node."
+      ]
+    ]
+  },
+  "evolution-6": {
+    "title": "Two ways to glide",
+    "prompt": "A tree shows gliding in two distant mammal lineages, with non-gliding close relatives. What additional evidence would most strongly favor independent origins of gliding?",
+    "correct": [
+      "Separate gains from a non-gliding common ancestor",
+      "That history directly supports convergence. The trait’s distribution alone could also result from losses in other lineages."
+    ],
+    "errors": [
+      [
+        "A photograph showing the two animals have similar outlines in flight",
+        "Similarity motivates the question. It can arise by inheritance or independent changes."
+      ],
+      [
+        "The two animals are drawn adjacently at the top of the page",
+        "An illustrator can rotate branches. Reconstructing the trait requires ancestry and character states."
+      ]
+    ]
+  }
+}

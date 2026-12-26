@@ -1,0 +1,110 @@
+{
+  "data-1": {
+    "title": "A hundred readings, how many animals?",
+    "prompt": "A design records 25 frames of each of four independently sampled animals. A report compares the mean stride length of different animals. How many independent animals support that comparison?",
+    "correct": [
+      "4",
+      "Repeated frames help describe each animal’s movement. They do not turn one individual into multiple independently sampled animals."
+    ],
+    "errors": [
+      [
+        "25",
+        "That is the number of frames per animal. Identify which units were sampled independently."
+      ],
+      [
+        "100",
+        "This counts all recorded frames. Frames from the same animal share that animal’s characteristics."
+      ]
+    ]
+  },
+  "data-2": {
+    "title": "A long tail",
+    "prompt": "The five observed lengths in millimeters are 3, 3, 4, 5 and 45. A reader wants a summary that changes little if 45 was a transcription error for 46. Which summary is unchanged?",
+    "correct": [
+      "The median",
+      "The middle value remains 4. Reporting the median does not remove the need to check the unusual record."
+    ],
+    "errors": [
+      [
+        "The arithmetic mean",
+        "The total increases by one. Dividing the change by five gives the change in the mean."
+      ],
+      [
+        "The range",
+        "The maximum changes while the minimum stays the same. Subtract the two again."
+      ]
+    ]
+  },
+  "data-3": {
+    "title": "A cloud of points",
+    "prompt": "Larger animals in a combined sample tend to have longer limbs. Within each species the plotted points show little trend. What is a sensible next step?",
+    "correct": [
+      "Compare the within-species patterns with the pooled pattern",
+      "Differences between species means may contribute much of the pooled relationship. Plotting and reporting both levels clarifies what was compared."
+    ],
+    "errors": [
+      [
+        "Conclude that growing longer limbs causes body mass to increase",
+        "An association from combined observations cannot by itself identify a causal direction. What else differs across species?"
+      ],
+      [
+        "Discard the species labels to obtain more independent evidence",
+        "Losing labels hides the grouping that may explain the pattern. It does not create new observations."
+      ]
+    ]
+  },
+  "data-4": {
+    "title": "The next island",
+    "prompt": "A model must predict on an island absent from training. Each island has many closely related records. Which evaluation best matches that use?",
+    "correct": [
+      "Hold out all observations from one island at a time",
+      "A held-out island tests transfer to a new location. Fit any preprocessing on the training islands and compare with a simple baseline."
+    ],
+    "errors": [
+      [
+        "Split rows randomly across the whole dataset",
+        "This can leave observations from the target island in training. That setting is easier than arriving at a new island."
+      ],
+      [
+        "Choose the best model on one island and report its score on that same island",
+        "The island already influenced the choice. Reserve independent data to assess that choice."
+      ]
+    ]
+  },
+  "data-5": {
+    "title": "A map with sensitive locations",
+    "prompt": "Two teams want others to check their published species totals without revealing exact locations of vulnerable nesting sites. Which release best fits both goals?",
+    "correct": [
+      "Release safe regional counts, rules and code",
+      "Grouping observations at a sufficiently broad scale can support a totals check. Also review small groups and metadata for clues to locations."
+    ],
+    "errors": [
+      [
+        "Remove the site names but keep exact coordinates",
+        "Coordinates can give away a location directly. A missing name offers little protection here."
+      ],
+      [
+        "Publish only a picture of the final bar chart",
+        "A chart can communicate the result, but readers still need underlying safe totals and counting rules to repeat the analysis."
+      ]
+    ]
+  },
+  "data-6": {
+    "title": "Two missing pairs",
+    "prompt": "A field notebook has 344 rows. Only 342 include both measurements needed for a scatter plot. Which sentence is most defensible?",
+    "correct": [
+      "The plot uses 342 complete pairs and excludes two rows",
+      "This states the denominator and the exclusion. Whether those omissions affect conclusions needs a separate assessment."
+    ],
+    "errors": [
+      [
+        "The two omitted individuals had zero for both measurements",
+        "A missing value records a lack of information. Substituting zero would invent a measurement."
+      ],
+      [
+        "The two rows cannot affect a conclusion because they are few",
+        "A small number of observations can matter for a rare subgroup or an extreme value. Report what was excluded."
+      ]
+    ]
+  }
+}

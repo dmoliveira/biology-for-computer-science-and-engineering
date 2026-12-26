@@ -1,0 +1,121 @@
+{
+  "chemistry-1": {
+    "title": "A charge ledger",
+    "prompt": "The table describes three particles. Which one is a negative ion?",
+    "table": [
+      ["Particle", "Protons", "Electrons"],
+      ["A", 11, 10],
+      ["B", 10, 10],
+      ["C", 9, 10]
+    ],
+    "correct": [
+      "Particle C",
+      "C has one more electron than proton, so its net charge is −1 in units of elementary charge."
+    ],
+    "errors": [
+      [
+        "Particle A",
+        "A has one fewer electron than proton. Check the sign of the charge an electron carries."
+      ],
+      [
+        "Particle B",
+        "B has equal positive and negative charges. A particle can contain charged parts and still be neutral."
+      ]
+    ]
+  },
+  "chemistry-2": {
+    "title": "Two arrows on a diagram",
+    "prompt": "Imagine two bonds with equal polarities, both pointing toward a central atom. In which geometry do the two bond dipoles cancel?",
+    "correct": [
+      "A straight angle of 180°",
+      "The two vectors add to zero at 180°. A bent geometry such as water’s leaves a net dipole."
+    ],
+    "errors": [
+      [
+        "A right angle between bonds",
+        "Perpendicular vectors point along different axes. Their components cannot cancel each other."
+      ],
+      [
+        "Any angle if the two bonds have equal lengths",
+        "Equal magnitude is part of cancellation. The two directions matter just as much."
+      ]
+    ]
+  },
+  "chemistry-3": {
+    "title": "A droplet warms up",
+    "prompt": "Liquid water evaporates into ordinary water vapor. Which interaction must separate enough for molecules to escape?",
+    "correct": [
+      "Attractions between neighboring water molecules",
+      "Molecules leave the liquid as water. Separation disrupts the network of attractions between different molecules."
+    ],
+    "errors": [
+      [
+        "The covalent bonds inside every water molecule",
+        "If these bonds were split, the escaping particles would no longer all be water molecules."
+      ],
+      [
+        "The attraction binding electrons to atomic nuclei",
+        "Removing electrons produces charged particles. A change of physical state does not require ionization."
+      ]
+    ]
+  },
+  "chemistry-4": {
+    "title": "Rainfall on two days",
+    "prompt": "Rain sample A has pH 5 and sample B has pH 7. In the dilute-solution approximation, which comparison is correct?",
+    "correct": [
+      "A has about 100 times the hydrogen ion concentration of B",
+      "Each unit decrease corresponds to a factor of ten. Two steps give 10 × 10."
+    ],
+    "errors": [
+      [
+        "A has about twice the hydrogen ion concentration of B",
+        "A difference of two pH units is a logarithmic difference. Work out the multiplier for each step."
+      ],
+      [
+        "B has about 100 times the hydrogen ion concentration of A",
+        "The factor is sensible. Recheck the direction of the negative logarithm."
+      ]
+    ]
+  },
+  "chemistry-5": {
+    "title": "A long carbohydrate",
+    "prompt": "Two chains have identical numbers of glucose units. One branches repeatedly and the other forms a single line. What is missing from a file that lists only the total count?",
+    "correct": [
+      "Which units are joined to which others",
+      "A graph of the links distinguishes a branch point from the middle of a simple chain."
+    ],
+    "errors": [
+      [
+        "The identity of the repeated unit",
+        "The problem already tells you both are made of glucose. What differs even if every unit is identical?"
+      ],
+      [
+        "The total number of glucose units",
+        "Both lists already give the same total. Ask which relationships the list discards."
+      ]
+    ]
+  },
+  "chemistry-6": {
+    "title": "A shrinking pool",
+    "prompt": "An enclosed pool loses only water to the air. The table shows its volume and dissolved mineral inventory. What happens to mineral concentration?",
+    "table": [
+      ["Reading", "Volume (L)", "Mineral (g)"],
+      ["Morning", 12, 36],
+      ["Evening", 8, 36]
+    ],
+    "correct": [
+      "It rises by a factor of 1.5",
+      "The concentration changes from 3 to 4.5 g/L. The ratio of the new value to the old one is 1.5."
+    ],
+    "errors": [
+      [
+        "It falls to two thirds of the original",
+        "That is the ratio of final to initial volume. Volume is in the denominator of concentration."
+      ],
+      [
+        "It stays constant",
+        "The mass is constant. Each remaining liter now contains a different share of that mass."
+      ]
+    ]
+  }
+}

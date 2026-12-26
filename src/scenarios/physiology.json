@@ -1,0 +1,123 @@
+{
+  "physiology-1": {
+    "title": "The regulator is busy",
+    "prompt": "An animal’s internal temperature barely changes during a cool night. Its metabolic heat production rises. Which inference fits these observations?",
+    "correct": [
+      "An active response could be offsetting increased heat loss",
+      "A steady measured temperature can coexist with changing rates of heat production and loss."
+    ],
+    "errors": [
+      [
+        "Heat must have stopped crossing the body surface",
+        "A stable store measures a balance of flows. Large opposing flows may leave the store unchanged."
+      ],
+      [
+        "The temperature target must have risen by the same amount",
+        "The observation concerns a rate of heat production. A target temperature is a different quantity with different units."
+      ]
+    ]
+  },
+  "physiology-2": {
+    "title": "A second route opens",
+    "prompt": "In a simplified flow network a second identical branch opens in parallel. Pressure difference across the branches is held constant. What happens to total flow?",
+    "correct": [
+      "It doubles",
+      "The original branch keeps the same pressure difference and flow. Its twin adds the same flow again."
+    ],
+    "errors": [
+      [
+        "It falls by half",
+        "That corresponds to doubling resistance in series. Trace the endpoints of the two parallel branches."
+      ],
+      [
+        "It stays constant and splits equally",
+        "A fixed total flow would give that split. The quantity held fixed here is pressure difference."
+      ]
+    ]
+  },
+  "physiology-3": {
+    "title": "The quietest exchange",
+    "prompt": "Assume identical surfaces, thicknesses and gas properties. In which row is the initial net diffusion of this gas smallest in magnitude?",
+    "table": [
+      ["Surface", "Side 1 (kPa)", "Side 2 (kPa)"],
+      ["A", 30, 10],
+      ["B", 16, 16],
+      ["C", 5, 15]
+    ],
+    "correct": [
+      "B",
+      "The absolute partial-pressure differences are 20, 0 and 10. Equal partial pressures give zero net flux in the simple model."
+    ],
+    "errors": [
+      [
+        "A",
+        "High pressure on the first side alone does not determine flux. Compare the two sides."
+      ],
+      [
+        "C",
+        "C reverses the direction relative to A. Compare the absolute difference with the equal-pressure pair."
+      ]
+    ]
+  },
+  "physiology-4": {
+    "title": "One message, two tissues",
+    "prompt": "A hormone reaches two tissues at the same time and concentration. In a diagram only tissue A has a receptor for that hormone. Which prediction is supported?",
+    "correct": [
+      "Only A can respond through this receptor",
+      "The receptor gives A a route to detect the signal. A downstream response still depends on the rest of the pathway."
+    ],
+    "errors": [
+      [
+        "Both must change activity in the same way",
+        "Equal exposure need not give equal detection. Look at which tissue has the specified receptor."
+      ],
+      [
+        "B must receive the signal later",
+        "The diagram distinguishes ability to detect the molecule. The arrival times are given as equal."
+      ]
+    ]
+  },
+  "physiology-5": {
+    "title": "A correction overshoots",
+    "prompt": "The target is 10. The controller responds at equally spaced ticks. Which description fits the recorded values?",
+    "table": [
+      ["Tick", "Reading"],
+      [0, 2],
+      [1, 14],
+      [2, 8],
+      [3, 11]
+    ],
+    "correct": [
+      "Oscillation with decreasing error",
+      "Distances from target are 8, 4, 2 and 1. The side changes at each tick while the distance shrinks."
+    ],
+    "errors": [
+      [
+        "Growth without bound",
+        "The first correction overshoots. Check the sizes of the next two overshoots before describing the trend."
+      ],
+      [
+        "A smooth approach from below",
+        "A smooth one-sided approach would not cross 10. Mark each value as above or below the target."
+      ]
+    ]
+  },
+  "physiology-6": {
+    "title": "Two response curves",
+    "prompt": "An educational diagram compares immune responses to the same familiar signal. Both curves use the same axes. What evidence would support a faster response on the second encounter?",
+    "correct": [
+      "A shorter time to reach the same response threshold",
+      "Comparing time to a fixed threshold directly measures timing. A memory response can differ in both timing and magnitude."
+    ],
+    "errors": [
+      [
+        "A higher final point with no time information",
+        "A large final magnitude does not say when the response began or how fast it rose."
+      ],
+      [
+        "A graph drawn with a compressed horizontal axis",
+        "Rescaling a graph can change its apparent slope. Compare elapsed times in the same units."
+      ]
+    ]
+  }
+}

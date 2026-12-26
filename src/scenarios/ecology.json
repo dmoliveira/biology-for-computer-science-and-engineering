@@ -1,0 +1,126 @@
+{
+  "ecology-1": {
+    "title": "A better lookout",
+    "prompt": "Surveyors counted the same meadow on two mornings. A new lookout improved visibility on the second morning. Which conclusion follows from the table alone?",
+    "table": [
+      ["Morning", "Area (ha)", "Seen"],
+      [1, 4, 24],
+      [2, 4, 36]
+    ],
+    "correct": [
+      "More animals were recorded on the second morning",
+      "Detection conditions changed. The counts alone do not separate a change in abundance from improved visibility."
+    ],
+    "errors": [
+      [
+        "The population grew by exactly 50%",
+        "The recorded count increased by 50%. That equals population growth only under stronger assumptions about detection and movement."
+      ],
+      [
+        "Exactly 12 animals were hidden on the first morning",
+        "The difference is 12, but neither the true population nor the number overlooked was measured."
+      ]
+    ]
+  },
+  "ecology-2": {
+    "title": "Two colonies near capacity",
+    "prompt": "Two populations follow the same logistic rule for per-capita growth, r × (1 − N/K). Both have the same positive r and capacity K. Which group has greater total instantaneous growth?",
+    "table": [
+      ["Group", "N", "K"],
+      ["Small", 20, 100],
+      ["Large", 80, 100]
+    ],
+    "correct": [
+      "They have equal total growth",
+      "Multiply per-capita growth by N. At 20 and 80 with K = 100, both products equal 16r."
+    ],
+    "errors": [
+      [
+        "The smaller group",
+        "Its per-capita growth is greater. Include the number of individuals contributing to the total."
+      ],
+      [
+        "The larger group",
+        "It has more individuals, but each contributes less growth near capacity. Evaluate both factors."
+      ]
+    ]
+  },
+  "ecology-3": {
+    "title": "Who receives the energy?",
+    "prompt": "Arrows point from food to consumer. The links are grass → rabbit, grass → mouse, mouse → owl and rabbit → owl. Which search finds all the owl’s direct foods?",
+    "correct": [
+      "Read the starting points of arrows ending at the owl",
+      "Incoming edges identify both mouse and rabbit. Grass reaches the owl only through other nodes in this graph."
+    ],
+    "errors": [
+      [
+        "Read only arrows leaving the owl",
+        "That would find consumers of the owl under this convention. Check the arrow legend."
+      ],
+      [
+        "Follow incoming arrows back to every reachable node",
+        "That also finds indirect sources such as grass. Direct foods are one edge away."
+      ]
+    ]
+  },
+  "ecology-4": {
+    "title": "A missing denominator",
+    "prompt": "Two food chains pass the same 15% fraction of production to the next level. What can still differ between the two chains?",
+    "correct": [
+      "The amount of production passed on",
+      "Fifteen percent of 200 is 30. Fifteen percent of 800 is 120. Equal shares can represent different amounts."
+    ],
+    "errors": [
+      [
+        "The transfer fraction for the stated step",
+        "The fraction is fixed in the question. Look for an input that has not been specified."
+      ],
+      [
+        "The product of the fraction and its reciprocal",
+        "For any nonzero fraction, multiplying by its reciprocal gives one. This calculation discards the input amount."
+      ]
+    ]
+  },
+  "ecology-5": {
+    "title": "A carbon store that holds steady",
+    "prompt": "A forest takes up and releases carbon during one year. Ignore all unlisted flows. What is the annual change in the combined living and soil store?",
+    "table": [
+      ["Flow", "Tonnes C"],
+      ["Air to plants", 20],
+      ["Forest to air", 18],
+      ["Plants to soil", 6]
+    ],
+    "correct": [
+      "A gain of 2 tonnes of carbon",
+      "Only the 20 entering from air and the 18 returning to it cross the chosen boundary. Litter transfers carbon within the forest."
+    ],
+    "errors": [
+      [
+        "A loss of 4 tonnes of carbon",
+        "Subtracting the litter flow removes it from living material without crediting the soil store."
+      ],
+      [
+        "A gain of 8 tonnes of carbon",
+        "Adding the litter flow counts carbon entering soil while retaining it in the original living store."
+      ]
+    ]
+  },
+  "ecology-6": {
+    "title": "Two shifting calendars",
+    "prompt": "Flowering and pollinator activity overlap for six days this year. Both intervals begin four days earlier next year and retain their lengths. What happens to the overlap in this interval model?",
+    "correct": [
+      "It remains six days",
+      "Translating both intervals by the same amount preserves their intersection length. The dates of overlap change."
+    ],
+    "errors": [
+      [
+        "It shrinks to two days",
+        "That subtracts one four-day shift. The other interval has moved by the same amount."
+      ],
+      [
+        "It grows to ten days",
+        "An earlier start can increase overlap if the other interval stays fixed. Track both end dates too."
+      ]
+    ]
+  }
+}

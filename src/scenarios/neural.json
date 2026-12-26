@@ -1,0 +1,130 @@
+{
+  "neural-1": {
+    "title": "A signal takes a detour",
+    "prompt": "A simplified neuron receives input on branching dendrites and sends spikes down one long axon. A drawing shows that the long axon ends in several branches. What is a plausible role for those endings?",
+    "correct": [
+      "Deliver output to multiple target cells",
+      "One traveling spike can enter axon branches and affect several downstream contacts. Branching occurs at the output end as well."
+    ],
+    "errors": [
+      [
+        "Collect all incoming signals before the cell body",
+        "That describes a common dendritic role. Follow the stated direction of spike propagation to the far end."
+      ],
+      [
+        "Force every branch to choose a different input",
+        "Splitting a path can distribute the same event. Branches alone imply no decision about incoming signals."
+      ]
+    ]
+  },
+  "neural-2": {
+    "title": "A moving reference",
+    "prompt": "A voltmeter reports inside potential minus outside potential. A software update adds 10 mV to both readings in the table. How will the membrane voltage change?",
+    "table": [
+      ["Location", "Original (mV)"],
+      ["Inside", "−60"],
+      ["Outside", "+5"]
+    ],
+    "correct": [
+      "It remains −65 mV",
+      "The difference is −60 − 5 = −65 mV. Adding the same offset to both terms cancels in the subtraction."
+    ],
+    "errors": [
+      [
+        "It rises to −55 mV",
+        "That result would follow if only the inside reading changed. Apply the offset to the reference too."
+      ],
+      [
+        "It becomes +65 mV",
+        "A common offset preserves the order of the two readings. Reversing the order of subtraction changes the sign."
+      ]
+    ]
+  },
+  "neural-3": {
+    "title": "The bigger spike?",
+    "prompt": "A threshold model fires an identical pulse as soon as input reaches 5. The input jumps directly from zero to 6 on one run and to 9 on another. How do the heights of the first pulses compare?",
+    "correct": [
+      "The first pulses have identical heights",
+      "Both jumps pass threshold. This rule gives every spike the same form. It says nothing about the height of a graded input."
+    ],
+    "errors": [
+      [
+        "The second pulse is 50% taller",
+        "The inputs have that ratio. Which part of the rule would turn an input ratio into a pulse-height ratio?"
+      ],
+      [
+        "Only the jump to 9 triggers a pulse",
+        "The threshold is 5. Compare both inputs with it before ranking them."
+      ]
+    ]
+  },
+  "neural-4": {
+    "title": "A crowded instant",
+    "prompt": "A toy cell sums inputs that arrive in the same time window. Threshold is 6. Which window fires if there is no carryover?",
+    "table": [
+      ["Window", "Input A", "Input B", "Input C"],
+      [1, 5, 3, "−4"],
+      [2, 4, 3, "−1"]
+    ],
+    "correct": [
+      "Only window 2",
+      "The totals are 4 and 6 after including inhibition. Reaching the threshold is sufficient in this model."
+    ],
+    "errors": [
+      [
+        "Both windows",
+        "You may be counting only the positive terms. The negative term arrives in the same window."
+      ],
+      [
+        "Neither window",
+        "No single positive event reaches 6. The rule applies to the sum of simultaneous events."
+      ]
+    ]
+  },
+  "neural-5": {
+    "title": "One count, two rhythms",
+    "prompt": "The table lists all spike times in two 100 ms recordings. What would a decoder retaining only the number of spikes per recording lose?",
+    "table": [
+      ["Train", "Times (ms)"],
+      ["A", "10, 12, 14, 16"],
+      ["B", "10, 35, 60, 85"]
+    ],
+    "correct": [
+      "The distinction between a burst and a regular train",
+      "Each recording contains four spikes. Their spacing is quite different even though each mean rate is 40 spikes per second."
+    ],
+    "errors": [
+      [
+        "The mean firing rate over each recording",
+        "Given the common window length, the count is sufficient for this mean. What can you only read from the timestamps?"
+      ],
+      [
+        "The fact that one recording had more spikes",
+        "Count the events in each row. A tightly packed group can look more active without having more events."
+      ]
+    ]
+  },
+  "neural-6": {
+    "title": "The slower shortcut",
+    "prompt": "Two paths carry a signal in parallel. Add the relay delays to the travel time along each path. Which signal arrives first?",
+    "table": [
+      ["Path", "Travel (ms)", "Relays", "ms per relay"],
+      ["A", 4, 3, 2],
+      ["B", 7, 1, 2]
+    ],
+    "correct": [
+      "Path B, by 1 ms",
+      "A takes 4 + 3 × 2 = 10 ms. B takes 7 + 1 × 2 = 9 ms."
+    ],
+    "errors": [
+      [
+        "Path A, by 3 ms",
+        "This compares travel time alone. Count each relay delay on the route."
+      ],
+      [
+        "They arrive together in 19 ms",
+        "Nineteen adds times for both paths. Parallel signals do not wait to traverse the other route."
+      ]
+    ]
+  }
+}

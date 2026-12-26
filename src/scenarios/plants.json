@@ -1,0 +1,121 @@
+{
+  "plants-1": {
+    "title": "Two colored routes",
+    "prompt": "A leaf is producing sugars while a developing fruit receives some of them. Which transport description fits that source–sink relationship?",
+    "correct": [
+      "Sugar travels through phloem from the leaf toward the fruit",
+      "A source exports sugars and the growing fruit is a sink. The orientation of the branch on the page does not set transport direction."
+    ],
+    "errors": [
+      [
+        "Sugar follows xylem flow from every root toward the fruit",
+        "Xylem supplies water and dissolved minerals. Identify the tissue associated with export of newly made sugars."
+      ],
+      [
+        "Sugar always travels toward the roots, regardless of fruit growth",
+        "A growing fruit can receive sugars even if it sits above a supplying leaf. Look for sources and sinks, not a compass direction."
+      ]
+    ]
+  },
+  "plants-2": {
+    "title": "The same root mass",
+    "prompt": "Root systems A and B have the same dry mass. A has many fine extensions in contact with moist soil, while B has a smooth thick surface. Which difference is directly relevant to uptake?",
+    "correct": [
+      "Surface area in contact with available soil water",
+      "Fine extensions can increase the contact area. The actual rate also depends on the water potential difference and other resistances."
+    ],
+    "errors": [
+      [
+        "Dry mass alone sets the rate of water entry",
+        "The same mass can form structures with different surface areas. Identify where water crosses into the root."
+      ],
+      [
+        "Water can enter only at the very tip of each extension",
+        "The drawing shows an extended surface in contact with soil. Nothing restricts exchange to its endpoint."
+      ]
+    ]
+  },
+  "plants-3": {
+    "title": "The taller column",
+    "prompt": "A physical model represents water in xylem as a continuous column. Ignore friction and keep density and gravity fixed. How does the pressure difference needed to balance gravity change when the height doubles?",
+    "correct": [
+      "It doubles",
+      "The gravitational contribution is density × gravity × height. Only the height has changed in this comparison."
+    ],
+    "errors": [
+      [
+        "It falls to half",
+        "A taller column adds weight per unit cross-sectional area. Check the direction of the pressure change needed to balance it."
+      ],
+      [
+        "It stays constant because water is nearly incompressible",
+        "An almost incompressible liquid can still have a pressure gradient. Think about pressure at the bottom of a pool."
+      ]
+    ]
+  },
+  "plants-4": {
+    "title": "A daily water limit",
+    "prompt": "A leaf model must gain at least 5 carbon units and lose at most 3 water units. Which setting meets both constraints?",
+    "table": [
+      ["Opening", "Carbon gain", "Water loss"],
+      ["Narrow", 3, 1],
+      ["Half open", 5, 3],
+      ["Wide", 7, 6]
+    ],
+    "correct": [
+      "Half open",
+      "The middle row reaches the carbon minimum and stays at the water limit. Equality is allowed in each condition."
+    ],
+    "errors": [
+      [
+        "Narrow",
+        "The small water loss is attractive. Check the carbon floor before accepting the setting."
+      ],
+      [
+        "Wide",
+        "This maximizes the carbon gain. Is it feasible under the water constraint?"
+      ]
+    ]
+  },
+  "plants-5": {
+    "title": "A leaf changes its job",
+    "prompt": "Records cover sugar movement across the boundary of the same leaf on two dates. Which description fits the observations?",
+    "table": [
+      ["Stage", "Import", "Export"],
+      ["Early", 8, 2],
+      ["Mature", 1, 8]
+    ],
+    "correct": [
+      "It changes from a net sink to a net source",
+      "The early leaf imports 6 more units than it exports. The mature leaf exports 7 more than it imports."
+    ],
+    "errors": [
+      [
+        "It is a source on both dates because it exports some sugar",
+        "Classification here is based on the net flow. Compare export and import during the same interval."
+      ],
+      [
+        "It remains a sink because every leaf uses sugar",
+        "Local consumption can coexist with surplus production and export. Check the direction of the net boundary crossing."
+      ]
+    ]
+  },
+  "plants-6": {
+    "title": "Pollen on a flower",
+    "prompt": "A time-lapse camera records pollen reaching a flower’s receptive stigma. Later stages are outside the field of view. Which event is directly supported by that image?",
+    "correct": [
+      "Pollination",
+      "The evidence is pollen transfer onto the stigma. Fertilization and seed development involve later events."
+    ],
+    "errors": [
+      [
+        "Fertilization of an egg",
+        "Pollen arrival can precede fertilization. The image does not show the union of gametes."
+      ],
+      [
+        "Development of a viable seed",
+        "A seed must pass several later developmental steps. The camera stopped before they could be observed."
+      ]
+    ]
+  }
+}

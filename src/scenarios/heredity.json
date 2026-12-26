@@ -1,0 +1,122 @@
+{
+  "heredity-1": {
+    "title": "Compressing a record",
+    "prompt": "A museum archive stores only the total count of each of the four DNA symbols in a record. Which feature can a reader no longer recover?",
+    "correct": [
+      "The order of the symbols",
+      "Many different strings can have the same counts. Position and order carry information that a histogram omits."
+    ],
+    "errors": [
+      [
+        "The length of the record",
+        "Adding the four counts recovers the length. Consider two equal-length records with matching totals."
+      ],
+      [
+        "The most frequent symbol",
+        "The counts directly give the frequency ranking, including a possible tie. They omit where each symbol occurred."
+      ]
+    ]
+  },
+  "heredity-2": {
+    "title": "Identical twins, different routines",
+    "prompt": "Two identical twins have different grip strength after years with different daily activities. What does this comparison support?",
+    "correct": [
+      "Similar inherited information can accompany different measured traits",
+      "A measured trait can depend on development and experience. The comparison alone cannot isolate one activity as the cause."
+    ],
+    "errors": [
+      [
+        "Daily activity explains every difference in grip strength",
+        "Other differences were not controlled. One twin pair cannot establish the size of a single cause."
+      ],
+      [
+        "Inheritance has no influence on grip strength in the population",
+        "This pair has little inherited variation between them. That gives little evidence about how inherited differences affect other people."
+      ]
+    ]
+  },
+  "heredity-3": {
+    "title": "Copies and chromosome sets",
+    "prompt": "A diploid cell has two sets of four chromosomes. Its DNA has been copied, and sister chromatids remain joined. How many chromosomes and chromatids are present under the usual counting convention?",
+    "correct": [
+      "8 chromosomes and 16 chromatids",
+      "There are eight joined pairs of sister chromatids. Each joined pair still counts as one chromosome."
+    ],
+    "errors": [
+      [
+        "16 chromosomes and 16 chromatids",
+        "The copies have not separated. Doubling DNA content and doubling the chromosome count happen at different points."
+      ],
+      [
+        "4 chromosomes and 8 chromatids",
+        "Four is the size of one set. The cell began with two such sets."
+      ]
+    ]
+  },
+  "heredity-4": {
+    "title": "Two births",
+    "prompt": "A simplified model gives a probability of 1/4 for a particular genotype in each of two independent births. After that genotype occurs in the first birth, what is its probability in the second?",
+    "correct": [
+      "1/4",
+      "The first outcome changes neither the parental genotypes nor the model for the next independent draw."
+    ],
+    "errors": [
+      [
+        "1/16",
+        "That is the probability of both events before either birth is observed. Only one future event remains uncertain."
+      ],
+      [
+        "Zero until three other outcomes occur",
+        "A probability describes an expectation across many draws. It does not impose a quota in each group of four."
+      ]
+    ]
+  },
+  "heredity-5": {
+    "title": "The crossing lines",
+    "prompt": "The entries are mean heights in a teaching model. Which interpretation best matches the table?",
+    "table": [
+      ["Group", "Shade (cm)", "Sun (cm)"],
+      ["A", 12, 14],
+      ["B", 8, 18]
+    ],
+    "correct": [
+      "The higher mean depends on the environment",
+      "A leads in shade and B leads in sun. This reversal illustrates an interaction between inherited background and environment."
+    ],
+    "errors": [
+      [
+        "Group B is taller under all conditions",
+        "That describes the sunny column. Compare the two group means again in shade."
+      ],
+      [
+        "Sun adds the same number of centimeters to both groups",
+        "The change for A is 2 cm. Check the corresponding change for B before treating the response as a constant offset."
+      ]
+    ]
+  },
+  "heredity-6": {
+    "title": "A broken shortcut",
+    "prompt": "In a simplified inheritance exercise, independent assortment predicts four equally likely categories. A large sample shows the pattern below. What would be a reasonable next interpretation?",
+    "table": [
+      ["Category", "Count"],
+      ["Parental 1", 410],
+      ["Parental 2", 390],
+      ["Recombinant 1", 95],
+      ["Recombinant 2", 105]
+    ],
+    "correct": [
+      "Linkage is one explanation worth considering",
+      "The two parental categories are more frequent. Linkage could produce that pattern, but other differences in survival or recording could contribute."
+    ],
+    "errors": [
+      [
+        "The four categories show independent assortment because all are present",
+        "Independence under this model predicts particular proportions. Merely seeing every category is a weaker observation."
+      ],
+      [
+        "The observations prove the traits can never separate",
+        "Both recombinant categories have observations. A less common combination can still occur."
+      ]
+    ]
+  }
+}

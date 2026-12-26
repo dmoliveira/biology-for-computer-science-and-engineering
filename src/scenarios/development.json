@@ -1,0 +1,121 @@
+{
+  "development-1": {
+    "title": "A crowded beginning",
+    "prompt": "A simplified embryo begins as one cell of volume 640 units. Three synchronous rounds of equal division occur with no growth or loss. What is the final volume of one cell?",
+    "correct": [
+      "80 units",
+      "Three doublings give eight cells. Sharing the original 640 units equally gives 80 per cell."
+    ],
+    "errors": [
+      [
+        "160 units",
+        "This would fit four cells. Count the initial cell as the starting state before any of the three divisions."
+      ],
+      [
+        "640 units",
+        "The whole embryo retains that total. The question asks how much belongs to each final cell."
+      ]
+    ]
+  },
+  "development-2": {
+    "title": "Reading the branches",
+    "prompt": "A record lists parent cells and their two daughters. Which pair has the most recent common parent?",
+    "table": [
+      ["Parent", "Daughter 1", "Daughter 2"],
+      ["A", "B", "C"],
+      ["B", "D", "E"],
+      ["C", "F", "G"]
+    ],
+    "correct": [
+      "D and E",
+      "Both are immediate daughters of B. Their most recent shared ancestor is one division more recent than A."
+    ],
+    "errors": [
+      [
+        "D and F",
+        "Follow D to B and F to C. Their first common ancestor is A, one step farther back."
+      ],
+      [
+        "E and G",
+        "These tips are in different branches. Both descend from A through different daughters."
+      ]
+    ]
+  },
+  "development-3": {
+    "title": "A fold in a sheet",
+    "prompt": "A flexible sheet of cells bends into a U. No cells divide, disappear or exchange neighbors. What can change?",
+    "correct": [
+      "The gap between the free edges",
+      "Bending brings the edges nearer in three-dimensional space. A route following the sheet can remain much longer."
+    ],
+    "errors": [
+      [
+        "The number of cells in the sheet",
+        "The rules exclude addition and loss. Bending changes the geometry that the same cells occupy."
+      ],
+      [
+        "Which cells touch along the sheet",
+        "The model explicitly keeps neighbors. Distinguish a shorter distance in space from a new shared cell boundary."
+      ]
+    ]
+  },
+  "development-4": {
+    "title": "A different inventory",
+    "prompt": "Two cells in an animal have the same inherited DNA sequence in this example. One is a neuron and the other is a muscle cell. Which observation is compatible with that starting point?",
+    "correct": [
+      "The cells contain different amounts of many proteins",
+      "Different patterns of gene activity, protein production and turnover can support specialized cellular functions."
+    ],
+    "errors": [
+      [
+        "Each cell must have lost the genes it does not currently use",
+        "A gene can remain present without being strongly active. Permanent deletion is unnecessary to explain the observation."
+      ],
+      [
+        "Identical DNA requires identical cell shape at every stage",
+        "Cell shape also depends on the proteins present and the surroundings. The sequence is only one part of the explanation."
+      ]
+    ]
+  },
+  "development-5": {
+    "title": "An expanding coordinate system",
+    "prompt": "A landmark lies 2 mm from the left edge of an 8 mm tissue. Later it lies 3 mm from the left edge of a 12 mm tissue. What stays the same?",
+    "correct": [
+      "Its fractional position from the left edge",
+      "Both ratios equal 0.25. A growing coordinate system can preserve relative position as distances increase."
+    ],
+    "errors": [
+      [
+        "Its distance in millimeters from the left edge",
+        "That distance rose from 2 to 3 mm. Compare it with the size of the tissue on each date."
+      ],
+      [
+        "Its distance in millimeters from the right edge",
+        "Subtract its left distance from the full width on each date. The two right distances are 6 and 9 mm."
+      ]
+    ]
+  },
+  "development-6": {
+    "title": "One animal, different proportions",
+    "prompt": "During a simplified account of metamorphosis, total length falls while hind limbs grow longer. Which interpretation is consistent with the data?",
+    "table": [
+      ["Stage", "Total (mm)", "Hind limb (mm)"],
+      ["Earlier", 48, 4],
+      ["Later", 36, 12]
+    ],
+    "correct": [
+      "Growth and tissue reduction can occur at the same time",
+      "A shrinking tail can reduce total length while limbs lengthen. One overall number conceals changes in particular parts."
+    ],
+    "errors": [
+      [
+        "Every tissue must be shrinking at the same rate",
+        "Look at the hind-limb measurement. A change in the whole need not hold for each part."
+      ],
+      [
+        "The entire animal is a uniformly rescaled copy",
+        "Uniform rescaling multiplies all lengths by the same factor. The two recorded measurements changed in opposite directions."
+      ]
+    ]
+  }
+}

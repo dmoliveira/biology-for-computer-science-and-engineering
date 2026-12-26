@@ -1,0 +1,110 @@
+{
+  "conservation-1": {
+    "title": "A count with a blind spot",
+    "prompt": "An observer records three species on two reefs, with abundances [30, 30, 30] and [88, 1, 1]. What does species richness alone fail to capture?",
+    "correct": [
+      "How evenly the individuals are distributed",
+      "Both reefs contain three recorded species. Their relative abundances differ sharply."
+    ],
+    "errors": [
+      [
+        "The number of species observed",
+        "Counting distinct observed species is precisely the information richness retains."
+      ],
+      [
+        "Whether at least one species was seen",
+        "A recorded richness of three already establishes presence of several species. Compare what the abundance lists add."
+      ]
+    ]
+  },
+  "conservation-2": {
+    "title": "Put the first fish back",
+    "prompt": "An illustrative pool contains eight individuals of one species and two of another. Two draws are independent, with replacement. What is the chance of drawing different species?",
+    "correct": [
+      "32%",
+      "Either order is possible. Add 0.8 × 0.2 and 0.2 × 0.8 to get 0.32."
+    ],
+    "errors": [
+      [
+        "16%",
+        "That counts one order. The rarer species can be picked first or second."
+      ],
+      [
+        "68%",
+        "That is 0.8² + 0.2², the probability of matching species. Consider its complement."
+      ]
+    ]
+  },
+  "conservation-3": {
+    "title": "Shared names",
+    "prompt": "Site A has species K, L and M. Site B has L, M and N. What fraction of the distinct species in the combined list occur at both sites?",
+    "correct": [
+      "2/4",
+      "The intersection contains L and M. The union contains four names, K through N."
+    ],
+    "errors": [
+      [
+        "2/6",
+        "Adding both list lengths counts L and M twice in the denominator. Build a list with no repeated names."
+      ],
+      [
+        "2/3",
+        "That is the fraction of a single site’s list shared with the other. The question uses every distinct name across both."
+      ]
+    ]
+  },
+  "conservation-4": {
+    "title": "Same richness, different community",
+    "prompt": "Ten species were present at the start of the year. Three of these disappeared locally and three previously absent species arrived. What happened over that interval?",
+    "correct": [
+      "Richness stayed at ten while membership changed",
+      "Arrivals and losses balance in the count. Only seven of the ten original species are still present."
+    ],
+    "errors": [
+      [
+        "Community membership remained constant",
+        "The total is the same, but a membership comparison requires the identities of the species."
+      ],
+      [
+        "Richness rose to thirteen",
+        "Thirteen distinct species were present at some point across the two lists. The final list excludes the three local losses."
+      ]
+    ]
+  },
+  "conservation-5": {
+    "title": "A corridor map",
+    "prompt": "The only corridors are A–B, B–C and B–D, and movement can go either way. Which single new corridor allows travel from A to D if B becomes inaccessible?",
+    "correct": [
+      "A–D",
+      "With B removed, every original corridor disappears. Connecting A and D directly restores the required journey."
+    ],
+    "errors": [
+      [
+        "A–C",
+        "This reaches C. Without a usable B, which remaining edge could connect C to D?"
+      ],
+      [
+        "C–D",
+        "This links C to D. Check whether A can reach C after B disappears."
+      ]
+    ]
+  },
+  "conservation-6": {
+    "title": "Three quiet visits",
+    "prompt": "A model gives a 0.5 chance of detecting a species on each independent visit if it is present throughout. Which probability equals 0.125 after three visits?",
+    "correct": [
+      "The chance of three misses given presence",
+      "The conditional probability is (1 − 0.5)³. Estimating presence after three misses would also require information about presence before the surveys."
+    ],
+    "errors": [
+      [
+        "The chance of presence given three misses",
+        "This reverses the conditioning. How common was presence before any observations were made?"
+      ],
+      [
+        "The chance of at least one detection given presence",
+        "At least one detection is the complement of three misses. Subtract their probability from one."
+      ]
+    ]
+  }
+}

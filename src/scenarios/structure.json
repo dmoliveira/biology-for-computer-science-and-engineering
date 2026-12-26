@@ -1,0 +1,116 @@
+{
+  "structure-1": {
+    "title": "Near in space",
+    "prompt": "A chain has 50 labeled points in order. In a folded view, point 3 is closer to point 48 than to point 10. Which fact can still be true?",
+    "correct": [
+      "The chain order has stayed the same",
+      "Folding changes distances in space. Following the connected path from 3 still reaches 10 before 48."
+    ],
+    "errors": [
+      [
+        "Point 48 must now be the next point along the chain after 3",
+        "A close approach in space does not determine the next along-chain connection. Read the labels in order."
+      ],
+      [
+        "The folded view must contain fewer than 50 points",
+        "Folding can hide points in projection without removing them. No point count follows from this one distance comparison."
+      ]
+    ]
+  },
+  "structure-2": {
+    "title": "Organizing the drawing",
+    "prompt": "A schematic shows four folded protein chains assembled into a working complex. A viewer hides three chains without changing the coordinates of the remaining one. Which feature is no longer directly visible?",
+    "correct": [
+      "The arrangement of the four subunits",
+      "The relative placement of multiple chains is quaternary structure. The isolated view can still show the remaining chain’s three-dimensional fold."
+    ],
+    "errors": [
+      [
+        "The overall fold of the remaining chain",
+        "The viewer retained that chain’s coordinates. Ask which information depends on seeing its partners."
+      ],
+      [
+        "The local bends of the remaining chain",
+        "Local geometry is still part of the retained coordinates. Hiding whole partners removes a different level of organization."
+      ]
+    ]
+  },
+  "structure-3": {
+    "title": "The flat-screen ruler",
+    "prompt": "Two points differ by 3 units in x and 4 in y. They are 12 units apart in z. The screen shows an orthographic projection onto the xy plane. How far apart are the points in space?",
+    "correct": [
+      "13 units",
+      "The projected separation is 5. Combining 5 and 12 on perpendicular axes gives √169 = 13."
+    ],
+    "errors": [
+      [
+        "5 units",
+        "That is the two-dimensional screen distance. Depth is missing from this calculation."
+      ],
+      [
+        "19 units",
+        "Adding all three coordinate differences measures a route along axes. The question asks for the straight-line separation."
+      ]
+    ]
+  },
+  "structure-4": {
+    "title": "An undirected contact list",
+    "prompt": "An undirected contact matrix has ten marked entries away from the diagonal. Each contact is recorded symmetrically. How many distinct pairs are represented?",
+    "correct": [
+      "5 pairs",
+      "Each pair supplies two entries, one above the diagonal and its mirror below. Count each pair once."
+    ],
+    "errors": [
+      [
+        "10 pairs",
+        "That counts ordered entries. The pair (i,j) and its mirror (j,i) name the same physical relationship."
+      ],
+      [
+        "20 pairs",
+        "Multiplying by two adds a second copy even though the matrix already contains both orientations."
+      ]
+    ]
+  },
+  "structure-5": {
+    "title": "Just across the cutoff",
+    "prompt": "For a visual model, count a contact whenever the observed distance is strictly less than 5 units. Which pair has a classification that could change within its stated measurement range?",
+    "table": [
+      ["Pair", "Distance", "Uncertainty"],
+      ["P", 4.6, "±0.1"],
+      ["Q", 4.95, "±0.1"],
+      ["R", 5.3, "±0.1"]
+    ],
+    "correct": [
+      "Pair Q",
+      "Q could fall below or above 5. A binary map discards the distance from the threshold."
+    ],
+    "errors": [
+      [
+        "Pair P",
+        "Even the largest value allowed for P is below 5. Calculate both ends of its interval."
+      ],
+      [
+        "Pair R",
+        "Even the smallest value allowed for R exceeds the cutoff. Which interval includes values on both sides?"
+      ]
+    ]
+  },
+  "structure-6": {
+    "title": "The mirror copy",
+    "prompt": "A model of four labeled noncoplanar points is reflected in a mirror plane. The distance table stays identical. What remains undecided if you receive only that table?",
+    "correct": [
+      "The handedness of the arrangement",
+      "A reflection preserves all pairwise distances but can reverse handedness. A distance match alone cannot distinguish these mirror arrangements."
+    ],
+    "errors": [
+      [
+        "The scale of the arrangement in the table’s units",
+        "Actual distances retain scale. Rescaling would change each nonzero entry."
+      ],
+      [
+        "The identity of the nearest pair, given a unique minimum",
+        "With labels and a unique smallest off-diagonal distance, that pair can be read directly in either copy."
+      ]
+    ]
+  }
+}

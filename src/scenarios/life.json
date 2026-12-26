@@ -1,0 +1,116 @@
+{
+  "life-1": {
+    "title": "A very quiet seed",
+    "prompt": "A detector calls anything that moves within 30 seconds alive. A pebble rolls downhill while a viable seed sits still. What kind of errors occurred?",
+    "correct": [
+      "Both kinds of error",
+      "The rolling pebble triggered the detector. It missed the living seed. Motion alone can fail in both directions."
+    ],
+    "errors": [
+      [
+        "A false positive only",
+        "You caught the pebble. Also ask what happened to the seed, whose living cells need not move visibly."
+      ],
+      [
+        "A false negative only",
+        "You caught the missed seed. The detector also reported a moving object that had no cells."
+      ]
+    ]
+  },
+  "life-2": {
+    "title": "The shade of a forest",
+    "prompt": "A model tracks the light reaching the ground after branches from different trees overlap. Which information is essential for predicting gaps at noon?",
+    "correct": [
+      "Crown geometry and light direction",
+      "Moving the same branches can open or close a gap. The spatial arrangement changes how the trees intercept light together."
+    ],
+    "errors": [
+      [
+        "Only the average area of one leaf",
+        "Average area loses the positions. Picture two leaves whose shadows fall on top of each other."
+      ],
+      [
+        "Only the total number of trees",
+        "The same trees could be clustered or evenly spaced. Would both arrangements leave identical patches of sunlight?"
+      ]
+    ]
+  },
+  "life-3": {
+    "title": "Eight small cubes",
+    "prompt": "A cube of side 2 mm separates into eight cubes of side 1 mm. Fluid can reach every new face. How does the exposed area change?",
+    "correct": [
+      "It doubles",
+      "The original has six faces of area 4 mm². The eight smaller cubes expose 8 × 6 × 1 = 48 mm² in total."
+    ],
+    "errors": [
+      [
+        "It stays constant",
+        "Volume stays constant. Faces that were internal now touch the fluid."
+      ],
+      [
+        "It increases eightfold",
+        "There are eight times as many cubes, but each exposed face is smaller. Compare the area of one large face with one small face."
+      ]
+    ]
+  },
+  "life-4": {
+    "title": "A boundary around a pond",
+    "prompt": "An engineer draws a boundary around a pond and the soil beneath it. Which water flow belongs in the net change of that whole system?",
+    "correct": [
+      "Water vapor leaving the pond for the air",
+      "The air lies outside the chosen boundary. This flow removes water from the combined store."
+    ],
+    "errors": [
+      [
+        "Water seeping from the pond into that soil",
+        "The pond loses exactly what the included soil gains. Add the two balances."
+      ],
+      [
+        "Water moving from the included soil back to the pond",
+        "This increases the pond store. Track what happens to the other store inside the boundary."
+      ]
+    ]
+  },
+  "life-5": {
+    "title": "Two models agree",
+    "prompt": "Two models describe the same recorded leaf area equally well. Measurements cost the same on all days and have the same absolute uncertainty. Which day would best distinguish their predictions?",
+    "table": [
+      ["Day", "Model A (cm²)", "Model B (cm²)"],
+      [4, 6, 6],
+      [8, 10, 11],
+      [12, 13, 20]
+    ],
+    "correct": [
+      "Day 12",
+      "Their predictions differ by 7 cm² there, compared with 1 cm² on day 8 and zero on day 4."
+    ],
+    "errors": [
+      [
+        "Day 4",
+        "Agreement can test a shared prediction, but neither model has an advantage there."
+      ],
+      [
+        "Day 8",
+        "The predictions do start to separate. Compare their difference with the difference at the final observation."
+      ]
+    ]
+  },
+  "life-6": {
+    "title": "The resized figure",
+    "prompt": "A 20 µm scale bar spans 50 pixels. A cell spans 75 pixels. The entire figure, including the bar, is enlarged twofold. What length should a reader report now?",
+    "correct": [
+      "30 µm",
+      "The new ratio is 150 to 100. Multiplying that ratio by the bar’s 20 µm gives the same real length as before."
+    ],
+    "errors": [
+      [
+        "60 µm",
+        "That would use the enlarged cell with the original bar. Both lengths in pixels changed."
+      ],
+      [
+        "15 µm",
+        "That would compare the old cell with the new scale bar. Take both measurements from the same copy."
+      ]
+    ]
+  }
+}

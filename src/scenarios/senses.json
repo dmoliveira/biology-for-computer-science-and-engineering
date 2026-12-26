@@ -1,0 +1,110 @@
+{
+  "senses-1": {
+    "title": "Two stages of hearing",
+    "prompt": "A sound moves a membrane. A receptor then changes its electrical activity. Which observation identifies sensory transduction most directly?",
+    "correct": [
+      "Changing displacement alters the receptor’s electrical signal",
+      "The receptor is converting a mechanical input into an electrical change. The earlier stages deliver the stimulus."
+    ],
+    "errors": [
+      [
+        "A traveling pressure wave reaches the ear",
+        "That describes propagation through the environment. Which observation includes a receptor response?"
+      ],
+      [
+        "A vibrating structure passes motion to a second structure",
+        "This can transfer mechanical energy between structures. Look for a change in the form of the signal at a receptor."
+      ]
+    ]
+  },
+  "senses-2": {
+    "title": "A wider opening",
+    "prompt": "In a simple eye model, the lens and the incoming scene stay fixed. The pupil diameter doubles. Ignoring optical losses, what happens to the area admitting light?",
+    "correct": [
+      "It becomes four times as large",
+      "Area scales with the square of diameter. Doubling diameter doubles the radius and quadruples the circular area."
+    ],
+    "errors": [
+      [
+        "It doubles",
+        "That describes a linear measurement. Sketch the circle and compare the change in both dimensions."
+      ],
+      [
+        "It stays fixed until the lens changes shape",
+        "The lens helps focus light. The pupil sets the size of the opening in this comparison."
+      ]
+    ]
+  },
+  "senses-3": {
+    "title": "Stripes in disguise",
+    "prompt": "Four equally spaced sensors sample a uniform scene and a striped scene. Each sensor lands on the same phase of the stripes. Both scenes yield identical readings. Which change could help distinguish them?",
+    "correct": [
+      "Shift the array sideways and resample",
+      "A new sampling phase may move sensors from bright to dark regions. The uniform scene would give the same readings again."
+    ],
+    "errors": [
+      [
+        "Multiply all the existing readings by ten",
+        "The original lists are identical. Applying the same multiplication to each cannot separate them."
+      ],
+      [
+        "Sort the existing readings from high to low",
+        "Sorting adds no new spatial information. Consider how to collect data between the original positions."
+      ]
+    ]
+  },
+  "senses-4": {
+    "title": "A faster vibration",
+    "prompt": "A sound makes 30 cycles in 0.10 s. A second sound of equal amplitude makes 45 cycles in the same interval. What changed?",
+    "correct": [
+      "Frequency increased from 300 to 450 Hz",
+      "Dividing cycles by elapsed time gives frequency. Amplitude was specified separately."
+    ],
+    "errors": [
+      [
+        "Frequency increased from 30 to 45 Hz",
+        "Those are cycle counts in a tenth of a second. Hertz counts cycles per full second."
+      ],
+      [
+        "Amplitude increased by a factor of 1.5",
+        "The ratio 45 to 30 compares cycles. Wave height and cycle frequency are different properties."
+      ]
+    ]
+  },
+  "senses-5": {
+    "title": "The same two points",
+    "prompt": "A simplified skin map has small, nonoverlapping receptive fields on region A and larger fields on region B. Two touches excite different fields on A but just one field on B. What information is preserved more clearly on A?",
+    "correct": [
+      "The separation of the two touch locations",
+      "Distinct active channels can represent separate locations. This toy map leaves out central processing and overlapping fields."
+    ],
+    "errors": [
+      [
+        "The exact force of each touch",
+        "Two active channels tell you about location. Estimating force would also require information about how their responses vary with force."
+      ],
+      [
+        "The exact temperature of each object",
+        "Field size affects spatial representation. The stated channels contain no temperature measurement."
+      ]
+    ]
+  },
+  "senses-6": {
+    "title": "Two signals agree",
+    "prompt": "A simplified balance display shows a signal during the start of head rotation and a different signal during steady tilt relative to gravity. Which pairing fits the main roles of the vestibular organs?",
+    "correct": [
+      "Semicircular canals for changing rotation and otolith organs for tilt",
+      "Fluid motion in the canals signals changes in rotation. Otolith organs respond to gravity and linear acceleration."
+    ],
+    "errors": [
+      [
+        "Otolith organs for changing rotation and semicircular canals for static tilt",
+        "Check which structures have weighted material sensitive to gravity and which contain fluid in curved canals."
+      ],
+      [
+        "The cochlea for both rotation and tilt",
+        "The cochlea is specialized for hearing. Look for structures that contribute to balance."
+      ]
+    ]
+  }
+}

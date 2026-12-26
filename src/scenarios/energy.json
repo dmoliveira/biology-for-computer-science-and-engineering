@@ -1,0 +1,120 @@
+{
+  "energy-1": {
+    "title": "Light in a closed room",
+    "prompt": "A sunlit terrarium is sealed against matter exchange and warms during the morning. Which change to an energy ledger is essential?",
+    "correct": [
+      "Include radiation entering through the glass",
+      "The boundary can keep matter inside while energy crosses as light and heat. A warming interior can store part of that energy."
+    ],
+    "errors": [
+      [
+        "Set energy input to zero because the lid is sealed",
+        "A sealed lid constrains matter exchange. Consider what the transparent walls allow through."
+      ],
+      [
+        "Count every internal transfer as new incoming energy",
+        "A transfer from one internal component to another cancels when the whole terrarium is the system."
+      ]
+    ]
+  },
+  "energy-2": {
+    "title": "A coupled pair",
+    "prompt": "Two processes share a mechanism that couples one event of A to one of B. Under the stated conditions, what can the free-energy changes establish?",
+    "table": [
+      ["Process", "ΔG (kJ/mol)"],
+      ["A", "+12"],
+      ["B", "−17"]
+    ],
+    "correct": [
+      "The coupled change is favorable overall",
+      "Adding the changes gives −5 kJ per mole of coupled events. The sign indicates thermodynamic favorability under these conditions."
+    ],
+    "errors": [
+      [
+        "The coupled change must happen rapidly",
+        "A negative free-energy change gives a direction of favorability. It does not specify the activation barrier or speed."
+      ],
+      [
+        "Process A is favorable on its own",
+        "Read the sign of A before combining the two rows. Coupling changes the accounting for the joint process."
+      ]
+    ]
+  },
+  "energy-3": {
+    "title": "A shorter climb",
+    "prompt": "A reaction starts at energy 20 and ends at energy 12 on an illustrative energy diagram. A catalyst changes the peak from 60 to 36. Which quantity stays the same?",
+    "correct": [
+      "The net energy change",
+      "Both paths end 8 units below their starting level. The difference between endpoints is unchanged."
+    ],
+    "errors": [
+      [
+        "The forward activation barrier",
+        "Subtract the starting level from each peak. The two forward barriers differ."
+      ],
+      [
+        "The reverse activation barrier",
+        "The reverse path climbs from 12 to the peak. The peak changed for that direction too."
+      ]
+    ]
+  },
+  "energy-4": {
+    "title": "Tracing a carbon atom",
+    "prompt": "In a simplified account of complete aerobic breakdown of a sugar, which output could contain a carbon atom from that sugar?",
+    "correct": [
+      "Carbon dioxide",
+      "Carbon leaves in carbon dioxide during complete oxidation. Following an atom is different from following the energy transferred."
+    ],
+    "errors": [
+      [
+        "Water produced at the end of the electron transport chain",
+        "Water contains hydrogen and oxygen. Check the elements before assigning the carbon destination."
+      ],
+      [
+        "Energy released as heat",
+        "Heat transfers energy. A carbon atom still needs a material destination."
+      ]
+    ]
+  },
+  "energy-5": {
+    "title": "A bright afternoon",
+    "prompt": "A leaf takes up 9 units of carbon dioxide by photosynthesis and releases 3 units through respiration during a bright interval. What would a sensor measuring only net gas exchange report?",
+    "correct": [
+      "6 units entering the leaf",
+      "The sensor records the difference between simultaneous flows. The smaller release offsets part of the gross uptake."
+    ],
+    "errors": [
+      [
+        "9 units entering the leaf",
+        "Nine is the gross uptake. Can this sensor separate the outward flow from the inward flow?"
+      ],
+      [
+        "12 units entering the leaf",
+        "The magnitudes add to 12 units of total traffic, but the two flows point in opposite directions."
+      ]
+    ]
+  },
+  "energy-6": {
+    "title": "A short leap",
+    "prompt": "Two animals deliver mechanical work over different times. Which comparison of average mechanical power is correct?",
+    "table": [
+      ["Animal", "Work (J)", "Time (s)"],
+      ["A", 24, 2],
+      ["B", 12, 0.5]
+    ],
+    "correct": [
+      "B has twice the average power of A",
+      "A delivers 24 J in 2 s, or 12 W. B delivers 12 J in half a second, or 24 W."
+    ],
+    "errors": [
+      [
+        "A has twice the average power of B",
+        "A delivers twice the work. Its effort also lasts four times as long."
+      ],
+      [
+        "They have equal average power",
+        "For equal power, the work ratio must equal the time ratio. Calculate both ratios from the table."
+      ]
+    ]
+  }
+}
