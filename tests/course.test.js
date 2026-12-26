@@ -146,3 +146,19 @@ test("Every lab renders at both control extremes", () => {
       );
     }
 });
+
+test("Each module has a stable project heading in the workbook", () => {
+  const guide = readFileSync("docs/workbook.md", "utf8")
+    .toLowerCase()
+    .split("\n");
+  for (const m of modules)
+    assert(
+      guide.includes(
+        "## " +
+          String(m.number).padStart(2, "0") +
+          " " +
+          m.project.toLowerCase(),
+      ),
+      m.project,
+    );
+});

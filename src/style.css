@@ -1633,3 +1633,6 @@ body:has(dialog[open]) {
     font-size: 10px;
   }
 }
+.project + .actions {
+  margin-top: 24px;
+}

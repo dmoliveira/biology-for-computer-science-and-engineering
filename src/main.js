@@ -43,6 +43,22 @@ try {
 } catch {
   warn();
 }
+// A lab or reading may be open in another tab. Use the latest persisted study
+// state before the next edit. Keep a learner's active typing uninterrupted.
+window.addEventListener("storage", (event) => {
+  if (event.key !== key) return;
+  try {
+    st = event.newValue ? restore(JSON.parse(event.newValue)) : fresh();
+    if (
+      !dialog.open &&
+      !document.activeElement.matches("textarea,input,select") &&
+      ["progress", "saved"].includes(route()[0])
+    )
+      render(false);
+  } catch {
+    warn();
+  }
+});
 function save() {
   try {
     localStorage.setItem(key, JSON.stringify(st));
@@ -130,7 +146,7 @@ function moduleView(m) {
   const next = m.lessons.find((l) => !st.done.includes(l.id));
   return `<section class="wrap page">${crumb("learn", "All modules")}
 <div class="modulehead"><div>${intro("Module " + num(m.number) + " · " + m.level + " · Term " + m.term, m.title, m.blurb)}<div class="actions">${link("#lesson/" + (next || m.lessons[0]).id, next ? (count(m) ? "Continue module" : "Start module") : "Revisit module", "primary")}${book(m.id)}</div></div>${art(m)}</div>
-<div class="columns"><div><h2>Lessons <small>${count(m)} / 5</small></h2>${bar(count(m), 5)}${m.lessons.map(lessonRow).join("")}<div class="panel project"><div class="eyebrow">Module project</div><h2>${m.project}</h2><p>${m.brief}</p><details><summary>Check your work</summary><p>State a prediction. Label every axis and unit. Include a worked case that someone else can repeat. Compare the result with your prediction and explain one way your model could fail.</p></details><button class="btn secondary" data-project="${m.id}">${st.projects.includes(m.id) ? "✓ Project complete · Undo" : "Mark project complete"}</button></div></div>
+<div class="columns"><div><h2>Lessons <small>${count(m)} / 5</small></h2>${bar(count(m), 5)}${m.lessons.map(lessonRow).join("")}<div class="panel project"><div class="eyebrow">Module project</div><h2>${m.project}</h2><p>${m.brief}</p><a class="side-link" href="${repo}/blob/main/docs/workbook.md#${num(m.number)}-${m.project.toLowerCase().replaceAll(" ", "-")}">${icon("BookOpen")} Guided project &amp; checkpoints ${icon("ArrowUpRight", 16)}</a><details><summary>Check your work</summary><p>State a prediction. Label every axis and unit. Include a worked case that someone else can repeat. Compare the result with your prediction and explain one way your model could fail.</p></details><button class="btn secondary" data-project="${m.id}">${st.projects.includes(m.id) ? "✓ Project complete · Undo" : "Mark project complete"}</button></div><div class="actions">${modules[m.number] ? link("#module/" + modules[m.number].id, "Next module · " + modules[m.number].title, "primary") : link("#plan", "Final portfolio", "primary")}</div></div>
 <aside><div class="panel"><h3>Explore further</h3>${sideLink("lab/" + m.lab, "FlaskConical", labs[m.lab].title)}${films
     .filter((f) => findModule(f.lesson) === m)
     .map((f) => sideLink("film/" + f.name, "Film", f.title))
@@ -228,6 +244,7 @@ function filmView(f) {
 }
 function plan() {
   return `<section class="wrap page">${intro("Optional three-year path", "Study plan", "Two terms per year, two modules per term. Each module spans seven weeks. Study faster or start at any level. No previous biology is assumed.")}
+ <p><a href="${repo}/blob/main/docs/workbook.md">Open the project workbook ↗</a></p>
  <div class="panel cadence"><div><h3>Weeks 1–5</h3><p>Take one lesson a week. Read the linked textbook chapter, solve the exercise from memory and explain it in your own words.</p></div><div><h3>Week 6</h3><p>Predict a lab outcome. Change one input, record three results and connect them to a previous module.</p></div><div><h3>Week 7</h3><p>Build the module project. Ask for a critique, revise one assumption and revisit due questions. Repeat for weeks 8–14.</p></div></div>
  ${[
    "Life & matter",
