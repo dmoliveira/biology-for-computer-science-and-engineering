@@ -37,7 +37,9 @@
         "prompt": "A diagram draws one point per residue in an unbroken chain of 31 residues. How many consecutive line segments does it need?",
         "explain": "The first point starts the line. Each subsequent point adds one segment, for 31 − 1 in all.",
         "value": 30,
-        "unit": "segments"
+        "unit": "segments",
+        "method": "counting",
+        "start": "The first point has no incoming segment. Each additional point adds one segment to this open chain."
       }
     },
     {
@@ -69,7 +71,9 @@
         "prompt": "An assembly has two copies each of chains A, B and C. How many individual chains are present?",
         "explain": "Multiply three types by two instances of each type. Each chain is counted even when its sequence matches another chain.",
         "value": 6,
-        "unit": "chains"
+        "unit": "chains",
+        "method": "counting",
+        "start": "Count the different chain labels and multiply by the number of copies of each."
       }
     },
     {
@@ -100,7 +104,9 @@
         "prompt": "Two points are (1,2,3) and (5,2,6) in nanometres. What is their full separation?",
         "explain": "The coordinate differences are 4, 0 and 3. The square root of 16 + 0 + 9 is 5.",
         "value": 5,
-        "unit": "nm"
+        "unit": "nm",
+        "method": "scale",
+        "start": "Find the change along each axis, then take the square root of the sum of their squares. One axis has no change."
       }
     },
     {
@@ -131,7 +137,9 @@
         "prompt": "A symmetric contact map contains 28 marked squares away from the diagonal, including both triangles. How many distinct contacts are there?",
         "explain": "The squares (i,j) and (j,i) record the same contact. Divide 28 by two.",
         "value": 14,
-        "unit": "contacts"
+        "unit": "contacts",
+        "method": "counting",
+        "start": "Each unordered pair of residues appears once above and once below the diagonal. Count one triangle."
       }
     },
     {
@@ -160,10 +168,12 @@
       "hint": "Compare the largest allowed distance with the strict cutoff.",
       "reason": "At 4.6 the upper bound is 4.8, still below 5. If the upper bound were exactly 5, a strict cutoff would leave doubt.",
       "task": {
-        "prompt": "A reported distance is 7.2 with a maximum absolute error of 0.4. What is the smallest compatible distance?",
+        "prompt": "A reported distance is 7.2 nm with a maximum absolute error of 0.4 nm. What is the smallest compatible distance?",
         "explain": "Subtract the error bound from the estimate. This lower bound is meaningful only under the stated error model.",
         "value": 6.8,
-        "unit": "units"
+        "unit": "nm",
+        "method": "errors",
+        "start": "Think of an interval centered at the reported value. Move down by the full error bound to find its lower endpoint."
       }
     },
     {
@@ -193,7 +203,9 @@
         "prompt": "Four matched points have residual distances 0, 0, 0 and 6 after alignment. What is their root mean square deviation?",
         "explain": "The average of the squares is 36 ÷ 4 = 9. The square root is 3.",
         "value": 3,
-        "unit": "units"
+        "unit": "units",
+        "method": "errors",
+        "start": "Square each distance first, include the zero terms in the count, then take the square root of the mean square."
       }
     }
   ]

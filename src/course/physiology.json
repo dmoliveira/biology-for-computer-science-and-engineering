@@ -36,7 +36,9 @@
         "prompt": "A model animal generates 70 J of heat and loses 95 J over one second. What is the signed change in stored heat?",
         "explain": "Subtract loss from production. A negative balance means stored energy fell over this interval.",
         "value": -25,
-        "unit": "J"
+        "unit": "J",
+        "method": "balance",
+        "start": "Write an arrow for heat entering storage and another for heat leaving. If the outward arrow is larger the change is negative."
       }
     },
     {
@@ -64,10 +66,12 @@
       "hint": "Imagine keeping the driving pressure unchanged while narrowing a path.",
       "reason": "The steady model divides the same pressure drop by twice the resistance. In a body, the pressure and other pathways may also change.",
       "task": {
-        "prompt": "Three parallel paths each have resistance 6. The common pressure drop is 18. What is the combined flow?",
+        "prompt": "Three parallel paths each have resistance 6 and a pressure drop of 18 in consistent units. For each path, flow equals pressure drop divided by resistance. What is the combined flow?",
         "explain": "Each path carries 18 ÷ 6 = 3. The three paths together carry 9.",
         "value": 9,
-        "unit": "flow units"
+        "unit": "flow units",
+        "method": "rates",
+        "start": "Parallel paths share the same pressure drop. Compute the flow in one path and add three equal contributions."
       }
     },
     {
@@ -96,10 +100,12 @@
       "hint": "Check where thickness appears in the transfer expression.",
       "reason": "A thinner barrier shortens the diffusion path. With the same area and pressure difference, the predicted transfer rate goes up.",
       "task": {
-        "prompt": "Transfer is 12 units per second. Area triples and the pressure difference halves, with thickness unchanged. What is the new rate?",
+        "prompt": "A gas transfer rate is proportional to surface area times the partial pressure difference. Initially 12 units cross per second. Area triples and the pressure difference halves. All else stays fixed. What is the new rate?",
         "explain": "The factors multiply. The new rate is 12 × 3 × 0.5.",
         "value": 18,
-        "unit": "units per second"
+        "unit": "units per second",
+        "method": "products",
+        "start": "Write the area and pressure changes as multiplicative factors. Apply both factors to the original rate."
       }
     },
     {
@@ -131,7 +137,9 @@
         "prompt": "A pulse drops from 64 to 4 in 20 minutes with no further input and constant half-life. How long is one half-life?",
         "explain": "The four intervals end at 32, 16, 8 and 4. Divide 20 minutes by four.",
         "value": 5,
-        "unit": "minutes"
+        "unit": "minutes",
+        "method": "powers",
+        "start": "Halve 64 repeatedly until you reach 4. Divide the elapsed time by the number of halvings."
       }
     },
     {
@@ -160,10 +168,12 @@
       "hint": "Solve for a multiplier of −1 in the update rule.",
       "reason": "When the gain is 2, the multiplier 1 − 2 equals −1. Signs alternate and the magnitude stays fixed.",
       "task": {
-        "prompt": "Start with error 8 and gain 1.5 in the immediate model. What is the signed error after three steps?",
+        "prompt": "At each step, subtract the gain times the current error from that error. Start with error 8 and gain 1.5. What is the signed error after three steps?",
         "explain": "Multiply by −0.5 each time. The successive errors are −4, +2 and −1.",
         "value": -1,
-        "unit": "error units"
+        "unit": "error units",
+        "method": "steps",
+        "start": "The new error is the old error times (1 − gain). Update three times, keeping the sign at every step."
       }
     },
     {
@@ -194,7 +204,9 @@
         "prompt": "Two stylized curves reach their maxima on days 9 and 4 after their respective start times. By how much is the second time to peak shorter?",
         "explain": "Measure time relative to each start. Subtract 4 days from 9 days.",
         "value": 5,
-        "unit": "days"
+        "unit": "days",
+        "method": "errors",
+        "start": "Compare elapsed times measured from each curve’s own starting point. Subtract the shorter interval from the longer one."
       }
     }
   ]

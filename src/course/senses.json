@@ -37,7 +37,9 @@
         "prompt": "A receptor produces 18 spikes over 0.3 seconds. What is its average firing rate?",
         "explain": "Divide the spike count by the observation time in seconds. The rate does not reveal the order of individual spikes.",
         "value": 60,
-        "unit": "spikes per second"
+        "unit": "spikes per second",
+        "method": "rates",
+        "start": "Divide the number of spikes by the observed fraction of a second. A per-second rate will exceed the short-window count."
       }
     },
     {
@@ -136,7 +138,9 @@
         "prompt": "A wave completes one cycle every 2 milliseconds. What is its frequency?",
         "explain": "Two milliseconds is 0.002 seconds. The reciprocal is 500 cycles per second.",
         "value": 500,
-        "unit": "Hz"
+        "unit": "Hz",
+        "method": "rates",
+        "start": "Convert the period to seconds and take its reciprocal to find the number of cycles per second."
       }
     },
     {
@@ -167,7 +171,9 @@
         "prompt": "An array has 48 channels. Nonoverlapping groups of four each return one sum. How many output channels remain?",
         "explain": "There are 48 ÷ 4 groups. Each contributes one value.",
         "value": 12,
-        "unit": "channels"
+        "unit": "channels",
+        "method": "counting",
+        "start": "Every four input channels form one output. Count how many whole groups fit into the array."
       }
     },
     {
@@ -198,7 +204,9 @@
         "prompt": "A rotation sensor has a constant bias of 0.2 degrees per second. How much angular error accumulates in 30 seconds without correction?",
         "explain": "Multiply the rate error by the elapsed time. The product is an angle.",
         "value": 6,
-        "unit": "degrees"
+        "unit": "degrees",
+        "method": "products",
+        "start": "Multiply the bias per second by elapsed seconds. The time units cancel and leave degrees."
       }
     }
   ]

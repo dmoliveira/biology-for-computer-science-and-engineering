@@ -37,7 +37,9 @@
         "prompt": "A graph has A → B, A → C, B → D and D → A. From A, how many other nodes can you reach in at most two steps?",
         "explain": "B and C are one step away. D is reached through B. Count each destination once.",
         "value": 3,
-        "unit": "nodes"
+        "unit": "nodes",
+        "method": "counting",
+        "start": "List the nodes one edge away. Follow their outgoing edges once, combine the lists and exclude A and duplicates."
       }
     },
     {
@@ -68,7 +70,9 @@
         "prompt": "An update depends on the current and two preceding temperatures. How many temperature values must be available to compute the next one?",
         "explain": "You need the present sample plus two earlier samples. A rolling buffer can discard the oldest after each update.",
         "value": 3,
-        "unit": "values"
+        "unit": "values",
+        "method": "counting",
+        "start": "Write the time indices required on the right of the update. The next value is an output."
       }
     },
     {
@@ -96,10 +100,12 @@
       "hint": "Consider the absolute value of the multiplier.",
       "reason": "The factor −0.7 reverses direction and reduces magnitude to 70 percent at every step. A sign flip by itself says little about convergence.",
       "task": {
-        "prompt": "For x next = 0.75x + 5, what value of x stays fixed?",
+        "prompt": "Each tick replaces x with 0.75x + 5. What value of x stays fixed?",
         "explain": "Set x equal to 0.75x + 5. Subtract 0.75x from both sides to get 0.25x = 5.",
         "value": 20,
-        "unit": "units"
+        "unit": "units",
+        "method": "steps",
+        "start": "A fixed point gives the same value before and after the update. Set the replacement expression equal to x."
       }
     },
     {
@@ -130,7 +136,9 @@
         "prompt": "A delayed rule subtracts 0.5 times the previous error from the current one. Previous is 6 and current is −2. What is next?",
         "explain": "The controller subtracts 3 from −2. It briefly increases the deviation even though its response opposed the earlier error.",
         "value": -5,
-        "unit": "units"
+        "unit": "units",
+        "method": "steps",
+        "start": "The correction uses the older error. Multiply that error by the gain, then subtract the result from today’s error."
       }
     },
     {
@@ -158,10 +166,12 @@
       "hint": "Look for a quantity that would differ between the two parameter pairs.",
       "reason": "Knowing the inflow fixes the numerator. With a known nonzero steady level the loss coefficient then follows from division.",
       "task": {
-        "prompt": "Steady storage is 8 units and an independent record gives inflow 20 units per day. What is the loss coefficient?",
-        "explain": "If storage equals inflow divided by loss coefficient, rearranging gives 20 ÷ 8 per day.",
+        "prompt": "Material leaves storage at a rate k times the stored amount. The amount stays at 8 units while the inflow is 20 units per day. What is the loss coefficient k?",
+        "explain": "At steady state, the outflow equals the inflow. Set k × 8 = 20, giving k = 2.5 per day.",
         "value": 2.5,
-        "unit": "per day"
+        "unit": "per day",
+        "method": "steps",
+        "start": "At steady state the loss per day must match the inflow. Divide that loss by the amount stored."
       }
     },
     {
@@ -189,10 +199,12 @@
       "hint": "The exact model has a positive exponential solution. Which step translates it into a sequence of numbers?",
       "reason": "An explicit time step can use the initial loss rate for too long. It can generate a negative estimate in an otherwise positive model.",
       "task": {
-        "prompt": "With k = 3 per hour, h = 0.2 hours and initial amount 50, what does one Euler step predict?",
+        "prompt": "An amount x decays at rate dx/dt = −kx. With k = 3 per hour, step size h = 0.2 hours and initial amount 50, what does one forward Euler step predict?",
         "explain": "The multiplier is 1 − 3 × 0.2 = 0.4. Multiplying 50 by 0.4 gives 20.",
         "value": 20,
-        "unit": "units"
+        "unit": "units",
+        "method": "steps",
+        "start": "Evaluate the derivative at the starting amount, multiply by the time step, then add the signed change to the starting amount."
       }
     }
   ]

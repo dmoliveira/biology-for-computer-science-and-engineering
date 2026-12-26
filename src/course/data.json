@@ -36,7 +36,9 @@
         "prompt": "Mean leaf widths on two trees are 4 and 10 cm. If each tree gets equal weight, what is the combined mean?",
         "explain": "Give each tree one vote. The average of the two means is (4 + 10) ÷ 2 regardless of leaves per tree.",
         "value": 7,
-        "unit": "cm"
+        "unit": "cm",
+        "method": "averages",
+        "start": "The unit carrying equal weight is a tree. Give each of the two reported means half of the total weight."
       }
     },
     {
@@ -66,7 +68,9 @@
         "prompt": "A sorted sample is 1, 2, 6, 10, 11, 90. What is the median?",
         "explain": "The two central values are 6 and 10. Average them because the number of observations is even.",
         "value": 8,
-        "unit": "units"
+        "unit": "units",
+        "method": "averages",
+        "start": "There are an even number of observations. Locate the two middle values in the sorted list and average just those two."
       }
     },
     {
@@ -97,7 +101,9 @@
         "prompt": "One group contains 8 small birds of 2 kg and 2 large birds of 5 kg. What is the pooled mean mass?",
         "explain": "The total mass is 8 × 2 + 2 × 5 = 26 kg across ten birds. A change in group composition changes this mean.",
         "value": 2.6,
-        "unit": "kg"
+        "unit": "kg",
+        "method": "averages",
+        "start": "Reconstruct the total mass of each group. Pool the masses, then divide by the total number of birds."
       }
     },
     {
@@ -128,7 +134,9 @@
         "prompt": "A baseline predicts 5 for actual counts 2, 5, 8 and 12. What is its mean absolute error?",
         "explain": "Absolute errors are 3, 0, 3 and 7. Their sum is 13 across four observations.",
         "value": 3.25,
-        "unit": "counts"
+        "unit": "counts",
+        "method": "errors",
+        "start": "Find the absolute distance from 5 for each count. Include the exact match when dividing by the number of predictions."
       }
     },
     {
@@ -190,10 +198,12 @@
       "hint": "Does the missing column participate in either axis or a requested filter?",
       "reason": "Both measurements exist for this point. Requiring extra fields changes the included population and can distort a descriptive summary.",
       "task": {
-        "prompt": "How many more birds appear in the 342-row paired plot than in an analysis requiring all fields for 333 rows?",
+        "prompt": "A penguin dataset has one bird per row. The paired plot retains 342 rows. Requiring every field to be present retains 333. How many more birds appear in the plot?",
         "explain": "The pairwise selection retains 342 − 333 = 9 additional rows. The difference is entirely explained by fields outside the plotted pair.",
         "value": 9,
-        "unit": "birds"
+        "unit": "birds",
+        "method": "sets",
+        "start": "Every complete row also qualifies for the paired plot. Subtract the size of that subset from the larger set."
       }
     }
   ]

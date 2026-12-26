@@ -103,10 +103,12 @@
       "hint": "Picture two equal groups of restless particles. Count crossings in both directions rather than tracking only one particle.",
       "reason": "At equilibrium the two expected crossing rates match. Random fluctuations still occur, so exact equality at every tick is unlikely.",
       "task": {
-        "prompt": "In an unbounded random walk a typical displacement is 5 µm after 2 seconds. Estimate the time for 15 µm under the same conditions.",
+        "prompt": "In a simple unbiased random walk, root mean square displacement grows with the square root of time. It is 5 µm after 2 s. How long until it reaches 15 µm under the same conditions?",
         "explain": "The distance increases by a factor of three. Multiply the time by three squared to get 18 seconds.",
         "value": 18,
-        "unit": "seconds"
+        "unit": "seconds",
+        "method": "powers",
+        "start": "Find the ratio of the two distances. Undo the square root by squaring the ratio before scaling the time."
       }
     },
     {
@@ -206,7 +208,9 @@
         "prompt": "Cargo travels 12 µm in 4 seconds, pauses 2 seconds and travels another 6 µm in 3 seconds. Find the mean speed over the full interval.",
         "explain": "Total distance is 18 µm and the full interval is nine seconds including the pause.",
         "value": 2,
-        "unit": "µm per second"
+        "unit": "µm per second",
+        "method": "rates",
+        "start": "Sum the distances and divide by the entire elapsed time, including the pause."
       }
     }
   ]

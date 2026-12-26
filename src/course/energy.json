@@ -37,7 +37,9 @@
         "prompt": "Over a day a model animal receives 450 kJ, transfers 90 kJ as mechanical work and stores 40 kJ. If all other output is heat, how much heat leaves?",
         "explain": "Subtract work and storage from the input. The three destinations must add back to 450 kJ for the stated boundary.",
         "value": 320,
-        "unit": "kJ"
+        "unit": "kJ",
+        "method": "balance",
+        "start": "Subtract the work and the increase in storage from incoming energy. Everything remaining must leave as heat."
       }
     },
     {
@@ -68,7 +70,9 @@
         "prompt": "A coupled step costs +17 energy units and each linked favorable event contributes −6. What is the smallest whole number of these events that makes the total negative?",
         "explain": "Two give +5 overall. Three give −1. This arithmetic assumes the proposed mechanism can link all three events.",
         "value": 3,
-        "unit": "events"
+        "unit": "events",
+        "method": "balance",
+        "start": "Try whole event counts in 17 − 6 × count. Stop when the result first crosses below zero."
       }
     },
     {
@@ -134,7 +138,9 @@
         "prompt": "In a simplified steady balance, 90 proton units return each tick. Eighteen use other paths. What percentage travels through the coupled route?",
         "explain": "Seventy-two of ninety units use the coupled route. This fraction describes flow, without specifying how many ATP molecules result.",
         "value": 80,
-        "unit": "percent"
+        "unit": "percent",
+        "method": "percent",
+        "start": "Remove the protons using other paths from the total. The original total is still the denominator."
       }
     },
     {
@@ -166,7 +172,9 @@
         "prompt": "A plant fixes 62 carbon units in daylight and respires 21 during daylight and 14 overnight. Ignore other losses. How much carbon does it retain in 24 hours?",
         "explain": "Respiration continues during the day. Subtract both periods of respiration from the gross fixation.",
         "value": 27,
-        "unit": "carbon units"
+        "unit": "carbon units",
+        "method": "balance",
+        "start": "Count both intervals of respiration as carbon leaving the plant. Only daylight fixation adds carbon here."
       }
     },
     {
@@ -197,7 +205,9 @@
         "prompt": "A model converts 240 J of chemical energy to 60 J of external work during a motion. What percentage goes to external work?",
         "explain": "Divide the selected output by input and multiply by 100. The remaining energy is outside this definition of useful output.",
         "value": 25,
-        "unit": "percent"
+        "unit": "percent",
+        "method": "percent",
+        "start": "Divide work delivered by chemical energy used. The result is a fraction until you multiply by 100."
       }
     }
   ]

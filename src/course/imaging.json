@@ -38,7 +38,9 @@
         "prompt": "A scale bar of 3 mm spans 150 pixels. How long is a straight 80-pixel feature in the same plane?",
         "explain": "Each pixel spans 3 ÷ 150 = 0.02 mm. Multiply by 80.",
         "value": 1.6,
-        "unit": "mm"
+        "unit": "mm",
+        "method": "scale",
+        "start": "Find physical length per pixel using the scale bar. Multiply by the number of pixels along the feature."
       }
     },
     {
@@ -69,7 +71,9 @@
         "prompt": "For a linear black-to-white window from 20 to 100, what percentage of the way to white is intensity 80?",
         "explain": "Subtract the lower limit and divide by the window width. The fraction is (80 − 20) ÷ (100 − 20) = 0.75.",
         "value": 75,
-        "unit": "%"
+        "unit": "%",
+        "method": "percent",
+        "start": "Measure how far 80 lies above the lower limit. Compare that difference with the width of the display window."
       }
     },
     {
@@ -100,7 +104,9 @@
         "prompt": "A blur patch spans 5 pixels at 0.04 mm per pixel. What physical width does that represent?",
         "explain": "Multiply the number of samples by the calibrated spacing. This width describes the recorded patch.",
         "value": 0.2,
-        "unit": "mm"
+        "unit": "mm",
+        "method": "scale",
+        "start": "Each pixel covers the same linear distance. Multiply the number of pixels across the patch by that distance."
       }
     },
     {
@@ -130,7 +136,9 @@
         "prompt": "A three-sample mean filter sees [6,15,9]. What value does it place at the center?",
         "explain": "The sum is 30 and the sample count is three. A median filter would return 9.",
         "value": 10,
-        "unit": "intensity units"
+        "unit": "intensity units",
+        "method": "averages",
+        "start": "The center pixel receives a value based on all three samples. Add them and divide by three."
       }
     },
     {
@@ -161,7 +169,9 @@
         "prompt": "A mask contains 300 square pixels, each 0.1 mm on a side. What is the projected area?",
         "explain": "Each pixel covers 0.01 mm². Multiply by 300. Multiplying by the side length alone would give the wrong units.",
         "value": 3,
-        "unit": "mm²"
+        "unit": "mm²",
+        "method": "scale",
+        "start": "Find the area of one square pixel by squaring its edge length. Multiply that area by the mask count."
       }
     },
     {
@@ -192,7 +202,9 @@
         "prompt": "A reference contains 250 wing pixels. A mask recovers 200 of them and adds 50 background pixels. What is recall as a percentage?",
         "explain": "Divide 200 true positives by 250 reference positives. Extra background pixels affect precision.",
         "value": 80,
-        "unit": "%"
+        "unit": "%",
+        "method": "percent",
+        "start": "The reference positives form the denominator of recall. Background pixels added by the mask affect precision instead."
       }
     }
   ]

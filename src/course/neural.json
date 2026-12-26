@@ -71,7 +71,9 @@
         "prompt": "An instrument reports outside minus inside as +62 mV. Express inside minus outside.",
         "explain": "Reversing the two terms in a difference changes its sign. Neither physical location changes potential.",
         "value": -62,
-        "unit": "mV"
+        "unit": "mV",
+        "method": "balance",
+        "start": "Swapping the two terms in a difference reverses its sign while preserving its magnitude."
       }
     },
     {
@@ -103,7 +105,9 @@
         "prompt": "An idealized model requires at least 5 milliseconds between spikes. What is its maximum sustained rate per second?",
         "explain": "One second contains 1,000 milliseconds. Dividing by the minimum interval gives an upper bound of 200 events per second.",
         "value": 200,
-        "unit": "spikes per second"
+        "unit": "spikes per second",
+        "method": "rates",
+        "start": "One second contains 1,000 milliseconds. Count how many minimum intervals fit in one second for a sustained train."
       }
     },
     {
@@ -134,7 +138,9 @@
         "prompt": "Inputs of +4, −3 and +5 arrive simultaneously with no leak during this bin. What is the net change?",
         "explain": "The signed sum is 4 − 3 + 5 = 6. With separate bins and a reset the same events could produce another outcome.",
         "value": 6,
-        "unit": "model units"
+        "unit": "model units",
+        "method": "balance",
+        "start": "Sum the two positive inputs and then include the negative input. There is no extra loss in this interval."
       }
     },
     {
@@ -166,7 +172,9 @@
         "prompt": "A burst has eight events in 40 milliseconds, then no more for the rest of a second. What is its rate over the initial 40 milliseconds?",
         "explain": "Forty milliseconds is 0.04 seconds, so 8/0.04 = 200. Over the entire second the rate is only eight.",
         "value": 200,
-        "unit": "spikes per second"
+        "unit": "spikes per second",
+        "method": "rates",
+        "start": "Use the duration of the burst in seconds. Exclude the later silence from this particular rate."
       }
     },
     {
@@ -197,7 +205,9 @@
         "prompt": "A signal travels 1.2 m at 40 m/s and incurs 6 ms of other delays. Estimate total latency in milliseconds.",
         "explain": "Divide 1.2 by 40 to get 0.03 seconds. That is 30 ms of travel plus 6 ms elsewhere.",
         "value": 36,
-        "unit": "ms"
+        "unit": "ms",
+        "method": "rates",
+        "start": "Distance divided by speed gives seconds. Convert to milliseconds before adding the other delays."
       }
     }
   ]

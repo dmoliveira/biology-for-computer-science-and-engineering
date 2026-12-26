@@ -38,7 +38,9 @@
         "prompt": "One cell of volume 960 divides equally for four complete rounds without growth. What volume does each final cell have?",
         "explain": "Four doublings yield 16 cells. Each receives 960 ÷ 16 = 60.",
         "value": 60,
-        "unit": "volume units"
+        "unit": "volume units",
+        "method": "powers",
+        "start": "Each complete round doubles the cell count while total volume stays fixed. Divide the total volume by the final count."
       }
     },
     {
@@ -69,7 +71,9 @@
         "prompt": "A record begins with 3 cells and contains 13 individual binary divisions, with no losses. How many cells remain?",
         "explain": "Each division contributes a net increase of one cell. Add 13 to the original 3.",
         "value": 16,
-        "unit": "cells"
+        "unit": "cells",
+        "method": "counting",
+        "start": "In one division a parent leaves the active list and two daughters join it. Apply this net change once per event."
       }
     },
     {
@@ -167,7 +171,9 @@
         "prompt": "A landmark is 6 mm from the head on a 24 mm axis. What percentage of the way from head to tail is it?",
         "explain": "Divide 6 by 24 and multiply by 100.",
         "value": 25,
-        "unit": "%"
+        "unit": "%",
+        "method": "percent",
+        "start": "Use the full head-to-tail length as your denominator. Express the fraction from the head as a percentage."
       }
     },
     {
@@ -199,7 +205,9 @@
         "prompt": "A body grows from 10 to 17 mm while a tail changes from 20 to 8 mm. What is the signed change in total length?",
         "explain": "Total length changes from 30 to 25 mm. The 7 mm gain partly offsets the 12 mm loss.",
         "value": -5,
-        "unit": "mm"
+        "unit": "mm",
+        "method": "balance",
+        "start": "Sum the body and tail lengths at each time point. Subtract the initial total from the final total."
       }
     }
   ]

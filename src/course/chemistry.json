@@ -36,7 +36,9 @@
         "prompt": "An ion has 12 protons, 13 neutrons and 10 electrons. Enter its signed charge in elementary units.",
         "explain": "Twelve positive charges minus ten negative charges leaves +2. The 13 neutrons do not enter the sum.",
         "value": 2,
-        "unit": "elementary units"
+        "unit": "elementary units",
+        "method": "balance",
+        "start": "Each proton contributes one positive charge. Each electron contributes one negative charge. Neutrons contribute zero."
       }
     },
     {
@@ -136,7 +138,9 @@
         "prompt": "How many times higher is the hydrogen ion activity at pH 4 than at pH 7?",
         "explain": "The difference is three units. Ten multiplied by itself three times is one thousand.",
         "value": 1000,
-        "unit": "times"
+        "unit": "times",
+        "method": "powers",
+        "start": "Each drop of one pH unit means a tenfold increase in hydrogen ion activity. Count the steps from 7 to 4."
       }
     },
     {
@@ -169,7 +173,9 @@
         "prompt": "How many distinct oriented chains of length five contain one B and four A units?",
         "explain": "Choose any one of five positions for B. Every remaining position is occupied by A.",
         "value": 5,
-        "unit": "chains"
+        "unit": "chains",
+        "method": "counting",
+        "start": "Choosing the position of the single B fixes the rest of the chain. Reading direction matters here."
       }
     },
     {
@@ -197,10 +203,12 @@
       "hint": "Write amount divided by volume, then multiply numerator and denominator by the same number.",
       "reason": "A shared scale factor cancels in the ratio. The total amount changes even while the concentration stays fixed.",
       "task": {
-        "prompt": "One region has volume 1 with concentration 10. Another has volume 3 with concentration 2. What is the concentration over their combined volume?",
+        "prompt": "A model has 1 L at 10 units per litre and 3 L at 2 units per litre. The two volumes add with no gain or loss of material. What is the mean concentration?",
         "explain": "Total amount is 10 × 1 + 2 × 3 = 16. Total volume is 4. Dividing gives 4, whereas a simple mean of the two readings would give 6.",
         "value": 4,
-        "unit": "amount per volume"
+        "unit": "units per litre",
+        "method": "averages",
+        "start": "Multiply each concentration by its volume to get an amount. Pool amounts, then divide by the total volume."
       }
     }
   ]

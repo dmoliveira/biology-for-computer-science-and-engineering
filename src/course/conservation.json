@@ -38,7 +38,9 @@
         "prompt": "A survey has counts [6,0,12,1,0,7] for six possible species. What is the observed richness?",
         "explain": "Only four categories have positive counts. A zero count is compatible with an undetected species.",
         "value": 4,
-        "unit": "species"
+        "unit": "species",
+        "method": "sets",
+        "start": "Count distinct species with at least one observation. Each such species contributes one, regardless of abundance."
       }
     },
     {
@@ -69,7 +71,9 @@
         "prompt": "With observed proportions [0.5,0.25,0.25], what is the Gini–Simpson index?",
         "explain": "The squared shares sum to 0.375. Subtract from one to get 0.625.",
         "value": 0.625,
-        "unit": "index units"
+        "unit": "index units",
+        "method": "chance",
+        "start": "For each species square its proportion for two independent draws. Add the squares and take the complement."
       }
     },
     {
@@ -100,7 +104,9 @@
         "prompt": "Sites have 8 and 7 observed species, with 5 in common. What is their Jaccard similarity?",
         "explain": "The union contains 8 + 7 − 5 = 10 species. Divide 5 shared species by 10.",
         "value": 0.5,
-        "unit": "index units"
+        "unit": "index units",
+        "method": "sets",
+        "start": "Compute the union by adding both site counts and subtracting the overlap once. Divide the shared count by the union."
       }
     },
     {
@@ -131,7 +137,9 @@
         "prompt": "Arrival rate is 8 − 0.2S and loss rate is 0.2S. At what richness are they equal?",
         "explain": "Solve 8 = 0.4S to obtain 20. Each rate is then 4 species per time unit.",
         "value": 20,
-        "unit": "species"
+        "unit": "species",
+        "method": "steps",
+        "start": "Set arrival rate equal to loss rate. Collect the two terms containing S on one side."
       }
     },
     {
@@ -163,7 +171,9 @@
         "prompt": "A network has edges A—B, B—C, C—A and C—D. If C disappears, how many connected groups of remaining patches are there?",
         "explain": "A and B remain linked. D remains as an isolated node and counts as a separate group.",
         "value": 2,
-        "unit": "groups"
+        "unit": "groups",
+        "method": "sets",
+        "start": "Erase C and all edges touching C. An isolated surviving node is a connected group of size one."
       }
     },
     {
@@ -194,7 +204,9 @@
         "prompt": "A present species has detection probability 0.8 per independent visit. What is the chance of missing it on both of two visits, in percent?",
         "explain": "Each miss has probability 0.2. The product is 0.04, or 4 percent.",
         "value": 4,
-        "unit": "%"
+        "unit": "%",
+        "method": "chance",
+        "start": "Compute the chance of missing the species on one visit, then multiply that probability by itself."
       }
     }
   ]

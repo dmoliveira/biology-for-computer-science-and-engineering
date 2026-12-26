@@ -38,7 +38,9 @@
         "prompt": "An animal experiences 9 N upward and 12 N downward. With upward positive, what is the net vertical force?",
         "explain": "Add +9 and −12. The negative sign indicates a downward net force.",
         "value": -3,
-        "unit": "N"
+        "unit": "N",
+        "method": "balance",
+        "start": "Represent the upward force by a positive value and the downward force by a negative one. Add the signed forces."
       }
     },
     {
@@ -69,7 +71,9 @@
         "prompt": "A force of 80 N acts with a 5 cm perpendicular moment arm. What torque does it exert in newton metres?",
         "explain": "Convert 5 cm to 0.05 m before multiplying by 80 N.",
         "value": 4,
-        "unit": "N·m"
+        "unit": "N·m",
+        "method": "products",
+        "start": "Convert the perpendicular moment arm from centimetres to metres before multiplying by force."
       }
     },
     {
@@ -97,10 +101,12 @@
       "hint": "Hold one side of the torque equation fixed except for muscle force.",
       "reason": "Moving the load twice as far doubles its torque for the same force direction. The muscle must double its pull to restore balance.",
       "task": {
-        "prompt": "A 12 N load acts 25 cm from a pivot. An opposing muscle has a 5 cm moment arm. Ignoring other torques, what force is needed?",
+        "prompt": "A 12 N load has a perpendicular moment arm of 25 cm. An opposing muscle has a 5 cm moment arm. Ignoring other torques, what muscle force balances the load?",
         "explain": "Use consistent distances. The force is 12 × 25 ÷ 5 = 60 N.",
         "value": 60,
-        "unit": "N"
+        "unit": "N",
+        "method": "products",
+        "start": "Balance the two opposing torque magnitudes. The same distance unit can be used on both sides."
       }
     },
     {
@@ -131,7 +137,9 @@
         "prompt": "A lift delivers 36 J of work in 1.5 seconds. What is its average power?",
         "explain": "Divide joules by seconds. One watt is one joule per second.",
         "value": 24,
-        "unit": "W"
+        "unit": "W",
+        "method": "rates",
+        "start": "Power is energy transferred per unit time. A joule per second is one watt."
       }
     },
     {
@@ -162,7 +170,9 @@
         "prompt": "A bird weighs 4 N and has a wing reference area of 0.08 m². What is the wing loading?",
         "explain": "Divide 4 N by 0.08 m². Specify the same area convention when comparing birds.",
         "value": 50,
-        "unit": "N per m²"
+        "unit": "N per m²",
+        "method": "rates",
+        "start": "Divide weight in newtons by wing area in square metres. Here the area is smaller than one square metre."
       }
     },
     {
@@ -193,7 +203,9 @@
         "prompt": "An ideal animal is enlarged by a factor of 1.5 in every length. By what factor does its wing area change?",
         "explain": "Area grows with the square of the length factor. Multiply 1.5 by itself.",
         "value": 2.25,
-        "unit": "times"
+        "unit": "times",
+        "method": "scale",
+        "start": "Both dimensions of a patch of wing grow by the same factor. Multiply the two length factors for the area factor."
       }
     }
   ]

@@ -37,7 +37,9 @@
         "prompt": "A teaching file needs five distinct states per position, including one for an unresolved symbol. How many bits per position are needed in a fixed-width binary encoding?",
         "explain": "Two bits offer four states. Three offer eight, so three is the smallest fixed width that accommodates all five.",
         "value": 3,
-        "unit": "bits"
+        "unit": "bits",
+        "method": "powers",
+        "start": "Two choices per bit give 2 raised to the number of bits possible codes. Find the first whole bit count that gives enough codes."
       }
     },
     {
@@ -69,7 +71,9 @@
         "prompt": "A model stock starts at 30. It gains 8 products and loses 12 during one interval. What is the new stock?",
         "explain": "The stock changes by −4. A positive production rate alone is insufficient to infer increasing abundance.",
         "value": 26,
-        "unit": "products"
+        "unit": "products",
+        "method": "balance",
+        "start": "Start with the original stock. Give gains a positive sign and losses a negative sign."
       }
     },
     {
@@ -101,7 +105,9 @@
         "prompt": "A diploid cell has four chromosomes immediately before copying. How many chromatids does it have just after copying, before separation?",
         "explain": "Each of four chromosomes now contains two sister chromatids. There are still two chromosome sets.",
         "value": 8,
-        "unit": "chromatids"
+        "unit": "chromatids",
+        "method": "counting",
+        "start": "Copying produces two sister chromatids for each chromosome. Count chromatids before the sisters separate."
       }
     },
     {
@@ -133,7 +139,9 @@
         "prompt": "Two independent offspring each have a one-quarter chance of aa. What is the probability that both are aa, as a percentage?",
         "explain": "Multiply one quarter by one quarter to obtain 1/16. Multiplication by 100 converts the fraction to 6.25 percent.",
         "value": 6.25,
-        "unit": "percent"
+        "unit": "percent",
+        "method": "chance",
+        "start": "Both events are required and independent. Multiply their probabilities, then convert to a percentage."
       }
     },
     {
@@ -198,7 +206,9 @@
         "prompt": "Both binary columns in a table are 50% ones. Under independence, what percentage of rows should have a one in both columns?",
         "explain": "The product of two halves is a quarter. Identical columns would instead have joint ones in half the rows.",
         "value": 25,
-        "unit": "percent"
+        "unit": "percent",
+        "method": "chance",
+        "start": "Imagine keeping the rows marked 1 in the first column. Under independence, half of those also have a 1 in the second column."
       }
     }
   ]

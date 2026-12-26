@@ -72,7 +72,9 @@
         "prompt": "A canopy has 40 sunlit leaves losing 3 units each per hour and 60 shaded leaves losing 1 unit each. Find total hourly loss.",
         "explain": "Add 40 × 3 and 60 × 1. Multiplying the sunlit rate by 100 would overestimate loss by 120 units per hour.",
         "value": 180,
-        "unit": "units per hour"
+        "unit": "units per hour",
+        "method": "rates",
+        "start": "Find the hourly loss for each group of leaves separately. Add the two rates at the end."
       }
     },
     {
@@ -104,7 +106,9 @@
         "prompt": "An open sheet of tissue has two exposed faces of 50 mm² each and a volume of 20 mm³. Ignore edges. What is the exposed area per volume?",
         "explain": "Both faces contribute. Divide 100 square millimetres by 20 cubic millimetres. A model that counted one face would give half the answer.",
         "value": 5,
-        "unit": "mm⁻¹"
+        "unit": "mm⁻¹",
+        "method": "scale",
+        "start": "Both faces are exposed. Add their areas before dividing by the volume. Square millimetres divided by cubic millimetres gives inverse millimetres."
       }
     },
     {
@@ -136,7 +140,9 @@
         "prompt": "A well-mixed pond holds 900 L and loses 30 L per minute, with equal inflow. Estimate the mean residence time.",
         "explain": "The litres cancel in 900 L divided by 30 L per minute. A change in flow can change residence time even at a fixed water level.",
         "value": 30,
-        "unit": "minutes"
+        "unit": "minutes",
+        "method": "rates",
+        "start": "How many minutes of outflow would add up to the full volume? Divide the stock by the flow rate."
       }
     },
     {
@@ -164,10 +170,12 @@
       "hint": "Compare two cases that the proposed rule predicts should have identical outputs.",
       "reason": "Equal inputs producing incompatible outputs beyond measurement uncertainty challenge a deterministic rule. Correlations with other properties leave more possible explanations open.",
       "task": {
-        "prompt": "A model consistently predicts 9, 11 and 13 when the corresponding observations are 7, 9 and 11. What is the mean signed error, defined as prediction minus observation?",
-        "explain": "Each discrepancy has the same positive sign and magnitude. Averaging does not remove this bias.",
+        "prompt": "A model predicts leaf areas of 9, 11 and 13 cm². The measured areas are 7, 9 and 11 cm² in the same order. What is the mean signed error, defined as prediction minus observation?",
+        "explain": "Subtract each observation from its prediction. All three differences are +2 cm², so the mean error is +2 cm². Averaging does not remove this bias.",
         "value": 2,
-        "unit": "area units"
+        "unit": "cm²",
+        "method": "errors",
+        "start": "Pair each prediction with its own measurement. Keep the sign when averaging the three differences."
       }
     },
     {
@@ -198,7 +206,9 @@
         "prompt": "A 12 µm bar spans 60 pixels. An object spans 45 pixels along the same axis. Estimate its physical length.",
         "explain": "The calibration is 12/60 µm per pixel. Multiply by 45 pixels to get 9 µm.",
         "value": 9,
-        "unit": "µm"
+        "unit": "µm",
+        "method": "scale",
+        "start": "Start with micrometres per pixel on the reference bar. Use that same conversion for the object."
       }
     }
   ]

@@ -37,7 +37,9 @@
         "prompt": "In a diploid population with 12 AA, 6 Aa and 2 aa plants, what percentage of copies are A?",
         "explain": "There are 2 × 12 + 6 = 30 copies of A among 40 copies in total.",
         "value": 75,
-        "unit": "%"
+        "unit": "%",
+        "method": "percent",
+        "start": "Each plant contributes two copies. Count two A copies from AA, one from Aa and zero from aa."
       }
     },
     {
@@ -68,7 +70,9 @@
         "prompt": "Two equal-sized groups leave 60 and 80 descendants. Express the first group’s contribution as a percentage of the second.",
         "explain": "With equal starting sizes, the ratio of the per-individual contributions is 60 ÷ 80. The reference group supplies the denominator.",
         "value": 75,
-        "unit": "%"
+        "unit": "%",
+        "method": "percent",
+        "start": "The question uses the second group as the reference. Divide the first contribution by the second."
       }
     },
     {
@@ -99,7 +103,9 @@
         "prompt": "One blue token replaces one yellow in a sample of 20. By how many percentage points does the blue frequency rise?",
         "explain": "One additional blue token divided by 20 is 0.05. Express the difference as five percentage points.",
         "value": 5,
-        "unit": "points"
+        "unit": "points",
+        "method": "percent",
+        "start": "One of the 20 positions changes color. Convert that change in fraction to percentage points."
       }
     },
     {
@@ -131,7 +137,9 @@
         "prompt": "Local sources have variant frequency 20% and outsiders 60%. Outsiders supply one quarter of copies. What is the expected frequency in the mixture?",
         "explain": "Three quarters of 20 plus one quarter of 60 gives 15 + 15 = 30 percent.",
         "value": 30,
-        "unit": "%"
+        "unit": "%",
+        "method": "averages",
+        "start": "Weight the local frequency by three quarters and the outsider frequency by one quarter. Add the contributions."
       }
     },
     {
@@ -163,7 +171,9 @@
         "prompt": "In the rooted tree ((A,(B,C)),(D,E)), how many tips descend from the most recent common ancestor of A and C?",
         "explain": "Walk back from C past the split with B until the lineage joins A. A, B and C descend from that node.",
         "value": 3,
-        "unit": "tips"
+        "unit": "tips",
+        "method": "counting",
+        "start": "Find the smallest matching pair of parentheses that contains both A and C. Count all the letters inside."
       }
     },
     {

@@ -36,7 +36,9 @@
         "prompt": "A complete census finds 84 trees across 3.5 hectares. What is the mean density?",
         "explain": "Divide 84 trees by 3.5 hectares. A mean density leaves local clumping unresolved.",
         "value": 24,
-        "unit": "trees per hectare"
+        "unit": "trees per hectare",
+        "method": "rates",
+        "start": "Distribute the tree count over the surveyed area. Your units should be trees divided by hectares."
       }
     },
     {
@@ -65,10 +67,12 @@
       "hint": "The growth term contains two factors that trade off as abundance rises.",
       "reason": "The parabola rN(1 − N/K) has roots at 0 and K. Its symmetry puts the positive maximum halfway between them.",
       "task": {
-        "prompt": "A model has r = 0.4 per year, K = 1000 and N = 250. What is the instantaneous growth rate?",
+        "prompt": "A logistic population model uses dN/dt = rN(1 − N/K), where K is the carrying capacity. For r = 0.4 per year, K = 1,000 and N = 250, what is the instantaneous growth rate?",
         "explain": "Multiply 0.4 × 250 × (1 − 0.25). An instantaneous rate need not equal the change over an entire year.",
         "value": 75,
-        "unit": "individuals per year"
+        "unit": "individuals per year",
+        "method": "steps",
+        "start": "First compute the fraction of capacity still unused, 1 − N/K. Multiply the unrestricted rate rN by that fraction."
       }
     },
     {
@@ -100,7 +104,9 @@
         "prompt": "Given grass → rabbit, grass → mouse, rabbit → fox and mouse → fox, how many distinct two-edge paths lead from grass to fox?",
         "explain": "One path goes through rabbit and one through mouse. Neither path tells us which supplies more energy.",
         "value": 2,
-        "unit": "paths"
+        "unit": "paths",
+        "method": "counting",
+        "start": "List the possible middle nodes. Check that each receives an arrow from grass and sends one to fox."
       }
     },
     {
@@ -131,7 +137,9 @@
         "prompt": "Herbivores produce 180 energy units from 1,200 units of plant production. What transfer efficiency does this imply?",
         "explain": "Divide the new herbivore production by plant production and multiply by 100.",
         "value": 15,
-        "unit": "%"
+        "unit": "%",
+        "method": "percent",
+        "start": "Use herbivore production as the output and plant production as the input. Take their ratio before converting to percent."
       }
     },
     {
@@ -162,7 +170,9 @@
         "prompt": "A woodland starts with 90 tonnes of carbon. Gains are 7 tonnes per year and losses are 5 per year for three years. What is the final stock?",
         "explain": "The annual net gain is 2 tonnes. Add three years of net gain to the initial stock.",
         "value": 96,
-        "unit": "tonnes"
+        "unit": "tonnes",
+        "method": "balance",
+        "start": "Find the net gain each year, apply it for three years and add that change to the initial stock."
       }
     },
     {
@@ -194,7 +204,9 @@
         "prompt": "Using half-open intervals, how many days overlap between [12,27) and [9,18)?",
         "explain": "The later start is day 12 and the earlier end is the start of day 18. Days 12 through 17 count.",
         "value": 6,
-        "unit": "days"
+        "unit": "days",
+        "method": "sets",
+        "start": "The overlap begins at the later start and stops at the earlier end. The ending day is excluded."
       }
     }
   ]

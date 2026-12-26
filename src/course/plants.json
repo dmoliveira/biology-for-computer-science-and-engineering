@@ -38,7 +38,9 @@
         "prompt": "Three equal xylem bundles together deliver 24 grams of water per hour. What does each carry?",
         "explain": "With distinct parallel paths and the stated equal split, each receives a third of the total.",
         "value": 8,
-        "unit": "g per hour"
+        "unit": "g per hour",
+        "method": "rates",
+        "start": "Divide the combined hourly flow equally across the three bundles. Keep the time unit unchanged."
       }
     },
     {
@@ -69,7 +71,9 @@
         "prompt": "A model root has 50 mm² of bare surface and 80 hairs adding 0.25 mm² each. What is the total exposed area?",
         "explain": "The hairs add 80 × 0.25 = 20 mm². Add the original 50 mm².",
         "value": 70,
-        "unit": "mm²"
+        "unit": "mm²",
+        "method": "scale",
+        "start": "Find the extra surface contributed by all the hairs. Add it to the original exposed surface."
       }
     },
     {
@@ -100,7 +104,9 @@
         "prompt": "Soil potential is −0.3 MPa and leaf potential is −1.2 MPa. What is the magnitude of the drop?",
         "explain": "The soil has the higher value. Subtract −1.2 from −0.3 to find the drop of 0.9.",
         "value": 0.9,
-        "unit": "MPa"
+        "unit": "MPa",
+        "method": "balance",
+        "start": "Write the change from soil to leaf, keeping both minus signs. The magnitude is its absolute value."
       }
     },
     {
@@ -131,7 +137,9 @@
         "prompt": "A model leaf gains 18 carbon units and loses 6 water units. How much carbon does it gain per water unit?",
         "explain": "Divide carbon gain by water loss, keeping the order of the units.",
         "value": 3,
-        "unit": "carbon units per water unit"
+        "unit": "carbon units per water unit",
+        "method": "rates",
+        "start": "The word “per” identifies the denominator. Put carbon in the numerator and water in the denominator."
       }
     },
     {
@@ -162,7 +170,9 @@
         "prompt": "A leaf produces 65 sugar units, uses 21 and stores 8. If the remainder is exported, how many units leave?",
         "explain": "Subtract local use and storage from production. The budget closes because 21 + 8 + 36 = 65.",
         "value": 36,
-        "unit": "units"
+        "unit": "units",
+        "method": "balance",
+        "start": "Both local use and storage remove sugar from the amount available to export."
       }
     },
     {
@@ -193,7 +203,9 @@
         "prompt": "In a one-seed model 200 flowers have a 60% pollination rate, and 75% of pollinated flowers yield a seed. How many seeds are expected?",
         "explain": "Multiply 200 × 0.60 × 0.75. The second fraction applies to 120 pollinated flowers.",
         "value": 90,
-        "unit": "seeds"
+        "unit": "seeds",
+        "method": "chance",
+        "start": "First find the expected number pollinated. Apply the conditional seed probability only to that group."
       }
     }
   ]
