@@ -20,7 +20,8 @@
         "Golgi stack"
       ],
       "exercise": "Why might two equally strong inputs have unequal effects?",
-      "solution": "Different positions along a dendrite can lead to different attenuation or timing before signals combine."
+      "solution": "Different positions along a dendrite can lead to different attenuation or timing before signals combine.",
+      "chapter": 35
     },
     {
       "id": "neural-2",
@@ -34,7 +35,8 @@
         "The cell has no mobile charge"
       ],
       "exercise": "A voltage moves from −70 to −55 millivolts. Find the change.",
-      "solution": "Final minus initial is +15 millivolts. The inside has become less negative relative to the outside."
+      "solution": "Final minus initial is +15 millivolts. The inside has become less negative relative to the outside.",
+      "chapter": 35
     },
     {
       "id": "neural-3",
@@ -48,7 +50,8 @@
         "An unlimited voltage rise"
       ],
       "exercise": "Why might two inputs close together trigger a spike while widely separated ones fail?",
-      "solution": "The first input decays over time. The second can build on what remains if it arrives early enough."
+      "solution": "The first input decays over time. The second can build on what remains if it arrives early enough.",
+      "chapter": 35
     },
     {
       "id": "neural-4",
@@ -62,7 +65,8 @@
         "The length of a day"
       ],
       "exercise": "Construct two inputs summing to zero that could still cause a spike.",
-      "solution": "Send +6 first, crossing a threshold of 5. Send −6 later. Their daily sum misses the earlier event."
+      "solution": "Send +6 first, crossing a threshold of 5. Send −6 later. Their daily sum misses the earlier event.",
+      "chapter": 35
     },
     {
       "id": "neural-5",
@@ -76,7 +80,8 @@
         "12 per second"
       ],
       "exercise": "Give two four-spike sequences with the same one-second rate and different spacing.",
-      "solution": "Times of 0.1, 0.2, 0.3, 0.4 seconds and 0.1, 0.35, 0.6, 0.85 seconds both give four per second."
+      "solution": "Times of 0.1, 0.2, 0.3, 0.4 seconds and 0.1, 0.35, 0.6, 0.85 seconds both give four per second.",
+      "chapter": 35
     }
   ]
 }

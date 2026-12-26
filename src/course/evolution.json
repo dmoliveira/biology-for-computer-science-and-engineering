@@ -20,7 +20,8 @@
         "An animal growing heavier"
       ],
       "exercise": "A population shifts from 20 to 30 striped individuals. Is that enough to show a frequency change?",
-      "solution": "No. If the total also rises from 100 to 150, the fraction stays at 20 percent. Inheritance must also be established for a genetic claim."
+      "solution": "No. If the total also rises from 100 to 150, the fraction stays at 20 percent. Inheritance must also be established for a genetic claim.",
+      "chapter": 18
     },
     {
       "id": "evolution-2",
@@ -34,7 +35,8 @@
         "Every dark moth survives"
       ],
       "exercise": "Predict what might happen if the bark became pale. Name one reason the prediction could fail.",
-      "solution": "A pale form could become less visible. The effect may be weak if predators find moths mainly through other senses."
+      "solution": "A pale form could become less visible. The effect may be weak if predators find moths mainly through other senses.",
+      "chapter": 19
     },
     {
       "id": "evolution-3",
@@ -48,7 +50,8 @@
         "Only populations under selection"
       ],
       "exercise": "Find the chance that four draws all share a color, allowing either color.",
-      "solution": "Four blue and four gold are disjoint. Each has probability 1/16, so together they have probability 1/8."
+      "solution": "Four blue and four gold are disjoint. Each has probability 1/16, so together they have probability 1/8.",
+      "chapter": 19
     },
     {
       "id": "evolution-4",
@@ -62,7 +65,8 @@
         "Two plants flower together"
       ],
       "exercise": "If 90 resident gene copies have frequency 0.2 and 10 incoming copies have frequency 0.8, find the pooled frequency.",
-      "solution": "Residents contribute 18 copies of the variant and newcomers contribute 8. The result is 26 out of 100."
+      "solution": "Residents contribute 18 copies of the variant and newcomers contribute 8. The result is 26 out of 100.",
+      "chapter": 19
     },
     {
       "id": "evolution-5",
@@ -76,7 +80,8 @@
         "Oak and fern"
       ],
       "exercise": "How many rooted binary groupings are possible for three distinct tips?",
-      "solution": "There are three choices for the closest pair. Swapping left and right children creates no new grouping."
+      "solution": "There are three choices for the closest pair. Swapping left and right children creates no new grouping.",
+      "chapter": 20
     }
   ]
 }

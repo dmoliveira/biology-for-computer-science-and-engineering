@@ -20,7 +20,8 @@
         "Only water"
       ],
       "exercise": "List two reasons an animal cell diagram is a poor universal template.",
-      "solution": "It omits plant walls and chloroplasts, and its nucleus misrepresents bacteria and archaea. Even some specialized animal cells lack a nucleus."
+      "solution": "It omits plant walls and chloroplasts, and its nucleus misrepresents bacteria and archaea. Even some specialized animal cells lack a nucleus.",
+      "chapter": 4
     },
     {
       "id": "cells-2",
@@ -34,7 +35,8 @@
         "The nucleus"
       ],
       "exercise": "Explain why a membrane model with one permeability for every substance can fail.",
-      "solution": "It predicts the same ease of passage for oxygen and charged ions. Separate permeability terms capture the different routes."
+      "solution": "It predicts the same ease of passage for oxygen and charged ions. Separate permeability terms capture the different routes.",
+      "chapter": 5
     },
     {
       "id": "cells-3",
@@ -48,7 +50,8 @@
         "All particles switch together"
       ],
       "exercise": "Start with 70 and 30 particles under the same rule. Predict the next expected counts.",
-      "solution": "Seven leave the first half and three enter it. The expected split is 66 and 34, still totaling 100."
+      "solution": "Seven leave the first half and three enter it. The expected split is 66 and 34, still totaling 100.",
+      "chapter": 5
     },
     {
       "id": "cells-4",
@@ -62,7 +65,8 @@
         "A larger interface alone"
       ],
       "exercise": "Why is the word “impermeable” important when counting dissolved particles?",
-      "solution": "A solute that can cross may redistribute and lose its sustained osmotic effect. The relevant time scale matters."
+      "solution": "A solute that can cross may redistribute and lose its sustained osmotic effect. The relevant time scale matters.",
+      "chapter": 5
     },
     {
       "id": "cells-5",
@@ -76,7 +80,8 @@
         "Cell wall"
       ],
       "exercise": "After five minutes at those rates, how many additional parcels await dispatch? What assumption could fail?",
-      "solution": "Ten extra parcels accumulate if no other route removes them. A change in dispatch rate would change the result."
+      "solution": "Ten extra parcels accumulate if no other route removes them. A change in dispatch rate would change the result.",
+      "chapter": 4
     }
   ]
 }

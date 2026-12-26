@@ -20,7 +20,8 @@
         "20 more output"
       ],
       "exercise": "How can a tree gain order without violating the second law of thermodynamics?",
-      "solution": "The tree receives energy and releases heat. Its local order can increase while the total entropy of the tree and surroundings increases."
+      "solution": "The tree receives energy and releases heat. Its local order can increase while the total entropy of the tree and surroundings increases.",
+      "chapter": 6
     },
     {
       "id": "energy-2",
@@ -34,7 +35,8 @@
         "Equal numbers of atoms in ATP and cargo"
       ],
       "exercise": "A linked pair has changes of +6 and −5. Is the total favorable in the stated direction?",
-      "solution": "The sum is +1, so the stated pair alone is unfavorable under those conditions."
+      "solution": "The sum is +1, so the stated pair alone is unfavorable under those conditions.",
+      "chapter": 6
     },
     {
       "id": "energy-3",
@@ -48,7 +50,8 @@
         "The time to approach equilibrium"
       ],
       "exercise": "A toy catalyst processes 20 units per tick at saturation. What happens to throughput if arrivals rise from 30 to 50?",
-      "solution": "Throughput stays at 20 under this model, while the backlog grows faster. Product buildup and reversibility are omitted."
+      "solution": "Throughput stays at 20 under this model, while the backlog grows faster. Product buildup and reversibility are omitted.",
+      "chapter": 6
     },
     {
       "id": "energy-4",
@@ -62,7 +65,8 @@
         "DNA leaving the nucleus"
       ],
       "exercise": "Predict how a leak changes the useful output for a fixed input of pumped protons.",
-      "solution": "A smaller share returns through ATP synthase. The gradient can weaken and the useful output can fall."
+      "solution": "A smaller share returns through ATP synthase. The gradient can weaken and the useful output can fall.",
+      "chapter": 7
     },
     {
       "id": "energy-5",
@@ -76,7 +80,8 @@
         "Mineral grains"
       ],
       "exercise": "Can a leaf exchange carbon dioxide when sunlight disappears? Explain.",
-      "solution": "Respiration can continue and release carbon dioxide. With photosynthetic uptake reduced, the net exchange can reverse."
+      "solution": "Respiration can continue and release carbon dioxide. With photosynthetic uptake reduced, the net exchange can reverse.",
+      "chapter": 8
     }
   ]
 }

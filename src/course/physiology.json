@@ -20,7 +20,8 @@
         "The target range"
       ],
       "exercise": "Name a sensor, effector and disturbance for a greenhouse.",
-      "solution": "A thermometer measures air temperature. A vent changes heat transfer. Incoming sunlight disturbs the temperature."
+      "solution": "A thermometer measures air temperature. A vent changes heat transfer. Incoming sunlight disturbs the temperature.",
+      "chapter": 33
     },
     {
       "id": "physiology-2",
@@ -34,7 +35,8 @@
         "It leaves flow unchanged"
       ],
       "exercise": "Compare two resistances of 4 in series and in parallel for a pressure drop of 16.",
-      "solution": "Series gives 16 divided by 8, or 2. Parallel gives two paths carrying 4 each, or 8 total."
+      "solution": "Series gives 16 divided by 8, or 2. Parallel gives two paths carrying 4 each, or 8 total.",
+      "chapter": 40
     },
     {
       "id": "physiology-3",
@@ -48,7 +50,8 @@
         "Less exposed surface"
       ],
       "exercise": "What is missing if a diagram shows only a large surface and no blood movement?",
-      "solution": "Without renewal of blood the gradient can fall. Large area alone cannot guarantee a sustained transfer."
+      "solution": "Without renewal of blood the gradient can fall. Large area alone cannot guarantee a sustained transfer.",
+      "chapter": 39
     },
     {
       "id": "physiology-4",
@@ -62,7 +65,8 @@
         "0"
       ],
       "exercise": "How many intervals reduce 160 to 10 under that rule?",
-      "solution": "Four halvings give 80, 40, 20 and 10. This assumes no new input."
+      "solution": "Four halvings give 80, 40, 20 and 10. This assumes no new input.",
+      "chapter": 37
     },
     {
       "id": "physiology-5",
@@ -76,7 +80,8 @@
         "0.5"
       ],
       "exercise": "Start at error 8 and gain 1.25. Compute three updates.",
-      "solution": "Multiplying by −0.25 gives −2, 0.5 and −0.125. The alternating errors shrink."
+      "solution": "Multiplying by −0.25 gives −2, 0.5 and −0.125. The alternating errors shrink.",
+      "chapter": 33
     }
   ]
 }

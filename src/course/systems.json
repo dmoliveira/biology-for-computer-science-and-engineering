@@ -20,7 +20,8 @@
         "Sharing a location"
       ],
       "exercise": "Draw two graphs compatible with two variables rising together.",
-      "solution": "One has A influencing B. Another has a third variable influencing both A and B. Correlation alone does not select a graph."
+      "solution": "One has A influencing B. Another has a third variable influencing both A and B. Correlation alone does not select a graph.",
+      "chapter": 9
     },
     {
       "id": "systems-2",
@@ -34,21 +35,23 @@
         "Remove the time units"
       ],
       "exercise": "A model needs the last two readings for each update. Describe its state.",
-      "solution": "Store an ordered pair of current and previous readings. At each step shift the current reading into the previous slot before replacing it."
+      "solution": "Store an ordered pair of current and previous readings. At each step shift the current reading into the previous slot before replacing it.",
+      "chapter": 45
     },
     {
       "id": "systems-3",
       "title": "Steady states and stability",
       "body": "A steady state stays unchanged under the update rule. Stability asks what happens after a small perturbation. If deviations decay, the state is attracting. A perfectly flat time series alone cannot show whether nearby states converge or drift away.",
       "example": "Both x next = 0.8x and x next = 1.2x keep zero at zero. Starting at 1 yields 0.8 in one case and 1.2 in the other. The same fixed point has opposite responses.",
-      "question": "Which multiplier shrinks a deviation at every step? ",
+      "question": "Which multiplier shrinks a deviation at every step?",
       "answer": "−0.7",
       "distractors": [
         "1.1",
         "−1.2"
       ],
       "exercise": "Find the fixed point of x next = 0.5x + 4. Check it by substitution.",
-      "solution": "Set x equal to 0.5x + 4 to get x = 8. Starting at eight returns eight. Deviations halve."
+      "solution": "Set x equal to 0.5x + 4 to get x = 8. Starting at eight returns eight. Deviations halve.",
+      "chapter": 45
     },
     {
       "id": "systems-4",
@@ -62,7 +65,8 @@
         "A random constant"
       ],
       "exercise": "With no delay, subtract the current error instead. What happens?",
-      "solution": "The next error is zero for any initial value. With the same unit gain, the delay has changed the behavior."
+      "solution": "The next error is zero for any initial value. With the same unit gain, the delay has changed the behavior.",
+      "chapter": 33
     },
     {
       "id": "systems-5",
@@ -76,7 +80,8 @@
         "A different graph color"
       ],
       "exercise": "Give two more positive pairs that predict level 5 and describe the whole family.",
-      "solution": "Examples are (5,1) and (15,3). Every pair with inflow equal to five times the loss coefficient produces that level."
+      "solution": "Examples are (5,1) and (15,3). Every pair with inflow equal to five times the loss coefficient produces that level.",
+      "chapter": 1
     }
   ]
 }

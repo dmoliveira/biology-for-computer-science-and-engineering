@@ -20,7 +20,8 @@
         "A list of names alone"
       ],
       "exercise": "Sketch a chain of five linked points whose first and last points nearly touch.",
-      "solution": "Arrange them around five sides of a small loop with a gap. The endpoints are far along the chain and close in space."
+      "solution": "Arrange them around five sides of a small loop with a gap. The endpoints are far along the chain and close in space.",
+      "chapter": 3
     },
     {
       "id": "structure-2",
@@ -34,7 +35,8 @@
         "Secondary"
       ],
       "exercise": "A picture shows three helices linked by loops. Does it establish three chains?",
-      "solution": "No. A single continuous chain can include all three helices. Look for chain boundaries."
+      "solution": "No. A single continuous chain can include all three helices. Look for chain boundaries.",
+      "chapter": 3
     },
     {
       "id": "structure-3",
@@ -48,7 +50,8 @@
         "The screen silhouette"
       ],
       "exercise": "Two points project to the same pixel at depths 2 and 9. How far apart are they in an orthographic model with identical x and y?",
-      "solution": "Only depth differs, giving seven units. Perspective projection would require more information."
+      "solution": "Only depth differs, giving seven units. Perspective projection would require more information.",
+      "chapter": 3
     },
     {
       "id": "structure-4",
@@ -62,7 +65,8 @@
         "Twelve"
       ],
       "exercise": "Compare a five-point map before and after translating every point by ten units.",
-      "solution": "All ten pairwise distances stay fixed, so every map entry stays the same for the same threshold."
+      "solution": "All ten pairwise distances stay fixed, so every map entry stays the same for the same threshold.",
+      "chapter": 3
     },
     {
       "id": "structure-5",
@@ -76,7 +80,8 @@
         "5.1"
       ],
       "exercise": "Propose three labels for contacts under bounded distance error.",
-      "solution": "Use present when the whole interval is below threshold, absent when none is below, and uncertain when it straddles the cutoff."
+      "solution": "Use present when the whole interval is below threshold, absent when none is below, and uncertain when it straddles the cutoff.",
+      "chapter": 3
     }
   ]
 }

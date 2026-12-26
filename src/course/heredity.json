@@ -20,7 +20,8 @@
         "The activity of a gene"
       ],
       "exercise": "Estimate the storage for 1,000 unambiguous symbols at two bits each, excluding metadata.",
-      "solution": "Two thousand bits occupy 250 eight-bit bytes. Uncertainty would need an additional representation."
+      "solution": "Two thousand bits occupy 250 eight-bit bytes. Uncertainty would need an additional representation.",
+      "chapter": 14
     },
     {
       "id": "heredity-2",
@@ -34,7 +35,8 @@
         "Only leaves have genetic information"
       ],
       "exercise": "Sketch a flow diagram including an RNA that is never translated.",
-      "solution": "Branch after transcription. One RNA acts directly, while another supplies a message to a ribosome. A one-way chain ending only in protein misses the first branch."
+      "solution": "Branch after transcription. One RNA acts directly, while another supplies a message to a ribosome. A one-way chain ending only in protein misses the first branch.",
+      "chapter": 15
     },
     {
       "id": "heredity-3",
@@ -48,7 +50,8 @@
         "Twenty"
       ],
       "exercise": "Draw two pairs as two colors. How many chromosomes does each gamete receive?",
-      "solution": "One from each pair gives two chromosomes per gamete. A joining of two such sets restores four."
+      "solution": "One from each pair gives two chromosomes per gamete. A joining of two such sets restores four.",
+      "chapter": 11
     },
     {
       "id": "heredity-4",
@@ -62,7 +65,8 @@
         "Three quarters"
       ],
       "exercise": "If one parent is aa and the other is Aa, what fraction is expected to be heterozygous?",
-      "solution": "The aa parent always contributes a. The other contributes A half the time. Half the offspring are expected to be Aa."
+      "solution": "The aa parent always contributes a. The other contributes A half the time. Half the offspring are expected to be Aa.",
+      "chapter": 12
     },
     {
       "id": "heredity-5",
@@ -76,7 +80,8 @@
         "All offspring"
       ],
       "exercise": "Would a red flower always reveal its genotype under complete dominance? Explain.",
-      "solution": "No. If red is dominant, two different genotypes can be red. The map from genotype to color loses information."
+      "solution": "No. If red is dominant, two different genotypes can be red. The map from genotype to color loses information.",
+      "chapter": 12
     }
   ]
 }

@@ -20,7 +20,8 @@
         "Number of species worldwide"
       ],
       "exercise": "A patch has 80 birds. There are 12 births, 9 deaths, 4 arrivals and 3 departures. Find the new count.",
-      "solution": "80 + 12 − 9 + 4 − 3 gives 84, assuming events are counted once."
+      "solution": "80 + 12 − 9 + 4 − 3 gives 84, assuming events are counted once.",
+      "chapter": 45
     },
     {
       "id": "ecology-2",
@@ -34,7 +35,8 @@
         "At zero"
       ],
       "exercise": "Compare growth at one quarter and three quarters of K.",
-      "solution": "The products are both 3rK/16. A larger starting population exactly offsets the smaller remaining fraction in this example."
+      "solution": "The products are both 3rK/16. A larger starting population exactly offsets the smaller remaining fraction in this example.",
+      "chapter": 45
     },
     {
       "id": "ecology-3",
@@ -48,7 +50,8 @@
         "An unrelated neighbor"
       ],
       "exercise": "Give an adjacency list for grass, insects, rabbits and the bird.",
-      "solution": "Grass points to insects and rabbits. Insects and rabbits each point to the bird. The bird has no outgoing edge in this limited example."
+      "solution": "Grass points to insects and rabbits. Insects and rabbits each point to the bird. The bird has no outgoing edge in this limited example.",
+      "chapter": 46
     },
     {
       "id": "ecology-4",
@@ -62,7 +65,8 @@
         "20 percent"
       ],
       "exercise": "How much producer input gives 50 units after two transfers at 25 percent each?",
-      "solution": "Divide by 0.25 twice to obtain 800. Both efficiencies must refer to comparable energy and time units."
+      "solution": "Divide by 0.25 twice to obtain 800. Both efficiencies must refer to comparable energy and time units.",
+      "chapter": 46
     },
     {
       "id": "ecology-5",
@@ -76,7 +80,8 @@
         "Input equals output"
       ],
       "exercise": "Add an export of 3 units to the example. How does the boundary change the conclusion?",
-      "solution": "The forest loses 1 unit overall. A larger boundary including the exported wood would count that transfer as internal."
+      "solution": "The forest loses 1 unit overall. A larger boundary including the exported wood would count that transfer as internal.",
+      "chapter": 46
     }
   ]
 }

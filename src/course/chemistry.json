@@ -20,7 +20,8 @@
         "It becomes a different element"
       ],
       "exercise": "An ion has 8 protons and 10 electrons. What charge should the viewer show?",
-      "solution": "Eight positive units and ten negative units sum to −2. Oxygen still has eight protons."
+      "solution": "Eight positive units and ten negative units sum to −2. Oxygen still has eight protons.",
+      "chapter": 2
     },
     {
       "id": "chemistry-2",
@@ -34,7 +35,8 @@
         "Its bent shape"
       ],
       "exercise": "Draw two equal arrows tail to tail. How does their sum change as the angle goes from zero to 180 degrees?",
-      "solution": "The sum shrinks from twice one arrow’s length to zero. The component perpendicular to the angle bisector cancels by symmetry."
+      "solution": "The sum shrinks from twice one arrow’s length to zero. The component perpendicular to the angle bisector cancels by symmetry.",
+      "chapter": 2
     },
     {
       "id": "chemistry-3",
@@ -48,7 +50,8 @@
         "The oxygen nuclei"
       ],
       "exercise": "Why can one weak interaction matter in a large network?",
-      "solution": "Many contacts can share a load and reform after breaking. The collective behavior depends on their number, geometry and lifetimes."
+      "solution": "Many contacts can share a load and reform after breaking. The collective behavior depends on their number, geometry and lifetimes.",
+      "chapter": 2
     },
     {
       "id": "chemistry-4",
@@ -62,7 +65,8 @@
         "One hundred times as high"
       ],
       "exercise": "Two readings differ by 0.3 pH units. Estimate the activity ratio.",
-      "solution": "Ten raised to 0.3 is about two. The lower reading has the larger activity."
+      "solution": "Ten raised to 0.3 is about two. The lower reading has the larger activity.",
+      "chapter": 2
     },
     {
       "id": "chemistry-5",
@@ -76,7 +80,8 @@
         "Which types occur"
       ],
       "exercise": "How many distinct arrangements contain two A units and two B units in an oriented chain?",
-      "solution": "Choose two positions for A among four. The six choices leave the other positions for B. Reversal counts as a distinct order when it changes the string."
+      "solution": "Choose two positions for A among four. The six choices leave the other positions for B. Reversal counts as a distinct order when it changes the string.",
+      "chapter": 3
     }
   ]
 }

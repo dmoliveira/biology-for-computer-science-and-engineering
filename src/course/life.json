@@ -20,7 +20,8 @@
         "It grows over time"
       ],
       "exercise": "A dormant seed looks inert. Write two reasons a motion detector would misclassify it.",
-      "solution": "Movement is optional for life. Dormancy also slows the processes we might detect. A viable seed retains living cells and inherited information even when its outline stays still."
+      "solution": "Movement is optional for life. Dormancy also slows the processes we might detect. A viable seed retains living cells and inherited information even when its outline stays still.",
+      "chapter": 1
     },
     {
       "id": "life-2",
@@ -34,7 +35,8 @@
         "Tissue"
       ],
       "exercise": "Pick a variable at each of three scales for a tree. Which two could be linked?",
-      "solution": "Pore width, leaf water loss and forest humidity. Wider pores can increase water loss at a fixed humidity. Wind also matters when scaling up."
+      "solution": "Pore width, leaf water loss and forest humidity. Wider pores can increase water loss at a fixed humidity. Wind also matters when scaling up.",
+      "chapter": 1
     },
     {
       "id": "life-3",
@@ -48,7 +50,8 @@
         "It stays constant"
       ],
       "exercise": "Compare eight isolated unit cubes with a solid cube of side two. Where did the extra surface go?",
-      "solution": "Eight cubes expose 48 square units. The large cube exposes 24. Joining faces hides half the total surface inside."
+      "solution": "Eight cubes expose 48 square units. The large cube exposes 24. Joining faces hides half the total surface inside.",
+      "chapter": 4
     },
     {
       "id": "life-4",
@@ -62,7 +65,8 @@
         "Storage must be empty"
       ],
       "exercise": "A pond holds 500 litres. For four minutes it gains 6 and loses 9 litres per minute. Predict its final stock.",
-      "solution": "The net flow is −3 litres per minute. Multiplying by four gives −12 litres, leaving 488. This assumes all other flows are negligible."
+      "solution": "The net flow is −3 litres per minute. Multiplying by four gives −12 litres, leaving 488. This assumes all other flows are negligible.",
+      "chapter": 46
     },
     {
       "id": "life-5",
@@ -76,7 +80,8 @@
         "A change in leaf color"
       ],
       "exercise": "Sketch a revised prediction for shade as leaves overlap more. Identify one hidden variable.",
-      "solution": "The covered fraction approaches a ceiling of one. Leaf angle or clustering could shift how quickly that happens."
+      "solution": "The covered fraction approaches a ceiling of one. Leaf angle or clustering could shift how quickly that happens.",
+      "chapter": 1
     }
   ]
 }
