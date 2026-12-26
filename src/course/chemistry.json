@@ -1,0 +1,82 @@
+{
+  "number": 2,
+  "id": "chemistry",
+  "title": "Chemistry of life",
+  "blurb": "See how charge, shape and weak interactions give molecules their properties.",
+  "source": "2",
+  "lab": "molecule",
+  "project": "Build a molecule viewer",
+  "brief": "Represent water, carbon dioxide and methane as lists of atoms and bonds. Rotate them in a sketch or a program. For each molecule, compare a flat projection with its spatial arrangement and document which conclusions need more than a drawing.",
+  "lessons": [
+    {
+      "id": "chemistry-1",
+      "title": "Atoms, ions and bonds",
+      "body": "An atom has a nucleus of protons and usually neutrons, surrounded by electrons. Proton count determines the element. Electrons carry negative charge and determine much of the chemistry. Sharing electron pairs makes covalent bonds. An atom or group with a net charge is an ion. Opposite charges attract, but the strength of that attraction depends on the surroundings.",
+      "example": "A neutral sodium atom has 11 protons and 11 electrons. Losing one electron leaves a charge of +1. The element stays the same. Separating element identity and charge into two fields avoids inventing a new element for each ion.",
+      "question": "What changes when a neutral atom gains one electron?",
+      "answer": "Its charge decreases by one elementary unit",
+      "distractors": [
+        "Its proton count increases",
+        "It becomes a different element"
+      ],
+      "exercise": "An ion has 8 protons and 10 electrons. What charge should the viewer show?",
+      "solution": "Eight positive units and ten negative units sum to −2. Oxygen still has eight protons."
+    },
+    {
+      "id": "chemistry-2",
+      "title": "Why water bends",
+      "body": "Oxygen in a water molecule attracts shared electrons more strongly than hydrogen. This leaves oxygen partly negative and the hydrogens partly positive. Two bonding pairs and two lone pairs around oxygen produce a bent molecular shape. The bond dipoles point in different directions and do not cancel. This makes water polar.",
+      "example": "Think of each bond’s charge separation as a vector. In carbon dioxide the two equal bond dipoles point in opposite directions along a straight line. In water they meet at roughly 104.5 degrees. Their vector sum has a nonzero length.",
+      "question": "Which property explains why carbon dioxide has no permanent net dipole?",
+      "answer": "Its linear symmetry",
+      "distractors": [
+        "The absence of oxygen",
+        "Its bent shape"
+      ],
+      "exercise": "Draw two equal arrows tail to tail. How does their sum change as the angle goes from zero to 180 degrees?",
+      "solution": "The sum shrinks from twice one arrow’s length to zero. The component perpendicular to the angle bisector cancels by symmetry."
+    },
+    {
+      "id": "chemistry-3",
+      "title": "Hydrogen bonds",
+      "body": "A partially positive hydrogen bonded to oxygen can attract an oxygen on another water molecule. This hydrogen bond is weaker than the covalent bonds inside water. Many changing contacts together give liquid water cohesion. Separating molecules during evaporation takes energy, which helps explain cooling at a leaf surface.",
+      "example": "A stream of water in plant vessels experiences tension when water evaporates from leaves. Cohesion lets adjacent molecules transmit that pull. An air bubble can interrupt the continuous column and limit transport.",
+      "question": "What breaks when liquid water evaporates intact?",
+      "answer": "Intermolecular attractions",
+      "distractors": [
+        "Every oxygen–hydrogen covalent bond",
+        "The oxygen nuclei"
+      ],
+      "exercise": "Why can one weak interaction matter in a large network?",
+      "solution": "Many contacts can share a load and reform after breaking. The collective behavior depends on their number, geometry and lifetimes."
+    },
+    {
+      "id": "chemistry-4",
+      "title": "Acids, bases and logarithms",
+      "body": "In water, an acid can donate a proton and a base can accept one. The pH scale uses the negative base-ten logarithm of hydrogen ion activity. In dilute examples, concentration is a useful approximation. A buffer can absorb or release protons and reduces the pH change from a small disturbance. It has finite capacity.",
+      "example": "An idealized change from pH 7 to pH 5 corresponds to a hundredfold increase in hydrogen ion activity. A linear chart of pH compresses large ratios. A one-unit shift means a factor of ten anywhere on the scale.",
+      "question": "Relative to pH 6, how high is hydrogen ion activity at pH 8?",
+      "answer": "One hundredth as high",
+      "distractors": [
+        "Twice as high",
+        "One hundred times as high"
+      ],
+      "exercise": "Two readings differ by 0.3 pH units. Estimate the activity ratio.",
+      "solution": "Ten raised to 0.3 is about two. The lower reading has the larger activity."
+    },
+    {
+      "id": "chemistry-5",
+      "title": "Carbon and large molecules",
+      "body": "Carbon commonly forms four covalent bonds, which allows chains, branches and rings. Proteins link amino acids, nucleic acids link nucleotides and many carbohydrates link sugars. Lipids are grouped mainly by solubility and include many structures that are not repeating chains. The arrangement of parts can matter as much as their counts.",
+      "example": "Compare the letter strings AABB and ABAB. Their histograms match, yet their adjacent pairs differ. Similarly, polymers with the same building blocks may fold or interact differently when those blocks occur in a different order.",
+      "question": "What information does a building-block histogram lose?",
+      "answer": "Order along the chain",
+      "distractors": [
+        "Total count",
+        "Which types occur"
+      ],
+      "exercise": "How many distinct arrangements contain two A units and two B units in an oriented chain?",
+      "solution": "Choose two positions for A among four. The six choices leave the other positions for B. Reversal counts as a distinct order when it changes the string."
+    }
+  ]
+}

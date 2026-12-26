@@ -1,0 +1,82 @@
+{
+  "number": 9,
+  "id": "ecology",
+  "title": "Ecology & networks",
+  "blurb": "Study population limits, food webs and the cycling of matter.",
+  "source": "45",
+  "lab": "flow",
+  "project": "Stress-test a food web",
+  "brief": "Draw a directed web with two producers, three consumers and a decomposer. Give each edge units. Remove one input and identify direct and indirect effects. Compare two plausible responses before deciding what the graph alone can predict.",
+  "lessons": [
+    {
+      "id": "ecology-1",
+      "title": "Counting a population",
+      "body": "Population size counts individuals. Density divides that count by area or volume. Counts can change through births, deaths, arrivals and departures. Observation is another process. A quiet bird can be present yet missed, and easier detection can resemble population growth.",
+      "example": "In two equally sized patches observers count 10 birds and 20 birds. If detection is half as likely in the first patch, equal populations could produce those expected counts.",
+      "question": "What additional quantity turns count into area density?",
+      "answer": "Surveyed area",
+      "distractors": [
+        "Observer height",
+        "Number of species worldwide"
+      ],
+      "exercise": "A patch has 80 birds. There are 12 births, 9 deaths, 4 arrivals and 3 departures. Find the new count.",
+      "solution": "80 + 12 − 9 + 4 − 3 gives 84, assuming events are counted once."
+    },
+    {
+      "id": "ecology-2",
+      "title": "Limits to growth",
+      "body": "A population growing at a fixed per-capita rate increases exponentially. In the logistic model, the rate per individual falls as abundance approaches a carrying capacity K. Food, space or nesting sites can impose limits. K is a model parameter and may shift with seasons.",
+      "example": "For abundance N, the logistic growth rate is rN(1 − N/K). At half capacity, the multiplier is one half. At capacity it is zero. Zero net growth can coexist with births and deaths.",
+      "question": "Where is absolute growth greatest for positive r in this model?",
+      "answer": "Half of K",
+      "distractors": [
+        "At K",
+        "At zero"
+      ],
+      "exercise": "Compare growth at one quarter and three quarters of K.",
+      "solution": "The products are both 3rK/16. A larger starting population exactly offsets the smaller remaining fraction in this example."
+    },
+    {
+      "id": "ecology-3",
+      "title": "Food webs as graphs",
+      "body": "A food web links organisms through feeding relationships. Adopt arrows from resource to consumer to represent energy transfer. Producers capture energy, consumers eat and decomposers use dead organic matter. A directed path indicates a possible connection without specifying its strength.",
+      "example": "Grass feeds insects and rabbits. Both can feed a bird of prey in a simplified web. Removing grass changes two immediate inputs and may also affect the bird through both branches.",
+      "question": "Under this convention, what does an arrow into a consumer represent?",
+      "answer": "A resource it uses",
+      "distractors": [
+        "An organism that eats it",
+        "An unrelated neighbor"
+      ],
+      "exercise": "Give an adjacency list for grass, insects, rabbits and the bird.",
+      "solution": "Grass points to insects and rabbits. Insects and rabbits each point to the bird. The bird has no outgoing edge in this limited example."
+    },
+    {
+      "id": "ecology-4",
+      "title": "Energy transfer",
+      "body": "Only part of the energy stored in new biomass at one feeding level becomes new biomass at the next. Some remains uneaten, some passes to decomposers and some supports metabolism and leaves as heat. Transfer efficiencies vary across ecosystems and levels.",
+      "example": "If producers add 2,000 energy units and the next two transfers are 20 percent and 10 percent, the sequence is 2,000, 400 and 40. The overall fraction is the product of efficiencies.",
+      "question": "What fraction passes through two successive 20 percent transfers?",
+      "answer": "4 percent",
+      "distractors": [
+        "40 percent",
+        "20 percent"
+      ],
+      "exercise": "How much producer input gives 50 units after two transfers at 25 percent each?",
+      "solution": "Divide by 0.25 twice to obtain 800. Both efficiencies must refer to comparable energy and time units."
+    },
+    {
+      "id": "ecology-5",
+      "title": "Carbon cycles",
+      "body": "Photosynthesis moves carbon from the atmosphere into organic matter. Respiration and decomposition can return it. Carbon may remain in soils, oceans or rocks for very different lengths of time. Matter cycles among reservoirs while energy is continually supplied and dispersed.",
+      "example": "A forest can both release and take up carbon on the same day. If uptake is 12 units and release is 10, the net gain is 2, ignoring harvest, fire and lateral flows.",
+      "question": "Which condition makes the forest a net carbon sink for a period?",
+      "answer": "Total carbon input exceeds output",
+      "distractors": [
+        "No respiration occurs by definition",
+        "Input equals output"
+      ],
+      "exercise": "Add an export of 3 units to the example. How does the boundary change the conclusion?",
+      "solution": "The forest loses 1 unit overall. A larger boundary including the exported wood would count that transfer as internal."
+    }
+  ]
+}

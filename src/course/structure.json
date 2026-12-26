@@ -1,0 +1,82 @@
+{
+  "number": 10,
+  "id": "structure",
+  "title": "Structure & function",
+  "blurb": "Reason about proteins, spatial data and what a diagram leaves out.",
+  "source": "3",
+  "lab": "molecule",
+  "project": "Compare representations",
+  "brief": "Construct a six-point folded chain on a cubic grid. Show it as coordinates, a projection and a contact graph. Find a pair of structures that share a representation but differ in space. Explain how to distinguish them.",
+  "lessons": [
+    {
+      "id": "structure-1",
+      "title": "From chain to shape",
+      "body": "A protein consists of one or more amino acid chains. Each chain has a repeating backbone with different side groups. Interactions along the chain and with water favor some shapes over others. Many proteins sample a family of shapes, and some regions remain flexible.",
+      "example": "An ordered list tells you which residues are neighbors along the backbone. It cannot directly tell you which distant parts meet in space. A coordinate table answers a different question.",
+      "question": "Which record directly supports spatial distance calculations?",
+      "answer": "Three coordinates per point",
+      "distractors": [
+        "A count of each type",
+        "A list of names alone"
+      ],
+      "exercise": "Sketch a chain of five linked points whose first and last points nearly touch.",
+      "solution": "Arrange them around five sides of a small loop with a gap. The endpoints are far along the chain and close in space."
+    },
+    {
+      "id": "structure-2",
+      "title": "Levels of organization",
+      "body": "Primary structure describes sequence order. Secondary structure includes local patterns such as helices and sheets stabilized by backbone hydrogen bonds. Tertiary structure describes the three-dimensional organization of a chain. Quaternary structure concerns the arrangement of multiple chains in one assembly.",
+      "example": "A ribbon diagram emphasizes the path of the backbone. A surface drawing emphasizes accessible contours. A chain can have several helices without containing several separate subunits.",
+      "question": "Which level describes an assembly of four chains?",
+      "answer": "Quaternary",
+      "distractors": [
+        "Primary",
+        "Secondary"
+      ],
+      "exercise": "A picture shows three helices linked by loops. Does it establish three chains?",
+      "solution": "No. A single continuous chain can include all three helices. Look for chain boundaries."
+    },
+    {
+      "id": "structure-3",
+      "title": "Measuring in three dimensions",
+      "body": "For two points, subtract corresponding coordinates, square the differences, add them and take a square root. Euclidean distance ignores global translation and rotation. A two-dimensional projection can hide depth, so apparent overlap on screen need not imply contact.",
+      "example": "Points (0,0,0) and (3,4,12) look five units apart from above. Their full distance is the square root of 169, or 13. Dropping a dimension gives a lower bound under orthogonal projection.",
+      "question": "What does a rigid rotation preserve?",
+      "answer": "Pairwise distances",
+      "distractors": [
+        "Every x coordinate",
+        "The screen silhouette"
+      ],
+      "exercise": "Two points project to the same pixel at depths 2 and 9. How far apart are they in an orthographic model with identical x and y?",
+      "solution": "Only depth differs, giving seven units. Perspective projection would require more information."
+    },
+    {
+      "id": "structure-4",
+      "title": "Contact maps",
+      "body": "One way to summarize shape is to mark a pair of points as adjacent when their distance is below a threshold. This contact map is symmetric for ordinary distance. It is compact and easy to compare, but it discards exact distances and can change abruptly near the cutoff.",
+      "example": "With three points at positions 0, 2 and 5 on a line and a strict cutoff of 3, only the first pair is linked. Changing to an inclusive cutoff adds the second pair.",
+      "question": "How many distinct unordered pairs do four points have?",
+      "answer": "Six",
+      "distractors": [
+        "Four",
+        "Twelve"
+      ],
+      "exercise": "Compare a five-point map before and after translating every point by ten units.",
+      "solution": "All ten pairwise distances stay fixed, so every map entry stays the same for the same threshold."
+    },
+    {
+      "id": "structure-5",
+      "title": "Motion and uncertainty",
+      "body": "A structure may summarize observations across many molecules and times. A missing region can indicate flexibility or limited evidence. A single picture cannot establish the rate or order of transitions between shapes. Uncertainty in positions should travel with any derived distance or contact claim.",
+      "example": "A measured separation of 4.9 with possible error of 0.3 straddles a threshold of 5. Calling it definitively connected hides that ambiguity. Reporting the interval preserves what the data allow.",
+      "question": "Which distance is unambiguously below 5 with error at most 0.2?",
+      "answer": "4.6",
+      "distractors": [
+        "4.9",
+        "5.1"
+      ],
+      "exercise": "Propose three labels for contacts under bounded distance error.",
+      "solution": "Use present when the whole interval is below threshold, absent when none is below, and uncertain when it straddles the cutoff."
+    }
+  ]
+}

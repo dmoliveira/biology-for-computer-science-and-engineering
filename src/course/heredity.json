@@ -1,0 +1,82 @@
+{
+  "number": 4,
+  "id": "heredity",
+  "title": "DNA & inheritance",
+  "blurb": "Follow information through chromosomes, families and generations.",
+  "source": "12",
+  "lab": "inheritance",
+  "project": "Test a probability tree",
+  "brief": "Build a probability tree for one imaginary flower trait. Compare expected and sampled counts for families of 4, 40 and 400. Repeat the comparison with incomplete dominance and describe which observations distinguish the models.",
+  "lessons": [
+    {
+      "id": "heredity-1",
+      "title": "DNA as information",
+      "body": "DNA is a long molecule whose units contain one of four bases. The two strands of a typical double helix run in opposite directions. Adenine pairs with thymine and guanine with cytosine. A chromosome organizes a long DNA molecule with proteins. A gene is a region whose information contributes to a functional product.",
+      "example": "A four-symbol alphabet needs two bits per symbol in a fixed-width representation. That count omits chromosome structure, chemical modifications and the cellular machinery that interprets the information.",
+      "question": "What does a two-bit representation describe directly?",
+      "answer": "One of four base identities",
+      "distractors": [
+        "The shape of an entire chromosome",
+        "The activity of a gene"
+      ],
+      "exercise": "Estimate the storage for 1,000 unambiguous symbols at two bits each, excluding metadata.",
+      "solution": "Two thousand bits occupy 250 eight-bit bytes. Uncertainty would need an additional representation."
+    },
+    {
+      "id": "heredity-2",
+      "title": "From genes to traits",
+      "body": "Cells can copy information from DNA into RNA through transcription. Ribosomes translate the messages in some RNAs into amino acid chains. Many RNAs have other functions. Regulation of these steps helps explain why cells with similar genomes produce very different collections of proteins.",
+      "example": "A leaf cell and a root cell in one plant generally carry the same inherited genome. The leaf makes abundant photosynthetic machinery. The root uses a different mixture of active genes in its local environment.",
+      "question": "How can two cells with similar DNA specialize?",
+      "answer": "They use different sets of genes",
+      "distractors": [
+        "All cells make identical proteins",
+        "Only leaves have genetic information"
+      ],
+      "exercise": "Sketch a flow diagram including an RNA that is never translated.",
+      "solution": "Branch after transcription. One RNA acts directly, while another supplies a message to a ribosome. A one-way chain ending only in protein misses the first branch."
+    },
+    {
+      "id": "heredity-3",
+      "title": "Division and chromosome sets",
+      "body": "A diploid cell carries two sets of chromosomes. Before division it copies its DNA. Mitosis separates the copied chromosomes into nuclei, usually preserving the set count. Meiosis uses two divisions after one copying phase to produce haploid cells. Fertilization joins two haploid sets.",
+      "example": "An imaginary animal has six chromosomes in its typical diploid cells. Its gametes normally have three each. Counting sister copies as separate chromosome sets immediately after copying would confuse DNA amount with ploidy.",
+      "question": "How many chromosomes are in a normal gamete if the diploid count is ten?",
+      "answer": "Five",
+      "distractors": [
+        "Ten",
+        "Twenty"
+      ],
+      "exercise": "Draw two pairs as two colors. How many chromosomes does each gamete receive?",
+      "solution": "One from each pair gives two chromosomes per gamete. A joining of two such sets restores four."
+    },
+    {
+      "id": "heredity-4",
+      "title": "Alleles and probability",
+      "body": "Alleles are versions of a gene. In a simple diploid example, each parent contributes one allele. A heterozygote carries two different versions. Under complete dominance, one copy of a dominant allele is enough for the corresponding phenotype. Dominance says nothing about which allele is more common.",
+      "example": "For two Aa parents, the four equally likely pairings are AA, Aa, aA and aa. The two middle outcomes have the same genotype. Under complete dominance three outcomes share one visible trait.",
+      "question": "How likely is aa from Aa and Aa under this model?",
+      "answer": "One quarter",
+      "distractors": [
+        "One half",
+        "Three quarters"
+      ],
+      "exercise": "If one parent is aa and the other is Aa, what fraction is expected to be heterozygous?",
+      "solution": "The aa parent always contributes a. The other contributes A half the time. Half the offspring are expected to be Aa."
+    },
+    {
+      "id": "heredity-5",
+      "title": "Beyond one gene",
+      "body": "A phenotype is an observable characteristic. Many traits reflect numerous genes and environmental influences. In incomplete dominance the heterozygote has an intermediate phenotype. Even a single genotype can produce a range of appearances under different conditions. Model choice affects what we can infer from appearance.",
+      "example": "In a simplified flower example, red and white homozygotes have a pink heterozygote. Crossing two pink parents gives expected colors in a 1 to 2 to 1 ratio. Small families can deviate substantially.",
+      "question": "What is the expected pink fraction in this example?",
+      "answer": "One half",
+      "distractors": [
+        "One quarter",
+        "All offspring"
+      ],
+      "exercise": "Would a red flower always reveal its genotype under complete dominance? Explain.",
+      "solution": "No. If red is dominant, two different genotypes can be red. The map from genotype to color loses information."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "number": 6,
+  "id": "neural",
+  "title": "Neurons & signals",
+  "blurb": "Connect membrane voltage to thresholds, timing and networks.",
+  "source": "35",
+  "lab": "signal",
+  "project": "Compare spike codes",
+  "brief": "Use the signal lab to sketch three inputs below and above threshold. Count spikes over equal windows. Build a rate-only decoder and find two different input histories it cannot distinguish.",
+  "lessons": [
+    {
+      "id": "neural-1",
+      "title": "The shape of a neuron",
+      "body": "Neurons receive, combine and transmit signals. Many have branching dendrites, a cell body and a long axon ending at other cells. Glia support signaling in several ways, including insulation and regulation of the local environment. Geometry influences how inputs reach the region where spikes begin.",
+      "example": "A branching tree collects inputs over a wide area. A weighted graph can capture who connects to whom. Collapsing every neuron into one node hides the distance between a particular input and the cell body.",
+      "question": "Which structure often carries signals over long distances?",
+      "answer": "Axon",
+      "distractors": [
+        "Nucleolus",
+        "Golgi stack"
+      ],
+      "exercise": "Why might two equally strong inputs have unequal effects?",
+      "solution": "Different positions along a dendrite can lead to different attenuation or timing before signals combine."
+    },
+    {
+      "id": "neural-2",
+      "title": "Voltage across a membrane",
+      "body": "A membrane separates solutions with different ion concentrations. Ion channels provide paths through it. Both electrical forces and concentration differences influence movement. Selective permeability and maintained gradients give many neurons a negative resting voltage inside relative to outside.",
+      "example": "Membrane charge storage resembles a capacitor. Channels resemble conductances, each with its own preferred voltage set by ion gradients. A circuit that contains only a capacitor cannot explain return toward rest after a disturbance.",
+      "question": "What does a negative membrane voltage usually mean?",
+      "answer": "Inside is lower in potential than outside",
+      "distractors": [
+        "All ions are negative",
+        "The cell has no mobile charge"
+      ],
+      "exercise": "A voltage moves from −70 to −55 millivolts. Find the change.",
+      "solution": "Final minus initial is +15 millivolts. The inside has become less negative relative to the outside."
+    },
+    {
+      "id": "neural-3",
+      "title": "Thresholds and spikes",
+      "body": "In many neurons, sufficient depolarization opens voltage-sensitive channels that admit positive charge. This can open still more channels, causing a rapid rise. Channel inactivation and outward currents help bring the voltage down. A refractory period briefly limits another spike.",
+      "example": "In a simplified integrate-and-fire model, inputs accumulate, some charge leaks away and a threshold triggers a reset. The reset stands in for many molecular events. Larger steady input can shorten the interval between spikes.",
+      "question": "What limits immediate repeated firing in a real axon?",
+      "answer": "A refractory period",
+      "distractors": [
+        "Instantaneous complete recovery",
+        "An unlimited voltage rise"
+      ],
+      "exercise": "Why might two inputs close together trigger a spike while widely separated ones fail?",
+      "solution": "The first input decays over time. The second can build on what remains if it arrives early enough."
+    },
+    {
+      "id": "neural-4",
+      "title": "Synapses and integration",
+      "body": "At a chemical synapse, a signal can prompt release of messenger molecules. They cross a small gap and bind receptors. The response depends on the receptor and the receiving cell. Some inputs increase the probability of firing while others reduce it. Timing determines how these influences combine.",
+      "example": "A toy model adds +4, +3 and −2 in one time bin. The total of 5 reaches a threshold of 5. Splitting the positive inputs into different bins with a complete reset would prevent either from reaching it.",
+      "question": "What feature is lost when a model sums every input over an entire day?",
+      "answer": "Relative timing",
+      "distractors": [
+        "Total input count if each is counted",
+        "The length of a day"
+      ],
+      "exercise": "Construct two inputs summing to zero that could still cause a spike.",
+      "solution": "Send +6 first, crossing a threshold of 5. Send −6 later. Their daily sum misses the earlier event."
+    },
+    {
+      "id": "neural-5",
+      "title": "Reading a spike train",
+      "body": "A spike train lists event times. A rate code summarizes a count over a window. A timing code can preserve intervals or synchrony. Window choice trades temporal resolution for smoother estimates. Biological decoding depends on the properties of downstream cells.",
+      "example": "Five events in 250 milliseconds correspond to 20 events per second over that window. Those events might all arrive together or at regular intervals. A count alone cannot recover that distinction.",
+      "question": "Twelve spikes in half a second give what rate?",
+      "answer": "24 per second",
+      "distractors": [
+        "6 per second",
+        "12 per second"
+      ],
+      "exercise": "Give two four-spike sequences with the same one-second rate and different spacing.",
+      "solution": "Times of 0.1, 0.2, 0.3, 0.4 seconds and 0.1, 0.35, 0.6, 0.85 seconds both give four per second."
+    }
+  ]
+}

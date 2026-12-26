@@ -1,0 +1,82 @@
+{
+  "number": 8,
+  "id": "evolution",
+  "title": "Evolution & diversity",
+  "blurb": "Separate selection from chance and learn to read a branching history.",
+  "source": "19",
+  "lab": "inheritance",
+  "project": "Compare two histories",
+  "brief": "Write a small simulation of inherited light and dark tokens. Compare random sampling alone with unequal chances of representation. Graph ten independent histories per case. Identify a result that either process could explain.",
+  "lessons": [
+    {
+      "id": "evolution-1",
+      "title": "Variation and descent",
+      "body": "Populations contain heritable differences. New DNA changes and reshuffling during reproduction contribute to variation. Evolution describes change in inherited characteristics of populations over generations. An individual can change during its lifetime without passing that change on.",
+      "example": "A tree loses leaves in winter and regrows them. That seasonal response is different from a shift over generations in the inherited timing of leaf loss. Keep individual and population time axes separate.",
+      "question": "Which observation best indicates evolution?",
+      "answer": "A sustained change in allele frequencies",
+      "distractors": [
+        "A leaf turning yellow",
+        "An animal growing heavier"
+      ],
+      "exercise": "A population shifts from 20 to 30 striped individuals. Is that enough to show a frequency change?",
+      "solution": "No. If the total also rises from 100 to 150, the fraction stays at 20 percent. Inheritance must also be established for a genetic claim."
+    },
+    {
+      "id": "evolution-2",
+      "title": "Natural selection",
+      "body": "When an inherited difference affects survival or reproduction in a particular environment, it may become more common. Fitness describes reproductive contribution relative to alternatives. An advantage can disappear when the environment changes. Selection has no foresight and does not require individuals to choose a trait.",
+      "example": "On dark bark, a dark moth can be harder for a visually hunting bird to find. If camouflage leads to more surviving offspring and color is inherited, the population can shift over generations.",
+      "question": "What must hold for selection on color to produce inherited change?",
+      "answer": "Color differences are heritable",
+      "distractors": [
+        "Moths decide to change",
+        "Every dark moth survives"
+      ],
+      "exercise": "Predict what might happen if the bark became pale. Name one reason the prediction could fail.",
+      "solution": "A pale form could become less visible. The effect may be weak if predators find moths mainly through other senses."
+    },
+    {
+      "id": "evolution-3",
+      "title": "Genetic drift",
+      "body": "Chance sampling changes which inherited variants reach the next generation. Genetic drift can occur even when variants have equal expected reproductive success. Small populations show larger random swings in frequency. A temporary drop in population size can leave a long-lasting loss of variation.",
+      "example": "Draw four independent tokens from an equal two-color distribution. The chance of four blue is one sixteenth. Drawing forty blue in forty tries is far less likely. Neither draw requires an advantage.",
+      "question": "Where are chance fluctuations usually larger as a fraction of the population?",
+      "answer": "Small populations",
+      "distractors": [
+        "Very large populations",
+        "Only populations under selection"
+      ],
+      "exercise": "Find the chance that four draws all share a color, allowing either color.",
+      "solution": "Four blue and four gold are disjoint. Each has probability 1/16, so together they have probability 1/8."
+    },
+    {
+      "id": "evolution-4",
+      "title": "Gene flow and isolation",
+      "body": "Gene flow occurs when inherited variants move between populations through reproduction. It can reduce differences. Geographic separation may limit it, allowing other processes to produce divergence. Over time, reproductive barriers can arise. Isolation alone does not guarantee a new species.",
+      "example": "Two islands receive pollen from the same mainland. A map showing only seed movement misses this link. The edges of a population graph should represent successful genetic contribution, not travel alone.",
+      "question": "Which event directly demonstrates gene flow?",
+      "answer": "Pollen from one island produces offspring on another",
+      "distractors": [
+        "A bird flies past a beach",
+        "Two plants flower together"
+      ],
+      "exercise": "If 90 resident gene copies have frequency 0.2 and 10 incoming copies have frequency 0.8, find the pooled frequency.",
+      "solution": "Residents contribute 18 copies of the variant and newcomers contribute 8. The result is 26 out of 100."
+    },
+    {
+      "id": "evolution-5",
+      "title": "Reading evolutionary trees",
+      "body": "A branch point represents an inferred common ancestor. Relatedness depends on which ancestor is shared most recently. Drawing order can change when branches rotate around a node. Branch lengths represent time or change only if a scale says so. Living species at the tips are generally cousins.",
+      "example": "In the rooted tree ((A,B),C), A and B share a more recent ancestor with each other than either shares with C. Redrawing it as (C,(B,A)) preserves that relationship.",
+      "question": "Which pair is closest in ((oak,beech),fern)?",
+      "answer": "Oak and beech",
+      "distractors": [
+        "Beech and fern",
+        "Oak and fern"
+      ],
+      "exercise": "How many rooted binary groupings are possible for three distinct tips?",
+      "solution": "There are three choices for the closest pair. Swapping left and right children creates no new grouping."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "number": 5,
+  "id": "energy",
+  "title": "Energy & metabolism",
+  "blurb": "Trace the conversion of light and food into cellular work.",
+  "source": "6",
+  "lab": "flow",
+  "project": "Audit an energy budget",
+  "brief": "Make a flow diagram for a fictional leaf and a grazing animal. Choose a common time interval, label energy units, include heat and uneaten material, and balance each boundary. Defend two simplifying assumptions.",
+  "lessons": [
+    {
+      "id": "energy-1",
+      "title": "Energy and work",
+      "body": "Living things exchange matter and energy with their surroundings. Energy is conserved, yet some becomes dispersed as heat and less available for work. Metabolism includes reactions that break molecules down and reactions that build them up. Maintaining local organization requires ongoing exchange.",
+      "example": "A model receives 100 energy units, stores 30 and exports 20 in material. With no other output, the remaining 50 must leave as heat. Mixing a daily input with a weekly output would invalidate the calculation.",
+      "question": "Which budget term is missing if 80 enter, 20 leave and 60 accumulate?",
+      "answer": "None, the balance closes",
+      "distractors": [
+        "60 more input",
+        "20 more output"
+      ],
+      "exercise": "How can a tree gain order without violating the second law of thermodynamics?",
+      "solution": "The tree receives energy and releases heat. Its local order can increase while the total entropy of the tree and surroundings increases."
+    },
+    {
+      "id": "energy-2",
+      "title": "ATP and coupling",
+      "body": "ATP is a small molecule used to couple energy-releasing processes to work. Its hydrolysis can have a favorable free energy change under cellular conditions. An enzyme can link that change to a process such as moving an ion against its gradient. The full reaction includes both breaking and forming bonds.",
+      "example": "Suppose one step costs 8 units of free energy and another releases 12. If a mechanism couples the two, the net change is −4. Merely running unrelated reactions in the same space does not guarantee coupling.",
+      "question": "What is required to use one reaction to drive another?",
+      "answer": "A mechanism linking the steps",
+      "distractors": [
+        "Sharing the same room",
+        "Equal numbers of atoms in ATP and cargo"
+      ],
+      "exercise": "A linked pair has changes of +6 and −5. Is the total favorable in the stated direction?",
+      "solution": "The sum is +1, so the stated pair alone is unfavorable under those conditions."
+    },
+    {
+      "id": "energy-3",
+      "title": "Enzymes and barriers",
+      "body": "An enzyme is a catalyst. It provides a route with a lower activation barrier, increasing the rate at which a reaction approaches equilibrium. It does not change the free energy difference between the starting and final states. At high substrate availability, occupied active sites can limit throughput.",
+      "example": "Imagine three checkout counters, each able to serve two people per minute. An arrival rate above six creates a queue. Similarly, finite active sites prevent an unlimited rise in reaction rate as substrate increases.",
+      "question": "What remains unchanged when a catalyst is added?",
+      "answer": "The equilibrium position",
+      "distractors": [
+        "The activation barrier",
+        "The time to approach equilibrium"
+      ],
+      "exercise": "A toy catalyst processes 20 units per tick at saturation. What happens to throughput if arrivals rise from 30 to 50?",
+      "solution": "Throughput stays at 20 under this model, while the backlog grows faster. Product buildup and reversibility are omitted."
+    },
+    {
+      "id": "energy-4",
+      "title": "Cellular respiration",
+      "body": "In aerobic respiration, cells transfer electrons from food molecules through a series of carriers, ultimately to oxygen. In mitochondria, these transfers help move protons across the inner membrane. Protons returning through ATP synthase can drive ATP production. Carbon from the food can leave as carbon dioxide.",
+      "example": "A reservoir above a turbine stores potential energy. A proton gradient also stores energy, with both concentration and voltage contributing. A leak allows return without useful work through the turbine or ATP synthase.",
+      "question": "What directly powers mitochondrial ATP synthase in this account?",
+      "answer": "Protons moving down an electrochemical gradient",
+      "distractors": [
+        "Carbon atoms turning into light",
+        "DNA leaving the nucleus"
+      ],
+      "exercise": "Predict how a leak changes the useful output for a fixed input of pumped protons.",
+      "solution": "A smaller share returns through ATP synthase. The gradient can weaken and the useful output can fall."
+    },
+    {
+      "id": "energy-5",
+      "title": "Photosynthesis",
+      "body": "In green plants, chloroplasts capture light. Light-driven reactions release oxygen from water and produce ATP and a carrier of high-energy electrons. The Calvin cycle uses these resources to incorporate carbon dioxide into organic molecules. Plants also respire, including in darkness.",
+      "example": "A tree gains dry mass as carbon from the air becomes part of sugars and wood. Soil provides water and mineral nutrients. Weighing only the soil misses a large flow through the air boundary.",
+      "question": "What is the main source of carbon in wood?",
+      "answer": "Atmospheric carbon dioxide",
+      "distractors": [
+        "Sunlight",
+        "Mineral grains"
+      ],
+      "exercise": "Can a leaf exchange carbon dioxide when sunlight disappears? Explain.",
+      "solution": "Respiration can continue and release carbon dioxide. With photosynthetic uptake reduced, the net exchange can reverse."
+    }
+  ]
+}

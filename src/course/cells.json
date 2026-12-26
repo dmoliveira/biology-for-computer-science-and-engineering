@@ -1,0 +1,82 @@
+{
+  "number": 3,
+  "id": "cells",
+  "title": "Cell biology",
+  "blurb": "Explore the compartments, boundaries and transport systems inside cells.",
+  "source": "4",
+  "lab": "diffusion",
+  "project": "Animate a crowded room",
+  "brief": "Write a two-dimensional random walk with reflecting walls. Track the fraction of dots in each half for three starting patterns. Check that the count stays fixed. Compare a single trajectory with the ensemble and explain why equilibrium still looks busy.",
+  "lessons": [
+    {
+      "id": "cells-1",
+      "title": "A tour of the cell",
+      "body": "All cells have a membrane and internal fluid. A typical cell also contains DNA, which carries inherited information, and ribosomes, which assemble proteins. In eukaryotes such as animals and plants, a nucleus encloses most DNA. Bacteria and archaea lack this membrane-bound nucleus. They still organize their contents and carry out complex chemistry.",
+      "example": "A plant cell and a cheek cell both contain mitochondria and a nucleus in typical examples. A photosynthetic leaf cell also contains chloroplasts. A rigid outer wall helps plant cells keep their shape. It lies outside the membrane.",
+      "question": "What can a cell without a nucleus still contain?",
+      "answer": "Ribosomes",
+      "distractors": [
+        "A membrane-enclosed nucleus",
+        "Only water"
+      ],
+      "exercise": "List two reasons an animal cell diagram is a poor universal template.",
+      "solution": "It omits plant walls and chloroplasts, and its nucleus misrepresents bacteria and archaea. Even some specialized animal cells lack a nucleus."
+    },
+    {
+      "id": "cells-2",
+      "title": "Membranes and selectivity",
+      "body": "A phospholipid has a head that interacts with water and tails that avoid it. In a bilayer the tails face inward. Its oily interior impedes charged particles, while some small nonpolar molecules cross readily. Embedded proteins can provide selective routes. A boundary can therefore admit some molecules much more easily than others.",
+      "example": "Imagine two routes in parallel. Oxygen can move through the lipid region. An ion may need an open channel with suitable properties. Adding more lipid area and opening more channels can affect those flows differently.",
+      "question": "Which faces the watery exterior of a bilayer?",
+      "answer": "Polar heads",
+      "distractors": [
+        "Only hydrocarbon tails",
+        "The nucleus"
+      ],
+      "exercise": "Explain why a membrane model with one permeability for every substance can fail.",
+      "solution": "It predicts the same ease of passage for oxygen and charged ions. Separate permeability terms capture the different routes."
+    },
+    {
+      "id": "cells-3",
+      "title": "Diffusion as a random walk",
+      "body": "Thermal motion constantly rearranges molecules. When more particles occupy one side of an imaginary boundary, more typically cross from that side even if every step is unbiased. The net flow goes down the concentration gradient in simple diffusion. At equilibrium particles keep crossing both ways, with no sustained net flow.",
+      "example": "Suppose each particle has a one-in-ten chance of switching sides per tick. From counts of 80 and 20, expect 8 crossings one way and 2 the other. The expected net movement is 6 toward the sparse side. A single run may differ.",
+      "question": "What happens at equal concentrations in equal volumes?",
+      "answer": "Crossings balance on average",
+      "distractors": [
+        "Motion stops",
+        "All particles switch together"
+      ],
+      "exercise": "Start with 70 and 30 particles under the same rule. Predict the next expected counts.",
+      "solution": "Seven leave the first half and three enter it. The expected split is 66 and 34, still totaling 100."
+    },
+    {
+      "id": "cells-4",
+      "title": "Osmosis and pressure",
+      "body": "Osmosis is net water movement across a selectively permeable boundary. At equal pressure, water tends toward the side with more dissolved particles that cannot cross. As pressure builds it can oppose that tendency. Cells respond differently depending on whether they have a rigid wall and which solutes can pass.",
+      "example": "A plant cell in dilute surroundings can take up water. As its contents press against the cell wall, pressure rises. Eventually the pressure difference can balance the effect of the solute difference. This tension helps a leaf stay firm.",
+      "question": "What can stop net osmosis while solute concentrations still differ?",
+      "answer": "An opposing pressure difference",
+      "distractors": [
+        "Water molecules becoming motionless",
+        "A larger interface alone"
+      ],
+      "exercise": "Why is the word “impermeable” important when counting dissolved particles?",
+      "solution": "A solute that can cross may redistribute and lose its sustained osmotic effect. The relevant time scale matters."
+    },
+    {
+      "id": "cells-5",
+      "title": "Compartments and cargo",
+      "body": "The endoplasmic reticulum is a membrane network. Ribosomes associated with its rough regions make many proteins destined for membranes or secretion. Small membrane parcels called vesicles carry cargo to the Golgi apparatus, where it can be modified and sorted. Other compartments maintain distinct chemical environments for different tasks.",
+      "example": "Treat cargo in transit as a queue. If the Golgi receives 12 parcels per minute and dispatches 10, the backlog initially grows by two per minute. Real cells can change traffic and recycle membranes, so fixed rates only work for short intervals.",
+      "question": "Which structure sorts much of this outgoing cargo?",
+      "answer": "Golgi apparatus",
+      "distractors": [
+        "Nucleolus",
+        "Cell wall"
+      ],
+      "exercise": "After five minutes at those rates, how many additional parcels await dispatch? What assumption could fail?",
+      "solution": "Ten extra parcels accumulate if no other route removes them. A change in dispatch rate would change the result."
+    }
+  ]
+}

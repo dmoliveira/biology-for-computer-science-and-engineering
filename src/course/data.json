@@ -1,0 +1,82 @@
+{
+  "number": 12,
+  "id": "data",
+  "title": "Biological data science",
+  "blurb": "Evaluate biological measurements, uncertainty and predictive models.",
+  "source": "stats",
+  "lab": "flow",
+  "project": "Publish a reproducible field report",
+  "brief": "Create a synthetic table of counts at ten sites over twelve months. Hold out two sites before fitting. Compare a seasonal rule with a training-mean baseline by absolute error. Publish the table, assumptions, code and site-level residuals. Explain what evidence would change your conclusion.",
+  "lessons": [
+    {
+      "id": "data-1",
+      "title": "The sampling unit",
+      "body": "A measurement belongs to a sampling unit. Multiple leaves from one tree share conditions and ancestry. Treating them as independent trees exaggerates the evidence for a claim about trees. The sampling design determines which population a summary can represent.",
+      "example": "A table of 120 leaf widths may come from 12 trees with ten leaves each. A useful schema keeps site, tree and leaf identifiers. Aggregating to tree means makes the hierarchy visible, though site dependence can remain.",
+      "question": "How many distinct trees are represented here?",
+      "answer": "12",
+      "distractors": [
+        "120",
+        "10"
+      ],
+      "exercise": "How would you split these observations to predict widths on unseen trees?",
+      "solution": "Assign entire trees to groups before splitting leaves. If the target is unseen sites, group by site as well."
+    },
+    {
+      "id": "data-2",
+      "title": "Distributions and outliers",
+      "body": "A mean uses every value and is sensitive to extremes. A median is the central ordered value, averaging the middle two for an even count. Report a measure of spread and inspect the distribution before choosing. An unusual value can be a real biological event or a recording error.",
+      "example": "Counts 2, 3, 3, 4 and 38 have mean 10 and median 3. A missing decimal, an unusual flock or a change in effort are different explanations. Preserve the record while investigating.",
+      "question": "Which summary is unchanged if 38 becomes 380?",
+      "answer": "Median",
+      "distractors": [
+        "Mean",
+        "Range"
+      ],
+      "exercise": "Compute the range before and after replacing 38 with 380.",
+      "solution": "The range increases from 36 to 378. It depends only on the extremes."
+    },
+    {
+      "id": "data-3",
+      "title": "Correlation and confounding",
+      "body": "An association can reflect a shared cause. A confounder can influence both an explanatory variable and the outcome. Drawing causal assumptions before comparing groups helps distinguish questions about prediction from questions about intervention. No single adjustment rules out every hidden cause.",
+      "example": "More flowers and more butterflies appear on sunny days. Sunlight may affect both flowering and insect activity. Pooling all days can mix seasonal changes with the relationship of interest.",
+      "question": "Which variable could explain part of this joint pattern?",
+      "answer": "Sunlight",
+      "distractors": [
+        "Spreadsheet column order",
+        "The color of the graph"
+      ],
+      "exercise": "Describe a more informative observational comparison and one remaining limitation.",
+      "solution": "Compare sites within similar weather and time windows. Differences in plant species or observer effort can still influence the result."
+    },
+    {
+      "id": "data-4",
+      "title": "Baselines and leakage",
+      "body": "A predictive model should be judged on data withheld from training. Leakage occurs when evaluation information influences fitting or feature construction. Repeated records from one site can make random splits too easy when the actual aim is transfer to new places. Compare with a simple baseline on the same split.",
+      "example": "For actual counts 4 and 10, a prediction of 6 for both has absolute errors 2 and 4. Mean absolute error is 3 counts. A complex model should earn its extra complexity against this reference.",
+      "question": "When should the training mean be computed?",
+      "answer": "After reserving the test group, using training rows only",
+      "distractors": [
+        "Using all rows first",
+        "Using only test labels"
+      ],
+      "exercise": "A model predicts 3 and 12 for the same two counts. Compare its mean absolute error.",
+      "solution": "The errors are 1 and 2, averaging 1.5. This beats 3 on these two examples. Two observations give weak evidence about future performance."
+    },
+    {
+      "id": "data-5",
+      "title": "Reproducibility and responsibility",
+      "body": "A reproducible report records data provenance, transformations, versions, units, exclusions, randomness and evaluation rules. Reproducing a number verifies part of a computation. It does not establish the biological interpretation. Sensitive locations and personal records can make unrestricted sharing harmful.",
+      "example": "A rare-species map can reveal precise nesting locations. A public teaching example can use clearly labeled synthetic coordinates, keeping the analysis transparent without exposing a real nest. Aggregation can still reveal isolated observations.",
+      "question": "What can a successful rerun demonstrate directly?",
+      "answer": "The recorded procedure reproduced the output",
+      "distractors": [
+        "The sample represents every habitat",
+        "All causal assumptions hold"
+      ],
+      "exercise": "Write a release checklist for a synthetic field report.",
+      "solution": "Label generated records, document the random seed and units, include code and versions, state the split and baseline, and list limitations. Review outputs for accidental private details before publishing."
+    }
+  ]
+}

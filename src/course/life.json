@@ -1,0 +1,82 @@
+{
+  "number": 1,
+  "id": "life",
+  "title": "Foundations of life",
+  "blurb": "From a single cell to a forest, discover what living systems have in common.",
+  "source": "1",
+  "lab": "scale",
+  "project": "Map a living system",
+  "brief": "Draw a fern as a system with boundaries. Track water, carbon, energy and one signal in separate layers. Annotate three measurable quantities with units. Change the boundary from a leaf to the plant and explain which flows become internal.",
+  "lessons": [
+    {
+      "id": "life-1",
+      "title": "What makes something alive?",
+      "body": "A fern on a windowsill looks still. Inside each green leaflet, cells capture light, build sugars and continually replace worn components. A cell is a small unit of life enclosed by a membrane. Some organisms consist of just one cell. In a fern, many cells cooperate. Living systems use energy, regulate internal conditions and belong to lineages that reproduce and evolve. No single item on this list settles every borderline case.",
+      "example": "A flame consumes fuel and grows. A fern also passes inherited information through generations of cells. Growth alone would classify both as alive. A better classifier asks several questions and admits uncertainty when evidence is missing.",
+      "question": "Which observation most clearly distinguishes a fern from a flame?",
+      "answer": "It is organized into cells",
+      "distractors": [
+        "It releases heat",
+        "It grows over time"
+      ],
+      "exercise": "A dormant seed looks inert. Write two reasons a motion detector would misclassify it.",
+      "solution": "Movement is optional for life. Dormancy also slows the processes we might detect. A viable seed retains living cells and inherited information even when its outline stays still."
+    },
+    {
+      "id": "life-2",
+      "title": "From cells to ecosystems",
+      "body": "A tissue is a coordinated group of cells. Several tissues make an organ, such as a leaf. Organs work together in an organism. Members of one species in an area form a population. Interacting populations make a community, which together with its physical environment forms an ecosystem. Each scale has useful variables of its own.",
+      "example": "Two specialized guard cells can alter the opening of a tiny leaf pore. Many pores together affect water loss from the plant. At forest scale that same water enters the local atmosphere. A model of one pore cannot predict a forest without information about abundance and weather.",
+      "question": "Which level includes soil moisture and several species?",
+      "answer": "Ecosystem",
+      "distractors": [
+        "Population",
+        "Tissue"
+      ],
+      "exercise": "Pick a variable at each of three scales for a tree. Which two could be linked?",
+      "solution": "Pore width, leaf water loss and forest humidity. Wider pores can increase water loss at a fixed humidity. Wind also matters when scaling up."
+    },
+    {
+      "id": "life-3",
+      "title": "Size changes the rules",
+      "body": "A cell exchanges matter across its surface while its contents occupy volume. Imagine a cube of side s. Six square faces give an area of 6s² and the volume is s³. Divide to get 6/s. A longer edge gives less area per unit volume, even as total area increases. Real cells may be thin, branched or folded, so geometry matters alongside size.",
+      "example": "A cube 2 micrometres across has 24 square micrometres of area and 8 cubic micrometres of volume. Its ratio is 3 per micrometre. The units matter because a ratio of area to volume has dimensions of inverse length.",
+      "question": "What happens to this ratio when every length triples?",
+      "answer": "It falls to one third",
+      "distractors": [
+        "It triples",
+        "It stays constant"
+      ],
+      "exercise": "Compare eight isolated unit cubes with a solid cube of side two. Where did the extra surface go?",
+      "solution": "Eight cubes expose 48 square units. The large cube exposes 24. Joining faces hides half the total surface inside."
+    },
+    {
+      "id": "life-4",
+      "title": "Stocks, flows and boundaries",
+      "body": "A stock records how much of something lies inside a boundary. Flows describe how fast material crosses it. For a conserved quantity, change equals inflow minus outflow over the same interval. A flat graph can hide intense traffic. Always choose the boundary and units before writing a balance.",
+      "example": "A tree canopy intercepts 9 litres of rain per minute and loses 6 by dripping and 1 by evaporation. Storage grows by 2 litres per minute while those rates hold. If the canopy fills, dripping can change and the projection fails.",
+      "question": "What does constant storage imply over an interval?",
+      "answer": "Total inputs equal total outputs",
+      "distractors": [
+        "Both flows are zero",
+        "Storage must be empty"
+      ],
+      "exercise": "A pond holds 500 litres. For four minutes it gains 6 and loses 9 litres per minute. Predict its final stock.",
+      "solution": "The net flow is −3 litres per minute. Multiplying by four gives −12 litres, leaving 488. This assumes all other flows are negligible."
+    },
+    {
+      "id": "life-5",
+      "title": "Evidence and models",
+      "body": "A hypothesis is a proposed explanation that leads to testable predictions. A model makes some of its assumptions explicit. Comparing predictions with observations can reveal omissions, measurement errors or a mistaken explanation. A good comparison also asks which alternative accounts would produce the same pattern.",
+      "example": "A model predicts twice as much shade beneath a tree with twice the leaf area. Overlapping leaves can cast shadows in the same place. A drawing with two leaves stacked along the light path is a counterexample to simple proportionality.",
+      "question": "What would most directly challenge the shade model?",
+      "answer": "Different shadows at equal leaf area and light angle",
+      "distractors": [
+        "More leaves on taller trees",
+        "A change in leaf color"
+      ],
+      "exercise": "Sketch a revised prediction for shade as leaves overlap more. Identify one hidden variable.",
+      "solution": "The covered fraction approaches a ceiling of one. Leaf angle or clustering could shift how quickly that happens."
+    }
+  ]
+}
