@@ -36,6 +36,10 @@ WEBKIT=1 npm run test:browser
 
 The browser suite serves the built files, simulates study and backup flows, opens every lab, plays the films where supported and checks common page widths and accessibility. It exercises student code in a worker. For the live site, set `SITE_URL` to the Pages URL including the trailing slash. Tests use temporary browser profiles. Manually inspect charts, image labels, keyboard focus and print output too.
 
+## Offline edition
+
+The [build step](scripts/offline.js) versions the public production files and packages the [worker](src/offline-worker.js) after Vite finishes. The site registers it only after a student requests an offline copy. Keep the cache within the Pages project scope. Never cache student records or external requests. The [browser test](tests/offline.js) checks scoped installation, real disconnection, media seeking, course updates, repair and removal with an unrelated cache present. Use `node scripts/icons.js` to regenerate the install icons from the project helix.
+
 ## Media and licensing
 
 [Illustration notes](docs/art.md) record the GPT Image prompts. Images are schematic. The chemistry cover is decorative. Use the interactive geometry lab for the three specified molecules.

@@ -16,7 +16,7 @@
   color: var(--accent);
   padding: 0;
 }
-.dash-links svg:last-child {
+.dash-links .side-link svg:last-child {
   display: none;
 }
 .metrics {
@@ -90,6 +90,13 @@
 }
 .dashboard aside p {
   font-size: 15px;
+}
+.dashboard #offline .btn {
+  display: flex;
+  width: 100%;
+}
+.dashboard #offline {
+  scroll-margin-top: 30px;
 }
 .dashboard #backups,
 .notebook > section {

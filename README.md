@@ -87,6 +87,12 @@ The **[project workbook](https://dmoliveira.github.io/biology-for-computer-scien
 
 The [six short films](docs/media.md) use original Canvas animations, synthetic narration, transcripts and captions. **Listen** reads a lesson at your chosen speed when the browser supports speech. Press **/** or **Ctrl/⌘ K** to search lessons, labels, films, glossary entries, labs, cases and code.
 
+## ✈️ Study offline
+
+From [My progress](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#progress), choose **Study offline → Download course**. Leave the tab open until it says **Ready offline**. About 11 MB covers lessons, illustrations, datasets, models, the code interpreter, audio and films. Reopen the same URL in the same browser profile. External readings, GitHub and some speech voices still require a connection.
+
+Use **Check for updates** to refresh a downloaded edition. **Remove offline copy** removes the course files and keeps your study records. Browsers can evict cached files under storage pressure. Export a separate backup for your progress.
+
 ## 📚 Sources and study data
 
 Follow the reading links in each lesson. [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e), the [NHGRI genetics glossary](https://www.genome.gov/genetics-glossary), [OpenStax Introductory Statistics](https://openstax.org/details/books/introductory-statistics-2e) and [EMBL-EBI Biostatistics](https://www.ebi.ac.uk/training/online/courses/biostatistics-introduction/) are among the [reading sources](src/readings.json). Corrections with sources are welcome.

@@ -102,14 +102,15 @@ export function progress(st) {
  ${pathCard(st)}
  <div class="dash-links">
  ${nav("plan", "Map", "Change path")}${nav("saved", "BookMarked", "Bookmarks & notes")}
- <button class="text-btn" data-jump="backups">${icon("Download", 17)} Back up my work</button></div>
+ <button class="text-btn" data-jump="backups">${icon("Download", 17)} Back up my work</button>
+ <button class="text-btn" data-jump="offline">${icon("CloudDownload", 17)} Study offline</button></div>
  <h2>Across the course</h2>
  <div class="metrics">${metrics(st)}</div>
  <p class="small">Solved counts include each problem once, even if you repeat it. Lesson and project completion are yours to mark.</p>
  <div class="columns"><div><h2>Course modules</h2>${modules.map((m) => moduleStats(m, st)).join("")}
  </div><aside>${reviewPanel(st)}
  ${nav("saved", "FlaskConical", totals(st).trials + " saved lab trials")}
- ${backups()}<div id="offline"></div>
+ ${backups()}<div id="offline" tabindex="-1"></div>
  </aside></div></section>`;
 }
 const notebookCard = (url, title, body) =>

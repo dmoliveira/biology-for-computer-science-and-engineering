@@ -5,6 +5,7 @@ import {
   exportJournal,
   nextModule,
 } from "./projects.js";
+import { offlinePanel } from "./offline.js";
 import { download } from "./files.js";
 import { codePage, codeIndex, mountCode, stopRunner } from "./coding.js";
 import { progress, bookmarks } from "./dashboard.js";
@@ -292,6 +293,7 @@ function render(scroll = true) {
     '<section class="wrap page"><h1>Page not found</h1>' +
       link("#learn", "Go to course") +
       "</section>";
+  if ($("#offline")) offlinePanel($("#offline"));
   if ($(".outline-maker")) mountCommunity($(".outline-maker"), toast);
   if ($(".planner")) mountPlan($(".planner"), () => st, save);
   if ($(".case-page")) mountCase($(".case-page"), +id, () => st, save);

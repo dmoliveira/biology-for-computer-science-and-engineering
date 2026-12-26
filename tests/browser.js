@@ -81,6 +81,9 @@ try {
     before = await study();
   await page.evaluate(() => localStorage.clear());
   await page.reload();
+  await page.waitForSelector("[data-import]");
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator("[data-import]").scrollIntoViewIfNeeded();
   await (
     await Promise.all([
       page.waitForEvent("filechooser"),
