@@ -35,6 +35,7 @@ try {
   const paths = new Set([
     "learn",
     "review",
+    "portfolio/preview",
     ...searchCourse("").map((e) => e.url),
   ]);
   for (const m of modules)

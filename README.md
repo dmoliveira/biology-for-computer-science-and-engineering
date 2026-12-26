@@ -105,6 +105,12 @@ Both books have a linked index and one page per workshop. See the [classroom gui
 
 The **[project workbook](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#projects)** includes 18 briefs with numerical checks, extensions and a self-assessment rubric. Save a draft, attach relevant lab trials by saving them in the lab, and download a Markdown report. [Read the full workbook on GitHub](docs/workbook.md) or use the [study and teaching guide](docs/guide.md).
 
+### 🎓 A portfolio for peer review
+
+[Choose up to one project from each year](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#portfolio). Write a short claim with evidence, explain what you would change and optionally attach a saved model replay. Each of the 18 projects asks a question from another module. For example, could a change in image segmentation make a single cell look like two?
+
+**Review portfolio** displays your selection and the exact Markdown. Copy, download or print it for feedback. Your private journal includes unselected drafts, notes, scores and code. Keep that file and your JSON backup private. [See a three-year example](docs/guide.md#build-a-portfolio-for-peer-review).
+
 ## 🎬 Watch or listen
 
 | [The random walk](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#film/diffusion) | [Why size matters](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#film/scale) | [Moths in plain sight](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#film/selection) |

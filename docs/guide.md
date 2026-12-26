@@ -101,7 +101,25 @@ Each [project](https://dmoliveira.github.io/biology-for-computer-science-and-eng
 | Interpretation | Compares a prediction with a result and a competing explanation. | What observation would change your answer? |
 | Reproduction | Includes settings or a replay link, source, labeled output and enough steps to repeat the comparison. | Could I recreate this number from the report alone? |
 
-Ask a peer to try a replay link and compare one row of the exported CSV with the result shown in the lab. Retain the original answer when you revise. For a final portfolio, select one project from each year and redo one early analysis with a tool from a later term.
+Ask a peer to try a replay link and compare one row of the exported CSV with the result shown in the lab. Retain the original answer when you revise.
+
+## Build a portfolio for peer review
+
+Open [My biology portfolio](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#portfolio) and choose one project from any year. The selection can grow to three. Use the reflection prompt to revisit an assumption from a different subject. If the work spans all three years, ask for a single question that connects the three projects.
+
+Suppose a student asks **“When do the same observations fit different stories?”**
+
+| Year | Project | A claim the class can challenge |
+| --- | --- | --- |
+| 1 | [Reconstruct a lineage](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#project/development) | “One region became two between frames. A division fits, but a change in the image boundary could also explain the split.” |
+| 2 | [Compare spike codes](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#project/neural) | “I counted four spikes in each one-second window. Both rates are 4 Hz. My decoder discarded the time between spikes, so it lost the difference between a burst and even spacing.” |
+| 3 | [Measure a wing from pixels](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#project/imaging) | “The edge moved when I changed the threshold. I would apply both thresholds to the original cell images before committing to a branch in the tree.” |
+
+Ask the reviewer to reproduce one calculation, name one rival explanation and suggest a measurement that would distinguish it. Have the author revise a sentence in response. A recorded model trial can be attached using **Replay link**. The portfolio holds a copy of its settings. To remove that link, choose **No replay** in the editor.
+
+**Review portfolio** shows the projects, your new text, the selected settings and the closing reflection. The closing reflection stays in the export when you switch projects. Check it for details about a project you left out. Expand **Review exact Markdown** to inspect what will be copied or downloaded. The preview address alone opens the reader’s own browser data. Use the reviewed text or printout to share your work.
+
+Changing the selection preserves earlier drafts in this browser, the private journal and the JSON backup. Existing reports, study notes, scores and program source stay separate from the shareable portfolio. LifeStack never posts on your behalf.
 
 ## Study records and accessibility
 

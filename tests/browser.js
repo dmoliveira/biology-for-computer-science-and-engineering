@@ -259,6 +259,8 @@ try {
       "practice/scenarios/life",
       "projects",
       "project/data",
+      "portfolio",
+      "portfolio/preview",
       "code",
       "code/ecology",
       "case/6",

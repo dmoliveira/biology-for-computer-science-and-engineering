@@ -228,6 +228,17 @@ test(
       await page.inputValue("[data-response=prediction]"),
       "An offline comparison",
     );
+    await page.goto(url + "#portfolio");
+    await page.selectOption("#year-3", "data");
+    await page.fill("#evidence-data", "Held out two islands for comparison.");
+    await page.click('.selection a[href="#portfolio/preview"]');
+    await page.waitForSelector(".portfolio-paper");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    assert.match(await page.innerText(".portfolio-paper"), /two islands/);
+    assert.doesNotMatch(
+      await page.inputValue(".markdown-file textarea"),
+      /private offline note|An offline comparison/,
+    );
     await page.goto(url + "#code/senses");
     await page.fill("#source", functionText(challenges.senses, true));
     await page.click("[data-run-code]");

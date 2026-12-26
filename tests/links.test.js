@@ -87,6 +87,7 @@ test("The README, teaching guide and workbook link to actual public pages and lo
             "practice",
             "code",
             "projects",
+            "portfolio",
             "community",
             "progress",
             "saved",

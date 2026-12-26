@@ -1,3 +1,4 @@
+import { checkPortfolio } from "./portfolio.js";
 import { checkScenarios } from "./scenarios.js";
 import { checkWorkshops } from "./workshops.js";
 import { checkMath } from "./math.js";
@@ -16,7 +17,8 @@ const server = remote
 const url = remote || server.resolvedUrls.local[0];
 const browser = await (process.env.WEBKIT ? webkit : chromium).launch();
 try {
-  const page = await browser.newPage();
+  const context = await browser.newContext();
+  const page = await context.newPage();
   page.setDefaultTimeout(30000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -125,6 +127,7 @@ try {
   assert.match(journal, /My water budget/);
   assert.match(journal, /function stored/);
   assert.match(journal, /\[x\] \[Balance a leaf budget/);
+  await checkPortfolio(page, url, file);
   await checkNavigation(page, url);
   await checkWorkshops(page, url, file);
   await checkScenarios(page, url, file);
