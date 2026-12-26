@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { courseURL } from "../src/workbook.js";
 import { findLesson, modules } from "../src/study.js";
+import { workshops } from "../src/workshop-data.js";
 import { methods, problemsPerMethod } from "../src/methods.js";
 import { parts } from "../src/cell-syllabus.js";
 import { cases } from "../src/cases.js";
@@ -45,6 +46,8 @@ test("The README, teaching guide and workbook link to actual public pages and lo
           modules.some((m) => m.id === id),
           raw,
         );
+      else if (page === "workshop")
+        assert.ok(Object.hasOwn(workshops, id), raw);
       else if (page === "lab") {
         assert.ok(Object.hasOwn(labs, id), raw);
         if (query) assert.ok(decodeRun(id, query));
@@ -79,6 +82,7 @@ test("The README, teaching guide and workbook link to actual public pages and lo
             "plan",
             "glossary",
             "labs",
+            "workshops",
             "practice",
             "code",
             "projects",

@@ -56,6 +56,23 @@ Allocate weeks 1–7 to one module and weeks 8–14 to the other. The first five
 
 Use the **Weekly plan CSV** on the study plan to make a spreadsheet for your chosen modules. Each row has a module-week number and links to the lesson or project and a related activity. Schedule electives separately if time is limited.
 
+## A 25-minute workshop
+
+Each lab has a [workshop](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#workshops). Choose the relevant link on the lesson page or in the weekly CSV. Use a device for each pair or print the matching page in the [student book](../public/output/pdf/lifestack-investigations.pdf). Its QR code opens the workshop. For a session without connectivity, download the offline course on each device beforehand. For a paper-only class, also print the two panels from the [teaching notes](../public/output/pdf/lifestack-teaching-notes.pdf) and cover the explanation.
+
+Try [The endpoint hides a cycle](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#workshop/feedback). This works well after [delays and oscillation](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lesson/systems-4).
+
+| Time | What students do | What to ask |
+| --- | --- | --- |
+| 0–4 min | Predict in writing before opening either trial. | Which setting changes and which stays fixed? |
+| 4–13 min | One student opens trial A and the other reads the table. Swap roles for B. | Which ticks could you compare if the final errors are identical? |
+| 13–20 min | Draw both traces, mark zeros and write a claim supported by two readings. | After a zero, does the error stay there? |
+| 20–25 min | Run the additional test. Read the teaching notes and revise the claim. | What does the comparison depend on besides the delay? |
+
+A useful response to “both controllers work because both ended at zero” is “circle the first zero on each trace and show me the next two readings.” Give credit for identifying what stayed fixed, using actual observations and describing a limit of the model. A student can mark a workshop complete independently. The checkmark is a record of participation.
+
+**Sharing.** Choose **Copy public link** to send the activity alone. Choose **Download my responses** to save one Markdown report, then read it before handing it in. On a shared computer, use separate browser profiles. The next person using the same profile can see the stored responses.
+
 ## A 50-minute classroom session
 
 Use [Sampling and stripes](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/sampling). The film, lab and code each present a different representation of the same problem.
@@ -69,7 +86,7 @@ Use [Sampling and stripes](https://dmoliveira.github.io/biology-for-computer-sci
 
 ## What counts as a good report?
 
-Each [worksheet](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#projects) has a four-part rubric. Score each dimension from 0 to 2 with a reason. A 2 means someone else can check the evidence. A 1 means evidence is incomplete. A 0 means it is absent. Use these examples when comparing submissions.
+Each [project](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#projects) has a four-part rubric. Score each dimension from 0 to 2 with a reason. A 2 means someone else can check the evidence. A 1 means evidence is incomplete. A 0 means it is absent. Use these examples when comparing submissions.
 
 | Dimension | Evidence worth two points | A useful peer question |
 | --- | --- | --- |

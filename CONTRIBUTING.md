@@ -20,6 +20,7 @@
 | 3D cell | [Geometry](src/cell-geometry.js) uses named organelle groups. Coordinate [tour and lesson targets](src/cell-syllabus.js) with the camera and tests. Keep Three.js behind the [dynamic import](src/cell.js). Check keyboard, selection, the illustrated fallback, and rendering while offline. |
 | Models | Put numerical rules in [models](src/models.js) or [experiments](src/experiments.js). Model views in [labs](src/labs.js) and [explorers](src/explorers.js) return SVG, a textual result and table rows. Add a directory question in [resources](src/resources.js). Check the control extrema, replay, labels, units and assumptions. Keep parameters compatible with existing trial links. |
 | Code | [Challenges](src/challenges.js) include starter code, four distinct fixtures, a reference solution and a limitation. Run in the [isolated interpreter](src/runner.js) on an explicit user action. Never send student source to the page’s own JavaScript evaluator, remote services or a URL. |
+| Workshops | Each [activity](src/workshops.json) uses two validated presets, one lesson and a worked key. Keep IDs and ordering stable so QR codes and printed page references keep working. Rebuild both books when you change the text, settings, labels, diagrams or results. |
 | Projects | Edit [the workbook](docs/workbook.md). The site reads this file directly. Preserve each numbered heading and its Check, Extend and Submit bullets. Include data and attribution if a project depends on observations. |
 | Field data | The [penguin source notes](public/data/README.md) describe the CC0 snapshot, attribution and missing values. Keep observation data distinct from synthetic examples. |
 
@@ -38,6 +39,22 @@ npm run test:routes
 ```
 
 The [route check](tests/routes.js) walks the public search index, numbered math problems and internal links at a 320 px viewport. It also checks bookmark and note changes across tabs. The browser suite serves the built files, simulates study and backup flows, opens every lab, plays the films where supported and checks common page widths and accessibility. It exercises student code in a worker. For the live site, set `SITE_URL` to the Pages URL including the trailing slash. Tests use temporary browser profiles. Manually inspect charts, image labels, keyboard focus and print output too.
+
+## Rebuild the two workshop books
+
+The PDFs are checked in. Ordinary site builds only need Node.js. To reproduce them, use the Node dependencies and Playwright Chromium above, Python 3.12 or newer, and Poppler’s `pdftoppm` on the command path.
+
+```bash
+python3 -m venv .work/books-venv
+source .work/books-venv/bin/activate
+python3 -m pip install -r scripts/books-requirements.txt
+npm run books
+npm run check:books
+npm test
+npm run build
+```
+
+[The renderer](scripts/books.js) captures the lab’s own SVG and output with the saved settings. [The typesetter](scripts/books.py) embeds the course fonts, the figures and a QR code per page. [The print check](scripts/check-books.py) opens the finished files, renders each page and decodes the QR targets. [The course tests](tests/workshops.test.js) cross-check the PDF links against the current trial settings. Inspect a sample at actual size and review any changed reasoning before committing the two [PDFs](public/output/pdf/).
 
 ## Offline edition
 

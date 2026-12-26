@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { once } from "node:events";
 import { createServer } from "node:http";
 import { chromium, webkit } from "playwright";
+import { studentBook, teachingBook } from "../src/workshop-data.js";
 import { key } from "../src/study.js";
 import { challenges, functionText } from "../src/challenges.js";
 const remote = process.env.SITE_URL;
@@ -26,6 +27,7 @@ const types = {
   ".mp4": "video/mp4",
   ".vtt": "text/vtt",
   ".csv": "text/csv",
+  ".pdf": "application/pdf",
 };
 test(
   "Install, reload offline under a Pages subpath, seek media, run code and remove just this course",
@@ -134,6 +136,34 @@ test(
     await page.goto(url + "#lab/penguins");
     await page.waitForSelector("#model-summary");
     assert.match(await page.innerText("#model-summary"), /342/);
+    await page.goto(url + "#workshop/penguins");
+    await page.fill("[data-response=prediction]", "An offline comparison");
+    await page.click(".workshop-key summary");
+    await page.waitForSelector(".model-check figure");
+    assert.match(await page.innerText(".model-check"), /151 of 152/);
+    for (const file of [studentBook, teachingBook]) {
+      const details = await page.evaluate(async (path) => {
+        const r = await fetch(path);
+        const data = await r.arrayBuffer();
+        return [
+          r.status,
+          r.headers.get("Content-Type").split(";")[0],
+          data.byteLength,
+          new TextDecoder().decode(data.slice(0, 5)),
+        ];
+      }, file);
+      assert.deepEqual(details, [
+        200,
+        "application/pdf",
+        readFileSync(new URL(file, dist)).length,
+        "%PDF-",
+      ]);
+    }
+    await page.reload({ waitUntil: "domcontentloaded" });
+    assert.equal(
+      await page.inputValue("[data-response=prediction]"),
+      "An offline comparison",
+    );
     await page.goto(url + "#code/senses");
     await page.fill("#source", functionText(challenges.senses, true));
     await page.click("[data-run-code]");

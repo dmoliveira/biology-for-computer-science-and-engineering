@@ -80,6 +80,17 @@ Rotate 3D models by dragging or using the labeled controls. Save up to six trial
 
 The [Antarctic field study](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lesson/data-6) uses 344 observations from the Palmer penguins dataset. [Data, provenance and reuse](public/data/) explain missing values and give the original citations. [Quarterly counts](public/counts.csv), model inputs and term case tables are teaching examples.
 
+## 📝 Take a workshop to class
+
+**[20 guided workshops](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#workshops)** pair two trials with a prediction, a table of settings and a question about what the data can support. Allow about 25 minutes. Try [a rotating contact map](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#workshop/contacts), [a controller that hides a cycle](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#workshop/feedback) or [a changing association in field data](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#workshop/penguins). Save your answers in the browser and download one report to hand in.
+
+| Printable book | What to do with it |
+| --- | --- |
+| [Student sheets · PDF](public/output/pdf/lifestack-investigations.pdf) | Print one sheet per group. Scan the QR code to open the workshop or select the two trial headings in the PDF. |
+| [Teaching notes · PDF](public/output/pdf/lifestack-teaching-notes.pdf) | Compare paired figures, examine the reasoning and ask a follow-up question. The worked answers are open to everyone. |
+
+Both books have a linked index and one page per workshop. See the [classroom guide](docs/guide.md) for timing and an example of useful feedback.
+
 ## 💻 Write code, then defend the model
 
 **[Biology in code](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#code)** pairs each module with an editable JavaScript exercise. Start with [a water ledger](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#code/life), trace [a food web with cycles](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#code/ecology) or score [two image masks](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#code/imaging). Each problem includes starter code, a hint, four test cases, a solution and a question about the model’s limits. The interpreter uses [QuickJS in WebAssembly](https://github.com/justjake/quickjs-emscripten) in a separate worker. It loads when you run a program.
@@ -102,7 +113,7 @@ The [six short films](docs/media.md) use original Canvas animations, synthetic n
 
 ## ✈️ Study offline
 
-From [My progress](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#progress), choose **Study offline → Download course**. Leave the tab open until it says **Ready offline**. About 11 MB covers lessons, illustrations, datasets, models, the code interpreter, audio and films. Reopen the same URL in the same browser profile. External readings, GitHub and some speech voices still require a connection.
+From [My progress](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#progress), choose **Study offline → Download course**. Leave the tab open until it says **Ready offline**. About 14 MB covers lessons, illustrations, datasets, models, the code interpreter, audio, films and both workshop books. Reopen the same URL in the same browser profile. External readings, GitHub and some speech voices still require a connection.
 
 Use **Check for updates** to refresh a downloaded edition. **Remove offline copy** removes the course files and keeps your study records. Browsers can evict cached files under storage pressure. Export a separate backup for your progress.
 
@@ -110,7 +121,7 @@ Use **Check for updates** to refresh a downloaded edition. **Remove offline copy
 
 Follow the reading links in each lesson. [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e), the [NHGRI genetics glossary](https://www.genome.gov/genetics-glossary), [OpenStax Introductory Statistics](https://openstax.org/details/books/introductory-statistics-2e) and [EMBL-EBI Biostatistics](https://www.ebi.ac.uk/training/online/courses/biostatistics-introduction/) are among the [reading sources](src/readings.json). Corrections with sources are welcome.
 
-- [Your study library](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#saved) collects bookmarks, notes, trials, code, case analyses and reports. These are private to your browser profile. There is no automatic cloud sync.
+- [Your study library](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#saved) collects bookmarks, notes, trials, workshop responses, code, case analyses and reports. These are private to your browser profile. There is no automatic cloud sync.
 - [Export a JSON backup](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#progress) before clearing site data or switching devices. Import replaces local progress after confirmation. Original 60-lesson backups remain readable. Newly added lessons start unfinished.
 - A Markdown journal is a readable copy, separate from the restorable JSON backup. Keep both files private. Speech processing depends on your browser and chosen voice.
 

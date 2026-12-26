@@ -237,6 +237,8 @@ try {
       "module/structure",
       "lesson/cells-1",
       "labs",
+      "workshops",
+      "workshop/penguins",
       "lab/contacts",
       "lab/diffusion",
       "lab/penguins",
@@ -262,6 +264,10 @@ try {
       await go(path);
       if (path === "cell/route")
         await page.waitForSelector(".anatomy.interactive,.anatomy.flat");
+      if (path === "workshop/penguins") {
+        await page.click(".workshop-key summary");
+        await page.waitForSelector(".model-check figure");
+      }
       const extra = await page.evaluate(
         () => document.documentElement.scrollWidth - innerWidth,
       );
