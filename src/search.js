@@ -151,6 +151,18 @@ function catalog() {
     "Follow a protein",
     "3D cargo route secretion export",
   );
+  add(
+    "Atlas",
+    "cell/route?view=2d",
+    "Follow a protein in 2D",
+    "illustrated route cell cargo vesicle Golgi low bandwidth",
+  );
+  add(
+    "Atlas",
+    "cell?view=2d",
+    "Animal cell illustration",
+    "2D cell six selectable parts",
+  );
   for (const [id, p] of Object.entries(parts))
     add("Atlas", "cell/" + id, p.title + " in 3D", p.explanation);
   for (const p of plates) {

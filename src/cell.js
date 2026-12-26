@@ -1,7 +1,7 @@
 import { setFragment } from "./navigation.js";
 import { icon, esc, num } from "./ui.js";
 import { findLesson } from "./study.js";
-import { parts, routeSteps } from "./cell-syllabus.js";
+import { parts, routeSteps, platePins, cargoPin } from "./cell-syllabus.js";
 import { readingLinks } from "./reader.js";
 import "./cell.css";
 
@@ -11,14 +11,21 @@ export function cellPage(id) {
   if (id && !Object.hasOwn(parts, id) && id !== "route") return;
   return `<section class="wrap page anatomy">
  <a class="crumb" href="#atlas/cell">${icon("ChevronLeft", 16)} Visual atlas</a>
- <div class="scene-heading"><div><div class="eyebrow">3D atlas · Cell biology</div>
+ <div class="scene-heading"><div><div class="eyebrow">Cell biology · Visual atlas</div>
  <h1>Inside an animal cell</h1></div>
- <button class="btn secondary" data-tour>${icon("Compass")} Follow a protein</button></div>
+ <div class="scene-options"><button class="text-btn" data-display>Illustration</button><button class="btn secondary" data-tour>${icon("Compass")} Follow a protein</button></div></div>
  <div class="scene-layout">
  <div class="scene">
  <div class="viewport">
  <canvas tabindex="0" aria-label="Rotatable animal cell cutaway. Use the arrow keys to rotate, plus or minus to zoom and Home to reset." aria-describedby="how-to-orbit"></canvas>
- <div class="cell-poster"><img src="./art/cell.webp" alt="Animal cell with a purple nucleus, blue rough ER, gold Golgi stacks, orange mitochondria and green outer membrane."></div>
+ <div class="cell-poster"><div class="cell-plate"><img src="./art/cell.webp" alt="Animal cell with a purple nucleus, blue rough ER, gold Golgi stacks, orange mitochondria and green outer membrane.">
+ <div class="plate-spots" hidden>${Object.entries(platePins)
+   .map(
+     ([id, [x, y]]) =>
+       `<button class="cell-spot" data-plate-part="${id}" aria-label="${parts[id].title} on the illustration" title="${parts[id].title}" style="left:${x}%;top:${y}%">${icon("Plus", 16)}</button>`,
+   )
+   .join("")}</div>
+ <div class="cargo-pin" hidden aria-hidden="true"></div></div></div>
  <div class="part-marker" hidden></div>
  <div class="scene-tip" id="how-to-orbit" role="status">Preparing the cutaway…</div>
  <button class="isolate btn secondary" data-isolate hidden>Isolate</button>
@@ -54,8 +61,13 @@ export async function mountCell(host, id) {
     tip = $(".scene-tip"),
     guide = $("#explanation"),
     start = $("[data-tour]"),
-    alone = $("[data-isolate]");
+    alone = $("[data-isolate]"),
+    display = $("[data-display]");
   let scene,
+    illustrated =
+      new URLSearchParams(location.hash.split("?")[1]).get("view") === "2d",
+    unavailable = false,
+    loading = false,
     current = id === "route" ? "er" : id,
     step = id === "route" ? 0 : -1,
     isolated = false,
@@ -65,6 +77,45 @@ export async function mountCell(host, id) {
     `<a class="side-link" href="#lesson/${k}">${icon("BookOpen", 16)}${esc(findLesson(k).title)}${icon("ChevronRight", 16)}</a>`;
   function show() {
     const tour = step !== -1;
+    const flat = illustrated || unavailable;
+    const interactive = !!scene && !flat;
+    host.classList.toggle("flat", flat);
+    host.classList.toggle("interactive", interactive);
+    display.hidden = unavailable;
+    display.innerHTML = flat
+      ? icon("Box", 17) + " 3D model"
+      : icon("Eye", 17) + " Illustration";
+    $(".cell-poster").hidden = interactive;
+    $(".scene-controls").hidden = !interactive;
+    canvas.hidden = flat;
+    if (!interactive) $(".part-marker").hidden = true;
+    if (flat) {
+      $(".plate-spots").hidden = tour;
+      const marker = $(".cargo-pin");
+      marker.hidden = !tour;
+      if (tour) {
+        const [x, y] = cargoPin(step);
+        marker.style.left = x + "%";
+        marker.style.top = y + "%";
+        marker.textContent = String(step + 1);
+      } else
+        host
+          .querySelectorAll("[data-plate-part]")
+          .forEach((btn) =>
+            btn.setAttribute(
+              "aria-pressed",
+              String(btn.dataset.platePart === current),
+            ),
+          );
+      tip.textContent =
+        (unavailable ? "3D unavailable. " : "") +
+        (tour
+          ? "Stop " + (step + 1) + " · " + parts[routeSteps[step][0]].title
+          : "Choose a marked structure on the illustration.");
+    } else
+      tip.textContent = interactive
+        ? "Drag or use arrow keys to rotate"
+        : "Preparing the cutaway…";
     host.classList.toggle("touring", tour);
     if (tour) current = routeSteps[step][0];
     const p = parts[current];
@@ -88,16 +139,20 @@ export async function mountCell(host, id) {
     <p class="try-it">Try following a protein from the rough ER to the cell surface. Once inside the ER, how many times will it enter the cytosol, the fluid around the organelles?</p>
     <details><summary>Check your prediction</summary><p>Zero in this example. The cargo remains inside membrane-bound spaces until it is released outside the cell.</p></details>`;
     }
-    alone.hidden = !scene || !p || tour;
+    alone.hidden = !interactive || !p || tour;
     alone.textContent = isolated ? "Whole cell" : "Isolate";
     alone.setAttribute("aria-pressed", String(isolated));
     const suffix = tour ? "route" : current;
-    setFragment(host, "#cell" + (suffix ? "/" + suffix : ""));
-    scene?.focusOn(
-      current,
-      (tour && routeSteps[step][3]) || picked || p?.pin,
-      isolated,
+    setFragment(
+      host,
+      "#cell" + (suffix ? "/" + suffix : "") + (illustrated ? "?view=2d" : ""),
     );
+    if (interactive)
+      scene.focusOn(
+        current,
+        (tour && routeSteps[step][3]) || picked || p?.pin,
+        isolated,
+      );
   }
   function select(next, point = null) {
     current = !point && current === next && step < 0 ? undefined : next;
@@ -107,18 +162,13 @@ export async function mountCell(host, id) {
     show();
   }
   function fallback() {
-    host.classList.remove("interactive");
+    if (closed) return;
     canvas.removeEventListener("webglcontextlost", fallback);
+    unavailable = true;
     scene?.dispose();
     scene = undefined;
-    $(".cell-poster").hidden = false;
-    $(".scene-controls").hidden = true;
-    $(".part-marker").hidden = true;
-    canvas.hidden = true;
-    alone.hidden = true;
-    tip.textContent =
-      "Illustration view · 3D unavailable on this device. Select a structure for its description.";
-    host.classList.add("flat");
+    isolated = false;
+    show();
   }
   function view({ zoom, spin }) {
     const spinButton = $('[data-view="spin"]');
@@ -135,6 +185,15 @@ export async function mountCell(host, id) {
     const b = e.target.closest("button");
     if (!b) return;
     const d = b.dataset;
+    if ("display" in d) {
+      illustrated = !illustrated;
+      isolated = false;
+      picked = null;
+      if (illustrated) scene?.action("reset");
+      show();
+      if (!illustrated) startModel();
+    }
+    if (d.platePart) select(d.platePart);
     if (d.view) scene?.action(d.view);
     if (d.piece) select(d.piece);
     if ("isolate" in d) {
@@ -171,30 +230,33 @@ export async function mountCell(host, id) {
     scene?.dispose();
   };
   show();
-  try {
-    const gl = canvas.getContext("webgl2", {
-      antialias: true,
-      alpha: true,
-      powerPreference: "low-power",
-    });
-    if (!gl) {
+  if (!illustrated) await startModel();
+  async function startModel() {
+    if (scene || unavailable || closed || loading) return;
+    loading = true;
+    try {
+      const gl = canvas.getContext("webgl2", {
+        antialias: true,
+        alpha: true,
+        powerPreference: "low-power",
+      });
+      if (!gl) {
+        fallback();
+        return;
+      }
+      const { createScene } = await import("./cell-scene.js");
+      if (closed || !host.isConnected) {
+        gl.getExtension("WEBGL_lose_context")?.loseContext();
+        return;
+      }
+      scene = createScene(canvas, gl, $(".part-marker"), select, view);
+      canvas.addEventListener("webglcontextlost", fallback);
+      show();
+    } catch (err) {
+      console.warn("3D cell view unavailable", err);
       fallback();
-      return;
+    } finally {
+      loading = false;
     }
-    const { createScene } = await import("./cell-scene.js");
-    if (closed || !host.isConnected) {
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
-      return;
-    }
-    scene = createScene(canvas, gl, $(".part-marker"), select, view);
-    canvas.addEventListener("webglcontextlost", fallback);
-    $(".cell-poster").hidden = true;
-    $(".scene-controls").hidden = false;
-    tip.textContent = "Drag or use arrow keys to rotate";
-    host.classList.add("interactive");
-    show();
-  } catch (err) {
-    console.warn("3D cell view unavailable", err);
-    fallback();
   }
 }

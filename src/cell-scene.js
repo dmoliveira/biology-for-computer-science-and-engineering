@@ -61,7 +61,7 @@ export function createScene(canvas, context, mark, choose, report) {
   const limit = (x, l, h) => Math.max(l, Math.min(h, x));
   function render(now = 0) {
     pending = 0;
-    if (disposed) return;
+    if (disposed || canvas.hidden) return;
     // Let a slow GPU finish before submitting another frame. Poll with a
     // zero timeout so keyboard and pointer events keep being processed.
     if (fence) {

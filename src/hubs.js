@@ -27,7 +27,7 @@ export function labIndex(st, filter = "") {
   return `<section class="wrap page media-library">
  <div class="intro"><div class="eyebrow">Interactive library</div><h1>Labs &amp; films</h1><p>Make a prediction before you change a control. Save trials to compare them, download a table or share the settings for someone else to replay.</p></div>
  <nav class="media-filters" aria-label="Filter labs and films">${filters.map(([key, title]) => `<a href="#labs${key ? "/" + key : ""}" ${filter === key ? 'aria-current="page"' : ""}>${title}</a>`).join("")}</nav>
- <div class="lab-shortcuts">${!filter || filter === "3d" ? `<a class="cell-entry" href="#cell">${icon("Box")} Inside an animal cell · 3D atlas ${icon("ArrowRight", 17)}</a>` : ""}
+ <div class="lab-shortcuts">${!filter || filter === "3d" ? `<a class="cell-entry" href="#cell">${icon("Box")} Inside an animal cell · 3D atlas ${icon("ArrowRight", 17)}</a>` : filter === "2d" ? `<a class="cell-entry" href="#cell?view=2d">${icon("Eye")} Inside an animal cell · Illustration ${icon("ArrowRight", 17)}</a>` : ""}
  ${filter === "films" ? "" : `<a class="cell-entry" href="#workshops">${icon("ClipboardList")} Lab workshops &amp; printable sheets ${icon("ArrowRight", 17)}</a>`}</div>
  ${
    items.length

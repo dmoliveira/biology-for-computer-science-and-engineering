@@ -60,6 +60,22 @@ export const parts = {
       "Imagine closing the cutaway. Which surface would you have to cross to reach the cytosol?",
   },
 };
+// Percentages refer to the uncropped 3:2 plate. The tour uses different
+// carriers at the receiving and departing sides of the Golgi.
+export const platePins = {
+  nucleus: [31, 38],
+  er: [39, 66],
+  golgi: [79, 43],
+  mitochondrion: [57, 16],
+  vesicle: [90.2, 49.6],
+  membrane: [27, 87],
+};
+export const cargoPin = (step) =>
+  step === 1
+    ? [68.4, 37.7]
+    : step === 4
+      ? [94.7, 57.2]
+      : platePins[routeSteps[step][0]];
 export const routeSteps = [
   [
     "er",

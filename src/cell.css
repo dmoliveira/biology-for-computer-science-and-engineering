@@ -234,6 +234,97 @@
 .plate-pager .model-shortcut:hover {
   background: var(--mint);
 }
+.scene-heading {
+  flex-wrap: wrap;
+}
+.scene-heading .scene-options {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.scene-options button {
+  white-space: nowrap;
+}
+.cell-poster {
+  display: grid;
+  place-items: center;
+}
+.cell-plate {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/2;
+}
+.cell-plate img {
+  display: block;
+}
+.flat .viewport {
+  aspect-ratio: auto;
+}
+.flat .cell-poster {
+  position: relative;
+  height: auto;
+}
+.flat .viewport .scene-tip {
+  position: static;
+  background: white;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 14px;
+  padding: 12px;
+  border-radius: 0;
+}
+.cell-spot,
+.cargo-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  padding: 0;
+  background: var(--accent);
+  color: white;
+  border: 2px solid white;
+  box-shadow:
+    0 0 0 2px #0b312a55,
+    0 3px 12px #10322740;
+}
+.cell-spot:hover,
+.cell-spot[aria-pressed="true"],
+.cargo-pin {
+  background: #953e16;
+  box-shadow:
+    0 0 0 5px #fffb,
+    0 5px 14px #10322755;
+}
+.cell-spot:focus-visible {
+  outline: 3px solid white;
+  box-shadow: 0 0 0 8px var(--ink);
+}
+.cargo-pin {
+  font-size: 16px;
+  font-weight: 760;
+}
+@media (max-width: 480px) {
+  .scene-heading .scene-options {
+    gap: 12px;
+  }
+  .scene-options .text-btn {
+    font-size: 14px;
+  }
+  .scene-heading .scene-options .btn {
+    gap: 7px;
+    padding: 8px 10px;
+  }
+  .cell-spot,
+  .cargo-pin {
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
+  }
+}
 .flat .orbit-intro {
   display: none;
 }
