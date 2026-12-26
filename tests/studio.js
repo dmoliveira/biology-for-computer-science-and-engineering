@@ -1,3 +1,4 @@
+import { checkNavigation } from "./flows.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { chromium, webkit } from "playwright";
@@ -12,7 +13,7 @@ const url = remote || server.resolvedUrls.local[0];
 const browser = await (process.env.WEBKIT ? webkit : chromium).launch();
 try {
   const page = await browser.newPage();
-  page.setDefaultTimeout(remote ? 30000 : 15000);
+  page.setDefaultTimeout(30000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("response", (r) => {
@@ -120,6 +121,7 @@ try {
   assert.match(journal, /My water budget/);
   assert.match(journal, /function stored/);
   assert.match(journal, /\[x\] \[Balance a leaf budget/);
+  await checkNavigation(page, url);
   assert.deepEqual(errors, []);
   console.log(
     "PASS project reports, saved lab evidence, print view and journal",

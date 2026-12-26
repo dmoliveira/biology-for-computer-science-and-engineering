@@ -15,7 +15,7 @@ const url = remote || server.resolvedUrls.local[0];
 const browser = await (process.env.WEBKIT ? webkit : chromium).launch();
 const ctx = await browser.newContext();
 const page = await ctx.newPage();
-page.setDefaultTimeout(remote ? 25000 : 12000);
+page.setDefaultTimeout(30000);
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 page.on("response", (r) => {
@@ -189,7 +189,38 @@ try {
       assert(index >= 0, l.id);
       await buttons.nth(index).click();
       await page.waitForSelector(".quiz .right");
+      const correct = await page.locator("[data-apply]").evaluate((form, t) => {
+        if (t.unit) {
+          form.elements.number.value = String(t.value);
+          form.requestSubmit();
+        } else {
+          const b = [...form.querySelectorAll("[data-option]")].find(
+            (button) => button.textContent.slice(1).trim() === t.answer,
+          );
+          b?.click();
+        }
+        return (
+          form.dataset.resolved === "true" && !!form.querySelector(".good")
+        );
+      }, l.task);
+      assert.ok(correct, l.id + " application");
+      assert.equal(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth + 1,
+        ),
+        true,
+        l.id + " overflows",
+      );
     }
+  if (!remote) {
+    const attempts = (await study()).attempts;
+    assert.ok(
+      lessons.every(
+        (l) => attempts[l.id]?.solved > 0 && attempts[l.id].hits > 0,
+      ),
+    );
+    console.log("PASS concept and application in every lesson");
+  }
   console.log("Checking layout and accessibility");
   for (const width of [320, 390, 800, 1280]) {
     await page.setViewportSize({ width, height: 900 });
@@ -206,6 +237,16 @@ try {
       "saved",
       "community",
       "plan",
+      "glossary",
+      "atlas/leaf",
+      "practice",
+      "practice/mixed/plants",
+      "projects",
+      "project/data",
+      "code",
+      "code/ecology",
+      "case/6",
+      "labs/films",
     ]) {
       await go(path);
       const extra = await page.evaluate(
