@@ -72,6 +72,11 @@ try {
   assert.equal((await study()).reviews["life-1"].stage, 1);
   await go("module/life");
   await click("[data-project]");
+  await go("math/scale/1");
+  await page.fill("#math-problem input", "1.2");
+  await page.press("#math-problem input", "Enter");
+  await page.waitForSelector("#math-problem .good");
+  assert.equal((await study()).math.scale[0], 3);
   await go("progress");
   const [download] = await Promise.all([
     page.waitForEvent("download"),
@@ -243,6 +248,8 @@ try {
       "glossary",
       "atlas/leaf",
       "cell/route",
+      "math",
+      "math/percent/3",
       "practice",
       "practice/mixed/plants",
       "projects",

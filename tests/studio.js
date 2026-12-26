@@ -1,3 +1,4 @@
+import { checkMath } from "./math.js";
 import { checkCell } from "./cell.js";
 import { checkNavigation } from "./flows.js";
 import assert from "node:assert/strict";
@@ -123,6 +124,7 @@ try {
   assert.match(journal, /function stored/);
   assert.match(journal, /\[x\] \[Balance a leaf budget/);
   await checkNavigation(page, url);
+  await checkMath(page, url);
   await checkCell(page, url);
   assert.deepEqual(errors, []);
   console.log(

@@ -44,6 +44,17 @@ For a three-year rhythm, take two 14-week terms per year. Study two main modules
 
 Each of the **108 lessons** has a worked example, an engineering connection, a concept check, an application problem and a written exercise with a worked answer. That makes **324 lesson exercises**, plus the programming and project work. The [glossary](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#glossary) connects each key term to an example. [Practice](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#practice) mixes six questions or flashcards at a time. Concept checks return after 1, 3, 7, 14 and 30 days. A missed check is immediately available for review.
 
+## 📐 Math toolkit
+
+[Work through 12 illustrated methods](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#math) with **144 additional problems**. Each set uses four rounds of three scenarios, with hints, worked steps and a link to a lab. Every numerical lesson also has a tailored hint. Share a specific problem using its link button.
+
+| Focus | Methods |
+| --- | --- |
+| Measurement | [Scale and geometry](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#math/scale) · [Rates and units](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#math/rates) · [Percentages](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#math/percent) |
+| Flows and change | [Signed balances](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#math/balance) · [Products and levers](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#math/products) · [Powers](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#math/powers) |
+| Structures and systems | [Counting and connections](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#math/counting) · [Sets and overlap](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#math/sets) · [Steps and equilibria](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#math/steps) |
+| Evidence and uncertainty | [Averages and weights](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#math/averages) · [Probability and detection](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#math/chance) · [Prediction error](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#math/errors) |
+
 ## 🔎 Visual atlas
 
 | [Animal cell](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#atlas/cell) | [Leaf section](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#atlas/leaf) | [Motor neuron](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#atlas/neuron) | [Vertebrate eye](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#atlas/eye) | [Flower](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#atlas/flower) | [Mitochondrion](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#atlas/mitochondrion) |
@@ -125,6 +136,7 @@ npm test
 npm run build
 npx playwright install chromium
 npm run test:browser
+npm run test:routes
 ```
 
 Pull requests run the checks. Successful builds on `main` publish only `dist/` through GitHub Pages. See [Contributing](CONTRIBUTING.md) for the source layout, browser checks and media notes.

@@ -17,6 +17,12 @@ Choose a [study path](https://dmoliveira.github.io/biology-for-computer-science-
 
 You can begin with a pencil. To follow the numerical work, be comfortable dividing quantities, reading axes and substituting numbers into a formula. The [code exercises](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#code) are optional. Their introductory example shows how to write and run a function.
 
+### Practice a method before the lesson
+
+Open [the math toolkit](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#math) for a short explanation, diagram and worked example. Try [the two coverage questions](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#math/percent/2) in positions 2 and 3. One asks for a change in percentage points and the other asks for a relative change. The given measurements are identical. Write down the reference value for each question before calculating.
+
+Each set contains four rounds of three scenarios. Repeat the method with new inputs in another round. **Get a hint** gives a first step. **Show steps** leaves an unsolved problem marked for another attempt. A check means you have solved it at least once. Repeating a question never increases the number of distinct problems solved. Use the link icon to give everyone the same inputs. The link omits your answers and history.
+
 ## A complete first week
 
 | Session | What to do | Keep as evidence |

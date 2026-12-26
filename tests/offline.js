@@ -139,6 +139,10 @@ test(
     await page.click("[data-run-code]");
     await page.waitForSelector("#code-result.pass,#code-result.fail");
     assert.match(await page.innerText("#code-result"), /4 \/ 4 passed/);
+    await page.goto(url + "#math/steps/2");
+    await page.fill("#math-problem input", "-1");
+    await page.press("#math-problem input", "Enter");
+    await page.waitForSelector("#math-problem .good");
     const supportsGL = await page.evaluate(() => {
       const gl = document.createElement("canvas").getContext("webgl2");
       gl?.getExtension("WEBGL_lose_context")?.loseContext();

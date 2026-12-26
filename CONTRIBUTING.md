@@ -13,6 +13,7 @@
 | Material | Files and expectations |
 | --- | --- |
 | Lessons | [Course data](src/course/) and [reading list](src/readings.json). Use a concrete observation, a definition, a mechanism, an engineering connection and an example with units. Include plausible alternatives, a hint, reasoning, an application and a written problem with a worked answer. Check numerical values independently. |
+| Math | Coordinate [methods](src/methods.js), [worked figures](src/math-figures.js) and [numbered problems](src/math-problems.js). A numerical lesson has a method ID and a starting hint. Preserve the indices used in public links and [progress records](src/math-state.js). Check [lesson arithmetic](tests/arithmetic.test.js) independently from the stored answer key. |
 | Paths | [Study data](src/study.js) defines module order, lesson links and paths. [Planner](src/paths.js) supplies the weekly schedule and [term cases](src/cases.js) integrate each three-module group. Preserve numbering when adding material. |
 | Glossary and search | Terms and definitions come from lesson data. [Search](src/search.js) indexes only public material. Keep student content out of shared URLs, search indexes and template text. |
 | Atlas | [Plates](src/plates.json) include the lesson, alt text, labels and percentage coordinates. Check every pin against its illustration, the mobile labels and the identification clues. Use a source for structural claims. |
@@ -33,9 +34,10 @@ npm run build
 npx playwright install chromium webkit
 npm run test:browser
 WEBKIT=1 npm run test:browser
+npm run test:routes
 ```
 
-The browser suite serves the built files, simulates study and backup flows, opens every lab, plays the films where supported and checks common page widths and accessibility. It exercises student code in a worker. For the live site, set `SITE_URL` to the Pages URL including the trailing slash. Tests use temporary browser profiles. Manually inspect charts, image labels, keyboard focus and print output too.
+The [route check](tests/routes.js) walks the public search index, numbered math problems and internal links at a 320 px viewport. It also checks bookmark and note changes across tabs. The browser suite serves the built files, simulates study and backup flows, opens every lab, plays the films where supported and checks common page widths and accessibility. It exercises student code in a worker. For the live site, set `SITE_URL` to the Pages URL including the trailing slash. Tests use temporary browser profiles. Manually inspect charts, image labels, keyboard focus and print output too.
 
 ## Offline edition
 

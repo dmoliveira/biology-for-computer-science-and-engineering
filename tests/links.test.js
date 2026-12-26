@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { courseURL } from "../src/workbook.js";
 import { findLesson, modules } from "../src/study.js";
+import { methods, problemsPerMethod } from "../src/methods.js";
 import { parts } from "../src/cell-syllabus.js";
 import { cases } from "../src/cases.js";
 import { labs } from "../src/labs.js";
@@ -53,7 +54,17 @@ test("The README, teaching guide and workbook link to actual public pages and lo
           films.some((f) => f.name === id),
           raw,
         );
-      else if (page === "cell")
+      else if (page === "math") {
+        assert.ok(!id || Object.hasOwn(methods, id), raw);
+        const index = route.split("/")[2];
+        if (index)
+          assert.ok(
+            Number.isInteger(+index) &&
+              +index >= 1 &&
+              +index <= problemsPerMethod,
+            raw,
+          );
+      } else if (page === "cell")
         assert.ok(!id || id === "route" || Object.hasOwn(parts, id), raw);
       else if (page === "atlas" && id)
         assert.ok(
