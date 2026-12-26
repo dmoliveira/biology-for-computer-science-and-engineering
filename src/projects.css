@@ -1,0 +1,254 @@
+.project-index {
+  margin-top: 42px;
+}
+.project-index img {
+  width: 100%;
+  height: 146px;
+  object-fit: contain;
+  margin: 15px 0 4px;
+  mix-blend-mode: multiply;
+}
+.project-index .panel:hover {
+  box-shadow: 0 9px 23px #0e503312;
+  border-color: #9cbcab;
+}
+.project-index .muted-row span:last-child {
+  color: var(--accent);
+}
+.project-index p {
+  font-size: 15px;
+  color: var(--sub);
+}
+.workbook .intro {
+  margin-bottom: 32px;
+}
+.workbook article {
+  min-width: 0;
+}
+.workbook .intro p {
+  max-width: 780px;
+}
+.workbook article p {
+  margin: 0 0 18px;
+  font-size: 1.08rem;
+  line-height: 1.72;
+}
+.project-steps > p a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.project-steps pre,
+.code-challenge pre {
+  background: #16372e;
+  color: #e7f8e7;
+  overflow: auto;
+  font:
+    14px/1.7 ui-monospace,
+    monospace;
+  padding: 22px;
+  border-radius: 12px;
+  tab-size: 2;
+}
+.project-steps details {
+  border-bottom: 1px solid var(--line);
+  margin: 18px 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+.project-steps details p {
+  color: var(--ink);
+  font-weight: 400;
+  margin: 12px 0;
+}
+.workbook .task {
+  background: #eff5ef;
+  border-radius: 14px;
+  margin: 12px 0;
+  padding: 20px 24px;
+}
+.workbook .task:last-child {
+  background: #f8f3e9;
+}
+.workbook .task p {
+  margin: 6px 0 0;
+}
+.report-tools button.side-link {
+  width: 100%;
+}
+.report-tools p,
+.related-trials p {
+  font-size: 15px;
+  margin: 15px 0 5px;
+}
+.workbook aside .panel h2 {
+  margin-top: 0;
+}
+.trial-link {
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--line);
+  display: block;
+  font-size: 14px;
+}
+.trial-link span,
+.rubric label span {
+  display: block;
+  color: var(--sub);
+}
+.trial-link:hover strong {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.rubric {
+  margin-bottom: 28px;
+}
+.rubric > div {
+  display: flex;
+  gap: 16px;
+  padding: 18px 0;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+.rubric label span {
+  font-size: 15px;
+}
+.rubric select {
+  width: 155px;
+  flex: none;
+}
+.rubric output {
+  display: block;
+  color: var(--accent);
+  font-weight: 650;
+  text-align: right;
+}
+#report {
+  scroll-margin-top: 28px;
+}
+.workbook .rubric {
+  margin-top: 36px;
+}
+.workbook .report-writing {
+  margin-top: 36px;
+}
+.report-shortcuts {
+  display: none;
+}
+@media (max-width: 940px) {
+  .workbook .columns {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .workbook article {
+    width: 100%;
+  }
+  .workbook .columns aside {
+    display: contents;
+  }
+  .report-shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .workbook .report-tools {
+    margin: 0;
+  }
+  .workbook aside .related-trials {
+    margin: 0;
+  }
+}
+@media (max-width: 560px) {
+  .rubric > div {
+    display: block;
+  }
+  .rubric select {
+    margin-top: 8px;
+  }
+  .workbook .task {
+    padding: 18px;
+  }
+}
+@media print {
+  header,
+  footer,
+  dialog,
+  .skip,
+  .crumb,
+  button,
+  .actions,
+  #notice,
+  #toast,
+  .report-tools,
+  .report-shortcuts,
+  .workbook aside > .side-link,
+  #draft,
+  #draft-help,
+  .reading-tools,
+  .jump-list,
+  .lesson-page aside,
+  .player,
+  .lab-tools,
+  .book,
+  .focus-control,
+  .quiz,
+  .library-nav {
+    display: none !important;
+  }
+  body,
+  body .page {
+    background: white;
+    color: black;
+    font-size: 11pt;
+    margin: 0;
+    padding: 0;
+    max-width: none;
+    width: 100%;
+  }
+  .workbook .columns,
+  .columns.reading {
+    display: block;
+  }
+  .workbook .print-draft {
+    display: block;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    border: 1px solid #777;
+    padding: 12pt;
+    min-height: 9em;
+  }
+  .workbook article p,
+  .workbook .intro p {
+    font-size: 11pt;
+  }
+  .workbook h1 {
+    font-size: 22pt;
+  }
+  .workbook h2 {
+    font-size: 16pt;
+  }
+  .workbook h1,
+  .workbook h2 {
+    break-after: avoid;
+  }
+  .workbook .task,
+  .rubric > div,
+  pre,
+  .trial-link {
+    break-inside: avoid;
+  }
+  .workbook pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: inherit;
+    font-size: 9pt;
+  }
+  .workbook .report-tools {
+    display: none !important;
+  }
+  .workbook aside {
+    margin-top: 20pt;
+  }
+}

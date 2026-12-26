@@ -1,3 +1,11 @@
+import {
+  projectIndex,
+  projectPage,
+  mountProject,
+  exportJournal,
+  nextModule,
+} from "./projects.js";
+import { download } from "./files.js";
 import { mountGlossary, glossary, searchDialog } from "./library.js";
 import {
   lessonPage,
@@ -143,7 +151,7 @@ function header(page) {
       )}</nav><div class="tools"><button class="search" data-search aria-label="Search course">${icon("Search", 18)} <span>Search</span><kbd>/</kbd></button><a class="icon saved" href="#saved" aria-label="Bookmarks" title="Bookmarks" ${page === "saved" ? 'aria-current="page"' : ""}>${icon("Bookmark", 22)}</a></div></div>`;
 }
 $("footer").innerHTML =
-  `<div class="wrap">${brand}<a href="#plan">Study plan</a><a href="#atlas">Visual atlas</a><a href="#glossary">Glossary</a><a href="${repo}">GitHub ${icon("ArrowUpRight", 15)}</a><a href="${donate}">${icon("Heart", 16)} Support LifeStack</a></div>`;
+  `<div class="wrap">${brand}<a href="#plan">Study plan</a><a href="#atlas">Visual atlas</a><a href="#glossary">Glossary</a><a href="#projects">Projects</a><a href="${repo}">GitHub ${icon("ArrowUpRight", 15)}</a><a href="${donate}">${icon("Heart", 16)} Support LifeStack</a></div>`;
 const card = (m) =>
   `<article class="card shade${m.number % 6}"><div class="cover">${art(m)}<span class="serial">Module ${num(m.number)}</span></div>${book(m.id)}<div class="desc"><div class="meta"><span class="level l${m.level}">${m.level}</span><span>${m.lessons.length} lessons</span></div><h3><a href="#module/${m.id}">${m.title}</a>${icon("ArrowUpRight", 20)}</h3><p>${m.blurb}</p>${count(m) ? bar(count(m), m.lessons.length) : ""}</div></article>`;
 function catalog() {
@@ -180,16 +188,17 @@ const lessonRow = (l, i) =>
 const sideLink = (url, i, title) =>
   `<a class="side-link" href="#${url}">${icon(i)}${title}${icon("ArrowRight", 16)}</a>`;
 function moduleView(m) {
-  const next = m.lessons.find((l) => !st.done.includes(l.id));
+  const next = m.lessons.find((l) => !st.done.includes(l.id)),
+    following = nextModule(m, st);
   return `<section class="wrap page">${crumb("learn", "All modules")}
 <div class="modulehead"><div>${intro("Module " + num(m.number) + " · " + m.level + " · Term " + m.term, m.title, m.blurb)}<div class="actions">${link("#lesson/" + (next || m.lessons[0]).id, next ? (count(m) ? "Continue module" : "Start module") : "Revisit module", "primary")}${book(m.id)}</div></div>${art(m)}</div>
-<div class="columns"><div><h2>Lessons <small>${count(m)} / ${m.lessons.length}</small></h2>${bar(count(m), m.lessons.length)}${m.lessons.map(lessonRow).join("")}<div class="panel project"><div class="eyebrow">Module project</div><h2>${m.project}</h2><p>${m.brief}</p><a class="side-link" href="${repo}/blob/main/docs/workbook.md#${num(m.number)}-${m.project.toLowerCase().replaceAll(" ", "-")}">${icon("BookOpen")} Guided project &amp; checkpoints ${icon("ArrowUpRight", 16)}</a><details><summary>Check your work</summary><p>State a prediction. Label every axis and unit. Include a worked case that someone else can repeat. Compare the result with your prediction and explain one way your model could fail.</p></details><button class="btn secondary" data-project="${m.id}">${st.projects.includes(m.id) ? "✓ Project complete · Undo" : "Mark project complete"}</button></div><div class="actions">${modules[m.number] ? link("#module/" + modules[m.number].id, "Next module · " + modules[m.number].title, "primary") : link("#plan", "Final portfolio", "primary")}</div></div>
-<aside><div class="panel"><h3>Explore further</h3>${sideLink("lab/" + m.lab, "FlaskConical", labs[m.lab].title)}${films
+<div class="columns"><div><h2>Lessons <small>${count(m)} / ${m.lessons.length}</small></h2>${bar(count(m), m.lessons.length)}${m.lessons.map(lessonRow).join("")}<div class="panel project"><div class="eyebrow">Module project</div><h2>${m.project}</h2><p>${m.brief}</p>${sideLink("project/" + m.id, "ClipboardList", "Guided project &amp; report")}<button class="btn secondary" data-project="${m.id}">${st.projects.includes(m.id) ? "✓ Project complete · Undo" : "Mark project complete"}</button></div><div class="actions">${following ? link("#module/" + following.id, "Next module · " + following.title, "primary") : link("#plan", "Study paths", "primary")}</div></div>
+<aside><div class="panel"><h3>Explore further</h3>${sideLink("practice/mixed/" + m.id, "Brain", "Practice this module")}${sideLink("lab/" + m.lab, "FlaskConical", labs[m.lab].title)}${films
     .filter((f) => findModule(f.lesson) === m)
     .map((f) => sideLink("film/" + f.name, "Film", f.title))
     .join(
       "",
-    )}${reading(m)}</div>${sideLink("community", "Users", "Share your project")}</aside></div></section>`;
+    )}${reading(m)}</div>${sideLink("community/" + m.id, "Users", "Share your project")}</aside></div></section>`;
 }
 function labIndex() {
   return `<section class="wrap page">${intro("Interactive library", "Labs & films", "Change a model, check a prediction or watch a short narrated explanation.")}<h2>Interactive labs</h2><div class="cards labs">${Object.entries(
@@ -204,8 +213,9 @@ function labIndex() {
     )}</div><h2>Short films</h2><div class="cards">${films.map((f) => `<a class="card film" href="#film/${f.name}"><img src="./films/${f.name}.jpg" alt=""><div class="desc"><h3>${icon("CirclePlay")}${f.title}</h3><p>${f.length} seconds · Captions &amp; audio</p></div></a>`).join("")}</div></section>`;
 }
 function labView(id, back) {
-  const l = labs[id];
-  return `<section class="wrap page">${findLesson(back) ? crumb("lesson/" + back, "Back to lesson") : crumb("labs", "All labs")}${intro(l.mode + " interactive lab", l.title, l.intro)}<div id="model"></div>${id === "penguins" ? `<div class="lab-links"><a download href="./data/penguins.csv">Download original CSV</a><a href="${repo}/tree/main/public/data">Sources and CC0 license ↗</a><a href="#lesson/data-6">Read the field study</a></div><p class="small">Kristen Gorman and Palmer Station LTER · 2007–2009 · Teaching data by Horst, Hill and Gorman</p>` : id === "prediction" ? '<p><a download href="./counts.csv">Download the synthetic counts (CSV)</a></p>' : ""}<details><summary>Explain the result</summary><p>${l.answer}</p></details><h2>Related modules</h2>${modules
+  const l = labs[id],
+    project = modules.find((m) => back === "project-" + m.id);
+  return `<section class="wrap page">${project ? crumb("project/" + project.id, "Back to project") : findLesson(back) ? crumb("lesson/" + back, "Back to lesson") : crumb("labs", "All labs")}${intro(l.mode + " interactive lab", l.title, l.intro)}<div id="model"></div>${id === "penguins" ? `<div class="lab-links"><a download href="./data/penguins.csv">Download original CSV</a><a href="${repo}/tree/main/public/data">Sources and CC0 license ↗</a><a href="#lesson/data-6">Read the field study</a></div><p class="small">Kristen Gorman and Palmer Station LTER · 2007–2009 · Teaching data by Horst, Hill and Gorman</p>` : id === "prediction" ? '<p><a download href="./counts.csv">Download the synthetic counts (CSV)</a></p>' : ""}<details><summary>Explain the result</summary><p>${l.answer}</p></details><h2>Related modules</h2>${modules
     .filter((m) => m.lessons.some((l) => labFor(l) === id))
     .map((m) => sideLink("module/" + m.id, "BookOpen", m.title))
     .join("")}</section>`;
@@ -302,6 +312,12 @@ function render(scroll = true) {
     case "learn":
       html = home();
       break;
+    case "projects":
+      html = projectIndex(st);
+      break;
+    case "project":
+      if (m) html = projectPage(m, st);
+      break;
     case "plan":
       html = plan();
       break;
@@ -359,6 +375,7 @@ function render(scroll = true) {
     '<section class="wrap page"><h1>Page not found</h1>' +
       link("#learn", "Go to course") +
       "</section>";
+  if ($("#draft")) mountProject(main, m, () => st, save);
   if ($("#glossary-input")) mountGlossary(main);
   if ($("#round")) mountSession($("#round"), id, back, st);
   if ($("#practice-scope")) {
@@ -549,15 +566,13 @@ document.addEventListener("click", async (e) => {
   if ("next" in d) render();
   if (b.id === "speak") readAloud(findLesson(id), st.rate, toast);
   if ("share" in d) copyLink(location.href);
-  if ("export" in d) {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(
-      new Blob([JSON.stringify(st, null, 2)], { type: "application/json" }),
+  if ("journal" in d) await exportJournal(st);
+  if ("export" in d)
+    download(
+      "lifestack-backup.json",
+      JSON.stringify(st, null, 2),
+      "application/json",
     );
-    a.download = "lifestack-backup.json";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  }
   if ("import" in d) {
     const f = $("#file");
     f.value = "";
