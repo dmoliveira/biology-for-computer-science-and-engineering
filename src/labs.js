@@ -6,6 +6,10 @@ import {
   move,
   rotate,
   molecules,
+  drift,
+  chain,
+  contacts,
+  predict,
 } from "./models.js";
 const green = "#15715d",
   amber = "#c06023",
@@ -34,6 +38,124 @@ function chart(values, ref, label) {
   );
 }
 export const labs = {
+  drift: {
+    title: "Genetic drift",
+    art: 8,
+    mode: "2D",
+    intro:
+      "Start with equal numbers of light and dark tokens. Each generation draws a new population with replacement. Change the random seed to see another history. Does a higher sampling weight guarantee a dark majority after 40 generations?",
+    fields: [
+      ["Population", 4, 200, 40, 2],
+      ["Random seed", 1, 100, 7, 1],
+      ["Dark token weight", 0.5, 1.5, 1, 0.05],
+    ],
+    draw([n, s, w]) {
+      const values = drift(n, s, w);
+      return [
+        chart(values, 0.5, "Generation 0 to 40 · dark fraction"),
+        "Final dark fraction · " + (values.at(-1) * 100).toFixed(1) + "%",
+      ];
+    },
+    answer:
+      "A weight of one gives neutral drift. Sampling alone can remove a color, especially in a small population. A weight above one favors dark tokens but chance still matters. The orange line marks the starting fraction. This model omits mutation and migration.",
+  },
+  contacts: {
+    title: "Contact maps",
+    art: 10,
+    mode: "3D",
+    intro:
+      "Rotate a folded chain of six points on a unit grid. The matrix marks all distinct pairs closer than the cutoff. Move the cutoff from 1.1 to 1.5 and predict which entries will change. Rotation changes only the view.",
+    fields: [
+      ["Strict cutoff", 0.8, 1.9, 1.1, 0.05],
+      ["Rotation", -180, 180, 30, 1],
+      ["Tilt", -90, 90, -23, 1],
+    ],
+    draw([cutoff, a, b]) {
+      const points = chain
+        .map((p) =>
+          rotate(
+            p.map((x) => x - 0.5),
+            a,
+            b,
+          ),
+        )
+        .map(([x, y, z], i) => ({ x: 126 + 117 * x, y: 138 + 117 * y, z, i }));
+      const edges = points
+        .slice(1)
+        .map(({ x, y }, i) => line(points[i].x, points[i].y, x, y, amber, 6))
+        .join("");
+      const dots = points
+        .sort((a, b) => a.z - b.z)
+        .map(
+          ({ x, y, i }) =>
+            circle(x, y, 15, green) + txt(x, y + 5, i + 1, 15, "white"),
+        )
+        .join("");
+      const matrix = contacts(cutoff);
+      let cells = "";
+      matrix.forEach((row, i) => {
+        cells += txt(344 + i * 34, 29, i + 1) + txt(310, 60 + i * 34, i + 1);
+        row.forEach((bit, j) => {
+          cells +=
+            '<rect x="' +
+            (328 + j * 34) +
+            '" y="' +
+            (39 + i * 34) +
+            '" width="31" height="31" rx="4" fill="' +
+            (i === j ? "#f3d6bb" : bit ? green : "#d1e2d9") +
+            '"/>';
+        });
+      });
+      return [
+        edges + dots + cells + txt(426, 263, "Green = contact", 16),
+        matrix.flat().filter(Boolean).length / 2 +
+          " of 15 unique pairs in contact",
+      ];
+    },
+    answer:
+      "At 1.1 only unit distances count. A cutoff of 1.5 adds face diagonals of length √2. The six self-pairs stay excluded. Each contact appears twice in the symmetric matrix.",
+  },
+  prediction: {
+    title: "Held-out predictions",
+    art: 12,
+    mode: "2D",
+    intro:
+      "Predict synthetic bird counts at a site excluded from training. Compare the mean of all training counts with separate means by quarter. The plot shows observed counts at the held-out site. Find a site where the seasonal model performs worse.",
+    fields: [["Test site", ["A", "B", "C", "D", "E"]]],
+    draw([i]) {
+      const { test, flat, seasonal, baseline, error } = predict(i);
+      const path = (vals, c) =>
+        '<polyline stroke="' +
+        c +
+        '" stroke-width="3" fill="none" points="' +
+        vals.map((y, x) => [80 + 130 * x, 210 - 7 * y]).join(" ") +
+        '"/>';
+      const fig =
+        path(seasonal, green) +
+        line(80, 210 - flat * 7, 470, 210 - flat * 7, amber, 3) +
+        test
+          .map(
+            (y, x) =>
+              circle(80 + 130 * x, 210 - 7 * y, 6, dark) +
+              txt(80 + 130 * x, 194 - 7 * y, y, 16) +
+              txt(80 + 130 * x, 214, "Q" + (x + 1), 16),
+          )
+          .join("");
+      return [
+        fig +
+          txt(105, 253, "● Observed", 16) +
+          txt(283, 253, "Seasonal", 16, green) +
+          txt(454, 253, "Baseline", 16, amber),
+        "Mean absolute error · Baseline " +
+          baseline.toFixed(2) +
+          " · Seasonal " +
+          error.toFixed(2),
+      ];
+    },
+    answer:
+      "Site D has a flatter series. The seasonal pattern learned elsewhere overstates its summer peak. Both methods use exactly four training sites. Compare across all five choices before drawing conclusions. These counts were invented for teaching.",
+  },
+
   scale: {
     title: "Surface & volume",
     art: 1,

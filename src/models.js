@@ -78,3 +78,55 @@ export const molecules = [
     ].map((p) => p.map((x) => x / Math.sqrt(3))),
   },
 ];
+export function drift(count, seed, advantage) {
+  // Sample with replacement from a weighted pool. Reusing a seed replays the random draws.
+  let p = 0.5;
+  const series = [p];
+  for (let t = 0; t < 40; t++) {
+    const q = (p * advantage) / (p * advantage + 1 - p);
+    let hits = 0;
+    for (let i = 0; i < count; i++) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      hits += Number(seed / 2 ** 32 < q);
+    }
+    p = hits / count;
+    series.push(p);
+  }
+  return series;
+}
+export const chain = [
+  [0, 0, 0],
+  [1, 0, 0],
+  [1, 1, 0],
+  [1, 1, 1],
+  [0, 1, 1],
+  [0, 0, 1],
+];
+export const contacts = (cutoff) =>
+  chain.map((a, i) =>
+    chain.map(
+      (b, j) => i !== j && Math.hypot(...a.map((x, k) => x - b[k])) < cutoff,
+    ),
+  );
+export const sites = [
+  [5, 9, 16, 11],
+  [7, 12, 20, 12],
+  [4, 8, 12, 9],
+  [13, 14, 12, 15],
+  [9, 14, 23, 13],
+];
+export function predict(site) {
+  const train = sites.filter((_, i) => i !== site);
+  const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  const test = sites[site],
+    flat = mean(train.flat()),
+    seasonal = test.map((_, i) => mean(train.map((row) => row[i])));
+  const mae = (p) => mean(test.map((y, i) => Math.abs(p[i] - y)));
+  return {
+    test,
+    seasonal,
+    flat,
+    baseline: mae(test.map(() => flat)),
+    error: mae(seasonal),
+  };
+}

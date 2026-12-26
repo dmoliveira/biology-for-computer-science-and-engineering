@@ -218,7 +218,7 @@ function labIndex() {
 }
 function labView(id, back) {
   const l = labs[id];
-  return `<section class="wrap page">${findLesson(back) ? crumb("lesson/" + back, "Back to lesson") : crumb("labs", "All labs")}${intro(l.mode + " interactive lab", l.title, l.intro)}<div id="model"></div><details><summary>Explain the result</summary><p>${l.answer}</p></details><h2>Related modules</h2>${modules
+  return `<section class="wrap page">${findLesson(back) ? crumb("lesson/" + back, "Back to lesson") : crumb("labs", "All labs")}${intro(l.mode + " interactive lab", l.title, l.intro)}<div id="model"></div>${id === "prediction" ? '<p><a download href="./counts.csv">Download the synthetic counts (CSV)</a></p>' : ""}<details><summary>Explain the result</summary><p>${l.answer}</p></details><h2>Related modules</h2>${modules
     .filter((m) => m.lab === id)
     .map((m) => sideLink("module/" + m.id, "BookOpen", m.title))
     .join("")}</section>`;

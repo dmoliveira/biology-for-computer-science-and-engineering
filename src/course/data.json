@@ -4,7 +4,7 @@
   "title": "Biological data science",
   "blurb": "Evaluate biological measurements, uncertainty and predictive models.",
   "source": "stats",
-  "lab": "flow",
+  "lab": "prediction",
   "project": "Publish a reproducible field report",
   "brief": "Create a synthetic table of counts at ten sites over twelve months. Hold out two sites before fitting. Compare a seasonal rule with a training-mean baseline by absolute error. Publish the table, assumptions, code and site-level residuals. Explain what evidence would change your conclusion.",
   "lessons": [

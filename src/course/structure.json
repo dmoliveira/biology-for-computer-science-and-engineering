@@ -4,7 +4,7 @@
   "title": "Structure & function",
   "blurb": "Reason about proteins, spatial data and what a diagram leaves out.",
   "source": "3",
-  "lab": "molecule",
+  "lab": "contacts",
   "project": "Compare representations",
   "brief": "Construct a six-point folded chain on a cubic grid. Show it as coordinates, a projection and a contact graph. Find a pair of structures that share a representation but differ in space. Explain how to distinguish them.",
   "lessons": [
