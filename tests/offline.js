@@ -208,7 +208,13 @@ test(
       version = 2;
       await page.click(action("check"));
       await wait("activate");
-      await page.click(action("activate"));
+      // The waiting and active panels both offer "remove". Wait for the
+      // actual reload and the new edition’s ready controls before inspecting it.
+      await Promise.all([
+        page.waitForEvent("domcontentloaded"),
+        page.click(action("activate")),
+      ]);
+      await wait("check");
       await wait("remove");
       assert.ok(
         await page.evaluate(async () =>
@@ -228,6 +234,7 @@ test(
       await page.reload();
       await wait("repair");
       await page.click(action("repair"));
+      await wait("check");
       await wait("remove");
       assert.match(await page.innerText("#offline"), /Ready offline/);
     }

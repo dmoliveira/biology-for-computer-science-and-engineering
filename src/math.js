@@ -80,6 +80,23 @@ export function mountMath(host, id, number, read, save, copy) {
   const area = host.querySelector("#math-problem");
   const numbers = host.querySelector("#math-numbers");
   const editLink = () => "#math/" + id + "/" + (idx + 1);
+  // Coalesce rapid taps into one history write. Copy always uses the visible
+  // index, even before a pending address-bar update has been committed.
+  let lastWrite = -Infinity,
+    pendingWrite;
+  function updateAddress() {
+    clearTimeout(pendingWrite);
+    const prior = location.hash;
+    const write = () => {
+      if (!host.isConnected || location.hash !== prior || prior === editLink())
+        return;
+      history.replaceState(history.state, "", editLink());
+      lastWrite = performance.now();
+    };
+    const remaining = 180 - (performance.now() - lastWrite);
+    if (remaining <= 0) write();
+    else pendingWrite = setTimeout(write, remaining);
+  }
   function updateProgress() {
     const st = read(),
       stats = mathStats(st, id);
@@ -159,7 +176,7 @@ export function mountMath(host, id, number, read, save, copy) {
     };
     form.querySelector("[data-math-answer]").onclick = () => grade(true);
     if (move) {
-      history.replaceState(history.state, "", editLink());
+      updateAddress();
       area.querySelector("h2").focus({ preventScroll: true });
       if (
         host.getBoundingClientRect().top < 0 ||
