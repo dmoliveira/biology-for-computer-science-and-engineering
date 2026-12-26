@@ -1,0 +1,120 @@
+import { modules, lessons, findModule } from "./study.js";
+import { labs } from "./labs.js";
+import { films } from "./films.js";
+import plates from "./plates.json" with { type: "json" };
+export const plain = (text) =>
+  text
+    .normalize("NFD")
+    .toLowerCase()
+    .replace(/[\u0300-\u036f]/g, "")
+    .replaceAll("µ", "u")
+    .replaceAll("₂", "2")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+export const alphabet = [...lessons].sort((a, b) =>
+  a.term.localeCompare(b.term, "en"),
+);
+export function glossaryMatches(query, moduleId) {
+  const words = plain(query).split(" ");
+  return alphabet.filter(
+    (l) =>
+      (!moduleId || findModule(l.id).id === moduleId) &&
+      words.every((word) =>
+        plain(l.term + " " + l.definition + " " + l.title).includes(word),
+      ),
+  );
+}
+
+function catalog() {
+  const index = [];
+  function add(type, url, title, body = "", subtitle = "") {
+    const name = plain(title);
+    index.push({
+      type,
+      url,
+      title,
+      name,
+      subtitle,
+      text: name + " " + plain(body + " " + subtitle),
+    });
+  }
+  for (const [url, title, summary] of [
+    [
+      "plan",
+      "Study plan",
+      "terms years pathways computer science engineering ecology",
+    ],
+    ["glossary", "Glossary", "definitions terminology vocabulary"],
+    ["practice", "Practice", "flashcards exercises problem sets retrieval"],
+    ["atlas", "Visual atlas", "drawings anatomy labels diagrams"],
+    ["labs", "Labs & films", "interactive models videos audio"],
+    ["projects", "Project workbook", "portfolio assignments capstones"],
+    ["progress", "My progress", "notes review backup import export offline"],
+    ["community", "Community", "questions ideas forum feedback"],
+    ["saved", "Bookmarks & notes", "personal notebook favorite saved"],
+  ])
+    add("Guide", url, title, summary);
+  for (const m of modules) {
+    add("Module", "module/" + m.id, m.title, m.blurb + " " + m.level);
+    add("Project", "project/" + m.id, m.project, m.brief, m.title);
+  }
+  for (const [id, lab] of Object.entries(labs))
+    add(
+      "Lab",
+      "lab/" + id,
+      lab.title,
+      lab.intro + " " + lab.mode + " " + lab.fields.map((f) => f[0]).join(" "),
+    );
+  for (const f of films)
+    add(
+      "Film",
+      "film/" + f.name,
+      f.title,
+      f.summary + " " + f.cues.map((c) => c[2]).join(" "),
+    );
+  for (const p of plates) {
+    add("Atlas", "atlas/" + p.id, p.title, p.alt + " " + p.summary);
+    p.parts.forEach(([name, body], i) =>
+      add("Atlas", "atlas/" + p.id + "/" + (i + 1), name, body, p.title),
+    );
+  }
+  for (const l of lessons) {
+    const m = findModule(l.id);
+    add(
+      "Lesson",
+      "lesson/" + l.id,
+      l.title,
+      [
+        l.body,
+        l.term,
+        l.definition,
+        l.heading,
+        l.detail,
+        l.example,
+        l.bridge,
+        l.exercise,
+        l.task.prompt,
+      ].join(" "),
+      m.title,
+    );
+    add("Term", "glossary/" + l.id, l.term, l.definition, l.title);
+  }
+  return index;
+}
+let entries;
+export function searchCourse(query, type = "") {
+  entries ??= catalog();
+  const q = plain(query),
+    words = q.split(" ");
+  const matches = entries.filter(
+    (e) => (!type || type === e.type) && words.every((w) => e.text.includes(w)),
+  );
+  if (!q) return matches;
+  const score = (e) =>
+    (e.name === q ? 200 : 0) +
+    (e.name.startsWith(q) ? 60 : 0) +
+    (e.name.includes(q) ? 30 : 0) +
+    words.filter((w) => e.name.split(" ").includes(w)).length * 10 +
+    Number(e.type === "Lesson");
+  return matches.sort((a, b) => score(b) - score(a));
+}

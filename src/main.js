@@ -1,3 +1,4 @@
+import { mountGlossary, glossary, searchDialog } from "./library.js";
 import {
   lessonPage,
   readAloud,
@@ -33,6 +34,7 @@ import { labs } from "./labs.js";
 import { mountLab } from "./lab-view.js";
 import "./lab.css";
 import "./reader.css";
+import "./library.css";
 import { films } from "./films.js";
 import {
   icon,
@@ -115,6 +117,9 @@ function header(page) {
       lesson: "learn",
       module: "learn",
       plan: "learn",
+      glossary: "learn",
+      project: "learn",
+      projects: "learn",
       lab: "labs",
       film: "labs",
       atlas: "learn",
@@ -125,7 +130,8 @@ function header(page) {
     `<div class="wrap top">${brand}<nav aria-label="Main">${[
       ["learn", "BookOpen", "Learn"],
       ["labs", "FlaskConical", "Labs"],
-      ["progress", "ChartNoAxesColumn", "My progress"],
+      ["practice", "Brain", "Practice"],
+      ["progress", "ChartNoAxesColumn", "Progress"],
       ["community", "Users", "Community"],
     ]
       .map(
@@ -137,7 +143,7 @@ function header(page) {
       )}</nav><div class="tools"><button class="search" data-search aria-label="Search course">${icon("Search", 18)} <span>Search</span><kbd>/</kbd></button><a class="icon saved" href="#saved" aria-label="Bookmarks" title="Bookmarks" ${page === "saved" ? 'aria-current="page"' : ""}>${icon("Bookmark", 22)}</a></div></div>`;
 }
 $("footer").innerHTML =
-  `<div class="wrap">${brand}<a href="#plan">Study plan</a><a href="#atlas">Visual atlas</a><a href="${repo}">GitHub ${icon("ArrowUpRight", 15)}</a><a href="${donate}">${icon("Heart", 16)} Support LifeStack</a></div>`;
+  `<div class="wrap">${brand}<a href="#plan">Study plan</a><a href="#atlas">Visual atlas</a><a href="#glossary">Glossary</a><a href="${repo}">GitHub ${icon("ArrowUpRight", 15)}</a><a href="${donate}">${icon("Heart", 16)} Support LifeStack</a></div>`;
 const card = (m) =>
   `<article class="card shade${m.number % 6}"><div class="cover">${art(m)}<span class="serial">Module ${num(m.number)}</span></div>${book(m.id)}<div class="desc"><div class="meta"><span class="level l${m.level}">${m.level}</span><span>${m.lessons.length} lessons</span></div><h3><a href="#module/${m.id}">${m.title}</a>${icon("ArrowUpRight", 20)}</h3><p>${m.blurb}</p>${count(m) ? bar(count(m), m.lessons.length) : ""}</div></article>`;
 function catalog() {
@@ -148,7 +154,20 @@ function catalog() {
     .join("")}</div>`;
 }
 function home() {
-  return `<div class="hero"><div class="wrap hero-inner"><div class="copy"><div class="eyebrow"><span></span>Interactive biology course</div><h1>Biology for<br><em>engineers</em><b>.</b></h1><p>Explore how life works through interactive models and hands-on exercises for computer science and engineering students.</p><div class="actions">${resumeLink()}<a class="btn secondary" href="#labs">${icon("FlaskConical")} Explore labs</a></div><div class="facts"><span>${icon("Layers", 17)} ${modules.length} modules</span><span>${icon("BookOpen", 17)} ${lessons.length} lessons</span><a href="#plan">${icon("Map", 17)} Study plan</a></div></div>${figure(plates[0], true)}</div></div>
+  return `<div class="hero"><div class="wrap hero-inner"><div class="copy"><div class="eyebrow"><span></span>Interactive biology course</div><h1>Biology for<br><em>engineers</em><b>.</b></h1><p>Explore how life works through interactive models and hands-on exercises for computer science and engineering students.</p><div class="actions">${resumeLink()}<a class="btn secondary" href="#labs">${icon("FlaskConical")} Explore labs</a></div><div class="facts"><span>${icon("Layers", 17)} ${modules.length} modules</span><span>${icon("BookOpen", 17)} ${lessons.length} lessons</span><a href="#labs">${icon("FlaskConical", 17)} ${Object.keys(labs).length} labs</a></div></div>${figure(plates[0], true)}</div></div>
+<nav class="wrap library-nav" aria-label="Study tools">
+ ${[
+   ["plan", "Map", "Study paths"],
+   ["atlas", "Eye", "Visual atlas"],
+   ["glossary", "BookOpenText", "Glossary"],
+   ["projects", "ClipboardList", "Projects"],
+ ]
+   .map(
+     ([key, symbol, title]) =>
+       `<a href="#${key}">${icon(symbol, 18)} ${title} ${icon("ChevronRight", 15)}</a>`,
+   )
+   .join("")}
+ </nav>
 <section class="wrap" id="catalog">${catalog()}</section>
 <section class="wrap strip"><div><h2>Study over six terms</h2><p>Follow a weekly reading and project plan, or choose a module above.</p></div>${link("#plan", "View study plan")}</section>`;
 }
@@ -291,6 +310,9 @@ function render(scroll = true) {
       if (plate) html = atlasPage(plate);
       break;
     }
+    case "glossary":
+      if (!id || l) html = glossary(l);
+      break;
     case "labs":
       html = labIndex();
       break;
@@ -337,6 +359,7 @@ function render(scroll = true) {
     '<section class="wrap page"><h1>Page not found</h1>' +
       link("#learn", "Go to course") +
       "</section>";
+  if ($("#glossary-input")) mountGlossary(main);
   if ($("#round")) mountSession($("#round"), id, back, st);
   if ($("#practice-scope")) {
     const select = $("#practice-scope");
@@ -394,49 +417,7 @@ function modal(title, html) {
   dialog.innerHTML = `<div class="modal-head"><h2 id="modal-title">${title}</h2><button class="icon" data-close aria-label="Close">${icon("X")}</button></div>${html}`;
   if (!dialog.open) dialog.showModal();
 }
-function search() {
-  modal(
-    "Search LifeStack",
-    '<input type="search" aria-label="Search lessons and labs" placeholder="Try diffusion, neurons, probability…" id="query"><div id="results"></div>',
-  );
-  const input = $("#query");
-  const index = [
-    ...modules.map((m) => ["module", m.id, m.title, m.blurb + " " + m.project]),
-    ...Object.entries(labs).map(([id, l]) => ["lab", id, l.title, l.intro]),
-    ...films.map((f) => ["film", f.name, f.title, f.summary]),
-    ...lessons.map((l) => [
-      "lesson",
-      l.id,
-      l.title,
-      l.body + " " + l.example + " " + l.exercise,
-    ]),
-  ];
-  input.oninput = () => {
-    const q = input.value.toLowerCase().trim();
-    const results = index
-      .filter((item) => item.slice(2).join(" ").toLowerCase().includes(q))
-      .sort(
-        (a, b) =>
-          Number(b[2].toLowerCase().includes(q)) -
-          Number(a[2].toLowerCase().includes(q)),
-      );
-    $("#results").innerHTML =
-      results
-        .map(
-          ([type, id, title]) =>
-            `<a href="#${type}/${id}"><small>${type}</small>${title}${icon("ChevronRight", 16)}</a>`,
-        )
-        .join("") || "<p>No matches. Try a shorter term.</p>";
-  };
-  input.onkeydown = (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      $("#results a")?.click();
-    }
-  };
-  input.oninput();
-  input.focus();
-}
+const search = () => searchDialog(modal);
 function check(b) {
   const result = assess(b, st);
   if (!result) return;
@@ -594,7 +575,8 @@ document.addEventListener("input", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (
-    e.key === "/" &&
+    (e.key === "/" ||
+      ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) &&
     !dialog.open &&
     !e.target.matches("input,select,textarea")
   ) {
