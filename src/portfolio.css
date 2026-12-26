@@ -1,0 +1,191 @@
+.portfolio-year {
+  margin-bottom: 20px;
+}
+.portfolio-year select {
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.portfolio-year label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 20px 0 6px;
+  font-weight: 600;
+}
+.portfolio-year textarea {
+  min-height: 108px;
+  display: block;
+}
+.year-title {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+.year-title img {
+  display: block;
+  width: 84px;
+  height: 74px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.portfolio .year-title h2,
+.portfolio-reading .year-title h2 {
+  margin: 7px 0 0;
+}
+.portfolio-year .text-btn,
+.portfolio-paper .text-btn {
+  margin-top: 14px;
+  text-align: left;
+}
+.portfolio-year .small .text-btn {
+  display: inline;
+  margin-top: 0;
+}
+.portfolio-year .reflection {
+  background: var(--paper);
+  border-left: 3px solid #c68548;
+  border-radius: 0 12px 12px 0;
+  margin-top: 20px;
+  padding: 18px;
+}
+.portfolio-year p {
+  margin: 10px 0 0;
+}
+.portfolio-year small {
+  flex: none;
+}
+.portfolio .bottom-preview[hidden] {
+  display: none;
+}
+.selection {
+  position: sticky;
+  top: 22px;
+  background: #eef5ec;
+}
+.selection .btn {
+  width: 100%;
+  margin-bottom: 10px;
+}
+.selection ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.selection li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #d2dfd1;
+  padding: 12px 0;
+  font-weight: 550;
+  line-height: 1.4;
+}
+.selection li span {
+  color: var(--accent);
+  font-size: 14px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #b3cebd;
+  border-radius: 50%;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.selection .side-link {
+  width: 100%;
+  text-align: left;
+}
+.portfolio-paper {
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+}
+.portfolio-paper .preserve {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: 18px;
+}
+.portfolio-paper h2 a:hover {
+  text-decoration: underline;
+}
+.portfolio-paper h3 {
+  margin-top: 24px;
+  font-size: 17px;
+  font-family: DM, sans-serif;
+  font-weight: 650;
+}
+.portfolio-paper h3 + p {
+  margin-top: 6px;
+}
+.markdown-file textarea {
+  font: 14px/1.6 monospace;
+  margin-top: 16px;
+}
+@media (max-width: 900px) {
+  .portfolio .columns,
+  .portfolio-reading .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .portfolio .bottom-preview {
+    display: none;
+  }
+  .selection {
+    position: static;
+  }
+}
+@media (max-width: 570px) {
+  .panel.portfolio-year,
+  .panel.selection {
+    padding: 18px;
+  }
+  .portfolio .year-title h2,
+  .portfolio-reading .year-title h2 {
+    font-size: 23px;
+  }
+  .year-title img {
+    width: 59px;
+    height: 63px;
+  }
+  .year-title {
+    gap: 12px;
+  }
+  .year-title .eyebrow {
+    letter-spacing: 1px;
+  }
+  .portfolio-year label {
+    flex-wrap: wrap;
+  }
+}
+@media print {
+  .portfolio-reading aside,
+  .portfolio-reading details,
+  .portfolio aside,
+  .portfolio .entry-editor .reflection {
+    display: none !important;
+  }
+  .portfolio-reading .columns {
+    display: block;
+  }
+  .portfolio-paper {
+    padding: 12pt 0;
+  }
+  .portfolio-reading h1 {
+    font-size: 24pt;
+  }
+  .portfolio-reading h2 {
+    font-size: 18pt;
+  }
+  .portfolio-paper .preserve {
+    font-size: 11pt;
+  }
+  .portfolio-paper .year-title,
+  .portfolio-paper h3 {
+    break-after: avoid;
+  }
+  .portfolio-paper p {
+    orphans: 3;
+    widows: 3;
+  }
+}

@@ -31,7 +31,7 @@ export function projectIndex(st) {
   return `<section class="wrap page"><a class="crumb" href="#learn">${icon("ChevronLeft", 16)} Learn</a>
  <div class="intro"><div class="eyebrow">Project workbook · ${st.projects.length} of ${modules.length} complete</div><h1>Build a biology portfolio</h1>
  <p>Turn each module into a small investigation. Keep your predictions, evidence and revisions together. Print a worksheet or download your project as a Markdown report.</p></div>
- <div class="actions"><button data-journal class="btn primary">${icon("Download", 17)} Download journal</button><a class="btn secondary" href="${repo}/blob/main/docs/workbook.md">All briefs ${icon("ArrowUpRight", 16)}</a></div>
+ <div class="actions"><a class="btn primary" href="#portfolio">${icon("BookMarked", 17)} My portfolio</a><button data-journal class="btn secondary">${icon("Download", 17)} Private journal</button><a class="btn secondary" href="${repo}/blob/main/docs/workbook.md">All briefs ${icon("ArrowUpRight", 16)}</a></div>
  <div class="cards project-index">${modules
    .map(
      (m) => `<a class="panel" href="#project/${m.id}">
@@ -91,6 +91,7 @@ export function projectPage(m, st) {
        `<a class="side-link" href="${labPath(id, m)}">${icon("FlaskConical")} ${labs[id].title} ${icon("ArrowRight", 16)}</a>${trialLinks(id, st, m)}`,
    )
    .join("")}</div>
+ <a href="#portfolio" class="side-link">${icon("BookMarked")} Build my portfolio ${icon("ArrowRight", 16)}</a>
  <a href="#community/${m.id}" class="side-link">${icon("Users")} Ask for peer review ${icon("ArrowRight", 16)}</a>
  </aside></div></section>`;
 }

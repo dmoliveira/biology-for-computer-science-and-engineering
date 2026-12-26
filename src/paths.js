@@ -129,7 +129,7 @@ export function plan(st) {
  <a class="case-link" href="#case/${i + 1}">${art(cases[i])}<span><small>${st.investigations[i + 1]?.done ? "Completed case" : "Case study"}</small>${cases[i].title}</span>${icon("ArrowRight", 18)}</a></section>`,
    )
    .join("")}</div>
- <section class="strip"><div><h2>Final portfolio</h2><p>Choose a project from each year. Revisit your first model with a later technique. Compare the evidence, assumptions and uncertainty in all three.</p></div><a class="btn primary" href="#projects">Project workbook ${icon("ArrowRight", 17)}</a><button class="btn secondary" data-journal>${icon("Download", 17)} Journal</button></section>
+ <section class="strip"><div><h2>Final portfolio</h2><p>Choose a project from each year. Revisit your first model with a later technique. Compare the evidence, assumptions and uncertainty in all three.</p></div><a class="btn primary" href="#portfolio">Build my portfolio ${icon("ArrowRight", 17)}</a><a class="btn secondary" href="#projects">Project workbook</a></section>
  </section>`;
 }
 export function mountPlan(host, getState, save) {

@@ -1,3 +1,4 @@
+import { portfolioPage, mountPortfolio } from "./portfolio.js";
 import {
   projectIndex,
   projectPage,
@@ -150,6 +151,7 @@ function header(page) {
       glossary: "learn",
       project: "learn",
       projects: "learn",
+      portfolio: "learn",
       lab: "labs",
       workshops: "labs",
       workshop: "labs",
@@ -256,6 +258,9 @@ function render(scroll = true) {
     case "learn":
       html = home();
       break;
+    case "portfolio":
+      html = portfolioPage(st, id);
+      break;
     case "projects":
       html = projectIndex(st);
       break;
@@ -353,6 +358,8 @@ function render(scroll = true) {
   if ($(".planner")) mountPlan($(".planner"), () => st, save);
   if ($(".case-page")) mountCase($(".case-page"), +id, () => st, save);
   if ($("#source")) mountCode(main, m, () => st, save);
+  if ($(".portfolio, .portfolio-reading"))
+    mountPortfolio($(".portfolio, .portfolio-reading"), () => st, save, toast);
   if ($("#draft")) mountProject(main, m, () => st, save);
   if ($("#glossary-input")) mountGlossary(main);
   if ($("#round")) mountSession($("#round"), id, back, st);
@@ -453,7 +460,7 @@ async function loadFile(file) {
     const next = restore(JSON.parse(await file.text()));
     modal(
       "Restore progress?",
-      `<p>This backup contains ${next.done.length} completed lessons, ${next.saved.length} bookmarks, ${Object.keys(next.drafts).length} project drafts, ${Object.keys(next.programs).length} code drafts and ${Object.keys(next.workshops).length} workshop records. It will replace the study data in this browser.</p><div class="actions"><button data-close class="btn secondary">Cancel</button><button id="restore" class="btn primary">Replace progress</button></div>`,
+      `<p>This backup contains ${next.done.length} completed lessons, ${next.saved.length} bookmarks, ${Object.keys(next.drafts).length} project drafts, ${Object.keys(next.portfolio.choices).length} portfolio selections, ${Object.keys(next.programs).length} code drafts and ${Object.keys(next.workshops).length} workshop records. It will replace the study data in this browser.</p><div class="actions"><button data-close class="btn secondary">Cancel</button><button id="restore" class="btn primary">Replace progress</button></div>`,
     );
     $("#restore").onclick = () => {
       st = next;

@@ -84,6 +84,7 @@ export function community(m) {
  </div><div><label for="outline">Markdown outline</label><textarea readonly id="outline" rows="11"></textarea>
  <div class="actions"><button class="btn primary" data-copy-topic>${icon("ClipboardList", 16)} Copy outline</button><a class="text-btn" id="topic-link" href="${discussion}">Open GitHub ${icon("ArrowUpRight", 16)}</a></div></div>
  </div>
+ <a class="side-link" href="#portfolio">${icon("BookMarked", 17)} Prepare a portfolio for peer review ${icon("ArrowRight", 16)}</a>
  <section class="strip"><div><h2>Help improve LifeStack</h2><p>Be kind, cite sources and keep personal information, sensitive field locations and private backup files out of public posts.</p></div>
  <a href="${repo}/issues/new/choose" class="btn secondary">Report an issue ${icon("ArrowUpRight", 16)}</a>
  <a href="${donate}" class="btn primary">Support the course ${icon("Heart", 16)}</a></section>

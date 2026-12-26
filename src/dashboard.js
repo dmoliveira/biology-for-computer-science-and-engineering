@@ -54,7 +54,7 @@ function backups() {
  <button class="btn primary" data-export>${icon("Download", 17)} Export backup</button>
  <button class="btn secondary" data-import>${icon("Upload", 17)} Import backup</button>
  <input id="file" type="file" hidden accept=".json,application/json">
- <p>Your Markdown journal collects notes, workshops, projects, code and results for reading. Keep both files private.</p>
+ <p>Your Markdown journal collects notes, workshops, projects, portfolio drafts, code and results for reading. Keep both files private.</p>
  <button class="text-btn" data-journal>${icon("NotebookText", 17)} Download journal</button>
  </div>`;
 }
@@ -109,6 +109,7 @@ export function progress(st) {
  ${pathCard(st)}
  <div class="dash-links">
  ${nav("plan", "Map", "Change path")}${nav("saved", "BookMarked", "Bookmarks & notes")}
+ ${nav("portfolio", "BookMarked", "My portfolio")}
  <button class="text-btn" data-jump="backups">${icon("Download", 17)} Back up my work</button>
  <button class="text-btn" data-jump="offline">${icon("CloudDownload", 17)} Study offline</button></div>
  <h2>Across the course</h2>

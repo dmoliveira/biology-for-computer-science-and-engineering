@@ -71,7 +71,12 @@ function catalog() {
     ["labs/trials", "Saved lab trials", "compare data experiment"],
     ["atlas", "Visual atlas", "drawings anatomy labels diagrams"],
     ["labs", "Labs & films", "interactive models videos audio"],
-    ["projects", "Project workbook", "portfolio assignments capstones"],
+    ["projects", "Project workbook", "assignments capstones"],
+    [
+      "portfolio",
+      "My biology portfolio",
+      "final comparison reflection project years share peer review preview print",
+    ],
     ["progress", "My progress", "notes review backup import export offline"],
     ["community", "Community", "questions ideas forum feedback"],
     ["saved", "Bookmarks & notes", "personal notebook favorite saved"],
