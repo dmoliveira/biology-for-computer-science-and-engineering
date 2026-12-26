@@ -1,3 +1,4 @@
+import { setFragment } from "./navigation.js";
 import { icon, esc, num } from "./ui.js";
 import plates from "./plates.json" with { type: "json" };
 import { findLesson } from "./study.js";
@@ -73,8 +74,7 @@ export function mountAtlas(host, plate, part) {
     step = 0;
   const choose = (i) => {
     selected = i;
-    if (!practice)
-      history.replaceState(history.state, "", "#atlas/" + id + "/" + (i + 1));
+    if (!practice) setFragment(host, "#atlas/" + id + "/" + (i + 1));
   };
   function draw() {
     const [term, body] = parts[selected];

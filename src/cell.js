@@ -1,3 +1,4 @@
+import { setFragment } from "./navigation.js";
 import { icon, esc, num } from "./ui.js";
 import { findLesson } from "./study.js";
 import { parts, routeSteps } from "./cell-syllabus.js";
@@ -91,11 +92,7 @@ export async function mountCell(host, id) {
     alone.textContent = isolated ? "Whole cell" : "Isolate";
     alone.setAttribute("aria-pressed", String(isolated));
     const suffix = tour ? "route" : current;
-    history.replaceState(
-      history.state,
-      "",
-      "#cell" + (suffix ? "/" + suffix : ""),
-    );
+    setFragment(host, "#cell" + (suffix ? "/" + suffix : ""));
     scene?.focusOn(
       current,
       (tour && routeSteps[step][3]) || picked || p?.pin,

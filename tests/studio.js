@@ -128,6 +128,27 @@ try {
   await checkWorkshops(page, url, file);
   await checkMath(page, url);
   await checkCell(page, url);
+  // A long key repeat should leave the final item visible and linked.
+  await page.goto(url + "#atlas/leaf");
+  await page.waitForSelector('.pin-map [data-pin="1"]');
+  await page.evaluate(() => {
+    for (let i = 0; i < 134; i++)
+      document.querySelector('.pin-map [data-pin="' + (i % 2) + '"]').click();
+  });
+  await page.waitForFunction(() => location.hash === "#atlas/leaf/2");
+  assert.equal(
+    await page.getAttribute('.pin-map [data-pin="1"]', "aria-pressed"),
+    "true",
+  );
+  await page.evaluate(() => {
+    for (let i = 0; i < 60; i++)
+      document
+        .querySelector('.pin-map [data-pin="' + (1 - (i % 2)) + '"]')
+        .click();
+    location.hash = "#labs";
+  });
+  await page.waitForSelector(".media-library");
+  assert.equal(new URL(page.url()).hash, "#labs");
   assert.deepEqual(errors, []);
   console.log(
     "PASS project reports, saved lab evidence, print view and journal",

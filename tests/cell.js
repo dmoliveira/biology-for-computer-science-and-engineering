@@ -63,7 +63,9 @@ export async function checkCell(page, url) {
       await page.getAttribute("#explanation a", "href"),
       "#lesson/" + p.lesson,
     );
-    assert.equal(new URL(page.url()).hash, "#cell/" + id);
+    await page.waitForFunction((id) => location.hash === "#cell/" + id, id, {
+      timeout: 2500,
+    });
     if (permitted) {
       await page.waitForSelector(".part-marker");
       await page.click("[data-isolate]");
@@ -85,10 +87,14 @@ export async function checkCell(page, url) {
   for (const [id, title] of routeSteps) {
     assert.equal(await page.innerText("#explanation h2"), title);
     assert.equal(await pick(id).getAttribute("aria-pressed"), "true");
-    assert.equal(new URL(page.url()).hash, "#cell/route");
+    await page.waitForFunction(() => location.hash === "#cell/route", null, {
+      timeout: 2500,
+    });
     await forward.click();
   }
-  assert.equal(new URL(page.url()).hash, "#cell");
+  await page.waitForFunction(() => location.hash === "#cell", null, {
+    timeout: 2500,
+  });
   assert.equal(await page.innerText("#explanation h2"), "Look inside");
   await page.goto(url + "#atlas/cell");
   await page.waitForSelector(".pin-map");

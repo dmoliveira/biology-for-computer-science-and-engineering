@@ -52,6 +52,7 @@ import {
   labFor,
 } from "./study.js";
 import { labs } from "./labs.js";
+import { visitKey } from "./navigation.js";
 import { mountLab } from "./lab-view.js";
 import "./lab.css";
 import "./reader.css";
@@ -567,21 +568,17 @@ document.addEventListener("keydown", (e) => {
 // return to the parent reading position even though they create a fresh entry.
 const visits = new Map(),
   parents = new Map();
-let visit,
-  returnTo,
-  sequence = 0;
+let visit, returnTo;
 history.scrollRestoration = "manual";
 function openPage(e) {
   if (visit) {
     visits.set(visit, scrollY);
     parents.set(new URL(e.oldURL).hash || "#learn", scrollY);
   }
-  const previous = history.state?.lifeStackVisit;
+  visit = visitKey();
   const target =
-    visits.get(previous) ??
+    visits.get(visit) ??
     (returnTo === location.hash ? parents.get(returnTo) : 0);
-  visit = visits.has(previous) ? previous : ++sequence;
-  history.replaceState({ ...history.state, lifeStackVisit: visit }, "");
   returnTo = undefined;
   render();
   if (target > 0) window.scrollTo(0, target);

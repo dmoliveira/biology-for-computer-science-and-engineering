@@ -1,3 +1,4 @@
+import { setFragment } from "./navigation.js";
 import { icon, esc, num } from "./ui.js";
 import { lessons, numericAnswer, matches } from "./study.js";
 import { methods, methodIds, problemsPerMethod } from "./methods.js";
@@ -90,7 +91,7 @@ export function mountMath(host, id, number, read, save, copy) {
     const write = () => {
       if (!host.isConnected || location.hash !== prior || prior === editLink())
         return;
-      history.replaceState(history.state, "", editLink());
+      setFragment(host, editLink());
       lastWrite = performance.now();
     };
     const remaining = 180 - (performance.now() - lastWrite);
