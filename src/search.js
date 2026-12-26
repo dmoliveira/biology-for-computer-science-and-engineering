@@ -1,4 +1,5 @@
 import { modules, lessons, findModule } from "./study.js";
+import { workshops } from "./workshop-data.js";
 import { methods } from "./methods.js";
 import { parts } from "./cell-syllabus.js";
 import { cases } from "./cases.js";
@@ -56,6 +57,11 @@ function catalog() {
     ["glossary", "Glossary", "definitions terminology vocabulary"],
     ["practice", "Practice", "flashcards exercises problem sets retrieval"],
     ["labs/films", "Short films", "audio videos MP3 caption transcripts"],
+    [
+      "workshops",
+      "Lab workshops",
+      "Printable worksheets PDFs teaching notes guided trials",
+    ],
     ["labs/trials", "Saved lab trials", "compare data experiment"],
     ["atlas", "Visual atlas", "drawings anatomy labels diagrams"],
     ["labs", "Labs & films", "interactive models videos audio"],
@@ -100,6 +106,14 @@ function catalog() {
       "Term " + (i + 1) + " · " + c.theme,
     ),
   );
+  for (const [id, w] of Object.entries(workshops))
+    add(
+      "Workshop",
+      "workshop/" + id,
+      w.title,
+      w.question + " " + w.observe,
+      labs[id].title,
+    );
   for (const [id, lab] of Object.entries(labs))
     add(
       "Lab",

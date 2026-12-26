@@ -9,6 +9,7 @@ import {
 } from "./study.js";
 import { cases } from "./cases.js";
 import { challenges } from "./challenges.js";
+import { workshops, workshopFor } from "./workshop-data.js";
 import { labs } from "./labs.js";
 import { icon, esc, num, art } from "./ui.js";
 import { courseURL } from "./workbook.js";
@@ -26,10 +27,12 @@ export function weeklyRows(track) {
       "Reading or brief",
       "Related work",
       "Related link",
+      "Optional workshop",
+      "Workshop link",
     ],
   ];
   for (const m of selected) {
-    const row = (week, title, route, theme, more) => [
+    const row = (week, title, route, theme, more, workshop) => [
       m.title,
       m.term,
       m.elective ? "Elective" : "Main",
@@ -38,6 +41,8 @@ export function weeklyRows(track) {
       courseURL + "#" + route,
       theme,
       courseURL + "#" + more,
+      workshop ? workshops[workshop].title : "",
+      workshop ? courseURL + "#workshop/" + workshop : "",
     ];
     for (const [i, l] of m.lessons.entries()) {
       const lab = i === 5;
@@ -47,7 +52,8 @@ export function weeklyRows(track) {
           l.title,
           "lesson/" + l.id,
           lab ? labs[m.lab].title : "Practice",
-          "" + (lab ? "lab/" + m.lab : "practice/mixed/" + m.id),
+          lab ? "lab/" + m.lab : "practice/mixed/" + m.id,
+          workshopFor(l),
         ),
       );
     }
@@ -110,7 +116,7 @@ export function plan(st) {
    .join("")}</div>
  <div id="selected-path">${pathDetails(st)}</div>
  <h2>How to spend seven weeks</h2>
- <div class="panel cadence"><div><h3>Weeks 1–5</h3><p>Read one lesson each week. Follow a source, work the two checks and write your own explanation before opening the solution.</p></div><div><h3>Week 6</h3><p>Complete the sixth lesson. Predict a lab outcome, change one input and compare three saved trials. Try the module’s code exercise.</p></div><div><h3>Week 7</h3><p>Finish the project, score it against the rubric and ask for a critique. Keep a revision and revisit due questions.</p></div></div>
+ <div class="panel cadence"><div><h3>Weeks 1–5</h3><p>Read one lesson each week. Follow a source, work the two checks and write your own explanation before opening the solution.</p></div><div><h3>Week 6</h3><p>Complete the sixth lesson. Try a <a href="#workshops">guided workshop</a> or predict a lab outcome, change one input and compare three saved trials. Try the module’s code exercise.</p></div><div><h3>Week 7</h3><p>Finish the project, score it against the rubric and ask for a critique. Keep a revision and revisit due questions.</p></div></div>
  <h2>Six terms over three years</h2>
  <p class="syllabus-lead">The full curriculum pairs two main modules in each 14-week term. Study an elective alongside them or save it for later. Finish each term with a case study that brings the ideas together.</p>
  <div class="term-grid">${terms

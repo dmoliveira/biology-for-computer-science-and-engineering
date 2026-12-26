@@ -116,7 +116,7 @@ export async function offlinePanel(host) {
     }
     draw(
       note +
-        "Save all lessons, data, labs, code exercises and films on this device. About 11 MB. Your study backup is separate.",
+        "Save all lessons, data, labs, code exercises and films on this device. About 14 MB. Your study backup is separate.",
       button("install", "Download course", true),
     );
   }

@@ -5,6 +5,12 @@ import {
   exportJournal,
   nextModule,
 } from "./projects.js";
+import {
+  workshopIndex,
+  workshopPage,
+  mountWorkshop,
+  syncWorkshop,
+} from "./workshops.js";
 import { mathPage, mountMath } from "./math.js";
 import { cellPage, mountCell, disposeCell } from "./cell.js";
 import { offlinePanel } from "./offline.js";
@@ -79,13 +85,14 @@ window.addEventListener("storage", (event) => {
         "aria-pressed",
         String(st.saved.includes(button.dataset.save)),
       );
+    if ($(".investigation")) syncWorkshop($(".investigation"), route()[1], st);
     const notes = $("#notes");
     if (notes && document.activeElement !== notes)
       notes.value = st.notes[route()[1]] || "";
     if (
       !dialog.open &&
       !document.activeElement.matches("textarea,input,select") &&
-      ["progress", "saved"].includes(route()[0])
+      ["progress", "saved", "workshops"].includes(route()[0])
     )
       render(false);
   } catch {
@@ -136,6 +143,8 @@ function header(page) {
       project: "learn",
       projects: "learn",
       lab: "labs",
+      workshops: "labs",
+      workshop: "labs",
       film: "labs",
       atlas: "learn",
       cell: "learn",
@@ -214,7 +223,7 @@ function labView(id, back) {
   const l = labs[id],
     project = modules.find((m) => back === "project-" + m.id),
     caseId = cases.findIndex((_, i) => back === "case-" + (i + 1)) + 1;
-  return `<section class="wrap page">${caseId ? crumb("case/" + caseId, "Back to case study") : project ? crumb("project/" + project.id, "Back to project") : findLesson(back) ? crumb("lesson/" + back, "Back to lesson") : crumb("labs", "All labs")}${intro(l.mode + " interactive lab", l.title, l.intro)}<div id="model"></div>${id === "penguins" ? `<div class="lab-links"><a download href="./data/penguins.csv">Download original CSV</a><a href="${repo}/tree/main/public/data">Sources and CC0 license ↗</a><a href="#lesson/data-6">Read the field study</a></div><p class="small">Kristen Gorman and Palmer Station LTER · 2007–2009 · Teaching data by Horst, Hill and Gorman</p>` : id === "prediction" ? '<p><a download href="./counts.csv">Download the synthetic counts (CSV)</a></p>' : ""}<details><summary>Explain the result</summary><p>${l.answer}</p></details><h2>Related modules</h2>${modules
+  return `<section class="wrap page">${back === "workshop" ? crumb("workshop/" + id, "Back to workshop") : caseId ? crumb("case/" + caseId, "Back to case study") : project ? crumb("project/" + project.id, "Back to project") : findLesson(back) ? crumb("lesson/" + back, "Back to lesson") : crumb("labs", "All labs")}${intro(l.mode + " interactive lab", l.title, l.intro)}<div id="model"></div>${id === "penguins" ? `<div class="lab-links"><a download href="./data/penguins.csv">Download original CSV</a><a href="${repo}/tree/main/public/data">Sources and CC0 license ↗</a><a href="#lesson/data-6">Read the field study</a></div><p class="small">Kristen Gorman and Palmer Station LTER · 2007–2009 · Teaching data by Horst, Hill and Gorman</p>` : id === "prediction" ? '<p><a download href="./counts.csv">Download the synthetic counts (CSV)</a></p>' : ""}<details><summary>Explain the result</summary><p>${l.answer}</p></details>${back === "workshop" ? crumb("workshop/" + id, "Back to workshop") : sideLink("workshop/" + id, "ClipboardList", "Try the guided workshop")}<h2>Related modules</h2>${modules
     .filter((m) => m.lessons.some((l) => labFor(l) === id))
     .map((m) => sideLink("module/" + m.id, "BookOpen", m.title))
     .join("")}</section>`;
@@ -259,6 +268,12 @@ function render(scroll = true) {
     }
     case "glossary":
       if (!id || l) html = glossary(l);
+      break;
+    case "workshops":
+      html = workshopIndex(st);
+      break;
+    case "workshop":
+      html = workshopPage(st, id);
       break;
     case "labs":
       html = labIndex(st, id);
@@ -312,6 +327,8 @@ function render(scroll = true) {
     '<section class="wrap page"><h1>Page not found</h1>' +
       link("#learn", "Go to course") +
       "</section>";
+  if ($(".investigation"))
+    mountWorkshop($(".investigation"), id, () => st, save, copyLink);
   if ($("#math-drill"))
     mountMath($("#math-drill"), id, back, () => st, save, copyLink);
   if ($(".anatomy")) mountCell($(".anatomy"), id);
@@ -418,7 +435,7 @@ async function loadFile(file) {
     const next = restore(JSON.parse(await file.text()));
     modal(
       "Restore progress?",
-      `<p>This backup contains ${next.done.length} completed lessons, ${next.saved.length} bookmarks, ${Object.keys(next.drafts).length} project drafts and ${Object.keys(next.programs).length} code drafts. It will replace the study data in this browser.</p><div class="actions"><button data-close class="btn secondary">Cancel</button><button id="restore" class="btn primary">Replace progress</button></div>`,
+      `<p>This backup contains ${next.done.length} completed lessons, ${next.saved.length} bookmarks, ${Object.keys(next.drafts).length} project drafts, ${Object.keys(next.programs).length} code drafts and ${Object.keys(next.workshops).length} workshop records. It will replace the study data in this browser.</p><div class="actions"><button data-close class="btn secondary">Cancel</button><button id="restore" class="btn primary">Replace progress</button></div>`,
     );
     $("#restore").onclick = () => {
       st = next;

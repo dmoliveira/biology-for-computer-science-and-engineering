@@ -1,3 +1,4 @@
+import { workshops, workshopIds } from "./workshop-data.js";
 import { mathStats } from "./math-state.js";
 import { reviewDays } from "./resources.js";
 import {
@@ -49,7 +50,7 @@ function backups() {
  <button class="btn primary" data-export>${icon("Download", 17)} Export backup</button>
  <button class="btn secondary" data-import>${icon("Upload", 17)} Import backup</button>
  <input id="file" type="file" hidden accept=".json,application/json">
- <p>Your Markdown journal collects notes, projects, code and results for reading. Keep both files private.</p>
+ <p>Your Markdown journal collects notes, workshops, projects, code and results for reading. Keep both files private.</p>
  <button class="text-btn" data-journal>${icon("NotebookText", 17)} Download journal</button>
  </div>`;
 }
@@ -111,6 +112,7 @@ export function progress(st) {
  <p class="small">Solved counts include each problem once, even if you repeat it. Lesson and project completion are yours to mark.</p>
  <div class="columns"><div><h2>Course modules</h2>${modules.map((m) => moduleStats(m, st)).join("")}
  </div><aside>${reviewPanel(st)}
+ ${nav("workshops", "ClipboardList", Object.values(st.workshops).filter((w) => w.done).length + " / " + workshopIds.length + " workshops")}
  ${nav("saved", "FlaskConical", totals(st).trials + " saved lab trials")}
  ${backups()}<div id="offline" tabindex="-1"></div>
  </aside></div></section>`;
@@ -136,6 +138,7 @@ export function bookmarks(st, card) {
    ["favorites", "Bookmarks"],
    ["written", "Notes"],
    ["results", "Lab trials"],
+   ["worksheets", "Workshops"],
    ["portfolio", "Projects"],
    ["scripts", "Code"],
    ["cases", "Cases"],
@@ -161,6 +164,22 @@ export function bookmarks(st, card) {
  )}
  ${section("written", "My notes", notes.length, notes.map((l) => notebookCard("lesson/" + l.id, l.title, st.notes[l.id])).join("") || "<p>Write a prediction or a question in any lesson to see it here.</p>")}
  ${section("results", "Lab trials", totals(st).trials, runs.map(([id, list]) => `<details><summary>${labs[id].title} · ${list.length}</summary>${trialLinks(id, st)}${nav("lab/" + id, "FlaskConical", "Compare and export trials")}</details>`).join("") || '<p>Use Save trial in any <a href="#labs">interactive lab</a> to record its settings.</p>')}
+ ${section(
+   "worksheets",
+   "Lab workshops",
+   Object.keys(st.workshops).length,
+   workshopIds
+     .filter((id) => st.workshops[id])
+     .map((id) =>
+       nav(
+         "workshop/" + id,
+         st.workshops[id].done ? "CircleCheck" : "PencilLine",
+         workshops[id].title,
+       ),
+     )
+     .join("") ||
+     '<p>Compare two runs in a <a href="#workshops">guided workshop</a>.</p>',
+ )}
  ${section("portfolio", "Project reports", projects.length, projects.map((m) => nav("project/" + m.id, st.projects.includes(m.id) ? "CircleCheck" : "PencilLine", m.project)).join("") || '<p>Open the <a href="#projects">project workbook</a> to begin a report.</p>')}
  ${section("scripts", "Code drafts", code.length, code.map((m) => nav("code/" + m.id, st.programs[m.id].passed ? "CircleCheck" : "CodeXml", challenges[m.id].title)).join("") || '<p>Edit a function in <a href="#code">Biology in code</a>.</p>')}
  ${section("cases", "Case studies", reports.length, reports.map((id) => nav("case/" + id, st.investigations[id].done ? "CircleCheck" : "PencilLine", cases[id - 1].title)).join("") || '<p>Find a case at the end of each term in the <a href="#plan">study plan</a>.</p>')}

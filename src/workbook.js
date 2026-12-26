@@ -1,3 +1,10 @@
+import {
+  workshops,
+  workshopPair,
+  workshopLink,
+  responseFields,
+  fieldLabels,
+} from "./workshop-data.js";
 import { mathStats } from "./math-state.js";
 import { methods } from "./methods.js";
 import { modules, findModule, findLesson, labFor } from "./study.js";
@@ -144,6 +151,43 @@ export async function projectReport(m, st, rubric) {
   if (records) parts.push("## Related lab trials", records);
   return parts.join("\n\n") + "\n";
 }
+function workshopNotes(id, st) {
+  const w = workshops[id],
+    entry = st.workshops[id] ?? {};
+  const parts = [
+    line(publicLink("workshop/" + id, w.title), entry.done),
+    w.question,
+  ];
+  workshopPair(id).forEach((t, i) =>
+    parts.push(
+      "[Trial " +
+        "AB"[i] +
+        "](" +
+        courseURL +
+        workshopLink(id, t) +
+        ") · " +
+        runSummary(id, t),
+    ),
+  );
+  const prompts = [null, w.observe, null, w.reason, w.extend];
+  responseFields.forEach((k, i) => {
+    if (prompts[i]) parts.push(prompts[i]);
+    parts.push(
+      "**" + fieldLabels[i] + "**",
+      entry[k] ? quote(entry[k]) : "_(No response)_",
+    );
+  });
+  return parts;
+}
+export function workshopReport(id, st) {
+  return (
+    [
+      "# " + workshops[id].title,
+      "LifeStack · " + labs[id].title,
+      ...workshopNotes(id, st),
+    ].join("\n\n") + "\n"
+  );
+}
 export async function learningJournal(st, rubric) {
   const parts = [
     "# My LifeStack journal",
@@ -183,6 +227,12 @@ export async function learningJournal(st, rubric) {
         ),
         quote(st.programs[m.id].source),
       );
+  }
+  if (Object.keys(st.workshops).length) {
+    parts.push("## Lab workshops");
+    for (const id of Object.keys(workshops))
+      if (st.workshops[id])
+        parts.push("### " + labs[id].title, ...workshopNotes(id, st));
   }
   if (Object.keys(st.math).length) {
     parts.push("## Math toolkit");

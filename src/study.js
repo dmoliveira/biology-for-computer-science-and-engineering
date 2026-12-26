@@ -1,3 +1,4 @@
+import { restoreWorkshops } from "./workshop-data.js";
 import { readMath } from "./math-state.js";
 import { cases } from "./cases.js";
 import { trialRecords } from "./trials.js";
@@ -118,6 +119,7 @@ export function fresh() {
     scores: {},
     attempts: {},
     math: {},
+    workshops: {},
     track: "course",
     rate: 1,
     large: false,
@@ -166,6 +168,7 @@ export function restore(value) {
     out.reviews[id] = { stage: r.stage, due: r.due };
   }
   // These fields arrived after the original 60-lesson release. Older backups omit them.
+  if ("workshops" in value) out.workshops = restoreWorkshops(value.workshops);
   if ("math" in value) out.math = readMath(value.math);
   if ("trials" in value) out.trials = trialRecords(value.trials);
   if ("investigations" in value)

@@ -9,6 +9,7 @@ import {
   restore,
   fresh,
 } from "../src/study.js";
+import { workshops } from "../src/workshop-data.js";
 import { weeklyRows, pathSummary } from "../src/paths.js";
 import { labs } from "../src/labs.js";
 import { learningJournal } from "../src/workbook.js";
@@ -16,13 +17,22 @@ test("Weekly CSV has the lessons, labs, projects and code in the chosen order", 
   for (const [track, { order }] of Object.entries(tracks)) {
     const rows = weeklyRows(track);
     assert.equal(rows.length, 1 + order.length * 7);
-    assert.ok(rows.every((r) => r.length === 8));
+    assert.ok(rows.every((r) => r.length === 10));
     for (const [i, m] of order.entries()) {
       const group = rows.slice(1 + i * 7, 8 + i * 7);
       assert.deepEqual(
         group.map((a) => a[4]),
         [...m.lessons.map((l) => l.title), m.project],
       );
+      for (const record of group) {
+        const w = Object.entries(workshops).find(([, w]) =>
+          record[5].endsWith("#lesson/" + w.lesson),
+        );
+        if (w) {
+          assert.equal(record[8], w[1].title);
+          assert.ok(record[9].endsWith("#workshop/" + w[0]));
+        } else assert.deepEqual(record.slice(8), ["", ""]);
+      }
       assert.equal(group[5][6], labs[m.lab].title);
       assert.ok(group[6][7].endsWith("#code/" + m.id));
       assert.ok(group.every((r) => r[0] === m.title));

@@ -3,6 +3,7 @@ import { findModule, labFor, rates } from "./study.js";
 import { figure, plateFor } from "./atlas.js";
 import { quiz, application } from "./practice.js";
 import { films } from "./films.js";
+import { workshops, workshopFor } from "./workshop-data.js";
 import { labs } from "./labs.js";
 import { icon, num, esc, discussion, filmPlayer } from "./ui.js";
 
@@ -37,7 +38,8 @@ export function lessonPage(l, st) {
   const done = st.done.includes(l.id),
     plate = plateFor(l.id);
   const f = films.find((f) => f.lesson === l.id);
-  const lab = labFor(l);
+  const lab = labFor(l),
+    workshop = workshopFor(l);
   const count = m.lessons.filter((x) => st.done.includes(x.id)).length;
   const jump = (target, label) =>
     `<button data-jump="${target}">${label}</button>`;
@@ -71,6 +73,7 @@ export function lessonPage(l, st) {
  <h2 data-say="7">Engineering connection</h2><p class="prose" data-say="8">${esc(l.bridge)}</p>
  ${f ? `<div class="video-lesson"><div class="eyebrow">${icon("Film", 17)} Field Notes · ${f.length} seconds</div><h2>${f.title}</h2>${filmPlayer(f)}</div>` : ""}
  <a class="lab-action" id="activity" href="#lab/${lab}/${l.id}"><div class="lab-icon">${icon("FlaskConical", 25)}</div><div><div class="eyebrow">Open the lab · ${labs[lab].mode}</div><h3>${labs[lab].title}</h3></div>${icon("ArrowRight", 21)}</a>
+ ${workshop ? `<a class="side-link lesson-workshop" href="#workshop/${workshop}">${icon("ClipboardList", 19)}<span>Workshop · ${esc(workshops[workshop].title)}</span>${icon("ArrowRight", 17)}</a>` : ""}
  </div>
  <div id="knowledge" tabindex="-1">${quiz(l)}${application(l, st.attempts[l.id]?.solved > 0)}</div>
  <section class="practice"><h2 data-say="9">Try it yourself</h2><p data-say="10">${esc(l.exercise)}</p>
