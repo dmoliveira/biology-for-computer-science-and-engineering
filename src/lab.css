@@ -1,0 +1,191 @@
+.lab-tools.actions {
+  margin: 20px 0;
+}
+.lab-tools .btn,
+.controls .btn {
+  font-size: 0.94rem;
+  padding: 10px 16px;
+  min-height: 44px;
+}
+.controls .actions {
+  margin: 6px 0 0;
+  gap: 8px;
+}
+.controls select {
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid #b6c9c0;
+  background: white;
+  color: var(--ink);
+  border-radius: 9px;
+  padding: 8px 12px;
+  min-height: 44px;
+}
+.controls label {
+  margin-bottom: 17px;
+}
+.controls label span {
+  margin-bottom: 5px;
+}
+.controls input {
+  height: 24px;
+  margin: 0;
+}
+.controls b {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.btn:disabled {
+  opacity: 0.65;
+}
+.experiment .stage > svg {
+  border-radius: 0;
+}
+.stage {
+  background: linear-gradient(154deg, #f3f7ef, #edf4ee);
+  min-width: 0;
+}
+.stage output {
+  font-size: 1.055rem;
+  font-variant-numeric: tabular-nums;
+}
+.small,
+.lab-mean {
+  font-size: 0.91rem;
+  color: var(--sub);
+  font-weight: 450;
+  line-height: 1.6;
+}
+.lab-mean:not(:empty) {
+  margin: 0.45rem 0;
+}
+.table-wrap {
+  overflow: auto;
+  max-height: 24rem;
+  max-width: 100%;
+  margin: 1rem 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+}
+.table-wrap table th,
+.table-wrap table td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--line);
+  min-width: 5rem;
+  line-height: 1.5;
+}
+.table-wrap caption {
+  padding: 12px 15px;
+  text-align: left;
+  color: var(--sub);
+}
+.table-wrap thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--mint);
+  color: var(--accent);
+}
+.table-wrap tbody tr:nth-child(even) {
+  background: #f7f9f5;
+}
+.table-wrap tbody tr:last-child > * {
+  border-bottom: none;
+}
+.table-wrap tbody tr:hover {
+  background: #fcf5e7;
+}
+.trials td:nth-last-child(2) {
+  min-width: 14rem;
+}
+.trial-title,
+.action-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.trial-title {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 32px 0 8px;
+}
+.trial-title h2 {
+  margin: 0;
+}
+.text-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-weight: 650;
+  gap: 7px;
+  min-height: 38px;
+  font-size: 0.95rem;
+}
+.text-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lab-links {
+  margin-block: 22px;
+  display: flex;
+  gap: 12px 24px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.lab-links a,
+.sources a,
+.paper a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: #adcbc1;
+  text-underline-offset: 0.23em;
+}
+.lab-links a:hover,
+.sources a:hover,
+.paper a:hover {
+  text-decoration-color: currentColor;
+}
+#model details {
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 800px) {
+  .stage {
+    padding: 16px 10px 13px;
+    gap: 10px;
+  }
+  .stage output {
+    font-size: 0.94rem;
+  }
+  .controls {
+    padding: 18px 20px;
+  }
+  .controls label {
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+  }
+  .lab-tools.actions {
+    gap: 8px;
+  }
+  .lab-tools .btn {
+    font-size: 0.89rem;
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 470px) {
+  .lab-tools.actions .btn:first-child {
+    width: 100%;
+  }
+  .lab-tools.actions .btn:not(:first-child) {
+    flex: 1;
+    white-space: nowrap;
+  }
+}

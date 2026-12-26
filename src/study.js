@@ -1,3 +1,4 @@
+import { trialRecords } from "./trials.js";
 import m1 from "./course/life.json" with { type: "json" };
 import m2 from "./course/chemistry.json" with { type: "json" };
 import m3 from "./course/cells.json" with { type: "json" };
@@ -77,6 +78,7 @@ export function fresh() {
     saved: [],
     done: [],
     projects: [],
+    trials: {},
     notes: {},
     reviews: {},
     last: null,
@@ -121,6 +123,7 @@ export function restore(value) {
       throw Error("Invalid review");
     result.reviews[id] = { stage: r.stage, due: r.due };
   }
+  if ("trials" in value) result.trials = trialRecords(value.trials);
   if (findLesson(value.last)) result.last = value.last;
   result.list = value.list === true;
   return result;

@@ -4,6 +4,8 @@ import { AxeBuilder } from "@axe-core/playwright";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { modules, lessons, key } from "../src/study.js";
+import { films } from "../src/films.js";
+import { runLink } from "../src/trials.js";
 import { labs } from "../src/labs.js";
 const remote = process.env.SITE_URL;
 const server = remote
@@ -40,11 +42,14 @@ const study = () =>
 const click = (s) => page.locator(s).first().click();
 try {
   await go("learn");
-  assert.equal(await page.locator(".card").count(), 12);
+  assert.equal(await page.locator("#catalog .card").count(), modules.length);
   await click("[data-part]");
   await page.keyboard.press("Escape");
   await click("[data-filter=Advanced]");
-  assert.equal(await page.locator(".card").count(), 3);
+  assert.equal(
+    await page.locator("#catalog .card").count(),
+    modules.filter((m) => m.level === "Advanced").length,
+  );
   await click('[data-list="1"]');
   await click("[data-save=structure]");
   assert.deepEqual((await study()).saved, ["structure"]);
@@ -106,20 +111,59 @@ try {
   console.log(
     "PASS search, decisions, due review, reload and portable progress",
   );
+  const fresh = remote ? null : await browser.newPage();
   for (const id of Object.keys(labs)) {
     await go("lab/" + id);
     await page.waitForSelector("output");
     const first = page.locator(".controls input,.controls select").first();
     const old = await page.locator(".stage").innerHTML();
-    if (id === "diffusion") await click("button[type=button]");
+    if (id === "diffusion") await click("[data-step]");
     else if ((await first.evaluate((el) => el.tagName)) === "SELECT")
       await first.selectOption("1");
     else await first.press("End");
     assert((await page.locator(".stage").innerHTML()) !== old, id);
+    await click("[data-record]");
+    const record = (await study()).trials[id][0];
+    const summary = await page.locator(".stage output").textContent();
+    await click("[data-model-table]>summary");
+    await page.waitForSelector("[data-model-table] tbody tr");
     await click("button[type=reset]");
+    await click("[data-replay]");
+    assert.equal(await page.locator(".stage output").textContent(), summary);
+    if (!remote) {
+      await fresh.goto(url + runLink(id, record));
+      await fresh.waitForFunction(
+        (title) => document.querySelector("main h1")?.textContent === title,
+        labs[id].title,
+      );
+      assert.equal(
+        await fresh.locator(".stage output").textContent(),
+        summary,
+        id,
+      );
+      assert.equal(
+        await fresh.evaluate((k) => localStorage.getItem(k), key),
+        null,
+      );
+    }
+    if (id === "penguins") {
+      const [file] = await Promise.all([
+        page.waitForEvent("download"),
+        click("[data-csv]"),
+      ]);
+      const table = readFileSync(await file.path(), "utf8")
+        .trim()
+        .split("\r\n");
+      assert.equal(table.length, 343);
+      assert.equal(
+        await page.locator("[data-model-table] tbody tr").count(),
+        342,
+      );
+    }
   }
-  console.log("PASS all ten interactive models");
-  for (const id of ["selection", "scale", "diffusion"]) {
+  await fresh?.close();
+  console.log("PASS all controls, tables, trial records and replay");
+  for (const { name: id } of films) {
     await go("film/" + id);
     const ok = await page.locator("video").evaluate(async (v) => {
       if (!v.canPlayType("video/mp4")) return "unsupported";
@@ -156,6 +200,8 @@ try {
       "labs",
       "lab/contacts",
       "lab/diffusion",
+      "lab/penguins",
+      "lab/pixels",
       "progress",
       "saved",
       "community",
