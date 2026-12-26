@@ -1,4 +1,13 @@
+import {
+  figure,
+  figureEvent,
+  plateFor,
+  plates,
+  atlasPage,
+  mountAtlas,
+} from "./atlas.js";
 import "./style.css";
+import "./atlas.css";
 import {
   modules,
   lessons,
@@ -27,8 +36,6 @@ import {
   donate,
   num,
   art,
-  figure,
-  figureParts,
   filmPlayer,
 } from "./ui.js";
 const $ = (sel) => document.querySelector(sel);
@@ -105,6 +112,7 @@ function header(page) {
       plan: "learn",
       lab: "labs",
       film: "labs",
+      atlas: "learn",
       review: "progress",
     }[page] || page;
   $("header").innerHTML =
@@ -123,7 +131,7 @@ function header(page) {
       )}</nav><div class="tools"><button class="search" data-search aria-label="Search course">${icon("Search", 18)} <span>Search</span><kbd>/</kbd></button><a class="icon saved" href="#saved" aria-label="Bookmarks" title="Bookmarks" ${page === "saved" ? 'aria-current="page"' : ""}>${icon("Bookmark", 22)}</a></div></div>`;
 }
 $("footer").innerHTML =
-  `<div class="wrap">${brand}<a href="#plan">Study plan</a><a href="${repo}">GitHub ${icon("ArrowUpRight", 15)}</a><a href="${donate}">${icon("Heart", 16)} Support LifeStack</a></div>`;
+  `<div class="wrap">${brand}<a href="#plan">Study plan</a><a href="#atlas">Visual atlas</a><a href="${repo}">GitHub ${icon("ArrowUpRight", 15)}</a><a href="${donate}">${icon("Heart", 16)} Support LifeStack</a></div>`;
 const card = (m) =>
   `<article class="card shade${m.number % 6}"><div class="cover">${art(m)}<span class="serial">Module ${num(m.number)}</span></div>${book(m.id)}<div class="desc"><div class="meta"><span class="level l${m.level}">${m.level}</span><span>${m.lessons.length} lessons</span></div><h3><a href="#module/${m.id}">${m.title}</a>${icon("ArrowUpRight", 20)}</h3><p>${m.blurb}</p>${count(m) ? bar(count(m), m.lessons.length) : ""}</div></article>`;
 function catalog() {
@@ -134,7 +142,7 @@ function catalog() {
     .join("")}</div>`;
 }
 function home() {
-  return `<div class="hero"><div class="wrap hero-inner"><div class="copy"><div class="eyebrow"><span></span>Interactive biology course</div><h1>Biology for<br><em>engineers</em><b>.</b></h1><p>Explore how life works through interactive models and hands-on exercises for computer science and engineering students.</p><div class="actions">${resumeLink()}<a class="btn secondary" href="#labs">${icon("FlaskConical")} Explore labs</a></div><div class="facts"><span>${icon("Layers", 17)} ${modules.length} modules</span><span>${icon("BookOpen", 17)} ${lessons.length} lessons</span><a href="#plan">${icon("Map", 17)} Study plan</a></div></div>${figure()}</div></div>
+  return `<div class="hero"><div class="wrap hero-inner"><div class="copy"><div class="eyebrow"><span></span>Interactive biology course</div><h1>Biology for<br><em>engineers</em><b>.</b></h1><p>Explore how life works through interactive models and hands-on exercises for computer science and engineering students.</p><div class="actions">${resumeLink()}<a class="btn secondary" href="#labs">${icon("FlaskConical")} Explore labs</a></div><div class="facts"><span>${icon("Layers", 17)} ${modules.length} modules</span><span>${icon("BookOpen", 17)} ${lessons.length} lessons</span><a href="#plan">${icon("Map", 17)} Study plan</a></div></div>${figure(plates[0], true)}</div></div>
 <section class="wrap" id="catalog">${catalog()}</section>
 <section class="wrap strip"><div><h2>Study over six terms</h2><p>Follow a weekly reading and project plan, or choose a module above.</p></div>${link("#plan", "View study plan")}</section>`;
 }
@@ -215,7 +223,7 @@ function lesson(l) {
   return `<section class="wrap page">${crumb("module/" + m.id, m.title)}
  <div class="columns reading"><article><div class="eyebrow">Module ${num(m.number)} &nbsp; / &nbsp; Lesson ${i + 1} of ${m.lessons.length}</div><h1>${l.title}</h1><div class="actions"><button class="btn secondary" id="speak">${icon("Volume2")} Listen</button>${book(l.id)}<button data-share class="textbtn">Copy link</button></div>
  <p class="prose">${l.body}</p><div class="example"><h2 class="worked">Worked example</h2><p>${l.example}</p></div>
- ${m.id === "cells" && i === 0 ? figure() : ""}
+ ${plateFor(l.id) ? figure(plateFor(l.id)) : ""}
  ${f ? filmPlayer(f) : ""}
  ${sideLink("lab/" + m.lab + "/" + l.id, "FlaskConical", "Try the lab · " + labs[m.lab].title)}
  ${quiz(l)}
@@ -338,6 +346,11 @@ function render(scroll = true) {
     case "plan":
       html = plan();
       break;
+    case "atlas": {
+      const plate = id ? plates.find((p) => p.id === id) : plates[0];
+      if (plate) html = atlasPage(plate);
+      break;
+    }
     case "labs":
       html = labIndex();
       break;
@@ -374,6 +387,12 @@ function render(scroll = true) {
     '<section class="wrap page"><h1>Page not found</h1>' +
       link("#learn", "Go to course") +
       "</section>";
+  if ($("#specimen-study"))
+    mountAtlas(
+      $("#specimen-study"),
+      plates.find((p) => p.id === id) || plates[0],
+      back,
+    );
   if ($("#model"))
     mountLab($("#model"), id, {
       getTrials: () => st.trials[id] || [],
@@ -507,21 +526,7 @@ document.addEventListener("click", async (e) => {
     if (page === "learn") render();
   }
   if ("search" in d) search();
-  if ("part" in d) {
-    const [title, body] = figureParts[d.part];
-    modal(
-      title,
-      `<p>${body}</p>${link("#lesson/cells-1", "Tour the cell", "primary")}`,
-    );
-  }
-  if ("enlarge" in d)
-    modal(
-      "Animal cell",
-      '<img class="zoom" src="./art/cell.webp" alt="Enlarged animal cell illustration">' +
-        figureParts
-          .map(([t, body]) => `<p><strong>${t}</strong> · ${body}</p>`)
-          .join(""),
-    );
+  figureEvent(b, modal);
   if ("list" in d || "filter" in d) {
     if (d.filter) filter = d.filter;
     else {

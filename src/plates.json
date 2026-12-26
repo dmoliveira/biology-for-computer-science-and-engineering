@@ -1,0 +1,320 @@
+[
+  {
+    "id": "cell",
+    "title": "Animal cell",
+    "lesson": "cells-1",
+    "alt": "Illustrated animal cell cutaway with a purple nucleus, blue membrane folds and orange mitochondria.",
+    "summary": "Find the nucleus and follow the membranes that help make, modify and distribute cargo.",
+    "parts": [
+      [
+        "Nucleus",
+        "A membrane-bound compartment holding most of this cell’s DNA. The darker structure inside is the nucleolus, where ribosome assembly begins.",
+        31,
+        38,
+        15,
+        10
+      ],
+      [
+        "Mitochondrion",
+        "The folds of its inner membrane increase the surface available for energy conversion. A cell can have many mitochondria.",
+        57,
+        16,
+        80,
+        5
+      ],
+      [
+        "Golgi apparatus",
+        "These curved stacks modify and sort cargo. Nearby vesicles carry material between compartments.",
+        79,
+        43,
+        91,
+        73
+      ],
+      [
+        "Cell membrane",
+        "A flexible lipid bilayer with embedded proteins. Its selective permeability helps the cell maintain a different internal environment.",
+        27,
+        87,
+        12,
+        79
+      ],
+      [
+        "Rough ER",
+        "Ribosomes on this membrane network make many proteins destined for membranes or export.",
+        39,
+        66,
+        53,
+        95
+      ]
+    ]
+  },
+  {
+    "id": "leaf",
+    "title": "Leaf section",
+    "lesson": "plants-4",
+    "alt": "Cutaway of a leaf with tightly packed upper cells, open air spaces below, and a transport bundle running through the center.",
+    "summary": "Trace a path from the air to a photosynthetic cell. Then follow the two transport tissues in the vein.",
+    "parts": [
+      [
+        "Palisade layer",
+        "Tall, closely packed cells below the upper epidermis contain many chloroplasts. Light absorbed here helps drive photosynthesis.",
+        22,
+        50,
+        20,
+        7
+      ],
+      [
+        "Leaf vein",
+        "A branching network carries water and dissolved materials between the leaf and the rest of the plant.",
+        58,
+        23,
+        75,
+        6
+      ],
+      [
+        "Xylem",
+        "These larger conduits in the upper part of the vein deliver water and minerals. Evaporation helps pull water toward the leaf.",
+        55,
+        61,
+        91,
+        32
+      ],
+      [
+        "Air space",
+        "Gaps between cells in the spongy layer let gases diffuse between the pores and the moist cell surfaces.",
+        30,
+        70,
+        14,
+        90
+      ],
+      [
+        "Stoma",
+        "The opening between a pair of guard cells can change width. Carbon dioxide can enter through this pore as water vapor escapes.",
+        53,
+        89,
+        51,
+        96
+      ],
+      [
+        "Phloem",
+        "This tissue distributes sugars from exporting regions to tissues that use or store them. It lies below the xylem in this drawing.",
+        57,
+        76,
+        85,
+        90
+      ]
+    ]
+  },
+  {
+    "id": "neuron",
+    "title": "Motor neuron",
+    "lesson": "neural-1",
+    "alt": "Gold branching neuron with a purple nucleus, a long axon wrapped in five teal myelin segments and small terminals at the right.",
+    "summary": "Start on the branching input side. Follow the axon through its insulating segments to the terminal branches.",
+    "parts": [
+      [
+        "Dendrites",
+        "These tapering branches collect inputs from many other cells. The placement of an input can affect how strongly it influences the cell’s output.",
+        17,
+        22,
+        16,
+        7
+      ],
+      [
+        "Axon",
+        "This long projection carries action potentials away from the cell body. In this drawing it runs from left to right.",
+        32,
+        48,
+        55,
+        14
+      ],
+      [
+        "Terminals",
+        "Small endings of the axon pass signals to other cells, including muscle fibers in a motor pathway.",
+        96,
+        56,
+        86,
+        85
+      ],
+      [
+        "Cell body",
+        "The soma contains the nucleus and much of the machinery that maintains this elongated cell. Inputs influence the electrical state around this region.",
+        17,
+        49,
+        15,
+        89
+      ],
+      [
+        "Myelin",
+        "Insulating layers produced by support cells reduce current leakage and help signals travel rapidly along an axon.",
+        50,
+        51,
+        48,
+        84
+      ],
+      [
+        "Node",
+        "These gaps between myelin segments contain many voltage-sensitive channels. Action potentials are regenerated at these exposed regions.",
+        64.6,
+        49,
+        82,
+        20
+      ]
+    ]
+  },
+  {
+    "id": "flower",
+    "title": "Flower",
+    "lesson": "plants-6",
+    "alt": "Longitudinal flower section with a tall central green pistil, surrounding orange pollen-bearing structures, pink petals and pale ovules at the base.",
+    "summary": "Trace the route of a pollen grain to the surface of the central structure.",
+    "parts": [
+      [
+        "Petal",
+        "The conspicuous parts of many flowers help attract animal visitors. Colors and patterns can also guide them toward a food reward.",
+        17,
+        26,
+        16,
+        9
+      ],
+      [
+        "Stigma",
+        "This receptive surface at the top of the central structure catches pollen. Arrival here is one step before fertilization.",
+        49,
+        5,
+        52,
+        5
+      ],
+      [
+        "Anther",
+        "Part of a stamen, this pollen-producing structure sits at the end of a slender filament in this flower.",
+        68,
+        23,
+        84,
+        8
+      ],
+      [
+        "Ovary",
+        "The swollen base encloses structures that can become seeds. Its tissues typically contribute to the developing fruit.",
+        41.7,
+        71,
+        19,
+        80
+      ],
+      [
+        "Ovule",
+        "One of the pale rounded structures inside the swollen base. Its tissues contribute to a seed after fertilization.",
+        51.8,
+        69.5,
+        80,
+        83
+      ],
+      [
+        "Style",
+        "The narrow central region connects the receptive surface to the swollen base. A pollen tube can grow through it toward an ovule.",
+        49,
+        40,
+        88,
+        59
+      ]
+    ]
+  },
+  {
+    "id": "eye",
+    "title": "Vertebrate eye",
+    "lesson": "senses-2",
+    "alt": "Side view of a simplified mammalian eye with light entering from the left and the optic nerve leaving toward the lower right.",
+    "summary": "Follow incoming light across the transparent front, then trace the information leaving the retina.",
+    "parts": [
+      [
+        "Cornea",
+        "The transparent curved front surface bends incoming light. It provides much of the focusing power of the eye in air.",
+        10,
+        42,
+        14,
+        17
+      ],
+      [
+        "Lens",
+        "This transparent structure behind the iris changes shape to adjust focus across different distances.",
+        29,
+        47,
+        53,
+        6
+      ],
+      [
+        "Retina",
+        "This thin light-sensitive layer contains rods, cones and the neural circuits that begin processing visual information.",
+        72.5,
+        44,
+        87,
+        18
+      ],
+      [
+        "Iris",
+        "This colored ring controls the size of the pupil and therefore the amount of light entering the eye.",
+        20.7,
+        65,
+        13,
+        81
+      ],
+      [
+        "Optic nerve",
+        "This bundle carries signals from retinal ganglion cells toward the brain. Photoreceptors are absent where the bundle exits.",
+        88,
+        73,
+        82,
+        89
+      ],
+      [
+        "Vitreous",
+        "A transparent gel fills the large chamber behind the lens. Light passes through it on its way to the retina.",
+        51,
+        57,
+        51,
+        96
+      ]
+    ]
+  },
+  {
+    "id": "mitochondrion",
+    "title": "Mitochondrion",
+    "lesson": "energy-4",
+    "alt": "Cutaway of a mitochondrion with a copper outer envelope, a folded amber inner surface and a warm red interior.",
+    "summary": "Find the two membranes and consider how folding increases the available area.",
+    "parts": [
+      [
+        "Outer membrane",
+        "The outer boundary separates the organelle from the surrounding cytoplasm. Channels allow many small molecules to cross.",
+        31,
+        29,
+        23,
+        10
+      ],
+      [
+        "Crista",
+        "One of the folds that increases the available surface for energy-converting proteins in the inner membrane.",
+        71,
+        34,
+        76,
+        6
+      ],
+      [
+        "Matrix",
+        "This compartment inside the inner membrane contains enzymes for the citric acid cycle as well as mitochondrial DNA.",
+        77,
+        52,
+        88,
+        87
+      ],
+      [
+        "Inner membrane",
+        "The electron transport chain and ATP synthase lie in this selective boundary. A proton gradient across it helps drive ATP production.",
+        37,
+        63,
+        22,
+        90
+      ]
+    ]
+  }
+]

@@ -152,8 +152,8 @@ header {
   border-bottom: 1px solid var(--line);
 }
 .top,
-nav,
-nav a,
+header nav,
+header nav a,
 .brand,
 .tools,
 .search,
@@ -198,11 +198,11 @@ footer a,
   width: 42px;
   margin-left: -6px;
 }
-nav {
+header nav {
   height: 100%;
   gap: clamp(18px, 2.6vw, 44px);
 }
-nav a {
+header nav a {
   position: relative;
   height: 100%;
   gap: 8px;
@@ -210,8 +210,8 @@ nav a {
   font-size: 15px;
   color: #485850;
 }
-nav a[aria-current],
-nav a:hover,
+header nav a[aria-current],
+header nav a:hover,
 footer a:hover,
 .crumb:hover,
 .facts a:hover,
@@ -222,10 +222,10 @@ footer a:hover,
 .textbtn:hover {
   color: var(--accent);
 }
-nav a[aria-current] {
+header nav a[aria-current] {
   font-weight: 700;
 }
-nav a[aria-current]:after {
+header nav a[aria-current]:after {
   position: absolute;
   content: "";
   height: 3px;
@@ -1194,10 +1194,10 @@ body:has(dialog[open]) {
   .tools {
     gap: 10px;
   }
-  nav {
+  header nav {
     gap: 18px;
   }
-  nav a {
+  header nav a {
     font-size: 14px;
     gap: 6px;
   }
@@ -1295,7 +1295,7 @@ body:has(dialog[open]) {
     font-size: 13px;
     gap: 2px;
   }
-  .specimen button:nth-of-type(3) {
+  [data-plate="cell"] .specimen button:nth-of-type(3) {
     left: 87% !important;
   }
   .catalog-head {
@@ -1344,18 +1344,18 @@ body:has(dialog[open]) {
     margin: 11px 0;
     gap: 4px;
   }
-  nav {
+  header nav {
     order: 3;
     width: 100%;
     height: 47px;
     justify-content: space-between;
     gap: 0;
   }
-  nav a {
+  header nav a {
     font-size: 14px;
     gap: 6px;
   }
-  nav a svg {
+  header nav a svg {
     width: 17px;
   }
   .hero-inner {
@@ -1464,7 +1464,7 @@ body:has(dialog[open]) {
   }
 }
 @media (max-width: 590px) {
-  nav a {
+  header nav a {
     font-size: 13px;
     gap: 4px;
   }
@@ -1541,10 +1541,10 @@ body:has(dialog[open]) {
     height: 13px;
     width: 13px;
   }
-  .specimen button:nth-of-type(2) {
+  [data-plate="cell"] .specimen button:nth-of-type(2) {
     left: 82% !important;
   }
-  .specimen button:nth-of-type(4) {
+  [data-plate="cell"] .specimen button:nth-of-type(4) {
     left: 14% !important;
   }
   .cell figcaption {
@@ -1564,7 +1564,7 @@ body:has(dialog[open]) {
   }
 }
 @media (max-width: 425px) {
-  nav a svg {
+  header nav a svg {
     display: none;
   }
   .facts {
@@ -1621,11 +1621,11 @@ body:has(dialog[open]) {
 .reading .cell:before {
   inset: 0;
 }
-.reading .specimen button:nth-of-type(3) {
+.reading [data-plate="cell"] .specimen button:nth-of-type(3) {
   left: 87% !important;
 }
 @media (max-width: 400px) {
-  .reading .specimen button:nth-of-type(3) {
+  .reading [data-plate="cell"] .specimen button:nth-of-type(3) {
     left: 83% !important;
     top: 77% !important;
   }
