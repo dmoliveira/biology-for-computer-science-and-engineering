@@ -73,7 +73,7 @@ export function mountAtlas(host, plate, part) {
   const choose = (i) => {
     selected = i;
     if (!practice)
-      history.replaceState(null, "", "#atlas/" + id + "/" + (i + 1));
+      history.replaceState(history.state, "", "#atlas/" + id + "/" + (i + 1));
   };
   function draw() {
     const [term, body] = parts[selected];

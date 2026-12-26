@@ -44,6 +44,9 @@
   line-height: 1.34;
   padding: 10px 8px;
 }
+.reading .sticky .side-link svg:only-child {
+  margin-left: 0;
+}
 .reading .sticky .side-link {
   font-size: 0.93rem;
   padding: 10px 0;

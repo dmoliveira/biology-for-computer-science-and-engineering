@@ -55,8 +55,7 @@ const main = $("main"),
   dialog = $("dialog");
 let st = fresh(),
   filter = "All levels",
-  toastTimer,
-  playing;
+  toastTimer;
 const warn = () =>
   ($("#notice").textContent =
     "Browser storage is unavailable. Export a backup from My progress before leaving.");
@@ -412,6 +411,8 @@ document.addEventListener("click", async (e) => {
   if (!b) return;
   const d = b.dataset,
     [page, id] = route();
+  if (b.matches("a.crumb") && !e.ctrlKey && !e.metaKey && !e.shiftKey)
+    returnTo = b.hash;
   if (b.matches("dialog a,[data-close]")) dialog.close();
   if (b.matches(".skip")) {
     e.preventDefault();
@@ -521,6 +522,32 @@ document.addEventListener("keydown", (e) => {
     search();
   }
 });
-window.addEventListener("hashchange", () => render());
-window.addEventListener("pagehide", stopAudio);
-render();
+// Back and Forward restore the position of that visit. Contextual back links
+// return to the parent reading position even though they create a fresh entry.
+const visits = new Map(),
+  parents = new Map();
+let visit,
+  returnTo,
+  sequence = 0;
+history.scrollRestoration = "manual";
+function openPage(e) {
+  if (visit) {
+    visits.set(visit, scrollY);
+    parents.set(new URL(e.oldURL).hash || "#learn", scrollY);
+  }
+  const previous = history.state?.lifeStackVisit;
+  const target =
+    visits.get(previous) ??
+    (returnTo === location.hash ? parents.get(returnTo) : 0);
+  visit = visits.has(previous) ? previous : ++sequence;
+  history.replaceState({ ...history.state, lifeStackVisit: visit }, "");
+  returnTo = undefined;
+  render();
+  if (target > 0) window.scrollTo(0, target);
+}
+window.addEventListener("hashchange", openPage);
+window.addEventListener("pagehide", () => {
+  stopAudio();
+  stopRunner();
+});
+openPage();
