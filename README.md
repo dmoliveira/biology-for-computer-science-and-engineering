@@ -42,7 +42,15 @@ For a three-year rhythm, take two 14-week terms per year. Study two main modules
 | 5 | [Ecology](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/ecology) · [Structure](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/structure) | [Conservation](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/conservation) | [When does a bridge disappear?](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#case/5) |
 | 6 | [Systems](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/systems) · [Data science](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/data) | [Imaging](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#module/imaging) | [Is the camera measuring recovery?](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#case/6) |
 
-Each of the **108 lessons** has a worked example, an engineering connection, a concept check, an application problem and a written exercise with a worked answer. That makes **324 lesson exercises**, plus the programming and project work. The [glossary](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#glossary) connects each key term to an example. [Practice](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#practice) mixes six questions or flashcards at a time. Concept checks return after 1, 3, 7, 14 and 30 days. A missed check is immediately available for review.
+Each of the **108 lessons** has a worked example, an engineering connection, a concept check, an application problem and a written exercise with a worked answer. That makes **324 lesson exercises**, plus the programming and project work. The [glossary](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#glossary) connects each key term to an example. [Practice](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#practice) mixes six questions or flashcards at a time. Concept checks start a review schedule at 1, 3, 7, 14 and 30 days. A missed check is immediately available for review.
+
+## 🧩 Same idea, new setting
+
+The **[108 scenarios](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#scenarios)** add one new problem per lesson. Each option has its own explanation. Try [two spike trains](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#scenario/neural-5) with the same average rate, decide [which model to test](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#scenario/life-5) or interpret [a survey with better visibility](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#scenario/ecology-1).
+
+- A correct concept check schedules a scenario for the next review. A correct scenario in review brings the concept check back next time. A miss keeps that question format.
+- A first-choice success on a visit counts as independent. If you needed feedback, find the problem under [Revisit](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#scenarios/again) and solve it again later.
+- Build [six-question sessions](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#practice) from a path, one module, completed lessons or bookmarks. Standalone scenario practice leaves the review dates unchanged.
 
 ## 📐 Math toolkit
 
@@ -114,6 +122,8 @@ The [six short films](docs/media.md) use original Canvas animations, synthetic n
 ## ✈️ Study offline
 
 From [My progress](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#progress), choose **Study offline → Download course**. Leave the tab open until it says **Ready offline**. About 14 MB covers lessons, illustrations, datasets, models, the code interpreter, audio, films and both workshop books. Reopen the same URL in the same browser profile. External readings, GitHub and some speech voices still require a connection.
+
+The file counter shows verified resources. If a transfer stops, reconnect and choose **Check again**. **Resume download** can reuse completed files that the browser retained. For an existing copy with missing files, choose **Repair offline copy**.
 
 Use **Check for updates** to refresh a downloaded edition. **Remove offline copy** removes the course files and keeps your study records. Browsers can evict cached files under storage pressure. Export a separate backup for your progress.
 

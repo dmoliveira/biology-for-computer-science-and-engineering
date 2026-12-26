@@ -23,6 +23,12 @@ Open [the math toolkit](https://dmoliveira.github.io/biology-for-computer-scienc
 
 Each set contains four rounds of three scenarios. Repeat the method with new inputs in another round. **Get a hint** gives a first step. **Show steps** leaves an unsolved problem marked for another attempt. A check means you have solved it at least once. Repeating a question never increases the number of distinct problems solved. Use the link icon to give everyone the same inputs. The link omits your answers and history.
 
+## See whether an idea travels
+
+An answer can become familiar before the mechanism is clear. After teaching [diffusion](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lesson/cells-3), close the lesson and ask for a prediction about traffic between two rooms. If 43 people walk in each direction, how many crossings did the counters register? How much did each room’s population change? Try [A busy equilibrium](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#scenario/cells-3). Use the response to distinguish total traffic from net change, then invite a student to invent a different example with the same property.
+
+The [scenario library](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#scenarios) includes a new question for every lesson. The answer order changes. Read the feedback for your choice, then compare all three explanations after solving it. **Independent** records a first-choice success on a visit. A student can practice again immediately, so use these counts to plan review and ask for a fresh explanation when assessing learning.
+
 ## A complete first week
 
 | Session | What to do | Keep as evidence |
@@ -99,7 +105,7 @@ Ask a peer to try a replay link and compare one row of the exported CSV with the
 
 ## Study records and accessibility
 
-- The dashboard counts distinct problems solved. Repeated practice does not inflate a total. Concept checks enter spaced review. Application mistakes enter a separate retry queue. Flashcard self-ratings apply to the current practice session.
+- The dashboard counts distinct problems solved. Repeated practice does not inflate a total. Concept checks enter spaced review and alternate with the related scenario after correct answers. A miss brings the same kind of question back. Application mistakes enter a separate retry queue. Flashcard self-ratings apply to the current practice session.
 - Use **Aa** for larger lesson text, focus mode to hide the chapter column, the speed selector for speech, and **/** or **Ctrl/⌘ K** to search. The lab controls work by keyboard. A data table accompanies every quantitative lab. The atlas supplies a text clue for each identification question.
 - Save an individual project report to share selectively. It includes the related lab trials. Check its contents before posting. The full journal and JSON backup may contain private notes. Save these privately.
 - A teacher cannot see students’ progress through this site. Students decide what to hand in. A workbook score is a self-assessment. Check a learner’s reasoning in addition to the test results.

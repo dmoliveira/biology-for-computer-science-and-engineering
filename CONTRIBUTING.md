@@ -13,6 +13,7 @@
 | Material | Files and expectations |
 | --- | --- |
 | Lessons | [Course data](src/course/) and [reading list](src/readings.json). Use a concrete observation, a definition, a mechanism, an engineering connection and an example with units. Include plausible alternatives, a hint, reasoning, an application and a written problem with a worked answer. Check numerical values independently. |
+| Scenarios | Use the lesson ID in the [scenario bank](src/scenarios/) and keep the lesson’s scientific scope. Write one correct decision and two plausible alternatives. Give every choice a different reason. For a small data table, reproduce its calculation in the [scenario checks](tests/scenarios.test.js). Review [state and shuffling](src/scenario-data.js) when changing the format. |
 | Math | Coordinate [methods](src/methods.js), [worked figures](src/math-figures.js) and [numbered problems](src/math-problems.js). A numerical lesson has a method ID and a starting hint. Preserve the indices used in public links and [progress records](src/math-state.js). Check [lesson arithmetic](tests/arithmetic.test.js) independently from the stored answer key. |
 | Paths | [Study data](src/study.js) defines module order, lesson links and paths. [Planner](src/paths.js) supplies the weekly schedule and [term cases](src/cases.js) integrate each three-module group. Preserve numbering when adding material. |
 | Glossary and search | Terms and definitions come from lesson data. [Search](src/search.js) indexes only public material. Keep student content out of shared URLs, search indexes and template text. |
@@ -58,7 +59,7 @@ npm run build
 
 ## Offline edition
 
-The [build step](scripts/offline.js) versions the public production files and packages the [worker](src/offline-worker.js) after Vite finishes. The site registers it only after a student requests an offline copy. Keep the cache within the Pages project scope. Never cache student records or external requests. The [browser test](tests/offline.js) checks scoped installation, real disconnection, media seeking, course updates, repair and removal with an unrelated cache present. Use `node scripts/icons.js` to regenerate the install icons from the project helix.
+The [build step](scripts/offline.js) versions the public production files and packages the [worker](src/offline-worker.js) after Vite finishes. The site registers it only after a student requests an offline copy. Keep the cache within the Pages project scope. Never cache student records or external requests. The worker verifies file contents against per-release SHA-256 checksums before reuse or activation. Each edition has its own cache, so a failed update can leave the active edition in place. The [browser test](tests/offline.js) supplies an incorrect data file and checks that a retry fetches just that asset. It also checks scoped installation, real disconnection, media seeking, course updates, repair and removal with an unrelated cache present. Use `node scripts/icons.js` to regenerate the install icons from the project helix.
 
 ## Media and licensing
 

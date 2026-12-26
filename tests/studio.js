@@ -1,3 +1,4 @@
+import { checkScenarios } from "./scenarios.js";
 import { checkWorkshops } from "./workshops.js";
 import { checkMath } from "./math.js";
 import { checkCell } from "./cell.js";
@@ -126,6 +127,7 @@ try {
   assert.match(journal, /\[x\] \[Balance a leaf budget/);
   await checkNavigation(page, url);
   await checkWorkshops(page, url, file);
+  await checkScenarios(page, url, file);
   await checkMath(page, url);
   await checkCell(page, url);
   // A long key repeat should leave the final item visible and linked.

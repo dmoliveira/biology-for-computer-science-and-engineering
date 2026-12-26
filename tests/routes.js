@@ -38,7 +38,7 @@ try {
     ...searchCourse("").map((e) => e.url),
   ]);
   for (const m of modules)
-    for (const mode of ["mixed", "quiz", "apply", "cards"])
+    for (const mode of ["mixed", "quiz", "apply", "cards", "scenarios"])
       paths.add("practice/" + mode + "/" + m.id);
   for (const id of methodIds)
     for (let i = 1; i <= problemsPerMethod; i++)
@@ -112,6 +112,14 @@ try {
   }
   console.log("Checked", checked, "distinct internal routes at 320 px");
   assert.deepEqual(errors, []);
+  await page.goto(url + "#scenarios");
+  await page.click(".scenario-jump summary");
+  await page.click('[data-jump="scenarios-motion"]');
+  assert.equal(
+    await page.evaluate(() => document.activeElement.id),
+    "scenarios-motion",
+  );
+  assert.equal(await page.locator("#scenarios-motion a").count(), 6);
   const other = await ctx.newPage();
   await other.goto(url + "#saved");
   await other.waitForSelector("main h1");

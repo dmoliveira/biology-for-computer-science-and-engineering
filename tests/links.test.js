@@ -40,7 +40,7 @@ test("The README, teaching guide and workbook link to actual public pages and lo
       }
       const [route, query] = new URL(raw).hash.slice(1).split("?");
       const [page, id] = route.split("/");
-      if (["lesson"].includes(page)) assert.ok(findLesson(id), raw);
+      if (["lesson", "scenario"].includes(page)) assert.ok(findLesson(id), raw);
       else if (["project", "module", "code"].includes(page) && id)
         assert.ok(
           modules.some((m) => m.id === id),
@@ -83,6 +83,7 @@ test("The README, teaching guide and workbook link to actual public pages and lo
             "glossary",
             "labs",
             "workshops",
+            "scenarios",
             "practice",
             "code",
             "projects",
