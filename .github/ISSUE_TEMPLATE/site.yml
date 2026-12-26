@@ -1,0 +1,24 @@
+name: Site problem or accessibility barrier
+description: Report a broken control, display issue or barrier to using the course.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please leave private study exports and identifying details out of this public report. A lab replay link shares just the control settings.
+  - type: input
+    id: location
+    attributes:
+      label: Page link
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce the problem?
+      description: Include what you tried, what happened and what you expected.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Browser, screen size and any assistive technology in use

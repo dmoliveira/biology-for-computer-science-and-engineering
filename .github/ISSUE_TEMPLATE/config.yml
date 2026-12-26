@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a biology or programming question
+    url: https://github.com/dmoliveira/biology-for-computer-science-and-engineering/discussions/categories/q-a
+    about: Share your reasoning with other learners.
+  - name: Present your project
+    url: https://github.com/dmoliveira/biology-for-computer-science-and-engineering/discussions/categories/show-and-tell
+    about: Show a model or result and ask for peer feedback.

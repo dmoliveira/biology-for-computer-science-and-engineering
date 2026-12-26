@@ -1,0 +1,26 @@
+name: Course correction
+description: Flag a confusing explanation, a missing step or a scientific error.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for checking the course. This report will be public. Please omit personal information, progress backups and sensitive field locations.
+  - type: input
+    id: lesson
+    attributes:
+      label: Which page are you reading?
+      description: Link to the lesson, atlas structure, project, case, exercise or lab.
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: Which statement or result needs attention?
+      description: Give the wording, units or example and explain what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What would help another reader check this?
+      description: A textbook section, publication link, worked calculation or suggested wording is welcome.
