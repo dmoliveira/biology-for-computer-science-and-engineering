@@ -152,6 +152,7 @@ export function practiceHub(st) {
  <aside><div class="panel"><div class="eyebrow">Due today</div><h2>${q} concept check${q === 1 ? "" : "s"}</h2><p>${q ? "Revisit the questions that are ready for another attempt." : "New questions enter your review queue when you answer a concept check."}</p>
  ${q ? '<a class="btn primary" href="#review">Begin review</a>' : ""}
  ${retries ? `<a class="side-link" href="#practice/apply/retry">Retry ${retries} application${retries === 1 ? "" : "s"} ${icon("ArrowRight", 17)}</a>` : ""}</div>
+ <a class="side-link" href="#code">${icon("CodeXml")} JavaScript exercises</a>
  <a class="side-link" href="#glossary">${icon("BookMarked")} Browse definitions</a>
  <a class="side-link" href="#atlas">${icon("Eye")} Identify structures</a>
  <a class="side-link" href="#progress">${icon("ChartNoAxesColumn")} Track your progress</a>

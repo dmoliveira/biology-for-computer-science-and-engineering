@@ -33,6 +33,7 @@ test("Original v1 JSON opens with new features empty, and learner notes stay int
   st.trials.leaf = [{ values: [50, 25, 100], step: 0 }];
   st.scores.life = [0, 1, 2, null];
   st.drafts.life = "Budget in grams";
+  st.programs.life = { source: "function stored(){return 3}", passed: false };
   st.rate = 1.25;
   st.focus = true;
   recordAnswer(st, "data-2", false, true);
@@ -40,6 +41,8 @@ test("Original v1 JSON opens with new features empty, and learner notes stay int
   for (const patch of [
     { scores: { life: [2, 2, 2, 3] } },
     { drafts: { life: "x".repeat(10001) } },
+    { programs: { life: { source: "x".repeat(8001), passed: false } } },
+    { programs: { life: { source: "test", passed: 1 } } },
     { trials: { leaf: [{ values: [100], step: 0 }] } },
     { attempts: { "data-2": { checks: 1 } } },
     { notes: null },

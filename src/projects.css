@@ -171,6 +171,9 @@
     padding: 18px;
   }
 }
+.print-draft {
+  display: none;
+}
 @media print {
   header,
   footer,

@@ -6,6 +6,7 @@ import {
   nextModule,
 } from "./projects.js";
 import { download } from "./files.js";
+import { codePage, codeIndex, mountCode, stopRunner } from "./coding.js";
 import { mountGlossary, glossary, searchDialog } from "./library.js";
 import {
   lessonPage,
@@ -133,6 +134,7 @@ function header(page) {
       atlas: "learn",
       review: "progress",
       practice: "practice",
+      code: "practice",
     }[page] || page;
   $("header").innerHTML =
     `<div class="wrap top">${brand}<nav aria-label="Main">${[
@@ -193,7 +195,7 @@ function moduleView(m) {
   return `<section class="wrap page">${crumb("learn", "All modules")}
 <div class="modulehead"><div>${intro("Module " + num(m.number) + " · " + m.level + " · Term " + m.term, m.title, m.blurb)}<div class="actions">${link("#lesson/" + (next || m.lessons[0]).id, next ? (count(m) ? "Continue module" : "Start module") : "Revisit module", "primary")}${book(m.id)}</div></div>${art(m)}</div>
 <div class="columns"><div><h2>Lessons <small>${count(m)} / ${m.lessons.length}</small></h2>${bar(count(m), m.lessons.length)}${m.lessons.map(lessonRow).join("")}<div class="panel project"><div class="eyebrow">Module project</div><h2>${m.project}</h2><p>${m.brief}</p>${sideLink("project/" + m.id, "ClipboardList", "Guided project &amp; report")}<button class="btn secondary" data-project="${m.id}">${st.projects.includes(m.id) ? "✓ Project complete · Undo" : "Mark project complete"}</button></div><div class="actions">${following ? link("#module/" + following.id, "Next module · " + following.title, "primary") : link("#plan", "Study paths", "primary")}</div></div>
-<aside><div class="panel"><h3>Explore further</h3>${sideLink("practice/mixed/" + m.id, "Brain", "Practice this module")}${sideLink("lab/" + m.lab, "FlaskConical", labs[m.lab].title)}${films
+<aside><div class="panel"><h3>Explore further</h3>${sideLink("practice/mixed/" + m.id, "Brain", "Practice this module")}${sideLink("code/" + m.id, "CodeXml", "JavaScript exercise")}${sideLink("lab/" + m.lab, "FlaskConical", labs[m.lab].title)}${films
     .filter((f) => findModule(f.lesson) === m)
     .map((f) => sideLink("film/" + f.name, "Film", f.title))
     .join(
@@ -301,6 +303,7 @@ function community() {
 }
 function render(scroll = true) {
   stopAudio();
+  stopRunner();
   dialog.close();
   const [page = "learn", id, back] = route(),
     m = modules.find((m) => m.id === id),
@@ -350,6 +353,9 @@ function render(scroll = true) {
         html = lessonPage(l, st);
       }
       break;
+    case "code":
+      if (!id || m) html = m ? codePage(m, st) : codeIndex(st);
+      break;
     case "practice":
       html = id ? sessionPage(id, back, st) : practiceHub(st);
 
@@ -375,6 +381,7 @@ function render(scroll = true) {
     '<section class="wrap page"><h1>Page not found</h1>' +
       link("#learn", "Go to course") +
       "</section>";
+  if ($("#source")) mountCode(main, m, () => st, save);
   if ($("#draft")) mountProject(main, m, () => st, save);
   if ($("#glossary-input")) mountGlossary(main);
   if ($("#round")) mountSession($("#round"), id, back, st);

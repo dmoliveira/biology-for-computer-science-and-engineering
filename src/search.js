@@ -1,4 +1,5 @@
 import { modules, lessons, findModule } from "./study.js";
+import { challenges } from "./challenges.js";
 import { labs } from "./labs.js";
 import { films } from "./films.js";
 import plates from "./plates.json" with { type: "json" };
@@ -44,6 +45,11 @@ function catalog() {
       "Study plan",
       "terms years pathways computer science engineering ecology",
     ],
+    [
+      "code",
+      "Biology in code",
+      "Programming JavaScript exercises editor tests algorithms",
+    ],
     ["glossary", "Glossary", "definitions terminology vocabulary"],
     ["practice", "Practice", "flashcards exercises problem sets retrieval"],
     ["atlas", "Visual atlas", "drawings anatomy labels diagrams"],
@@ -56,6 +62,14 @@ function catalog() {
     add("Guide", url, title, summary);
   for (const m of modules) {
     add("Module", "module/" + m.id, m.title, m.blurb + " " + m.level);
+    const c = challenges[m.id];
+    add(
+      "Exercise",
+      "code/" + m.id,
+      c.title,
+      c.concept + " " + c.prompt + " JavaScript programming",
+      m.title,
+    );
     add("Project", "project/" + m.id, m.project, m.brief, m.title);
   }
   for (const [id, lab] of Object.entries(labs))

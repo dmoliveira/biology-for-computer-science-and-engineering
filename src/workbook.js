@@ -172,6 +172,14 @@ export async function learningJournal(st, rubric) {
       if (st.notes[l.id]) parts.push(quote(st.notes[l.id]));
     }
     parts.push(...review(m, st, rubric));
+    if (st.programs[m.id])
+      parts.push(
+        line(
+          publicLink("code/" + m.id, "JavaScript exercise"),
+          st.programs[m.id].passed,
+        ),
+        quote(st.programs[m.id].source),
+      );
   }
   const records = await trialsMarkdown(Object.keys(st.trials), st);
   if (records) parts.push("## Lab notebook", records);

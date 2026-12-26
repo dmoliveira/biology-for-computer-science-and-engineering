@@ -67,7 +67,7 @@ export function projectPage(m, st) {
  <section class="report-writing" id="report" tabindex="-1"><h2><label for="draft">My report</label></h2>
  <p>Describe your prediction, show a calculation or observation, then revisit your assumptions. What result would change your mind?</p>
  <textarea id="draft" rows="10" maxlength="10000" aria-describedby="draft-help" placeholder="My prediction…&#10;&#10;Evidence and units…&#10;&#10;What changed…">${esc(st.drafts[m.id] || "")}</textarea>
- <div class="print-draft" hidden>${esc(st.drafts[m.id] || "")}</div>
+ <div class="print-draft">${esc(st.drafts[m.id] || "")}</div>
  <div class="muted-row" id="draft-help"><span>Saved in this browser</span><span id="draft-length">${st.drafts[m.id]?.length || 0} / 10,000</span></div></section>
  <section class="rubric"><h2>Self-assessment</h2>
  <p>Score each row from 0 to 2. Give yourself one point for partial evidence and two for meeting the full description. Revise the lowest-scoring part before sharing.</p>
@@ -78,6 +78,7 @@ export function projectPage(m, st) {
  <aside>
  <div class="panel report-tools"><h2>Project tools</h2>
  <button data-jump="report" class="side-link">${icon("PencilLine")} Write my report ${icon("ChevronRight", 16)}</button>
+ <a href="#code/${m.id}" class="side-link">${icon("CodeXml")} JavaScript exercise ${icon("ChevronRight", 16)}</a>
  <a href="#module/${m.id}" class="side-link">${icon("BookOpen")} Module lessons ${icon("ChevronRight", 16)}</a>
  <button data-print class="side-link">${icon("FileText")} Print worksheet ${icon("ChevronRight", 16)}</button>
  <p>Downloads include your draft, scores and saved trials from the labs below. Only you choose what to share.</p>

@@ -111,6 +111,7 @@ export function fresh() {
     list: false,
     trials: {},
     drafts: {},
+    programs: {},
     scores: {},
     attempts: {},
     track: "course",
@@ -162,6 +163,18 @@ export function restore(value) {
   }
   // These fields arrived after the original 60-lesson release. Older backups omit them.
   if ("trials" in value) out.trials = trialRecords(value.trials);
+  if ("programs" in value)
+    for (const [id, item] of entries(value.programs)) {
+      if (
+        !hasModule(id) ||
+        !record(item) ||
+        typeof item.source !== "string" ||
+        item.source.length > 8000 ||
+        typeof item.passed !== "boolean"
+      )
+        throw Error("Invalid code exercise");
+      out.programs[id] = { source: item.source, passed: item.passed };
+    }
   if ("drafts" in value)
     for (const [id, body] of entries(value.drafts)) {
       if (!hasModule(id) || typeof body !== "string" || body.length > 10000)
