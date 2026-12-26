@@ -1,4 +1,5 @@
 import { modules, lessons, findModule } from "./study.js";
+import { parts } from "./cell-syllabus.js";
 import { cases } from "./cases.js";
 import { challenges } from "./challenges.js";
 import { labs } from "./labs.js";
@@ -98,6 +99,20 @@ function catalog() {
       f.title,
       f.summary + " " + f.cues.map((c) => c[2]).join(" "),
     );
+  add(
+    "Atlas",
+    "cell",
+    "Inside an animal cell",
+    "3D cutaway rotatable layers nucleus vesicle",
+  );
+  add(
+    "Atlas",
+    "cell/route",
+    "Follow a protein",
+    "3D cargo route secretion export",
+  );
+  for (const [id, p] of Object.entries(parts))
+    add("Atlas", "cell/" + id, p.title + " in 3D", p.explanation);
   for (const p of plates) {
     add("Atlas", "atlas/" + p.id, p.title, p.alt + " " + p.summary);
     p.parts.forEach(([name, body], i) =>

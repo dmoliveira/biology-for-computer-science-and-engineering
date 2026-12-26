@@ -10,7 +10,7 @@ export function figure(plate = plates[0], pager = false) {
   const arrows = pager
     ? `<div class="plate-pager">
  <button aria-label="Previous illustration" data-turn="-1">${icon("ChevronLeft", 17)}</button>
- <button aria-label="Next illustration" data-turn="1">${icon("ChevronRight", 17)}</button></div>`
+ <button aria-label="Next illustration" data-turn="1">${icon("ChevronRight", 17)}</button>${id === "cell" ? `<a class="model-shortcut" href="#cell" aria-label="Explore the animal cell in 3D">${icon("Box", 16)} 3D</a>` : ""}</div>`
     : "";
   const paths = parts
     .map(([, , x, y, a, b]) => {
@@ -44,7 +44,7 @@ export function figureEvent(button, modal) {
     const [title, body] = plate.parts[d.part];
     modal(
       title,
-      `<p>${body}</p><div class="actions"><a href="#atlas/${plate.id}/${+d.part + 1}" class="btn primary">Explore the drawing ${icon("ArrowRight", 17)}</a><a href="#lesson/${plate.lesson}" class="btn secondary">Read lesson</a></div>`,
+      `<p>${body}</p><div class="actions"><a href="#atlas/${plate.id}/${+d.part + 1}" class="btn primary">Explore the drawing ${icon("ArrowRight", 17)}</a><a href="#lesson/${plate.lesson}" class="btn secondary">Read lesson</a>${plate.id === "cell" ? `<a href="#cell/${["nucleus", "mitochondrion", "golgi", "membrane", "er"][d.part]}" class="text-btn">${icon("Box", 16)} Inspect in 3D</a>` : ""}</div>`,
     );
   } else if ("enlarge" in d) {
     modal(
@@ -60,6 +60,7 @@ export function atlasPage(plate) {
   return `<section class="wrap page atlas">
  <div class="eyebrow">Interactive illustrations</div><h1>Visual atlas</h1>
  <nav class="plate-tabs" aria-label="Illustrations">${plates.map((p) => `<a ${p === plate ? 'aria-current="page"' : ""} href="#atlas/${p.id}"><img alt="" src="./art/${p.id}.webp">${p.title}</a>`).join("")}</nav>
+ ${plate.id === "cell" ? `<a href="#cell" class="cell-entry">${icon("Box")} Open the 3D animal cell ${icon("ArrowRight", 17)}</a>` : ""}
  <section id="specimen-study"></section>
  <p class="small">Illustrations are schematic. Colors and proportions are simplified to help you locate structures.</p></section>`;
 }

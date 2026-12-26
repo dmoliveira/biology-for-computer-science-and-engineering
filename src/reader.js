@@ -64,6 +64,7 @@ export function lessonPage(l, st) {
  <p class="prose opening" data-say="1">${esc(l.body)}</p>
  <div class="definition" data-say="2"><a href="#glossary/${l.id}">${esc(l.term)} ${icon("ArrowUpRight", 16)}</a><p>${esc(l.definition)}</p></div>
  ${plate ? figure(plate) : ""}
+ ${l.id === "cells-1" || l.id === "cells-5" || l.id === "energy-4" ? `<a class="cell-entry" href="#cell${l.id === "cells-5" ? "/route" : l.id === "energy-4" ? "/mitochondrion" : ""}">${icon("Box")} ${l.id === "cells-5" ? "Follow a protein in 3D" : "Open the 3D animal cell"} ${icon("ArrowRight", 17)}</a>` : ""}
  <h2 data-say="3">${esc(l.heading)}</h2>
  <p class="prose" data-say="4">${esc(l.detail)}</p>
  <section class="example" id="example" tabindex="-1"><h2 class="worked" data-say="5">Worked example</h2><p data-say="6">${esc(l.example)}</p></section>

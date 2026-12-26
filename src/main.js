@@ -5,6 +5,7 @@ import {
   exportJournal,
   nextModule,
 } from "./projects.js";
+import { cellPage, mountCell, disposeCell } from "./cell.js";
 import { offlinePanel } from "./offline.js";
 import { download } from "./files.js";
 import { codePage, codeIndex, mountCode, stopRunner } from "./coding.js";
@@ -128,6 +129,7 @@ function header(page) {
       lab: "labs",
       film: "labs",
       atlas: "learn",
+      cell: "learn",
       review: "progress",
       practice: "practice",
       code: "practice",
@@ -213,6 +215,7 @@ function filmView(f) {
 function render(scroll = true) {
   stopAudio();
   stopRunner();
+  disposeCell();
   dialog.close();
   const [page = "learn", id, back] = route(),
     m = modules.find((m) => m.id === id),
@@ -235,6 +238,9 @@ function render(scroll = true) {
       break;
     case "case":
       if (cases.some((_, i) => String(i + 1) === id)) html = casePage(+id, st);
+      break;
+    case "cell":
+      html = cellPage(id);
       break;
     case "atlas": {
       const plate = id ? plates.find((p) => p.id === id) : plates[0];
@@ -293,6 +299,7 @@ function render(scroll = true) {
     '<section class="wrap page"><h1>Page not found</h1>' +
       link("#learn", "Go to course") +
       "</section>";
+  if ($(".anatomy")) mountCell($(".anatomy"), id);
   if ($("#offline")) offlinePanel($("#offline"));
   if ($(".outline-maker")) mountCommunity($(".outline-maker"), toast);
   if ($(".planner")) mountPlan($(".planner"), () => st, save);
