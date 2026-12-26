@@ -21,7 +21,23 @@
       ],
       "exercise": "An ion has 8 protons and 10 electrons. What charge should the viewer show?",
       "solution": "Eight positive units and ten negative units sum to −2. Oxygen still has eight protons.",
-      "chapter": 2
+      "chapter": 2,
+      "refs": [
+        "2.1"
+      ],
+      "term": "Ion",
+      "definition": "An atom or group of atoms whose electron count gives it a net electric charge.",
+      "heading": "Where is the charge?",
+      "detail": "A proton contributes one positive unit and an electron contributes one negative unit. Neutrons add mass without changing the net charge. Two atoms with the same proton count and different neutron counts are isotopes of the same element. This distinction matters when reading biological measurements. The mass of an atom and the electrical forces it experiences answer different questions.",
+      "bridge": "Represent an atom by three counts. Element identity is a function of protons. Net charge in elementary units is protons minus electrons. A robust representation can answer both questions without inferring the element from an electron count that may have changed.",
+      "hint": "An electron is negatively charged. Keep the proton count fixed.",
+      "reason": "Starting from equal positive and negative counts, adding one electron makes the total one unit more negative.",
+      "task": {
+        "prompt": "An ion has 12 protons, 13 neutrons and 10 electrons. Enter its signed charge in elementary units.",
+        "explain": "Twelve positive charges minus ten negative charges leaves +2. The 13 neutrons do not enter the sum.",
+        "value": 2,
+        "unit": "elementary units"
+      }
     },
     {
       "id": "chemistry-2",
@@ -36,7 +52,26 @@
       ],
       "exercise": "Draw two equal arrows tail to tail. How does their sum change as the angle goes from zero to 180 degrees?",
       "solution": "The sum shrinks from twice one arrow’s length to zero. The component perpendicular to the angle bisector cancels by symmetry.",
-      "chapter": 2
+      "chapter": 2,
+      "refs": [
+        "2.2"
+      ],
+      "term": "Dipole",
+      "definition": "A separation of positive and negative charge. Its strength and direction can be represented by a vector.",
+      "heading": "How can a neutral molecule attract its neighbors?",
+      "detail": "A water molecule has no overall charge, yet charge is unevenly distributed within it. Near a positively charged ion, neighboring water molecules tend to orient their oxygen ends toward the ion. Near a negative ion, the hydrogen ends tend to face inward. Thermal motion keeps this arrangement changing. A drawing of an ordered shell is a snapshot of an average tendency.",
+      "bridge": "A model storing each molecule as a point with total charge zero loses this orientation effect. A model with three sites can preserve it. The added detail costs computation, so the question should determine which model you choose.",
+      "hint": "Draw one arrow along each bond toward oxygen in the linear molecule.",
+      "reason": "The two carbon–oxygen bond dipoles have equal magnitudes and opposite directions. Polar bonds can therefore form a molecule with no net permanent dipole.",
+      "task": {
+        "prompt": "Which model can represent a preferred orientation of water around a positive ion?",
+        "explain": "The partial charges sit at different positions. Rotating this arrangement changes its interaction with the nearby ion.",
+        "answer": "A bent arrangement of partial charges",
+        "distractors": [
+          "A single neutral point",
+          "A list of atomic masses alone"
+        ]
+      }
     },
     {
       "id": "chemistry-3",
@@ -51,7 +86,27 @@
       ],
       "exercise": "Why can one weak interaction matter in a large network?",
       "solution": "Many contacts can share a load and reform after breaking. The collective behavior depends on their number, geometry and lifetimes.",
-      "chapter": 2
+      "chapter": 2,
+      "refs": [
+        "2.2",
+        "30.5"
+      ],
+      "term": "Cohesion",
+      "definition": "Attraction among molecules of the same substance, such as water molecules in a continuous column.",
+      "heading": "Why do droplets form?",
+      "detail": "A molecule inside a drop has neighbors in every direction. Molecules at the surface have fewer possible contacts. Increasing surface area therefore costs free energy, and a small isolated drop tends toward a sphere. Attraction to another material, called adhesion, can spread a drop over a surface instead. Both effects help determine how water behaves in small spaces.",
+      "bridge": "Water also moderates temperature changes. Some incoming energy rearranges intermolecular contacts, and the fastest escaping molecules can carry substantial energy away. Treating water as an inert volume misses its role in moving both matter and heat through a plant.",
+      "hint": "A molecule remains H₂O in the vapor. Ask which interactions are between separate molecules.",
+      "reason": "Evaporation separates neighboring molecules. Breaking the covalent bonds within each molecule would produce different chemical species.",
+      "task": {
+        "prompt": "A drop spreads across glass because water is attracted to the glass. What term describes this interaction?",
+        "explain": "Adhesion crosses the boundary between two materials. Cohesion describes attraction within the liquid itself.",
+        "answer": "Adhesion",
+        "distractors": [
+          "Cohesion",
+          "Ionization"
+        ]
+      }
     },
     {
       "id": "chemistry-4",
@@ -66,7 +121,23 @@
       ],
       "exercise": "Two readings differ by 0.3 pH units. Estimate the activity ratio.",
       "solution": "Ten raised to 0.3 is about two. The lower reading has the larger activity.",
-      "chapter": 2
+      "chapter": 2,
+      "refs": [
+        "2.2"
+      ],
+      "term": "Buffer",
+      "definition": "A system that limits pH changes by taking up or releasing protons over a finite range.",
+      "heading": "Two readings, two different questions",
+      "detail": "Imagine two liquids with the same starting pH. One contains a reservoir of a weak acid and its conjugate base, the pair that differs by one proton. When extra protons are present, some bind to the base. When protons become scarce, the acid can release some. The two liquids can show very different responses despite their identical starting readings.",
+      "bridge": "The distinction resembles reading a battery voltage without knowing its remaining capacity. A measurement of the current state does not reveal the size of the reserve. Logarithmic scales add another subtlety. The arithmetic mean of two pH values corresponds to a geometric mean of activities, and cannot generally predict the pH after mixing.",
+      "hint": "Higher pH means lower hydrogen ion activity. Count the number of units between the two readings.",
+      "reason": "Two steps upward on this negative logarithmic scale divide activity by ten twice.",
+      "task": {
+        "prompt": "How many times higher is the hydrogen ion activity at pH 4 than at pH 7?",
+        "explain": "The difference is three units. Ten multiplied by itself three times is one thousand.",
+        "value": 1000,
+        "unit": "times"
+      }
     },
     {
       "id": "chemistry-5",
@@ -81,7 +152,56 @@
       ],
       "exercise": "How many distinct arrangements contain two A units and two B units in an oriented chain?",
       "solution": "Choose two positions for A among four. The six choices leave the other positions for B. Reversal counts as a distinct order when it changes the string.",
-      "chapter": 3
+      "chapter": 3,
+      "refs": [
+        "2.3",
+        "3.2",
+        "3.4"
+      ],
+      "term": "Polymer",
+      "definition": "A large molecule built from many linked subunits. Its order and the geometry of its links can influence its properties.",
+      "heading": "How can the same sugar build different materials?",
+      "detail": "Starch and cellulose both contain long chains of glucose. Their linkages orient neighboring glucose units differently. That small change in geometry affects whether chains tend to curl, branch or align into strong fibers. Plants use starch to store fuel and cellulose to reinforce walls. Access to the stored chemical energy also depends on which linkages an organism’s enzymes can process.",
+      "bridge": "The sequence of node labels in a graph does not uniquely describe its edges. A representation of a carbohydrate may need branch points, bond positions and three-dimensional orientations. A count of monomers is useful for some mass calculations and inadequate for predicting mechanics.",
+      "hint": "Try writing two different strings with equal numbers of the same symbols.",
+      "reason": "A histogram records frequencies. Reordering the same units leaves every count unchanged, even when neighboring pairs change.",
+      "task": {
+        "prompt": "How many distinct oriented chains of length five contain one B and four A units?",
+        "explain": "Choose any one of five positions for B. Every remaining position is occupied by A.",
+        "value": 5,
+        "unit": "chains"
+      }
+    },
+    {
+      "id": "chemistry-6",
+      "title": "Concentration and scale",
+      "body": "Concentration describes how much of a substance occupies a given volume. A mole counts approximately 6.022 × 10²³ entities. Molar concentration counts moles per litre. Biological diagrams often show a handful of dots where a real compartment could contain a vast number of molecules.",
+      "example": "A hypothetical compartment contains 12 units in 3 volume units. A larger one contains 20 units in 10. The smaller compartment has the higher concentration, 4 versus 2, despite containing fewer units.",
+      "question": "What happens to concentration if amount and volume both triple?",
+      "answer": "It stays constant",
+      "distractors": [
+        "It triples",
+        "It falls to one ninth"
+      ],
+      "exercise": "Two equal-volume regions have concentrations 2 and 8. What is the overall concentration before any material is lost?",
+      "solution": "The amounts per region are 2V and 8V. Divide their sum by 2V to obtain 5.",
+      "refs": [
+        "5.2",
+        "2.2"
+      ],
+      "term": "Concentration",
+      "definition": "The amount of a specified substance per unit volume.",
+      "heading": "What does a dot diagram conceal?",
+      "detail": "Imagine three particles in a tiny compartment. One particle leaving changes the count by a third. In a second compartment containing three million particles, a single departure barely changes the fraction. An average concentration can be a useful summary in both settings, yet discrete events matter much more in the first.",
+      "bridge": "When combining observations, weight each concentration by its volume to recover the amount before dividing by total volume. The unweighted mean is valid for equal volumes. This is the same distinction as averaging two class averages when one class has far more students.",
+      "hint": "Write amount divided by volume, then multiply numerator and denominator by the same number.",
+      "reason": "A shared scale factor cancels in the ratio. The total amount changes even while the concentration stays fixed.",
+      "task": {
+        "prompt": "One region has volume 1 with concentration 10. Another has volume 3 with concentration 2. What is the concentration over their combined volume?",
+        "explain": "Total amount is 10 × 1 + 2 × 3 = 16. Total volume is 4. Dividing gives 4, whereas a simple mean of the two readings would give 6.",
+        "value": 4,
+        "unit": "amount per volume"
+      }
     }
   ]
 }

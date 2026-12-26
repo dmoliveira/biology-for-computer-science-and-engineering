@@ -21,7 +21,24 @@
       ],
       "exercise": "How can a tree gain order without violating the second law of thermodynamics?",
       "solution": "The tree receives energy and releases heat. Its local order can increase while the total entropy of the tree and surroundings increases.",
-      "chapter": 6
+      "chapter": 6,
+      "refs": [
+        "6.1",
+        "6.3"
+      ],
+      "term": "Metabolism",
+      "definition": "The collection of chemical reactions through which a living system transforms matter and energy.",
+      "heading": "Where does energy go at rest?",
+      "detail": "A resting animal still maintains ion gradients, turns over molecules and moves material between tissues. Chemical changes can release energy even when the body as a whole does no visible mechanical work. Much of the energy ultimately appears as heat. The system can remain close to a steady state because new resources enter while heat and material leave.",
+      "bridge": "Draw separate ledgers for energy and carbon. A beam of sunlight carries energy into a leaf but adds no carbon atoms. Carbon dioxide supplies carbon, and some of its atoms can end up in wood. Combining those ledgers into a single arrow called “food” makes it difficult to test conservation.",
+      "hint": "Add the two destinations for the incoming energy. Use the same time interval everywhere.",
+      "reason": "Twenty units leaving plus sixty units stored account for all eighty that entered. A balanced budget can still have energy moving through it.",
+      "task": {
+        "prompt": "Over a day a model animal receives 450 kJ, transfers 90 kJ as mechanical work and stores 40 kJ. If all other output is heat, how much heat leaves?",
+        "explain": "Subtract work and storage from the input. The three destinations must add back to 450 kJ for the stated boundary.",
+        "value": 320,
+        "unit": "kJ"
+      }
     },
     {
       "id": "energy-2",
@@ -36,7 +53,23 @@
       ],
       "exercise": "A linked pair has changes of +6 and −5. Is the total favorable in the stated direction?",
       "solution": "The sum is +1, so the stated pair alone is unfavorable under those conditions.",
-      "chapter": 6
+      "chapter": 6,
+      "refs": [
+        "6.4"
+      ],
+      "term": "Energy coupling",
+      "definition": "Linking processes so that the favorable free energy change of one can drive another.",
+      "heading": "Why does the cell keep making ATP?",
+      "detail": "Calling ATP a charged battery can be useful, but a cell continuously transforms ATP into other molecules and regenerates it. The free energy available from a change depends on the starting and ending chemical states and on their relative concentrations. Breaking a bond requires energy. The net effect also includes the formation of new bonds and interactions with surrounding water.",
+      "bridge": "Imagine a joint mechanism with two possible moves. Only a move that includes both changes produces the desired outcome. Adding free energy changes is meaningful for that combined process. Paying for a separate machine across the room does not deliver this coupling.",
+      "hint": "Ask what physically connects the energy release to the work.",
+      "reason": "A shared intermediate or a coordinated change in a protein can link reactions. Proximity by itself does not ensure that one pays the energy cost of the other.",
+      "task": {
+        "prompt": "A coupled step costs +17 energy units and each linked favorable event contributes −6. What is the smallest whole number of these events that makes the total negative?",
+        "explain": "Two give +5 overall. Three give −1. This arithmetic assumes the proposed mechanism can link all three events.",
+        "value": 3,
+        "unit": "events"
+      }
     },
     {
       "id": "energy-3",
@@ -51,7 +84,26 @@
       ],
       "exercise": "A toy catalyst processes 20 units per tick at saturation. What happens to throughput if arrivals rise from 30 to 50?",
       "solution": "Throughput stays at 20 under this model, while the backlog grows faster. Product buildup and reversibility are omitted.",
-      "chapter": 6
+      "chapter": 6,
+      "refs": [
+        "6.5"
+      ],
+      "term": "Activation energy",
+      "definition": "The energy barrier that must be crossed on the way from a reactant state to a product state.",
+      "heading": "Faster in which direction?",
+      "detail": "Imagine two valleys separated by a ridge. A lower pass makes travel in both directions easier without moving the valley floors. An enzyme similarly makes an accessible reaction route available. In a closed system the equilibrium composition remains the same. At equilibrium molecules still change in both directions, but the rates balance.",
+      "bridge": "The queue analogy explains capacity at high demand. It misses reversibility and the fact that a molecule can leave a binding site without reacting. A plateau in observed rate could reflect limited active sites or some other bottleneck upstream. Check what the model holds fixed before identifying a cause.",
+      "hint": "The starting and ending chemical states have not changed. Think about the route between them.",
+      "reason": "A catalyst alters the barrier and speeds approach from either side. Equilibrium depends on the relative free energies of the states.",
+      "task": {
+        "prompt": "A process is already at equilibrium in a closed system. What would a catalyst for the reversible reaction do?",
+        "explain": "At equilibrium there is no sustained net change. Faster opposing events can remain exactly balanced on average.",
+        "answer": "Increase both opposing rates while keeping them equal",
+        "distractors": [
+          "Make only the forward reaction possible",
+          "Remove all molecular motion"
+        ]
+      }
     },
     {
       "id": "energy-4",
@@ -66,7 +118,24 @@
       ],
       "exercise": "Predict how a leak changes the useful output for a fixed input of pumped protons.",
       "solution": "A smaller share returns through ATP synthase. The gradient can weaken and the useful output can fall.",
-      "chapter": 7
+      "chapter": 7,
+      "refs": [
+        "7.4",
+        "4.3"
+      ],
+      "term": "Chemiosmosis",
+      "definition": "Use of energy stored in an electrochemical gradient across a membrane to power a process such as ATP formation.",
+      "heading": "Why fold the inner membrane?",
+      "detail": "The outer and inner membranes of a mitochondrion separate different spaces. Folds called cristae provide a large inner surface where electron-transfer machinery and ATP synthase can operate. As electrons move through carriers, energy supports proton movement from the matrix to the intermembrane space. The return path through ATP synthase connects the gradient to chemical work. Oxygen accepts electrons near the end of the chain.",
+      "bridge": "The analogy to a turbine is strongest when accounting for paths. If two routes connect the same compartments, only the flow through the coupled route contributes to that particular output. Surface area can provide room for machinery, yet cannot substitute for an energy source.",
+      "hint": "Trace the immediate input to ATP synthase. Follow protons separately from the electrons carried toward oxygen.",
+      "reason": "The proton gradient combines a concentration difference with a voltage. Proton flow through ATP synthase couples that stored energy to ATP production.",
+      "task": {
+        "prompt": "In a simplified steady balance, 90 proton units return each tick. Eighteen use other paths. What percentage travels through the coupled route?",
+        "explain": "Seventy-two of ninety units use the coupled route. This fraction describes flow, without specifying how many ATP molecules result.",
+        "value": 80,
+        "unit": "percent"
+      }
     },
     {
       "id": "energy-5",
@@ -81,7 +150,55 @@
       ],
       "exercise": "Can a leaf exchange carbon dioxide when sunlight disappears? Explain.",
       "solution": "Respiration can continue and release carbon dioxide. With photosynthetic uptake reduced, the net exchange can reverse.",
-      "chapter": 8
+      "chapter": 8,
+      "refs": [
+        "8.2",
+        "8.3"
+      ],
+      "term": "Carbon fixation",
+      "definition": "Incorporating inorganic carbon into organic molecules.",
+      "heading": "What does a tree get from the air?",
+      "detail": "Light-dependent reactions in chloroplast membranes use light energy to move electrons and establish a proton gradient. Water supplies electrons and oxygen gas is released. In the surrounding fluid, the Calvin cycle uses ATP and reducing power to incorporate carbon dioxide into molecules that can contribute to sugars. Carbon, oxygen and energy therefore have distinct paths through the system.",
+      "bridge": "An accounting model can treat a day as a sequence of short time bins. Add carbon uptake through photosynthesis and subtract carbon lost through respiration and other routes. A plant can have large gross uptake and still gain little carbon over the full day. The sign depends on the interval and the boundary.",
+      "hint": "Which input contains carbon atoms? Light can power a transformation without supplying those atoms.",
+      "reason": "Most carbon in a tree’s organic matter arrived as carbon dioxide. Water supplies electrons for the light reactions and minerals support many other functions.",
+      "task": {
+        "prompt": "A plant fixes 62 carbon units in daylight and respires 21 during daylight and 14 overnight. Ignore other losses. How much carbon does it retain in 24 hours?",
+        "explain": "Respiration continues during the day. Subtract both periods of respiration from the gross fixation.",
+        "value": 27,
+        "unit": "carbon units"
+      }
+    },
+    {
+      "id": "energy-6",
+      "title": "Power, efficiency and time",
+      "body": "Energy is a quantity. Power is how quickly energy is transferred. One watt means one joule per second. A short burst and a long gentle effort can transfer the same energy while making very different demands on a system.",
+      "example": "An idealized actuator delivers 60 joules in 3 seconds. Its average output is 20 watts. A second delivers the same energy over 12 seconds at 5 watts.",
+      "question": "Which observation is enough to compare average power for two equal amounts of work?",
+      "answer": "How long each takes",
+      "distractors": [
+        "The color of the moving parts",
+        "Only the final position"
+      ],
+      "exercise": "Compare an output of 30 W for 4 s with 12 W for 10 s. Which transfers more energy?",
+      "solution": "Both transfer 120 J. The first has higher power during its shorter operating interval.",
+      "refs": [
+        "6.2",
+        "38.4"
+      ],
+      "term": "Power",
+      "definition": "Energy transferred or work performed per unit time.",
+      "heading": "What counts as useful output?",
+      "detail": "A muscle converts chemical energy into several outcomes. Some appears as external mechanical work, some as heat, and some can be stored briefly in elastic structures. To report an efficiency, define the task, measure the corresponding output and use the energy entering the same system over the same period. An animal holding still may use energy while external displacement is zero.",
+      "bridge": "A system with high peak power need not maintain it for long. Plotting a trace and finding the area under it gives total energy transferred. A single peak can exaggerate sustained demand. A long averaging window can hide brief demands that matter for design.",
+      "hint": "Compare work divided by elapsed time.",
+      "reason": "With the same work in each trial, shorter duration means higher average power.",
+      "task": {
+        "prompt": "A model converts 240 J of chemical energy to 60 J of external work during a motion. What percentage goes to external work?",
+        "explain": "Divide the selected output by input and multiply by 100. The remaining energy is outside this definition of useful output.",
+        "value": 25,
+        "unit": "percent"
+      }
     }
   ]
 }

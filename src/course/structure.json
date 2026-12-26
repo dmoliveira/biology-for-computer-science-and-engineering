@@ -21,7 +21,24 @@
       ],
       "exercise": "Sketch a chain of five linked points whose first and last points nearly touch.",
       "solution": "Arrange them around five sides of a small loop with a gap. The endpoints are far along the chain and close in space.",
-      "chapter": 3
+      "chapter": 3,
+      "refs": [
+        "3.4",
+        "coordinates"
+      ],
+      "term": "Residue",
+      "definition": "One amino acid unit within a protein chain.",
+      "heading": "How does a chain become a shape?",
+      "detail": "In many soluble proteins, nonpolar side groups tend to cluster away from water while groups that interact favorably with water can face outward. Hydrogen bonds, charge interactions and the limited angles available to the backbone also influence shape. Exceptions matter. A region surrounded by the oily interior of a membrane experiences very different surroundings from a region exposed to water.",
+      "bridge": "A coordinate file can hold several points for each residue, each with its own identity. For a simplified backbone drawing, choose one representative point per residue and tell the reader what was omitted. A polyline can communicate the overall fold while hiding the orientation of every side group.",
+      "hint": "Which representation contains depth as well as length and width?",
+      "reason": "A spatial point needs x, y and z in a common coordinate frame. Sequence positions alone supply order along the chain.",
+      "task": {
+        "prompt": "A diagram draws one point per residue in an unbroken chain of 31 residues. How many consecutive line segments does it need?",
+        "explain": "The first point starts the line. Each subsequent point adds one segment, for 31 − 1 in all.",
+        "value": 30,
+        "unit": "segments"
+      }
     },
     {
       "id": "structure-2",
@@ -36,7 +53,24 @@
       ],
       "exercise": "A picture shows three helices linked by loops. Does it establish three chains?",
       "solution": "No. A single continuous chain can include all three helices. Look for chain boundaries.",
-      "chapter": 3
+      "chapter": 3,
+      "refs": [
+        "3.4",
+        "coordinates"
+      ],
+      "term": "Quaternary structure",
+      "definition": "The arrangement of separate polypeptide chains within a protein assembly.",
+      "heading": "Where does one chain end?",
+      "detail": "Consider adult hemoglobin, which typically contains two alpha chains and two beta chains. Each chain folds into a compact shape with several helical stretches. Those stretches belong to the secondary structure, the fold within each chain is tertiary and the way four chains meet is quaternary. Chain count, chain type and the number of folded regions answer different questions.",
+      "bridge": "Think of a scene graph with one entry per chain instance. Two instances can refer to the same type and occupy different positions. Deduplicating them by type would make an assembly disappear piece by piece even though its type catalog remained accurate.",
+      "hint": "Determine whether the question is about a pattern inside a chain or the organization of separate chains.",
+      "reason": "The relationship among distinct chains is quaternary. One very large chain with many local folds still has just one chain.",
+      "task": {
+        "prompt": "An assembly has two copies each of chains A, B and C. How many individual chains are present?",
+        "explain": "Multiply three types by two instances of each type. Each chain is counted even when its sequence matches another chain.",
+        "value": 6,
+        "unit": "chains"
+      }
     },
     {
       "id": "structure-3",
@@ -51,7 +85,23 @@
       ],
       "exercise": "Two points project to the same pixel at depths 2 and 9. How far apart are they in an orthographic model with identical x and y?",
       "solution": "Only depth differs, giving seven units. Perspective projection would require more information.",
-      "chapter": 3
+      "chapter": 3,
+      "refs": [
+        "coordinates"
+      ],
+      "term": "Euclidean distance",
+      "definition": "Straight-line separation, computed from the square root of the sum of squared coordinate differences.",
+      "heading": "What can a camera hide?",
+      "detail": "Rotate a long straight pencil until it points at your eye. Its projected length approaches zero, yet the distance between the ends stays the same. Orthographic views simply discard depth along the viewing direction. Perspective views also change the apparent scale with distance from the camera. A ruler laid across a perspective screenshot can therefore be misleading.",
+      "bridge": "Keep coordinates in model space and project copies to screen space for display. A regression test can rotate the entire model, recompute a few distances and compare them with a small numerical tolerance. Unexpected differences can reveal accidental scaling or mixed coordinate frames.",
+      "hint": "Imagine the model turning as one solid object.",
+      "reason": "Rigid rotations preserve separation. Individual coordinate values usually change because the chosen axes remain in place.",
+      "task": {
+        "prompt": "Two points are (1,2,3) and (5,2,6) in nanometres. What is their full separation?",
+        "explain": "The coordinate differences are 4, 0 and 3. The square root of 16 + 0 + 9 is 5.",
+        "value": 5,
+        "unit": "nm"
+      }
     },
     {
       "id": "structure-4",
@@ -66,7 +116,23 @@
       ],
       "exercise": "Compare a five-point map before and after translating every point by ten units.",
       "solution": "All ten pairwise distances stay fixed, so every map entry stays the same for the same threshold.",
-      "chapter": 3
+      "chapter": 3,
+      "refs": [
+        "coordinates"
+      ],
+      "term": "Contact map",
+      "definition": "A grid marking which pairs of chosen points meet a specified proximity rule.",
+      "heading": "Why does a line run down the diagonal?",
+      "detail": "The row and column labels list points in the same order. If self-pairs are included, diagonal entries have distance zero. Adjacent residues along a chain often produce a band nearby. Marks well away from this band can reveal parts of the chain that approach each other in space despite being separated along the backbone. The map alone leaves the exact orientation ambiguous.",
+      "bridge": "Loop over j greater than i to visit every distinct pair once. You can mirror the output for display without recomputing the distances. For a strict positive cutoff, comparing squared distance with squared cutoff gives the same result and avoids a square root.",
+      "hint": "Exclude each point from pairing with itself, then remove double counting.",
+      "reason": "Four choices of first point and three of second give twelve ordered pairs. Reversal preserves distance, so there are six unordered pairs.",
+      "task": {
+        "prompt": "A symmetric contact map contains 28 marked squares away from the diagonal, including both triangles. How many distinct contacts are there?",
+        "explain": "The squares (i,j) and (j,i) record the same contact. Divide 28 by two.",
+        "value": 14,
+        "unit": "contacts"
+      }
     },
     {
       "id": "structure-5",
@@ -81,7 +147,54 @@
       ],
       "exercise": "Propose three labels for contacts under bounded distance error.",
       "solution": "Use present when the whole interval is below threshold, absent when none is below, and uncertain when it straddles the cutoff.",
-      "chapter": 3
+      "chapter": 3,
+      "refs": [
+        "missing",
+        "coordinates"
+      ],
+      "term": "Measurement uncertainty",
+      "definition": "A description of the range or distribution of values compatible with a measurement.",
+      "heading": "What does the gap in a drawing mean?",
+      "detail": "A disordered region may adopt many positions across the molecules contributing to a measurement. The evidence for one particular position can then be weak. Some drawings connect the last well-supported points across a gap, while others leave a break. Neither convention establishes that the intermediate residues occupy a straight line or that the molecule is physically broken.",
+      "bridge": "Use a missing-value marker in the data layer. A zero coordinate would place the point at a very specific location and generate spurious short distances. In a binary matrix of contacts, add an “unknown” category so a missing pair cannot quietly become a confirmed absence.",
+      "hint": "Compare the largest allowed distance with the strict cutoff.",
+      "reason": "At 4.6 the upper bound is 4.8, still below 5. If the upper bound were exactly 5, a strict cutoff would leave doubt.",
+      "task": {
+        "prompt": "A reported distance is 7.2 with a maximum absolute error of 0.4. What is the smallest compatible distance?",
+        "explain": "Subtract the error bound from the estimate. This lower bound is meaningful only under the stated error model.",
+        "value": 6.8,
+        "unit": "units"
+      }
+    },
+    {
+      "id": "structure-6",
+      "title": "Do two drawings show the same fold?",
+      "body": "A model file stores points relative to a chosen origin. A rigid shift changes every listed coordinate without changing the shape. Comparing two sets point by point therefore starts with matching labels and choosing a shared frame. Even after alignment, an average difference can hide one strongly moving region.",
+      "example": "Three corresponding points differ by distances of 0, 0 and 3 after a specified alignment. The mean distance is 1. The root mean square distance is √((0 + 0 + 9) ÷ 3), or about 1.73 in the same units.",
+      "question": "What must you establish before comparing corresponding positions?",
+      "answer": "Which point in one model matches each point in the other",
+      "distractors": [
+        "That both pictures have the same background",
+        "That each point has the same x coordinate"
+      ],
+      "exercise": "A second copy has every point shifted by (4,−2,1). Describe a way to verify that only translation occurred.",
+      "solution": "Subtract (4,−2,1) from every point in the second copy. Compare coordinates by label with a small tolerance. Checking only the center of the cloud could miss a rotation or internal change.",
+      "refs": [
+        "coordinates"
+      ],
+      "term": "Root mean square deviation",
+      "definition": "The square root of the mean of squared deviations for a specified set of matches and alignment.",
+      "heading": "Who gets to define the alignment?",
+      "detail": "Imagine a door attached to a fixed frame by a hinge. Align the frames in two pictures and the door appears to move. Align the doors and you see the frames move. A protein with two moving regions can create exactly this interpretive problem. Report the points used for alignment separately from the points used to measure residual differences.",
+      "bridge": "Squaring gives large deviations extra weight. Alongside a root mean square value, plot the residual for each matched point in sequence order. A short run of high values can reveal a local mismatch that a single score would spread over the whole chain.",
+      "hint": "Think about how row order might change between two files.",
+      "reason": "A difference between two unmatched rows mixes actual motion with a possible change in labels. Matching identities gives the calculation a physical meaning.",
+      "task": {
+        "prompt": "Four matched points have residual distances 0, 0, 0 and 6 after alignment. What is their root mean square deviation?",
+        "explain": "The average of the squares is 36 ÷ 4 = 9. The square root is 3.",
+        "value": 3,
+        "unit": "units"
+      }
     }
   ]
 }

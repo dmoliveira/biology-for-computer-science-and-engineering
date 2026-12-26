@@ -21,7 +21,24 @@
       ],
       "exercise": "Draw two graphs compatible with two variables rising together.",
       "solution": "One has A influencing B. Another has a third variable influencing both A and B. Correlation alone does not select a graph.",
-      "chapter": 9
+      "chapter": 9,
+      "refs": [
+        "46.1",
+        "feedback"
+      ],
+      "term": "Directed graph",
+      "definition": "A set of nodes linked by edges that have a specified source and destination.",
+      "heading": "Can a graph tell us why two things change together?",
+      "detail": "Imagine a pond where sunlight warms the water and raises the daytime activity of insects. An edge joining warmth and activity could summarize their correlation. A different diagram could show both receiving input from sunlight. They are two useful graphs for different questions. Introducing an arrow of direct influence commits you to an extra claim that the paired observations alone cannot settle.",
+      "bridge": "A typed edge can store the relation, direction, time window, evidence and units. Keep these attributes when merging datasets. A search for the shortest route through a graph that mixes “measured together” and “flows into” might return a sequence with no physical interpretation.",
+      "hint": "Look for a relationship where reversing the endpoints changes the claim.",
+      "reason": "A signal sent from A to B defines a sender and receiver. Sending one back would require another edge.",
+      "task": {
+        "prompt": "A graph has A → B, A → C, B → D and D → A. From A, how many other nodes can you reach in at most two steps?",
+        "explain": "B and C are one step away. D is reached through B. Count each destination once.",
+        "value": 3,
+        "unit": "nodes"
+      }
     },
     {
       "id": "systems-2",
@@ -36,7 +53,23 @@
       ],
       "exercise": "A model needs the last two readings for each update. Describe its state.",
       "solution": "Store an ordered pair of current and previous readings. At each step shift the current reading into the previous slot before replacing it.",
-      "chapter": 45
+      "chapter": 45,
+      "refs": [
+        "feedback"
+      ],
+      "term": "State variable",
+      "definition": "A quantity retained by a model to determine its next state together with inputs and an update rule.",
+      "heading": "What would you save at a checkpoint?",
+      "detail": "A lake model that uses only water depth might work for a short period with a known inflow schedule. Predicting that schedule introduces new variables such as upstream storage. If evaporation depends on yesterday’s temperature, you may need that value too. The smallest useful state depends on the question, the time step and the information supplied from outside.",
+      "bridge": "Pause a simulation and restart it using only the saved state and identical future inputs. A mismatch can expose hidden dependencies, from an unrecorded lag to the state of a random number generator. Successful replay verifies implementation consistency while leaving the biological assumptions open.",
+      "hint": "Ask which piece of the pond’s history can still influence its future.",
+      "reason": "An upstream store can deliver different amounts of water to ponds that look identical today. Including the store and release rule preserves that distinction.",
+      "task": {
+        "prompt": "An update depends on the current and two preceding temperatures. How many temperature values must be available to compute the next one?",
+        "explain": "You need the present sample plus two earlier samples. A rolling buffer can discard the oldest after each update.",
+        "value": 3,
+        "unit": "values"
+      }
     },
     {
       "id": "systems-3",
@@ -51,7 +84,23 @@
       ],
       "exercise": "Find the fixed point of x next = 0.5x + 4. Check it by substitution.",
       "solution": "Set x equal to 0.5x + 4 to get x = 8. Starting at eight returns eight. Deviations halve.",
-      "chapter": 45
+      "chapter": 45,
+      "refs": [
+        "feedback"
+      ],
+      "term": "Attracting fixed point",
+      "definition": "A state unchanged by an update rule that draws sufficiently close starting states toward it over time.",
+      "heading": "How can the same balance behave differently?",
+      "detail": "Place a marble at the bottom of a bowl and another on the top of a rounded hill. Either can sit at rest in an idealized model. Displace them slightly and their trajectories part ways. In a biological model the equilibrium may represent a balance of continual flows. Perturbing a store slightly reveals whether those flows restore or amplify the difference.",
+      "bridge": "For a scalar update xₙ₊₁ = f(xₙ), first solve f(x) = x. Near a smooth fixed point a slope with magnitude below one gives local attraction. At exactly one in magnitude, the linear test alone can be inconclusive.",
+      "hint": "Consider the absolute value of the multiplier.",
+      "reason": "The factor −0.7 reverses direction and reduces magnitude to 70 percent at every step. A sign flip by itself says little about convergence.",
+      "task": {
+        "prompt": "For x next = 0.75x + 5, what value of x stays fixed?",
+        "explain": "Set x equal to 0.75x + 5. Subtract 0.75x from both sides to get 0.25x = 5.",
+        "value": 20,
+        "unit": "units"
+      }
     },
     {
       "id": "systems-4",
@@ -66,7 +115,23 @@
       ],
       "exercise": "With no delay, subtract the current error instead. What happens?",
       "solution": "The next error is zero for any initial value. With the same unit gain, the delay has changed the behavior.",
-      "chapter": 33
+      "chapter": 33,
+      "refs": [
+        "feedback"
+      ],
+      "term": "Time delay",
+      "definition": "A gap between the state being sensed and the action or observation that depends on it.",
+      "heading": "When has a trajectory really repeated?",
+      "detail": "A delayed rule can produce the same current reading twice with different futures. Suppose the error now is 1. With a previous error of 1, the next error will be 0 under the example rule. With a previous error of −1, the next error will be 2. You can only conclude that the trajectory has repeated when the full state recurs under the same rule and inputs.",
+      "bridge": "Use ordered pairs (previous, current) as keys when detecting cycles in this integer recurrence. In floating-point simulations, almost identical readings can arise without an exact cycle. Check several subsequent states before interpreting a near return as evidence of periodic behavior.",
+      "hint": "Identify which sample is subtracted from the current reading.",
+      "reason": "A one-step lag means the correction uses the preceding error, even after the system has moved past the target.",
+      "task": {
+        "prompt": "A delayed rule subtracts 0.5 times the previous error from the current one. Previous is 6 and current is −2. What is next?",
+        "explain": "The controller subtracts 3 from −2. It briefly increases the deviation even though its response opposed the earlier error.",
+        "value": -5,
+        "unit": "units"
+      }
     },
     {
       "id": "systems-5",
@@ -81,7 +146,54 @@
       ],
       "exercise": "Give two more positive pairs that predict level 5 and describe the whole family.",
       "solution": "Examples are (5,1) and (15,3). Every pair with inflow equal to five times the loss coefficient produces that level.",
-      "chapter": 1
+      "chapter": 1,
+      "refs": [
+        "identifiability"
+      ],
+      "term": "Identifiability",
+      "definition": "The ability to distinguish different parameter values from the observations a model makes available.",
+      "heading": "Could perfect observations still leave doubt?",
+      "detail": "If the only observable is the ratio of two parameters, scaling both by any positive constant preserves every prediction. This ambiguity exists even with flawless measurements. A different difficulty arises when parameters could in principle be distinguished but the measurements are too noisy or sparse. More precise readings can help with the second difficulty and leave the first untouched.",
+      "bridge": "Plot prediction error over a grid of candidate parameter pairs. A long valley of equally good fits warns against reporting one optimizer result as a unique discovery. A useful follow-up is to ask which predictions remain consistent across that valley.",
+      "hint": "Look for a quantity that would differ between the two parameter pairs.",
+      "reason": "Knowing the inflow fixes the numerator. With a known nonzero steady level the loss coefficient then follows from division.",
+      "task": {
+        "prompt": "Steady storage is 8 units and an independent record gives inflow 20 units per day. What is the loss coefficient?",
+        "explain": "If storage equals inflow divided by loss coefficient, rearranging gives 20 ÷ 8 per day.",
+        "value": 2.5,
+        "unit": "per day"
+      }
+    },
+    {
+      "id": "systems-6",
+      "title": "When a time step invents oscillations",
+      "body": "A model of continuous loss can decline smoothly even when a program simulating it jumps below zero. The explicit Euler method uses the current rate to estimate change over an entire step. If that rate changes substantially before the step ends, the approximation can overshoot the physical range.",
+      "example": "For a store with loss rate 2x per hour, an Euler step of h hours gives x next = (1 − 2h)x. Starting at 8, a step of 0.75 hours produces −4. The exact solution 8 exp(−2t) stays positive at every finite time.",
+      "question": "What should you investigate first when this simulation reports negative stored water?",
+      "answer": "The integration rule and step size",
+      "distractors": [
+        "Whether negative water has appeared in the pond",
+        "Whether the y axis needs a brighter color"
+      ],
+      "exercise": "Compare one step of 0.5 hours with two steps of 0.25 hours starting at 8. Which is nearer the exact value at 0.5 hours?",
+      "solution": "One coarse step gives 0. Two shorter steps give 8 → 4 → 2. The exact value is 8/e, about 2.94. The shorter steps come closer but still underestimate the amount.",
+      "refs": [
+        "feedback",
+        "euler"
+      ],
+      "term": "Euler method",
+      "definition": "A numerical update that adds the current rate of change multiplied by a chosen time step.",
+      "heading": "Two tests for the price of one",
+      "detail": "With positive loss coefficient k, the factor 1 − kh must have magnitude below one for deviations to decay in this linear update. A physical amount also needs a nonnegative multiplier. Values between −1 and 0 pass the decay test but fail the sign test. Even a step that passes both tests can give an inaccurate estimate at the time of interest.",
+      "bridge": "Compare h, h/2 and h/4 over exactly the same simulated duration. Record the differences and the work required. Add assertions for invariants such as nonnegative mass. Clipping each negative value to zero can hide the source of the error.",
+      "hint": "The exact model has a positive exponential solution. Which step translates it into a sequence of numbers?",
+      "reason": "An explicit time step can use the initial loss rate for too long. It can generate a negative estimate in an otherwise positive model.",
+      "task": {
+        "prompt": "With k = 3 per hour, h = 0.2 hours and initial amount 50, what does one Euler step predict?",
+        "explain": "The multiplier is 1 − 3 × 0.2 = 0.4. Multiplying 50 by 0.4 gives 20.",
+        "value": 20,
+        "unit": "units"
+      }
     }
   ]
 }

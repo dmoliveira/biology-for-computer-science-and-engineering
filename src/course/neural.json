@@ -21,7 +21,26 @@
       ],
       "exercise": "Why might two equally strong inputs have unequal effects?",
       "solution": "Different positions along a dendrite can lead to different attenuation or timing before signals combine.",
-      "chapter": 35
+      "chapter": 35,
+      "refs": [
+        "35.1"
+      ],
+      "term": "Axon",
+      "definition": "A specialized neuronal process that typically carries signals away from the region where spikes begin.",
+      "heading": "How can a thin branch matter?",
+      "detail": "A voltage change at a dendrite spreads along a cell through local currents. Some current flows across the membrane, so the size and timing of the change can depend on the path to the cell body. Dendrites may also contain active channels that amplify or reshape signals. In many neurons an initial segment near the beginning of the axon is especially important for starting spikes.",
+      "bridge": "A graph with one node per neuron may be adequate to ask whether a path exists. To ask whether two inputs on neighboring branches reinforce each other, represent the branches separately. The smallest useful model changes with the question.",
+      "hint": "Follow the long process between the cell body and the distant terminals.",
+      "reason": "The axon usually carries spikes toward output terminals. The nucleolus and Golgi apparatus have roles in making and processing cellular components.",
+      "task": {
+        "prompt": "A model gives a long and a short dendritic path identical weights and no delays. Which feature has it discarded?",
+        "explain": "A connection list can preserve endpoints and counts while omitting where a signal entered a particular cell.",
+        "answer": "Location-dependent attenuation",
+        "distractors": [
+          "Which neurons share a connection",
+          "How many input nodes there are"
+        ]
+      }
     },
     {
       "id": "neural-2",
@@ -36,7 +55,24 @@
       ],
       "exercise": "A voltage moves from −70 to −55 millivolts. Find the change.",
       "solution": "Final minus initial is +15 millivolts. The inside has become less negative relative to the outside.",
-      "chapter": 35
+      "chapter": 35,
+      "refs": [
+        "35.2",
+        "lif"
+      ],
+      "term": "Membrane potential",
+      "definition": "The electrical potential difference across a membrane, usually expressed as the inside relative to the outside.",
+      "heading": "How can an electrically neutral solution support voltage?",
+      "detail": "Most positive and negative charges in the fluid on either side balance one another. A small excess near the membrane can still create a measurable voltage across that thin layer. Maintaining concentration differences and controlling which ions have open paths are separate tasks. Changing the available paths can shift voltage rapidly without moving most of the ions.",
+      "bridge": "A voltmeter needs two reference points. Swapping the leads changes the sign of the reported value while the physical membrane remains the same. Document that sign convention in every graph and calculation. An apparent reversal can otherwise be a bookkeeping error.",
+      "hint": "Read the voltage as inside minus outside.",
+      "reason": "A negative difference means the inside has lower electrical potential. It says nothing about every individual ion having a negative charge.",
+      "task": {
+        "prompt": "An instrument reports outside minus inside as +62 mV. Express inside minus outside.",
+        "explain": "Reversing the two terms in a difference changes its sign. Neither physical location changes potential.",
+        "value": -62,
+        "unit": "mV"
+      }
     },
     {
       "id": "neural-3",
@@ -51,7 +87,24 @@
       ],
       "exercise": "Why might two inputs close together trigger a spike while widely separated ones fail?",
       "solution": "The first input decays over time. The second can build on what remains if it arrives early enough.",
-      "chapter": 35
+      "chapter": 35,
+      "refs": [
+        "35.2",
+        "lif"
+      ],
+      "term": "Refractory period",
+      "definition": "A period following a spike when another spike is impossible or requires stronger stimulation.",
+      "heading": "Why does a spike end?",
+      "detail": "Early in many axonal spikes, inward current reinforces depolarization. That reinforcing process is temporary. Some channels become unavailable and other channels allow an outward current that helps restore a lower voltage. These processes overlap, so the cell’s response to a new input depends on the time since the previous spike. Propagation along the axon involves neighboring regions each producing a local voltage change.",
+      "bridge": "A threshold model can mark spike times without drawing the detailed voltage waveform. Its reset is a rule chosen by the modeler. A version lacking a refractory interval can produce unrealistically short gaps when given a strong input. Decide whether counting events or understanding channel recovery is the goal.",
+      "hint": "Some channels need time to become available again.",
+      "reason": "A previous spike temporarily changes channel availability and membrane currents, limiting how quickly another can be generated.",
+      "task": {
+        "prompt": "An idealized model requires at least 5 milliseconds between spikes. What is its maximum sustained rate per second?",
+        "explain": "One second contains 1,000 milliseconds. Dividing by the minimum interval gives an upper bound of 200 events per second.",
+        "value": 200,
+        "unit": "spikes per second"
+      }
     },
     {
       "id": "neural-4",
@@ -66,7 +119,23 @@
       ],
       "exercise": "Construct two inputs summing to zero that could still cause a spike.",
       "solution": "Send +6 first, crossing a threshold of 5. Send −6 later. Their daily sum misses the earlier event.",
-      "chapter": 35
+      "chapter": 35,
+      "refs": [
+        "35.2"
+      ],
+      "term": "Synapse",
+      "definition": "A specialized contact where a neuron communicates with another cell.",
+      "heading": "What makes a connection inhibitory?",
+      "detail": "In a chemical synapse, released messenger molecules bind to receptors on a receiving cell. Opening a channel can bring the voltage closer to the spike threshold, farther away, or make it harder for another input to change the voltage. The effect depends on the receptor and the electrical state of the receiver. A messenger name alone does not specify the sign of every response.",
+      "bridge": "Compare two arrays of input values with the same sum. If one arrives in a burst and the other over many seconds, a leaky receiver may respond quite differently. Summation over time and summation across locations are separate approximations. A single weighted sum collapses both.",
+      "hint": "Imagine exchanging the order of a positive and negative event without changing their magnitudes.",
+      "reason": "A daily total retains an aggregate. It discards the order and intervals that determine which changes overlap.",
+      "task": {
+        "prompt": "Inputs of +4, −3 and +5 arrive simultaneously with no leak during this bin. What is the net change?",
+        "explain": "The signed sum is 4 − 3 + 5 = 6. With separate bins and a reset the same events could produce another outcome.",
+        "value": 6,
+        "unit": "model units"
+      }
     },
     {
       "id": "neural-5",
@@ -81,7 +150,55 @@
       ],
       "exercise": "Give two four-spike sequences with the same one-second rate and different spacing.",
       "solution": "Times of 0.1, 0.2, 0.3, 0.4 seconds and 0.1, 0.35, 0.6, 0.85 seconds both give four per second.",
-      "chapter": 35
+      "chapter": 35,
+      "refs": [
+        "35.2",
+        "encoding"
+      ],
+      "term": "Firing rate",
+      "definition": "The number of spikes divided by a stated observation interval.",
+      "heading": "Which clock are you using?",
+      "detail": "A recording might contain a short burst followed by a quiet interval. A one-second average gives the same value wherever those spikes fall within that second. A moving window follows the burst more closely. At the other extreme a very narrow window often contains zero or one spike, so the displayed rate can jump sharply between adjacent samples.",
+      "bridge": "Choose a window before comparing conditions. Taking the busiest interval from one record and a complete average from another mixes two measurement rules. Report the event count and observation duration alongside the rate so another reader can reconstruct it.",
+      "hint": "Convert the observation interval into seconds before dividing.",
+      "reason": "Half a second contains 12 events. At the same average rate a full second would contain 24.",
+      "task": {
+        "prompt": "A burst has eight events in 40 milliseconds, then no more for the rest of a second. What is its rate over the initial 40 milliseconds?",
+        "explain": "Forty milliseconds is 0.04 seconds, so 8/0.04 = 200. Over the entire second the rate is only eight.",
+        "value": 200,
+        "unit": "spikes per second"
+      }
+    },
+    {
+      "id": "neural-6",
+      "title": "Delays along a pathway",
+      "body": "A reflex can involve a sensory neuron, one or more central connections and a motor neuron. Signals take time to travel, and each chemical synapse adds another delay. A movement also depends on how quickly the muscle responds. A single reaction time combines all these contributions.",
+      "example": "A signal travels 0.6 metres at 30 metres per second, taking 20 milliseconds. A second segment takes 15 milliseconds. Adding a 2 millisecond connection delay gives a total of 37 milliseconds before any additional mechanical delay.",
+      "question": "What happens if the length of one segment doubles while its conduction speed stays the same?",
+      "answer": "That segment’s travel time doubles",
+      "distractors": [
+        "Every synaptic delay doubles",
+        "The entire path time must double"
+      ],
+      "exercise": "Two parallel routes start together and take 18 and 28 ms. A receiver requires both messages. When can it respond if processing takes 3 ms?",
+      "solution": "The slower route sets the earliest time at 28 ms. Add 3 ms to get 31 ms.",
+      "refs": [
+        "35.4",
+        "35.2"
+      ],
+      "term": "Latency",
+      "definition": "Elapsed time between a specified input event and a specified response.",
+      "heading": "What does myelin change?",
+      "detail": "Myelin wraps parts of many axons. At gaps between wrapped segments, specialized regions regenerate spikes. Current spreads rapidly along the insulated sections, reducing the time needed for a signal to cover a distance. An illustration with regular segments is a useful guide, although actual segment lengths and speeds vary between axons.",
+      "bridge": "Draw each delay as an edge weight. For a serial path, add delays. For parallel paths, the first arriving input may trigger an event or the receiver may wait for several inputs. Both interpretations use the same graph and weights. The decision rule changes the predicted latency.",
+      "hint": "Write travel time as distance divided by speed for the changed segment alone.",
+      "reason": "Only the changed segment is guaranteed to take twice as long. Other delays remain independent of its length under these assumptions.",
+      "task": {
+        "prompt": "A signal travels 1.2 m at 40 m/s and incurs 6 ms of other delays. Estimate total latency in milliseconds.",
+        "explain": "Divide 1.2 by 40 to get 0.03 seconds. That is 30 ms of travel plus 6 ms elsewhere.",
+        "value": 36,
+        "unit": "ms"
+      }
     }
   ]
 }

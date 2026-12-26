@@ -21,7 +21,24 @@
       ],
       "exercise": "A population shifts from 20 to 30 striped individuals. Is that enough to show a frequency change?",
       "solution": "No. If the total also rises from 100 to 150, the fraction stays at 20 percent. Inheritance must also be established for a genetic claim.",
-      "chapter": 18
+      "chapter": 18,
+      "refs": [
+        "18.1",
+        "19.1"
+      ],
+      "term": "Allele frequency",
+      "definition": "The fraction of copies of a gene represented by a particular version in a population.",
+      "heading": "What do you count?",
+      "detail": "A diploid plant carries two copies of a particular nuclear gene. For two variants, A and a, the possible pairs are AA, Aa and aa. Count an AA plant twice and an Aa plant once toward the A total. A sample of 50 such plants contains 100 copies. This distinction matters whenever the same outward appearance can result from different pairs.",
+      "bridge": "Imagine storing one row per plant and a second table with one row per gene copy. The same filter on the two tables can produce different percentages. Write down the denominator for your claim before grouping rows or plotting a trend.",
+      "hint": "Decide whether the change is inherited and whether it spans generations.",
+      "reason": "A frequency shift tracks differences in inherited variation across generations. An individual growing or changing color with the season does not establish that shift.",
+      "task": {
+        "prompt": "In a diploid population with 12 AA, 6 Aa and 2 aa plants, what percentage of copies are A?",
+        "explain": "There are 2 × 12 + 6 = 30 copies of A among 40 copies in total.",
+        "value": 75,
+        "unit": "%"
+      }
     },
     {
       "id": "evolution-2",
@@ -36,7 +53,23 @@
       ],
       "exercise": "Predict what might happen if the bark became pale. Name one reason the prediction could fail.",
       "solution": "A pale form could become less visible. The effect may be weak if predators find moths mainly through other senses.",
-      "chapter": 19
+      "chapter": 19,
+      "refs": [
+        "19.3"
+      ],
+      "term": "Relative fitness",
+      "definition": "Reproductive contribution measured against that of a reference group in the same environment.",
+      "heading": "Why successful survival can mislead",
+      "detail": "Surviving to adulthood is only one step toward leaving descendants. Imagine two groups of beetles. One has higher juvenile survival but produces fewer offspring per adult. Comparing the full life cycle could reverse the ranking inferred from survival alone. Even that ranking can shift when resources change or a once-rare trait becomes common enough for predators to notice it.",
+      "bridge": "An optimization algorithm often uses a score written by a designer. Here the relevant outcome emerges from many interactions in a particular place and time. If you simulate selection, document exactly which stages affect your counts and which you have held equal.",
+      "hint": "What would have to pass from parents to their offspring?",
+      "reason": "Camouflage may help particular individuals survive. An inherited shift in color also needs inheritance of the relevant differences and an effect on reproductive contribution.",
+      "task": {
+        "prompt": "Two equal-sized groups leave 60 and 80 descendants. Express the first group’s contribution as a percentage of the second.",
+        "explain": "With equal starting sizes, the ratio of the per-individual contributions is 60 ÷ 80. The reference group supplies the denominator.",
+        "value": 75,
+        "unit": "%"
+      }
     },
     {
       "id": "evolution-3",
@@ -51,7 +84,23 @@
       ],
       "exercise": "Find the chance that four draws all share a color, allowing either color.",
       "solution": "Four blue and four gold are disjoint. Each has probability 1/16, so together they have probability 1/8.",
-      "chapter": 19
+      "chapter": 19,
+      "refs": [
+        "19.2"
+      ],
+      "term": "Genetic drift",
+      "definition": "Random change in inherited variant frequencies from one generation to another through finite sampling.",
+      "heading": "What happens over many runs?",
+      "detail": "Begin a collection of small imaginary populations with identical frequencies. Sample the next generation from the current one each time. The trajectories spread apart even though no color has an advantage. If one color disappears, sampling the remaining color cannot bring it back. Averages across all populations can stay near the starting frequency while individual populations become very different.",
+      "bridge": "An ensemble is a collection of runs from the same assumptions. Save each random seed and report how often a variant disappears by a chosen generation. Printing only the average trajectory conceals the very phenomenon the simulation is meant to teach.",
+      "hint": "Compare the size of one token relative to its whole sample.",
+      "reason": "A few extra copies can shift a small population’s frequency by a large fraction. Chance still operates in large populations, usually with smaller relative swings.",
+      "task": {
+        "prompt": "One blue token replaces one yellow in a sample of 20. By how many percentage points does the blue frequency rise?",
+        "explain": "One additional blue token divided by 20 is 0.05. Express the difference as five percentage points.",
+        "value": 5,
+        "unit": "points"
+      }
     },
     {
       "id": "evolution-4",
@@ -66,7 +115,24 @@
       ],
       "exercise": "If 90 resident gene copies have frequency 0.2 and 10 incoming copies have frequency 0.8, find the pooled frequency.",
       "solution": "Residents contribute 18 copies of the variant and newcomers contribute 8. The result is 26 out of 100.",
-      "chapter": 19
+      "chapter": 19,
+      "refs": [
+        "19.2",
+        "18.2"
+      ],
+      "term": "Gene flow",
+      "definition": "Movement of inherited variants between populations when migrants or their reproductive cells contribute to descendants.",
+      "heading": "How much can two populations mix?",
+      "detail": "Suppose local parents supply 90 percent of the gene copies in a cohort and a second island supplies the rest. The starting frequency in that cohort is a weighted average of the source frequencies, assuming representative contributions. A rare arrival that leaves many descendants may matter more than frequent visitors that leave none. Repeated exchange can counter divergence from other causes.",
+      "bridge": "Store direction and weight on every edge of a migration graph. A route that is downhill for floating seeds may have no corresponding upstream route. An undirected map would imply a path that the dispersal mechanism cannot support.",
+      "hint": "Which observation follows movement through to reproduction?",
+      "reason": "Offspring produced using pollen from another island include a genetic contribution from that source. Movement of individuals alone leaves that contribution uncertain.",
+      "task": {
+        "prompt": "Local sources have variant frequency 20% and outsiders 60%. Outsiders supply one quarter of copies. What is the expected frequency in the mixture?",
+        "explain": "Three quarters of 20 plus one quarter of 60 gives 15 + 15 = 30 percent.",
+        "value": 30,
+        "unit": "%"
+      }
     },
     {
       "id": "evolution-5",
@@ -81,7 +147,58 @@
       ],
       "exercise": "How many rooted binary groupings are possible for three distinct tips?",
       "solution": "There are three choices for the closest pair. Swapping left and right children creates no new grouping.",
-      "chapter": 20
+      "chapter": 20,
+      "refs": [
+        "20.1",
+        "20.2"
+      ],
+      "term": "Clade",
+      "definition": "A common ancestor together with all of its descendants.",
+      "heading": "Where should you start reading?",
+      "detail": "Find two tips and walk backward from each toward the root. Their first shared node is the most recent common ancestor represented in the tree. All tips descended from that node belong to the corresponding clade. An unresolved branch with several descendants may reflect uncertainty about the order of splitting. It need not mean that every split happened at the same instant.",
+      "bridge": "A parent-pointer representation makes ancestry queries independent of the order in which children are stored. Test your implementation by reversing each child list. A change in any ancestry answer indicates that a display choice has leaked into your reasoning.",
+      "hint": "Look for the innermost parentheses that enclose two names.",
+      "reason": "Oak and beech share the inner node. The lineage to fern joins them farther back toward the root.",
+      "task": {
+        "prompt": "In the rooted tree ((A,(B,C)),(D,E)), how many tips descend from the most recent common ancestor of A and C?",
+        "explain": "Walk back from C past the split with B until the lineage joins A. A, B and C descend from that node.",
+        "value": 3,
+        "unit": "tips"
+      }
+    },
+    {
+      "id": "evolution-6",
+      "title": "When similarity evolves twice",
+      "body": "A bird wing and a bat wing perform a similar task. Both also contain bones inherited from a common forelimb pattern. Powered flight evolved separately in these lineages. Whether two features reflect common inheritance or independent change depends on exactly which feature you compare.",
+      "example": "Code a vertebrate diagram twice. A column for a forelimb with a single upper bone groups a bat with a cat and a bird. A column for a wing used for flight gives a different grouping.",
+      "question": "What is the strongest example of convergence here?",
+      "answer": "Independent origins of powered flight in birds and bats",
+      "distractors": [
+        "Inheritance of an upper limb bone from a common ancestor",
+        "Rotation of a tree on the page"
+      ],
+      "exercise": "Explain why a tree built using only the ability to fly might group a butterfly, a bat and a bird together.",
+      "solution": "The single character captures a shared performance. The structures that produce it differ, and comparisons of many independent features place those animals on different branches.",
+      "refs": [
+        "20.2",
+        "18.1"
+      ],
+      "term": "Convergent evolution",
+      "definition": "Independent evolution of similar features in separate lineages.",
+      "heading": "Why similar solutions recur",
+      "detail": "Air and water place physical constraints on moving bodies. Streamlined forms appear in groups whose ancestors had different shapes and lifestyles. To test whether a trait arose repeatedly, map the trait onto a tree inferred using additional evidence. The result depends on what is known about ancestors and on the possibility that some descendants lost the trait.",
+      "bridge": "Feature selection can determine the clusters you see. Correlated measurements of the same aerodynamic surface may count the same evidence many times. A useful sensitivity check drops an entire group of related measurements and asks which relationships remain supported.",
+      "hint": "Focus on the function that arose independently.",
+      "reason": "Birds and bats inherited parts of their limb plan from a shared ancestor, while their adaptations for powered flight arose separately.",
+      "task": {
+        "prompt": "Two programs independently implement image resizing. Which biological comparison most closely matches the shared function?",
+        "explain": "Independent design can give a common function. The analogy ends where deliberate design begins, since evolution has no intended destination.",
+        "answer": "Convergent features",
+        "distractors": [
+          "Inherited features from one recent ancestor",
+          "Random reordering of tips"
+        ]
+      }
     }
   ]
 }

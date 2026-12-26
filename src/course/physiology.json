@@ -21,7 +21,23 @@
       ],
       "exercise": "Name a sensor, effector and disturbance for a greenhouse.",
       "solution": "A thermometer measures air temperature. A vent changes heat transfer. Incoming sunlight disturbs the temperature.",
-      "chapter": 33
+      "chapter": 33,
+      "refs": [
+        "33.3"
+      ],
+      "term": "Effector",
+      "definition": "A cell, tissue or organ that carries out a response to a control signal.",
+      "heading": "How can a body stay warm and lose heat?",
+      "detail": "Body temperature reflects a balance between heat production and heat loss. Muscle activity adds heat even in the cold. Blood flow near the skin changes the rate of exchange with the surroundings. Evaporating sweat removes heat from the skin. Each process can keep running while their effects cancel. A flat temperature trace can hide vigorous activity on both sides of the balance.",
+      "bridge": "Imagine a telemetry system that logs the thermostat output but omits the room temperature. You could see when the system commands cooling. You could never tell from that record alone whether a window was open, the compressor had failed or the room reached its target.",
+      "hint": "Trace the path from detecting warmth to doing something about it.",
+      "reason": "Glands release fluid whose evaporation can cool the skin. The temperature signal informs that action, while the glands carry it out.",
+      "task": {
+        "prompt": "A model animal generates 70 J of heat and loses 95 J over one second. What is the signed change in stored heat?",
+        "explain": "Subtract loss from production. A negative balance means stored energy fell over this interval.",
+        "value": -25,
+        "unit": "J"
+      }
     },
     {
       "id": "physiology-2",
@@ -36,7 +52,23 @@
       ],
       "exercise": "Compare two resistances of 4 in series and in parallel for a pressure drop of 16.",
       "solution": "Series gives 16 divided by 8, or 2. Parallel gives two paths carrying 4 each, or 8 total.",
-      "chapter": 40
+      "chapter": 40,
+      "refs": [
+        "40.4"
+      ],
+      "term": "Flow resistance",
+      "definition": "Pressure drop per unit of flow under specified conditions.",
+      "heading": "Why have so many small vessels?",
+      "detail": "One narrow capillary resists flow strongly. Thousands in parallel can still carry a large total flow. Their combined cross-sectional area is much greater than that of the artery supplying them. For a given total volume moving through the network each second, a larger combined area means slower average motion through it. That gives substances time to move between blood and nearby tissues.",
+      "bridge": "At a junction without storage, the flow arriving must equal the sum leaving. Apply this check to a vascular network just as you would to a circuit. If your computed rates disagree, inspect the boundary, units and any compartments that can expand.",
+      "hint": "Imagine keeping the driving pressure unchanged while narrowing a path.",
+      "reason": "The steady model divides the same pressure drop by twice the resistance. In a body, the pressure and other pathways may also change.",
+      "task": {
+        "prompt": "Three parallel paths each have resistance 6. The common pressure drop is 18. What is the combined flow?",
+        "explain": "Each path carries 18 ÷ 6 = 3. The three paths together carry 9.",
+        "value": 9,
+        "unit": "flow units"
+      }
     },
     {
       "id": "physiology-3",
@@ -51,7 +83,24 @@
       ],
       "exercise": "What is missing if a diagram shows only a large surface and no blood movement?",
       "solution": "Without renewal of blood the gradient can fall. Large area alone cannot guarantee a sustained transfer.",
-      "chapter": 39
+      "chapter": 39,
+      "refs": [
+        "39.2",
+        "39.4"
+      ],
+      "term": "Partial pressure",
+      "definition": "The share of total pressure attributable to one gas in a mixture.",
+      "heading": "What keeps oxygen moving?",
+      "detail": "An oxygen molecule travels through air, a wet surface and a thin barrier before entering blood. Much of the oxygen in blood binds to hemoglobin. Binding allows the blood to carry a large amount while the dissolved portion sets its oxygen partial pressure. Blood flow then carries the oxygen away. A large exchange surface alone does little when fresh air or circulating blood fails to reach it.",
+      "bridge": "Think of three stages in series. Supplying air, crossing a surface and carrying oxygen away all matter. A model of the middle stage can predict the effect of changing thickness at fixed gradients. It cannot tell you how the whole chain responds if the gradient changes too.",
+      "hint": "Check where thickness appears in the transfer expression.",
+      "reason": "A thinner barrier shortens the diffusion path. With the same area and pressure difference, the predicted transfer rate goes up.",
+      "task": {
+        "prompt": "Transfer is 12 units per second. Area triples and the pressure difference halves, with thickness unchanged. What is the new rate?",
+        "explain": "The factors multiply. The new rate is 12 × 3 × 0.5.",
+        "value": 18,
+        "unit": "units per second"
+      }
     },
     {
       "id": "physiology-4",
@@ -66,7 +115,24 @@
       ],
       "exercise": "How many intervals reduce 160 to 10 under that rule?",
       "solution": "Four halvings give 80, 40, 20 and 10. This assumes no new input.",
-      "chapter": 37
+      "chapter": 37,
+      "refs": [
+        "37.2",
+        "37.4"
+      ],
+      "term": "Half-life",
+      "definition": "The interval over which a quantity falls to half its starting value under specified conditions.",
+      "heading": "Why do only some cells respond?",
+      "detail": "A hormone carried in blood passes many tissues. Whether a particular cell responds depends on its receptors and the machinery those receptors engage. Some signals change the activity of existing proteins quickly. Others alter which proteins the cell makes. Even if two cells encounter the same pulse, the peaks of their responses may occur at different times and last for different intervals.",
+      "bridge": "Separate a message’s lifetime in a queue from the work time of a subscriber. The analogy helps explain a delayed response. It breaks down when cells remove signal from circulation or change how sensitive they are to the next message.",
+      "hint": "Continue the sequence for one more halving.",
+      "reason": "Three halvings leave one eighth of 80. The absolute amount removed gets smaller at each step.",
+      "task": {
+        "prompt": "A pulse drops from 64 to 4 in 20 minutes with no further input and constant half-life. How long is one half-life?",
+        "explain": "The four intervals end at 32, 16, 8 and 4. Divide 20 minutes by four.",
+        "value": 5,
+        "unit": "minutes"
+      }
     },
     {
       "id": "physiology-5",
@@ -81,7 +147,55 @@
       ],
       "exercise": "Start at error 8 and gain 1.25. Compute three updates.",
       "solution": "Multiplying by −0.25 gives −2, 0.5 and −0.125. The alternating errors shrink.",
-      "chapter": 33
+      "chapter": 33,
+      "refs": [
+        "33.3",
+        "feedback"
+      ],
+      "term": "Gain",
+      "definition": "A factor that relates the size of a sensed error to the corrective action taken.",
+      "heading": "Does crossing the target imply failure?",
+      "detail": "Suppose the error starts at +4. A correction of 6 takes the system to −2. The next correction of −3 leaves +1. The sign keeps switching but the magnitude shrinks. Now imagine correcting by 8 on the first step, then −8 on the next. The system will trace the same excursion indefinitely if nothing else changes.",
+      "bridge": "Write out the update before tuning any parameter. If you accidentally use the previous sample, you have added state. A gain that works for the immediate response may give a completely different trace with that one-step delay. Compare both in the feedback lab.",
+      "hint": "Solve for a multiplier of −1 in the update rule.",
+      "reason": "When the gain is 2, the multiplier 1 − 2 equals −1. Signs alternate and the magnitude stays fixed.",
+      "task": {
+        "prompt": "Start with error 8 and gain 1.5 in the immediate model. What is the signed error after three steps?",
+        "explain": "Multiply by −0.5 each time. The successive errors are −4, +2 and −1.",
+        "value": -1,
+        "unit": "error units"
+      }
+    },
+    {
+      "id": "physiology-6",
+      "title": "How immune memory changes a response",
+      "body": "The body has several overlapping defenses. Physical barriers and rapidly responding cells form part of innate immunity. Adaptive immunity involves populations of lymphocytes with differing recognition properties. After a response subsides, some cells persist as memory cells. A later encounter with the same feature can then elicit a faster response.",
+      "example": "Sketch two curves over time. Let both start near the same baseline, but put the second peak earlier. The curves show a timing difference. The drawing alone cannot tell us which cell populations account for it.",
+      "question": "What could distinguish two systems with similar baseline activity?",
+      "answer": "Different populations of memory cells",
+      "distractors": [
+        "The same number of points on a graph",
+        "The same time units on the axis"
+      ],
+      "exercise": "Describe two ways that two response curves could have the same maximum yet differ biologically.",
+      "solution": "One could reach the maximum sooner. Another could persist much longer, giving a larger total response over time. Neither distinction is visible in the maximum alone.",
+      "refs": [
+        "42.1",
+        "42.2"
+      ],
+      "term": "Immune memory",
+      "definition": "A lasting change in adaptive immune cells that can affect a later response to a previously encountered feature.",
+      "heading": "What remains after a response subsides?",
+      "detail": "B cells can give rise to cells that secrete antibodies. Some T cells coordinate other cells, while others act on altered body cells. Much of the expanded population contracts as a response ends. Longer-lived cells can remain even when current activity is low. Recognition is selective, and a past response to one feature need not generalize to a very different one.",
+      "bridge": "Two programs can return the same value today while retaining different state for tomorrow. To represent that distinction in a diagram, use separate boxes for present activity and stored state. A single line for “immune strength” would hide the variety of responses across cells and time.",
+      "hint": "Which difference could persist when current activity is quiet?",
+      "reason": "A baseline measures activity now. A memory population can change a later response without making that baseline visibly different.",
+      "task": {
+        "prompt": "Two stylized curves reach their maxima on days 9 and 4 after their respective start times. By how much is the second time to peak shorter?",
+        "explain": "Measure time relative to each start. Subtract 4 days from 9 days.",
+        "value": 5,
+        "unit": "days"
+      }
     }
   ]
 }

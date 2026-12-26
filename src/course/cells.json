@@ -21,7 +21,27 @@
       ],
       "exercise": "List two reasons an animal cell diagram is a poor universal template.",
       "solution": "It omits plant walls and chloroplasts, and its nucleus misrepresents bacteria and archaea. Even some specialized animal cells lack a nucleus.",
-      "chapter": 4
+      "chapter": 4,
+      "refs": [
+        "4.2",
+        "4.3"
+      ],
+      "term": "Organelle",
+      "definition": "A specialized structure within a cell. Many eukaryotic organelles are compartments enclosed by membranes.",
+      "heading": "Whose cell is this?",
+      "detail": "Compare a leaf cell with a cell from the lining of a cheek. Both have a selective membrane and a busy interior. In a mature leaf cell a large central vacuole can occupy much of the volume. Water in this compartment presses the flexible contents against a relatively rigid wall. Cheek cells have a flexible outer surface and no cellulose wall. These structures make sense in the context of the forces each tissue experiences.",
+      "bridge": "A diagram that draws every cell at the same size hides another distinction. Many prokaryotic cells are much smaller than typical animal cells. When comparing two drawings, inspect the scale bars and the legend before counting visible structures. A missing feature can also be a limitation of the image.",
+      "hint": "Think of the machinery needed to build proteins. It can work without a membrane enclosing the DNA.",
+      "reason": "Ribosomes occur in prokaryotic and eukaryotic cells. A nucleus is one way to organize genetic material.",
+      "task": {
+        "prompt": "You see a nucleus and a cell wall but no chloroplasts. Which explanation remains possible?",
+        "explain": "Many root cells lack green chloroplasts. A nucleus rules out a bacterial cell, and animal cells lack walls. Other possibilities, such as a fungal cell, also exist.",
+        "answer": "A root cell from a flowering plant",
+        "distractors": [
+          "A typical animal muscle cell",
+          "A bacterial cell"
+        ]
+      }
     },
     {
       "id": "cells-2",
@@ -36,7 +56,27 @@
       ],
       "exercise": "Explain why a membrane model with one permeability for every substance can fail.",
       "solution": "It predicts the same ease of passage for oxygen and charged ions. Separate permeability terms capture the different routes.",
-      "chapter": 5
+      "chapter": 5,
+      "refs": [
+        "5.1",
+        "5.3"
+      ],
+      "term": "Selective permeability",
+      "definition": "The tendency of a boundary to let different substances cross at different rates.",
+      "heading": "What sets the direction of transport?",
+      "detail": "An open channel gives an ion a possible route. Direction depends on both the concentration difference and the electrical potential across the membrane. These influences can reinforce each other or cancel out. A pump couples transport to an energy source and can move material against this combined driving force. Cells spend energy maintaining differences that passive movement would otherwise reduce.",
+      "bridge": "In a circuit diagram, opening a switch creates a path. It does not provide a voltage. In the same way, conductance and driving force are separate quantities. This distinction will matter when you interpret a neuron’s voltage trace.",
+      "hint": "Which end of a phospholipid can interact favorably with the surrounding water?",
+      "reason": "Polar heads contact water on both sides of the bilayer. Most tails remain together in the interior, away from water.",
+      "task": {
+        "prompt": "A channel opens when the electrical and concentration forces on its ion cancel exactly. What net movement is expected through it at that instant?",
+        "explain": "The pathway exists, but the net driving force is zero. Individual ions can still move both ways.",
+        "answer": "Zero net movement",
+        "distractors": [
+          "Only inward movement",
+          "Only outward movement"
+        ]
+      }
     },
     {
       "id": "cells-3",
@@ -51,7 +91,23 @@
       ],
       "exercise": "Start with 70 and 30 particles under the same rule. Predict the next expected counts.",
       "solution": "Seven leave the first half and three enter it. The expected split is 66 and 34, still totaling 100.",
-      "chapter": 5
+      "chapter": 5,
+      "refs": [
+        "5.2"
+      ],
+      "term": "Diffusion",
+      "definition": "Spreading caused by random motion. In a simple uniform medium the net flux tends from higher to lower concentration.",
+      "heading": "Why does distance matter so much?",
+      "detail": "Imagine a particle taking one step left or right with equal probability every second. After many steps, a group of such particles remains centered near the start on average. Each particle, however, can wander far. The mean squared displacement grows in proportion to the number of independent steps. A typical distance therefore grows like the square root of elapsed time.",
+      "bridge": "A doubling of distance takes about four times as long in this model. Diffusion can be efficient across a thin membrane or a small cell, yet far too slow to distribute material along a large animal. Bulk flow carries material most of the way, leaving short final distances for diffusion. The square-root rule assumes there are no nearby confining walls or persistent drift.",
+      "hint": "Picture two equal groups of restless particles. Count crossings in both directions rather than tracking only one particle.",
+      "reason": "At equilibrium the two expected crossing rates match. Random fluctuations still occur, so exact equality at every tick is unlikely.",
+      "task": {
+        "prompt": "In an unbounded random walk a typical displacement is 5 µm after 2 seconds. Estimate the time for 15 µm under the same conditions.",
+        "explain": "The distance increases by a factor of three. Multiply the time by three squared to get 18 seconds.",
+        "value": 18,
+        "unit": "seconds"
+      }
     },
     {
       "id": "cells-4",
@@ -66,7 +122,27 @@
       ],
       "exercise": "Why is the word “impermeable” important when counting dissolved particles?",
       "solution": "A solute that can cross may redistribute and lose its sustained osmotic effect. The relevant time scale matters.",
-      "chapter": 5
+      "chapter": 5,
+      "refs": [
+        "5.2",
+        "30.5"
+      ],
+      "term": "Osmosis",
+      "definition": "Net movement of water across a selectively permeable barrier driven by a difference in water potential.",
+      "heading": "What keeps a plant upright?",
+      "detail": "Inside a plant cell, dissolved particles lower the tendency of water to leave. As water enters, the wall resists expansion and the pressure inside rises. This pressure, called turgor, supports soft stems and leaves. When water loss exceeds replacement, pressure can fall and a leaf can droop. Even a strong cell wall cannot supply the missing pressure by itself.",
+      "bridge": "An idealized water potential combines a pressure term and a solute term in the same units. Net water movement is toward lower water potential. Two compartments can have equal potentials while the terms differ. The simplified calculation ignores height and binding to surfaces, which can matter in soil or a tall tree.",
+      "hint": "Besides a solute difference, think of a mechanical force on the water.",
+      "reason": "An opposing pressure can balance the solute contribution to water potential. The water molecules continue to exchange even when volume stops changing.",
+      "task": {
+        "prompt": "One side has a pressure term of +0.4 and a solute term of −0.6 MPa. The other has total potential −0.4 MPa. Which way does water initially move?",
+        "explain": "The first total is −0.2 MPa. The second side is lower at −0.4 MPa, so water tends toward it in this model.",
+        "answer": "Toward the second side",
+        "distractors": [
+          "Toward the first side",
+          "Neither direction on average"
+        ]
+      }
     },
     {
       "id": "cells-5",
@@ -81,7 +157,57 @@
       ],
       "exercise": "After five minutes at those rates, how many additional parcels await dispatch? What assumption could fail?",
       "solution": "Ten extra parcels accumulate if no other route removes them. A change in dispatch rate would change the result.",
-      "chapter": 4
+      "chapter": 4,
+      "refs": [
+        "4.4",
+        "4.5"
+      ],
+      "term": "Vesicle",
+      "definition": "A small membrane-enclosed compartment that can transport material within a cell.",
+      "heading": "Which side stays inside?",
+      "detail": "Draw a dot inside a vesicle and imagine its membrane joining the outer cell membrane. When the membranes fuse, the vesicle interior opens to the outside. The dot can leave without passing through the oily interior of a bilayer. A protein anchored in that vesicle membrane can also become part of the cell surface while preserving which side faces the cargo.",
+      "bridge": "Map the path as a graph with compartments as nodes and permitted transfers as directed edges. A diagram of traffic rate alone does not describe where a parcel can go. Include destination and membrane orientation if the question involves the final location of a surface protein.",
+      "hint": "Look for the curved stacks in the illustration. This is a sorting point on the route from the endoplasmic reticulum.",
+      "reason": "The Golgi receives, modifies and sorts much of this cargo. The nucleolus contributes to ribosome assembly and the cell wall is an external support.",
+      "task": {
+        "prompt": "A cargo tag faces the inside of a vesicle. It stays attached to its membrane during fusion with the outer membrane. Which way does it face afterward?",
+        "explain": "Fusion makes the vesicle lumen continuous with the exterior without flipping the membrane.",
+        "answer": "The extracellular space",
+        "distractors": [
+          "The cell interior",
+          "The nuclear interior"
+        ]
+      }
+    },
+    {
+      "id": "cells-6",
+      "title": "The moving cell interior",
+      "body": "A cell contains an adaptable framework called the cytoskeleton. Filaments support shape, organize compartments and help move cargo. Some extend and shrink at their ends. Motor proteins can use chemical energy to move along them. The arrangement can change with the cell’s needs.",
+      "example": "An imaginary motor advances at 2 µm per second for 5 seconds, pauses for 3 and then returns 4 µm. Its path length is 14 µm, but its displacement from the start is 6 µm.",
+      "question": "Which measurement tells you how much total track the cargo traveled?",
+      "answer": "Sum of the lengths of all movements",
+      "distractors": [
+        "Final position alone",
+        "Time spent paused"
+      ],
+      "exercise": "A vesicle goes 8 µm to the right, 3 µm to the left and 2 µm to the right. Compute distance and displacement.",
+      "solution": "The path length is 13 µm. Taking right as positive gives a displacement of 7 µm.",
+      "refs": [
+        "4.5"
+      ],
+      "term": "Cytoskeleton",
+      "definition": "A changing network of protein filaments that contributes to cell shape, transport and movement.",
+      "heading": "Why have several kinds of filament?",
+      "detail": "Microtubules are hollow tubes that can support long-range transport. Thin actin filaments often form networks near the surface and help change the shape of a cell. Intermediate filaments in many animal cells resist stretching. One cable diagram would miss how different structures share mechanical and transport tasks.",
+      "bridge": "A position sensor sampled too slowly can miss an entire outward and return journey. A trajectory with identical start and end points might hide considerable activity. Report sampling interval, total path length and net displacement when a direction reversal is possible.",
+      "hint": "Break the journey at every turn and keep every segment length positive.",
+      "reason": "Distance accumulates regardless of direction. Displacement cancels opposite movements and can be zero after a long round trip.",
+      "task": {
+        "prompt": "Cargo travels 12 µm in 4 seconds, pauses 2 seconds and travels another 6 µm in 3 seconds. Find the mean speed over the full interval.",
+        "explain": "Total distance is 18 µm and the full interval is nine seconds including the pause.",
+        "value": 2,
+        "unit": "µm per second"
+      }
     }
   ]
 }

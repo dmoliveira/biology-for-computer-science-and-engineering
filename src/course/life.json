@@ -21,7 +21,27 @@
       ],
       "exercise": "A dormant seed looks inert. Write two reasons a motion detector would misclassify it.",
       "solution": "Movement is optional for life. Dormancy also slows the processes we might detect. A viable seed retains living cells and inherited information even when its outline stays still.",
-      "chapter": 1
+      "chapter": 1,
+      "refs": [
+        "1.2",
+        "4.3"
+      ],
+      "term": "Cell",
+      "definition": "A membrane-bounded unit of living organization. A single cell may be an entire organism or one part of a larger one.",
+      "heading": "Where does the fern end?",
+      "detail": "Follow a water molecule from the soil into a root cell. The cell has a boundary, yet that boundary lets some things pass. Once inside, water takes part in reactions and helps maintain pressure. As water leaves a leaf, more can enter through the roots. The fern keeps much of its shape while the individual molecules making it up come and go. Staying organized costs energy, even on a day when the plant barely grows.",
+      "bridge": "An engineer might look for a power supply, a boundary, a way to maintain internal conditions and a record that persists across generations. Test that list against a battery-powered toy and a dry seed. The toy can move and regulate speed. The seed can resume a much wider set of activities when conditions permit. Evidence from several timescales is more informative than a single snapshot.",
+      "hint": "A burning candle also consumes material. Look for a structure shared by plants and animals.",
+      "reason": "Both systems can grow and release heat. A fern maintains living cells with membranes, inherited information and organized chemical activity. A flame has no cellular organization.",
+      "task": {
+        "prompt": "A camera flags every moving object as alive. A windblown paper bag sets it off. What kind of classification error is that?",
+        "explain": "The detector said “alive” for a nonliving object. Missing a dormant seed would be the opposite error.",
+        "answer": "False positive",
+        "distractors": [
+          "False negative",
+          "Correct detection"
+        ]
+      }
     },
     {
       "id": "life-2",
@@ -36,7 +56,24 @@
       ],
       "exercise": "Pick a variable at each of three scales for a tree. Which two could be linked?",
       "solution": "Pore width, leaf water loss and forest humidity. Wider pores can increase water loss at a fixed humidity. Wind also matters when scaling up.",
-      "chapter": 1
+      "chapter": 1,
+      "refs": [
+        "1.2",
+        "44.1"
+      ],
+      "term": "Emergence",
+      "definition": "A property that appears through interactions among parts when they form a larger system.",
+      "heading": "How does a forest move water?",
+      "detail": "A stoma is a pore in a leaf. Two guard cells around it can change shape, adjusting the gap through which gases pass. A single pore affects a tiny volume of air. On a windless day, many leaves together can make the air within a canopy more humid. That humidity in turn slows evaporation from each leaf. The larger system changes the conditions experienced by its parts.",
+      "bridge": "Try estimating water loss by multiplying one pore’s loss by the number of pores. You have silently assumed equal openings and a common environment. To improve the estimate, divide the canopy into sunny and shaded regions and add their contributions. A useful hierarchy preserves the differences that affect the result.",
+      "hint": "Soil is a nonliving part of the environment. Which level includes that environment?",
+      "reason": "A population includes one species. A community adds other species. Physical conditions such as soil moisture belong in an ecosystem description.",
+      "task": {
+        "prompt": "A canopy has 40 sunlit leaves losing 3 units each per hour and 60 shaded leaves losing 1 unit each. Find total hourly loss.",
+        "explain": "Add 40 × 3 and 60 × 1. Multiplying the sunlit rate by 100 would overestimate loss by 120 units per hour.",
+        "value": 180,
+        "unit": "units per hour"
+      }
     },
     {
       "id": "life-3",
@@ -51,7 +88,24 @@
       ],
       "exercise": "Compare eight isolated unit cubes with a solid cube of side two. Where did the extra surface go?",
       "solution": "Eight cubes expose 48 square units. The large cube exposes 24. Joining faces hides half the total surface inside.",
-      "chapter": 4
+      "chapter": 4,
+      "refs": [
+        "4.2",
+        "4.3"
+      ],
+      "term": "Surface-to-volume ratio",
+      "definition": "Exposed area divided by enclosed volume. Its unit is inverse length.",
+      "heading": "Can a cell simply get bigger?",
+      "detail": "Exchange capacity often scales with available membrane area. If each unit of cytoplasm uses material at a similar rate, demand scales with volume. Doubling every length then quadruples potential exchange but multiplies demand by eight. The bigger cell faces a second problem. Material crossing the surface may have farther to travel to reach the center. A long thin shape, internal transport or extra folds can change those constraints.",
+      "bridge": "Compare a compact heat sink with one cut into fins. The extra exposed area improves exchange only if the surrounding fluid can reach it. The same caveat applies to membrane folds. Surface area sets an opportunity for exchange, while permeability and the local environment determine how much actually passes.",
+      "hint": "Write the ratio as 6 divided by the side. Replace the side by three times itself.",
+      "reason": "Area grows ninefold and volume grows 27-fold. Their ratio changes by 9/27, which is one third.",
+      "task": {
+        "prompt": "An open sheet of tissue has two exposed faces of 50 mm² each and a volume of 20 mm³. Ignore edges. What is the exposed area per volume?",
+        "explain": "Both faces contribute. Divide 100 square millimetres by 20 cubic millimetres. A model that counted one face would give half the answer.",
+        "value": 5,
+        "unit": "mm⁻¹"
+      }
     },
     {
       "id": "life-4",
@@ -66,7 +120,24 @@
       ],
       "exercise": "A pond holds 500 litres. For four minutes it gains 6 and loses 9 litres per minute. Predict its final stock.",
       "solution": "The net flow is −3 litres per minute. Multiplying by four gives −12 litres, leaving 488. This assumes all other flows are negligible.",
-      "chapter": 46
+      "chapter": 46,
+      "refs": [
+        "46.3",
+        "30.5"
+      ],
+      "term": "Flux",
+      "definition": "The rate at which a quantity crosses a boundary. Many disciplines report flux per unit area, so always check its units.",
+      "heading": "Why can a steady reading be misleading?",
+      "detail": "Imagine two identical ponds at the same level. One is isolated. The other receives water from a stream and loses exactly as much through an outlet. A photograph cannot distinguish the two budgets. A tracer already present in incoming water could produce different patterns over time. A constant amount can therefore coexist with rapid replacement of the molecules in that amount.",
+      "bridge": "For a well-mixed stock with constant throughflow, divide stock by outflow to estimate an average residence time. A 100-litre stock with 5 litres leaving each minute gives 20 minutes. This is an average over many parcels. Some leave almost immediately, while others remain much longer.",
+      "hint": "A level gauge measures storage. Does it also measure the two flows separately?",
+      "reason": "If a conserved stock ends where it started, total inflow must equal total outflow during the interval. Either flow can be large.",
+      "task": {
+        "prompt": "A well-mixed pond holds 900 L and loses 30 L per minute, with equal inflow. Estimate the mean residence time.",
+        "explain": "The litres cancel in 900 L divided by 30 L per minute. A change in flow can change residence time even at a fixed water level.",
+        "value": 30,
+        "unit": "minutes"
+      }
     },
     {
       "id": "life-5",
@@ -79,9 +150,56 @@
         "More leaves on taller trees",
         "A change in leaf color"
       ],
-      "exercise": "Sketch a revised prediction for shade as leaves overlap more. Identify one hidden variable.",
-      "solution": "The covered fraction approaches a ceiling of one. Leaf angle or clustering could shift how quickly that happens.",
-      "chapter": 1
+      "exercise": "As a tree adds leaves above a fixed plot, some overlap existing leaves. Sketch a prediction for the shaded fraction as total leaf area grows. Name a hidden variable.",
+      "solution": "A possible curve rises quickly and then flattens as new leaves increasingly shade the same ground. The fraction cannot exceed one. Leaf angle or clustering could change the curve.",
+      "chapter": 1,
+      "refs": [
+        "1.1"
+      ],
+      "term": "Falsifiability",
+      "definition": "The possibility that a specified observation could contradict a claim.",
+      "heading": "What would change your mind?",
+      "detail": "A useful model commits to a result before you see the data. Suppose a simple rule predicts the area shaded at noon from total leaf area. Specify the viewing plane, the light angle and what counts as shade. Otherwise a failed prediction can always be excused by changing the question. When measurements disagree, check their uncertainty and look for a pattern in the errors.",
+      "bridge": "Plot prediction minus observation against leaf density. A cloud scattered around zero suggests a different problem from an error that grows systematically in dense foliage. Overlap is a plausible mechanism for the latter. Testing that revised explanation on a new tree asks whether the change generalizes.",
+      "hint": "Compare two cases that the proposed rule predicts should have identical outputs.",
+      "reason": "Equal inputs producing incompatible outputs beyond measurement uncertainty challenge a deterministic rule. Correlations with other properties leave more possible explanations open.",
+      "task": {
+        "prompt": "A model consistently predicts 9, 11 and 13 when the corresponding observations are 7, 9 and 11. What is the mean signed error, defined as prediction minus observation?",
+        "explain": "Each discrepancy has the same positive sign and magnitude. Averaging does not remove this bias.",
+        "value": 2,
+        "unit": "area units"
+      }
+    },
+    {
+      "id": "life-6",
+      "title": "Reading a scale bar",
+      "body": "A micrograph is a measurement as well as a picture. A scale bar represents a known physical length in that picture. A micrometre is one millionth of a metre. A millimetre contains one thousand micrometres. A nanometre is one thousandth of a micrometre.",
+      "example": "A bar labeled 20 µm spans 80 pixels. A cell spans 124 pixels. Each pixel represents 0.25 µm, so the cell is about 31 µm across.",
+      "question": "An image and its scale bar are enlarged together by 50%. Which quantity stays fixed?",
+      "answer": "The estimated physical cell length",
+      "distractors": [
+        "The on-screen bar length",
+        "The pixel count after resampling"
+      ],
+      "exercise": "A 10 µm bar spans 50 pixels. Estimate the area represented by a 20 by 30 pixel rectangle.",
+      "solution": "Each pixel edge spans 0.2 µm. The rectangle spans 4 by 6 µm, so its area is 24 µm².",
+      "refs": [
+        "4.1",
+        "image"
+      ],
+      "term": "Resolution",
+      "definition": "The ability to distinguish nearby features as separate. A larger display alone adds no new measured detail.",
+      "heading": "When does zoom stop helping?",
+      "detail": "Imagine two tiny bright spots closer together than the imaging system can resolve. Their light spreads into overlapping patches. Enlarging the resulting image produces one larger patch. Extra display pixels cannot tell you how many sources produced the original pattern. A larger image can still make existing information easier to inspect.",
+      "bridge": "Store the physical length per pixel alongside an image array. For a resized copy, update that value in the metadata and keep the original. If the horizontal and vertical axes have different scales, keep both. An unrecorded stretch changes the apparent shape of every cell.",
+      "hint": "The measurement uses a ratio of two lengths in the same image.",
+      "reason": "Enlarging both lengths by the same factor preserves their ratio. The actual cell has not changed.",
+      "task": {
+        "prompt": "A 12 µm bar spans 60 pixels. An object spans 45 pixels along the same axis. Estimate its physical length.",
+        "explain": "The calibration is 12/60 µm per pixel. Multiply by 45 pixels to get 9 µm.",
+        "value": 9,
+        "unit": "µm"
+      }
     }
   ]
 }

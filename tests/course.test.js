@@ -29,12 +29,12 @@ import {
 } from "../src/models.js";
 test("Complete course, unique IDs and all linked assets", () => {
   assert.equal(modules.length, 12);
-  assert.equal(new Set([...lessons, ...modules].map((x) => x.id)).size, 72);
+  assert.equal(new Set([...lessons, ...modules].map((x) => x.id)).size, 84);
   for (const [i, m] of modules.entries()) {
     assert.equal(m.number, i + 1);
     assert(labs[m.lab] && m.project && m.brief);
     assert(existsSync("public/art/" + m.number + ".webp"));
-    assert.equal(m.lessons.length, 5);
+    assert.equal(m.lessons.length, 6);
     for (const [j, l] of m.lessons.entries()) {
       assert.equal(l.id, m.id + "-" + (j + 1));
       assert.equal(new Set(choices(l)).size, 3);
@@ -47,8 +47,24 @@ test("Complete course, unique IDs and all linked assets", () => {
         "answer",
         "exercise",
         "solution",
+        "term",
+        "definition",
+        "heading",
+        "detail",
+        "bridge",
+        "hint",
+        "reason",
       ])
         assert(l[field]?.trim());
+      assert(l.refs.length && l.task.prompt && l.task.explain);
+      if ("value" in l.task) {
+        assert(Number.isFinite(l.task.value) && l.task.unit);
+      } else {
+        assert(
+          l.task.answer &&
+            new Set([l.task.answer, ...l.task.distractors]).size === 3,
+        );
+      }
     }
   }
   for (const f of films) {

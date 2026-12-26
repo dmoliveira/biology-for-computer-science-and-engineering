@@ -21,7 +21,23 @@
       ],
       "exercise": "A patch has 80 birds. There are 12 births, 9 deaths, 4 arrivals and 3 departures. Find the new count.",
       "solution": "80 + 12 − 9 + 4 − 3 gives 84, assuming events are counted once.",
-      "chapter": 45
+      "chapter": 45,
+      "refs": [
+        "45.1"
+      ],
+      "term": "Population density",
+      "definition": "The number of individuals per unit of area or volume at a given time.",
+      "heading": "How did a bird get into the count?",
+      "detail": "An individual has to be present, within the observer’s reach and detected. A songbird may be easier to record early in the morning than at noon. Different survey lengths can produce different counts in the same woodland. A fair comparison begins by recording area, time, effort and what qualified as an observation. Repeated observations of the same bird can also inflate abundance.",
+      "bridge": "A count is like a log entry produced by a monitoring service. Silence might mean no event, a disconnected recorder or a filter that discarded the signal. Keep coverage metadata beside your counts so that missing surveys remain distinguishable from completed surveys with zero detections.",
+      "hint": "Look for the denominator that gives units of individuals per square kilometre.",
+      "reason": "Dividing by area makes densities comparable across differently sized plots. Observation quality still matters after this conversion.",
+      "task": {
+        "prompt": "A complete census finds 84 trees across 3.5 hectares. What is the mean density?",
+        "explain": "Divide 84 trees by 3.5 hectares. A mean density leaves local clumping unresolved.",
+        "value": 24,
+        "unit": "trees per hectare"
+      }
     },
     {
       "id": "ecology-2",
@@ -36,7 +52,24 @@
       ],
       "exercise": "Compare growth at one quarter and three quarters of K.",
       "solution": "The products are both 3rK/16. A larger starting population exactly offsets the smaller remaining fraction in this example.",
-      "chapter": 45
+      "chapter": 45,
+      "refs": [
+        "45.3",
+        "45.4"
+      ],
+      "term": "Carrying capacity",
+      "definition": "The population size at which a particular environment supports zero net growth in a logistic model.",
+      "heading": "Why does growth peak in the middle?",
+      "detail": "When a population is tiny there may be plenty of resources per individual, but few individuals reproduce. Close to capacity there are many individuals competing for limited resources. In between, the product of abundance and remaining capacity peaks. In real populations, a delay between eating resources and producing offspring can carry abundance beyond a level supportable over the long run.",
+      "bridge": "Before fitting a model, plot the absolute rate and the rate per individual against abundance. One curve bends into an arch and the other declines in a straight line for the logistic equation. The distinction is similar to throughput versus throughput per worker.",
+      "hint": "The growth term contains two factors that trade off as abundance rises.",
+      "reason": "The parabola rN(1 − N/K) has roots at 0 and K. Its symmetry puts the positive maximum halfway between them.",
+      "task": {
+        "prompt": "A model has r = 0.4 per year, K = 1000 and N = 250. What is the instantaneous growth rate?",
+        "explain": "Multiply 0.4 × 250 × (1 − 0.25). An instantaneous rate need not equal the change over an entire year.",
+        "value": 75,
+        "unit": "individuals per year"
+      }
     },
     {
       "id": "ecology-3",
@@ -51,7 +84,24 @@
       ],
       "exercise": "Give an adjacency list for grass, insects, rabbits and the bird.",
       "solution": "Grass points to insects and rabbits. Insects and rabbits each point to the bird. The bird has no outgoing edge in this limited example.",
-      "chapter": 46
+      "chapter": 46,
+      "refs": [
+        "46.1",
+        "45.6"
+      ],
+      "term": "Food web",
+      "definition": "A network of feeding relationships among organisms or groups in a community.",
+      "heading": "When does an indirect effect change sign?",
+      "detail": "In a simple chain, rabbits eat grass and foxes eat rabbits. An increase in foxes may reduce rabbit abundance, easing grazing pressure on grass. That is a possible indirect positive effect on grass. Alternative prey, seasonal changes and competition can weaken or reverse it. The feeding arrows tell us which interactions to investigate. Quantifying those interactions needs additional evidence.",
+      "bridge": "A data structure for energy transfers and one for effects on abundance can require opposite directions on the same pair of nodes. Label the edge type and the meaning of its sign before you run a reachability algorithm.",
+      "hint": "Follow the arrow from the food to the organism eating it.",
+      "reason": "Under this convention the arrow follows the energy. Predation can have an effect in the opposite direction on the resource population.",
+      "task": {
+        "prompt": "Given grass → rabbit, grass → mouse, rabbit → fox and mouse → fox, how many distinct two-edge paths lead from grass to fox?",
+        "explain": "One path goes through rabbit and one through mouse. Neither path tells us which supplies more energy.",
+        "value": 2,
+        "unit": "paths"
+      }
     },
     {
       "id": "ecology-4",
@@ -66,7 +116,23 @@
       ],
       "exercise": "How much producer input gives 50 units after two transfers at 25 percent each?",
       "solution": "Divide by 0.25 twice to obtain 800. Both efficiencies must refer to comparable energy and time units.",
-      "chapter": 46
+      "chapter": 46,
+      "refs": [
+        "46.2"
+      ],
+      "term": "Trophic efficiency",
+      "definition": "The fraction of production at one feeding level converted into production at the next.",
+      "heading": "Where did the rest go?",
+      "detail": "Imagine tracking one year of new grass growth as chemical energy. Some blades decay before any grazer eats them. A grazer passes some food through undigested and uses some absorbed energy for maintenance. Only the portion that builds new grazer biomass counts toward production at that level. Energy unavailable to the next grazer or predator can still support a large decomposer community.",
+      "bridge": "Build a flow diagram with an explicit destination for each branch. Converting an efficiency into loss requires knowing its denominator. A fraction of ingested energy and a fraction of plant production describe different steps, even when both labels read “20 percent.”",
+      "hint": "At each step the percentage applies to what reached that step.",
+      "reason": "One fifth of one fifth is one twenty-fifth, or four percent. Adding the percentages would count transfers against the wrong total.",
+      "task": {
+        "prompt": "Herbivores produce 180 energy units from 1,200 units of plant production. What transfer efficiency does this imply?",
+        "explain": "Divide the new herbivore production by plant production and multiply by 100.",
+        "value": 15,
+        "unit": "%"
+      }
     },
     {
       "id": "ecology-5",
@@ -81,7 +147,55 @@
       ],
       "exercise": "Add an export of 3 units to the example. How does the boundary change the conclusion?",
       "solution": "The forest loses 1 unit overall. A larger boundary including the exported wood would count that transfer as internal.",
-      "chapter": 46
+      "chapter": 46,
+      "refs": [
+        "46.3"
+      ],
+      "term": "Carbon stock",
+      "definition": "The amount of carbon stored within a defined boundary at one time.",
+      "heading": "How long is the accounting interval?",
+      "detail": "A growing woodland may accumulate carbon in its trunks while soil organisms release carbon from older litter. A warm afternoon, a growing season and a decade can give different net directions of flow. Decide whether harvested wood crosses the boundary or remains in a tracked product pool. Otherwise a transfer between compartments can be mistaken for a release to the atmosphere.",
+      "bridge": "Use two units in your schema. A stock might be tonnes of carbon and a flow tonnes of carbon per year. Convert rates over a common time interval before updating a stock, and count each transfer only once for the whole system.",
+      "hint": "Ask what happens to the stock inside the chosen boundary.",
+      "reason": "When input exceeds output, stored carbon increases. A forest can release substantial carbon and still gain carbon overall.",
+      "task": {
+        "prompt": "A woodland starts with 90 tonnes of carbon. Gains are 7 tonnes per year and losses are 5 per year for three years. What is the final stock?",
+        "explain": "The annual net gain is 2 tonnes. Add three years of net gain to the initial stock.",
+        "value": 96,
+        "unit": "tonnes"
+      }
+    },
+    {
+      "id": "ecology-6",
+      "title": "Timing an ecological partnership",
+      "body": "A flowering plant and its pollinators may both be present in spring, yet interact for only part of it. Phenology is the study of the timing of recurring events such as flowering, migration and emergence. Shifts in temperature or daylight cues can move two calendars by different amounts.",
+      "example": "Treat times as intervals with an included start and an excluded end. Flowers open on day 8 and finish at the start of day 20. Insects are active from day 15 until the start of day 24. Their overlap is 20 − 15 = 5 days.",
+      "question": "Which observation best tests whether the timing of the two groups has separated?",
+      "answer": "Dates of flowering and insect activity across several years",
+      "distractors": [
+        "The number of plant species in one photograph",
+        "Annual rainfall with no dates of activity"
+      ],
+      "exercise": "Give two reasons why a longer overlap might fail to lead to more pollination.",
+      "solution": "Flowers and insects might occupy different patches. A few overlapping days with many active visitors can also produce more visits than several days with almost none.",
+      "refs": [
+        "44.5",
+        "45.6",
+        "32.2"
+      ],
+      "term": "Phenology",
+      "definition": "The seasonal timing of recurring events in the lives of organisms.",
+      "heading": "Why average dates can be deceptive",
+      "detail": "Two populations could share the same average day of activity while one is active for a week and the other for two months. The tails of the distributions matter. Counting shared days treats all of them equally. A stronger analysis would pair flower abundance with visitor activity on the same dates and distinguish an observed absence from a day with no survey.",
+      "bridge": "For intervals [a,b) and [c,d), the overlap length is max(0, min(b,d) − max(a,c)). This is the same boundary convention used for array slices. Write a test for adjacent intervals that touch at just one endpoint.",
+      "hint": "You need both calendars and more than one year to detect a shift.",
+      "reason": "Paired yearly dates allow the timing gap to be measured in each year. Either calendar alone leaves the relative shift unknown.",
+      "task": {
+        "prompt": "Using half-open intervals, how many days overlap between [12,27) and [9,18)?",
+        "explain": "The later start is day 12 and the earlier end is the start of day 18. Days 12 through 17 count.",
+        "value": 6,
+        "unit": "days"
+      }
     }
   ]
 }

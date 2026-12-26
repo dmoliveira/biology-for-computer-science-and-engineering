@@ -20,7 +20,24 @@
         "10"
       ],
       "exercise": "How would you split these observations to predict widths on unseen trees?",
-      "solution": "Assign entire trees to groups before splitting leaves. If the target is unseen sites, group by site as well."
+      "solution": "Assign entire trees to groups before splitting leaves. If the target is unseen sites, group by site as well.",
+      "refs": [
+        "sampling",
+        "45.1"
+      ],
+      "term": "Sampling unit",
+      "definition": "An entity selected in a sampling design, such as a site, a tree or a household.",
+      "heading": "What does a row represent?",
+      "detail": "Suppose researchers collect 90 leaves from one tree and 10 from another. The mean over all leaves gives the first tree nine times the weight of the second. An equal-weight mean of the two tree averages answers a different question. Which one fits depends on whether you want the average sampled leaf or a comparison that gives each tree equal influence.",
+      "bridge": "Treat a table’s grain as part of its interface. A join that replicates a tree-level observation onto every leaf row can change a downstream mean without changing a single value in the original column. Check unique IDs and row counts after each join.",
+      "hint": "Group the rows using the tree identifier.",
+      "reason": "Ten widths describe different leaves on the same tree. Dividing 120 rows into groups of ten leaves gives 12 trees in this balanced example.",
+      "task": {
+        "prompt": "Mean leaf widths on two trees are 4 and 10 cm. If each tree gets equal weight, what is the combined mean?",
+        "explain": "Give each tree one vote. The average of the two means is (4 + 10) ÷ 2 regardless of leaves per tree.",
+        "value": 7,
+        "unit": "cm"
+      }
     },
     {
       "id": "data-2",
@@ -34,7 +51,23 @@
         "Range"
       ],
       "exercise": "Compute the range before and after replacing 38 with 380.",
-      "solution": "The range increases from 36 to 378. It depends only on the extremes."
+      "solution": "The range increases from 36 to 378. It depends only on the extremes.",
+      "refs": [
+        "median"
+      ],
+      "term": "Interquartile range",
+      "definition": "The difference between the 75th and 25th percentiles of a distribution.",
+      "heading": "What does a typical observation hide?",
+      "detail": "In a woodland, most trees can be small while a few are very large. The mean diameter may exceed the diameter of most individuals. Show the ordered values or a distribution plot as well as a center. The middle half of observations helps describe common values, but extreme trees may be exactly the ones a study of stored carbon needs to retain.",
+      "bridge": "Quantile algorithms differ in how they interpolate between adjacent points. Record the method when matching a small dataset across languages. Avoid deleting observations in the same function that flags them. A reviewable list of flagged row IDs helps explain changes in any summary.",
+      "hint": "Which measure depends on the central rank in this example?",
+      "reason": "The middle position still holds 3 when the largest value changes. With the mean, all values contribute to the sum.",
+      "task": {
+        "prompt": "A sorted sample is 1, 2, 6, 10, 11, 90. What is the median?",
+        "explain": "The two central values are 6 and 10. Average them because the number of observations is even.",
+        "value": 8,
+        "unit": "units"
+      }
     },
     {
       "id": "data-3",
@@ -48,7 +81,24 @@
         "The color of the graph"
       ],
       "exercise": "Describe a more informative observational comparison and one remaining limitation.",
-      "solution": "Compare sites within similar weather and time windows. Differences in plant species or observer effort can still influence the result."
+      "solution": "Compare sites within similar weather and time windows. Differences in plant species or observer effort can still influence the result.",
+      "refs": [
+        "sampling",
+        "penguins"
+      ],
+      "term": "Confounder",
+      "definition": "A shared cause that can distort the observed relationship between an exposure and an outcome.",
+      "heading": "When does a pooled trend change direction?",
+      "detail": "Consider two species with different typical body sizes. A group containing more large-bodied animals may have a higher mean mass even when the groups look similar inside each species. This is a change in composition. To understand the difference, show each group’s counts and within-species summaries alongside the pooled value. An empty subgroup prevents some comparisons entirely.",
+      "bridge": "Before choosing a regression adjustment, draw the causal story. A variable produced by the exposure can lie on the path you hope to study. Adjusting for it could remove part of the very relationship of interest. Predictive usefulness alone is a poor guide to adjustment.",
+      "hint": "Look for a third factor that could drive both observations.",
+      "reason": "Sunlight can affect plant behavior and how active or visible butterflies are. A correlation alone cannot separate those pathways.",
+      "task": {
+        "prompt": "One group contains 8 small birds of 2 kg and 2 large birds of 5 kg. What is the pooled mean mass?",
+        "explain": "The total mass is 8 × 2 + 2 × 5 = 26 kg across ten birds. A change in group composition changes this mean.",
+        "value": 2.6,
+        "unit": "kg"
+      }
     },
     {
       "id": "data-4",
@@ -62,7 +112,24 @@
         "Using only test labels"
       ],
       "exercise": "A model predicts 3 and 12 for the same two counts. Compare its mean absolute error.",
-      "solution": "The errors are 1 and 2, averaging 1.5. This beats 3 on these two examples. Two observations give weak evidence about future performance."
+      "solution": "The errors are 1 and 2, averaging 1.5. This beats 3 on these two examples. Two observations give weak evidence about future performance.",
+      "refs": [
+        "leakage",
+        "validation"
+      ],
+      "term": "Data leakage",
+      "definition": "Use of information during fitting or selection that would be unavailable when making the intended prediction.",
+      "heading": "How far must the prediction travel?",
+      "detail": "Predicting tomorrow at a familiar field station and predicting next year at an unseen site are different problems. A random row split can expose the same station, season or animal to both sides. Reserve whole groups or later periods when that better matches deployment. Use validation data for choosing a model and keep a final test set for a fresh evaluation.",
+      "bridge": "Package preprocessing inside the training pipeline. Imputation, scaling and feature selection have state learned from examples. During cross-validation fit that state afresh on each training fold, then apply it unchanged to the held-out fold. Include the same folds in every baseline comparison.",
+      "hint": "The reference prediction must be available before the held-out values are revealed.",
+      "reason": "A training mean computed on all rows would carry information from the evaluation group into the predictor. Reserve that group first.",
+      "task": {
+        "prompt": "A baseline predicts 5 for actual counts 2, 5, 8 and 12. What is its mean absolute error?",
+        "explain": "Absolute errors are 3, 0, 3 and 7. Their sum is 13 across four observations.",
+        "value": 3.25,
+        "unit": "counts"
+      }
     },
     {
       "id": "data-5",
@@ -76,7 +143,58 @@
         "All causal assumptions hold"
       ],
       "exercise": "Write a release checklist for a synthetic field report.",
-      "solution": "Label generated records, document the random seed and units, include code and versions, state the split and baseline, and list limitations. Review outputs for accidental private details before publishing."
+      "solution": "Label generated records, document the random seed and units, include code and versions, state the split and baseline, and list limitations. Review outputs for accidental private details before publishing.",
+      "refs": [
+        "repro",
+        "47.4"
+      ],
+      "term": "Computational reproducibility",
+      "definition": "Obtaining consistent computational results using the same inputs, methods and analysis conditions.",
+      "heading": "Which parts of the claim survived?",
+      "detail": "A notebook may compute exactly the same confidence interval twice despite an error in the source units. A separate investigation with new observations asks a further question about whether the finding holds elsewhere. Good reports separate the ability to rerun code, the validity of its assumptions and the reach of the conclusion. Each calls for a different kind of evidence.",
+      "bridge": "Test a clean checkout with a small public fixture and an expected output. Include machine-readable units and explicit exclusions. Keep a human-readable explanation of how the fixture differs from the underlying data. A synthetic location should never be mistaken for a field sighting.",
+      "hint": "Identify the input and output that were actually compared.",
+      "reason": "Matching output establishes agreement for that procedure and those inputs. A shared error in the data or interpretation would be repeated too.",
+      "task": {
+        "prompt": "A teammate runs your script on an independent survey and tests the same claim. What extra question does this address?",
+        "explain": "Independent data allow a test of the finding beyond the original computation. Differences in population or measurement still need explanation.",
+        "answer": "Whether the finding holds on new observations",
+        "distractors": [
+          "Whether the original file has the same bytes",
+          "Which font the chart used"
+        ]
+      }
+    },
+    {
+      "id": "data-6",
+      "title": "A field notebook from Antarctica",
+      "body": "The Palmer penguins table records Adélie, Chinstrap and Gentoo penguins observed near Palmer Station. Each row describes an individual in the teaching dataset. The measurements include bill length and depth, flipper length and body mass. A missing value means the table supplies no measurement for that field.",
+      "example": "In the 344 rows, 2 lack a flipper measurement and the same 2 lack body mass. A scatterplot of those variables has 342 usable rows. Requiring every column to be present leaves 333, even though sex is unnecessary for this plot.",
+      "question": "What should a mass-versus-flipper plot do with an otherwise usable row whose sex is missing?",
+      "answer": "Keep the row if both plotted values are present",
+      "distractors": [
+        "Replace the missing label with the most common one",
+        "Set the bird’s mass to zero"
+      ],
+      "exercise": "Compare the species present on Dream and Biscoe. Can their overall mass difference be attributed to island alone?",
+      "solution": "Dream includes Adélie and Chinstrap, while Biscoe includes Adélie and Gentoo in this table. Compare Adélie within both islands as a descriptive follow-up. Even this comparison cannot isolate a causal island effect.",
+      "refs": [
+        "penguins",
+        "penguinStudy"
+      ],
+      "term": "Complete pair",
+      "definition": "A record with both variables needed for a particular two-variable comparison.",
+      "heading": "Who is missing from a comparison?",
+      "detail": "All 68 Chinstrap rows in this dataset come from Dream. All 124 Gentoo rows come from Biscoe. Adélie appears on three islands. A direct same-species island comparison therefore has different support for each species. An empty cell in the table tells us about the sample. It cannot establish that a species never visits an island in the wild.",
+      "bridge": "Make availability visible. Show the number of rows selected by filters, the number actually plotted and the units on both axes. For a reproducible finding, save the chosen variables and group labels alongside any numerical result. A screenshot alone makes a poor query specification.",
+      "hint": "Does the missing column participate in either axis or a requested filter?",
+      "reason": "Both measurements exist for this point. Requiring extra fields changes the included population and can distort a descriptive summary.",
+      "task": {
+        "prompt": "How many more birds appear in the 342-row paired plot than in an analysis requiring all fields for 333 rows?",
+        "explain": "The pairwise selection retains 342 − 333 = 9 additional rows. The difference is entirely explained by fields outside the plotted pair.",
+        "value": 9,
+        "unit": "birds"
+      }
     }
   ]
 }
