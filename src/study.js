@@ -1,3 +1,4 @@
+import { readMath } from "./math-state.js";
 import { cases } from "./cases.js";
 import { trialRecords } from "./trials.js";
 import m1 from "./course/life.json" with { type: "json" };
@@ -116,6 +117,7 @@ export function fresh() {
     investigations: {},
     scores: {},
     attempts: {},
+    math: {},
     track: "course",
     rate: 1,
     large: false,
@@ -164,6 +166,7 @@ export function restore(value) {
     out.reviews[id] = { stage: r.stage, due: r.due };
   }
   // These fields arrived after the original 60-lesson release. Older backups omit them.
+  if ("math" in value) out.math = readMath(value.math);
   if ("trials" in value) out.trials = trialRecords(value.trials);
   if ("investigations" in value)
     for (const [id, entry] of entries(value.investigations)) {

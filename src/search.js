@@ -1,4 +1,5 @@
 import { modules, lessons, findModule } from "./study.js";
+import { methods } from "./methods.js";
 import { parts } from "./cell-syllabus.js";
 import { cases } from "./cases.js";
 import { challenges } from "./challenges.js";
@@ -64,6 +65,20 @@ function catalog() {
     ["saved", "Bookmarks & notes", "personal notebook favorite saved"],
   ])
     add("Guide", url, title, summary);
+  add(
+    "Guide",
+    "math",
+    "Math toolkit",
+    "guided quantitative exercises calculation numeracy math methods",
+  );
+  for (const [id, m] of Object.entries(methods))
+    add(
+      "Method",
+      "math/" + id,
+      m.title,
+      m.idea + " " + m.rule + " " + m.explain,
+      m.group,
+    );
   for (const m of modules) {
     add("Module", "module/" + m.id, m.title, m.blurb + " " + m.level);
     const c = challenges[m.id];
