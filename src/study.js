@@ -10,13 +10,63 @@ import m9 from "./course/ecology.json" with { type: "json" };
 import m10 from "./course/structure.json" with { type: "json" };
 import m11 from "./course/systems.json" with { type: "json" };
 import m12 from "./course/data.json" with { type: "json" };
-export const modules = [m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12];
+import m13 from "./course/plants.json" with { type: "json" };
+import m14 from "./course/development.json" with { type: "json" };
+import m15 from "./course/senses.json" with { type: "json" };
+import m16 from "./course/motion.json" with { type: "json" };
+import m17 from "./course/conservation.json" with { type: "json" };
+import m18 from "./course/imaging.json" with { type: "json" };
+export const modules = [
+  m1,
+  m2,
+  m3,
+  m4,
+  m5,
+  m6,
+  m7,
+  m8,
+  m9,
+  m10,
+  m11,
+  m12,
+  m13,
+  m14,
+  m15,
+  m16,
+  m17,
+  m18,
+];
 
 for (const m of modules) {
-  m.level = m.number <= 3 ? "Foundations" : m.number <= 9 ? "Core" : "Advanced";
-  m.term = Math.ceil(m.number / 2);
+  m.elective = m.number > 12;
+  m.level ??=
+    m.number <= 3 ? "Foundations" : m.number <= 9 ? "Core" : "Advanced";
+  m.term ??= Math.ceil(m.number / 2);
 }
 export const lessons = modules.flatMap((m) => m.lessons);
+const specialized = {
+  "physiology-2": "circulation",
+  "ecology-6": "seasons",
+  "systems-6": "euler",
+  "data-6": "penguins",
+  "data-3": "penguins",
+  "energy-5": "leaf",
+  "energy-6": "lever",
+  "evolution-5": "lineage",
+  "life-6": "pixels",
+  "plants-6": "seasons",
+  "conservation-4": "feedback",
+  "conservation-6": "penguins",
+  "motion-6": "scale",
+  "senses-1": "signal",
+  "senses-2": "sampling",
+  "senses-5": "sampling",
+};
+export const labFor = (l) => specialized[l.id] ?? findModule(l.id).lab;
+export const terms = Array.from({ length: 6 }, (_, i) =>
+  modules.filter((m) => m.term === i + 1),
+);
+
 export const findLesson = (id) => lessons.find((l) => l.id === id);
 export const findModule = (id) =>
   modules.find((m) => m.id === id || m.lessons.some((l) => l.id === id));

@@ -1,3 +1,5 @@
+import { explorers } from "./explorers.js";
+import { randomStream } from "./experiments.js";
 import {
   ratio,
   feedback,
@@ -25,10 +27,13 @@ const polygon = (points, c) =>
 function chart(values, ref, label) {
   const min = Math.min(0, ...values),
     max = Math.max(...values, ref, 1);
-  const y = (v) => 228 - (186 * (v - min)) / (max - min);
+  const y = (v) => 207 - (168 * (v - min)) / (max - min);
   return (
-    line(62, 25, 62, 231) +
-    line(62, 231, 537, 231) +
+    line(62, 25, 62, 210) +
+    line(62, 210, 537, 210) +
+    Array.from({ length: 5 }, (_, i) =>
+      txt(62 + (i * 475) / 4, 231, (i * (values.length - 1)) / 4, 14),
+    ).join("") +
     line(62, y(ref), 537, y(ref), amber) +
     [min, max]
       .map((v) => txt(34, y(v) + 6, Number(v.toFixed(1)), 14))
@@ -38,6 +43,7 @@ function chart(values, ref, label) {
   );
 }
 export const labs = {
+  ...explorers,
   drift: {
     title: "Genetic drift",
     art: 8,
@@ -54,6 +60,10 @@ export const labs = {
       return [
         chart(values, 0.5, "Generation 0 to 40 · dark fraction"),
         "Final dark fraction · " + (values.at(-1) * 100).toFixed(1) + "%",
+        [
+          ["Generation", "Dark fraction"],
+          ...values.map((v, i) => [i, +v.toFixed(4)]),
+        ],
       ];
     },
     answer:
@@ -110,6 +120,10 @@ export const labs = {
         edges + dots + cells + txt(426, 263, "Green = contact", 16),
         matrix.flat().filter(Boolean).length / 2 +
           " of 15 unique pairs in contact",
+        [
+          ["Point", 1, 2, 3, 4, 5, 6],
+          ...matrix.map((row, i) => [i + 1, ...row.map(Number)]),
+        ],
       ];
     },
     answer:
@@ -150,6 +164,10 @@ export const labs = {
           baseline.toFixed(2) +
           " · Seasonal " +
           error.toFixed(2),
+        [
+          ["Quarter", "Observed", "Baseline", "Seasonal"],
+          ...test.map((v, j) => [j + 1, v, flat, seasonal[j]]),
+        ],
       ];
     },
     answer:
@@ -190,6 +208,10 @@ export const labs = {
           txt(130, 260, "Reference · 2 µm") +
           txt(402, 260, s + " µm"),
         `Area ${6 * s * s} µm² · Volume ${s ** 3} µm³ · Ratio ${+ratio(s).toFixed(2)} µm⁻¹`,
+        [
+          ["Edge (µm)", "Area (µm²)", "Volume (µm³)", "Area per volume"],
+          ...[2, s].map((x) => [x, 6 * x * x, x ** 3, +ratio(x).toFixed(3)]),
+        ],
       ];
     },
     answer:
@@ -235,7 +257,17 @@ export const labs = {
               txt(x, y + 6, s, 18, s === "H" ? dark : "white"),
           )
           .join("");
-      return [out, m.info];
+      return [
+        out,
+        m.info,
+        [
+          ["Atom", "X", "Y", "Z"],
+          ...[[0, 0, 0], ...m.points].map((point, k) => [
+            k ? m.outer + k : m.center,
+            ...rotate(point, a, b).map((v) => +v.toFixed(3)),
+          ]),
+        ],
+      ];
     },
     answer:
       "All four bonds in methane have the same angle to one another. Rotating changes their projection, leaving every true distance and angle unchanged.",
@@ -245,18 +277,33 @@ export const labs = {
     art: 3,
     mode: "2D",
     intro:
-      "Start with 240 particles on the left. Predict the long-run fraction on the right. Advance in batches of 50 steps and compare different random walks. The walls reflect particles and the center line is permeable.",
-    fields: [["Maximum step per axis", 2, 30, 15, 1]],
-    draw([jump], state, action) {
+      "Start with 240 particles on the left. Predict the long-run fraction on the right. Advance in batches of 50 steps up to 2,000. Changing a setting restarts the walk. A seed lets you repeat it. The walls reflect particles and the center line is permeable.",
+    fields: [
+      ["Maximum step per axis", 2, 30, 15, 1],
+      ["Random seed", 1, 100, 42, 1],
+    ],
+    draw([jump, seed], state, action) {
+      if (state.jump !== jump || state.seed !== seed) {
+        state.jump = jump;
+        state.seed = seed;
+        state.random = randomStream(seed);
+        state.points = null;
+        state.t = 0;
+      }
       state.points ??= Array.from({ length: 240 }, () => [
-        Math.random() * 210,
-        Math.random() * 250,
+        state.random() * 210,
+        state.random() * 250,
       ]);
       state.t ??= 0;
-      if (action === "step") {
-        for (let i = 0; i < 50; i++)
-          state.points = move(state.points, 2 * jump);
-        state.t += 50;
+      const end =
+        action === "step"
+          ? Math.min(2000, state.t + 50)
+          : Math.min(2000, state.target ?? state.t);
+      if (end > state.t) {
+        for (let i = state.t; i < end; i++)
+          state.points = move(state.points, 2 * jump, state.random);
+        state.t = end;
+        delete state.target;
       }
       const right = state.points.filter((p) => p[0] >= 270).length;
       return [
@@ -272,6 +319,14 @@ export const labs = {
             )
             .join(""),
         `Step ${state.t} · Left ${240 - right} · Right ${right} (${Math.round(right / 2.4)}%)`,
+        [
+          ["Particle", "X", "Y"],
+          ...state.points.map(([x, y], i) => [
+            i + 1,
+            +x.toFixed(2),
+            +y.toFixed(2),
+          ]),
+        ],
       ];
     },
     answer:
@@ -300,12 +355,16 @@ export const labs = {
             return (
               `<rect x="${x - 65}" y="${y - 47}" width="130" height="94" rx="12" fill="${s === "aa" ? "#f5cfae" : "#cce6da"}"/>` +
               txt(x, y + 10, s, 29) +
-              (i < 2 ? txt(x, 30, a[i]) : "") +
-              (i % 2 === 0 ? txt(128, y + 6, b[i / 2]) : "")
+              (i < 2 ? txt(x, 30, b[i]) : "") +
+              (i % 2 === 0 ? txt(128, y + 6, a[i / 2]) : "")
             );
           })
           .join(""),
         `AA ${pairs.filter((s) => s === "AA").length * 25}% · Aa ${pairs.filter((s) => s === "Aa").length * 25}% · aa ${frequency * 100}%`,
+        [
+          ["First allele", "Second allele", "Pair"],
+          ...pairs.map((pair, i) => [a[Math.floor(i / 2)], b[i % 2], pair]),
+        ],
       ];
     },
     answer:
@@ -326,6 +385,14 @@ export const labs = {
       return [
         chart(data, t, "Time in ticks · signal in model units"),
         n + " spikes over 100 ticks",
+        [
+          ["Tick", "Signal", "Spike"],
+          ...data.map((v, k) => [
+            k,
+            v === 24 ? 0 : +v.toFixed(3),
+            v === 24 ? "Yes" : "No",
+          ]),
+        ],
       ];
     },
     answer:
@@ -346,6 +413,7 @@ export const labs = {
       return [
         chart(a, 0, "Time in ticks · error in model units"),
         "After 16 ticks · Error " + Number(a[16].toFixed(3)),
+        [["Tick", "Error"], ...a.map((v, k) => [k, +v.toFixed(4)])],
       ];
     },
     answer:
@@ -376,6 +444,10 @@ export const labs = {
           )
           .join(""),
         +((a * b) / 100).toFixed(2) + "% reaches the top",
+        [
+          ["Level", "Energy units"],
+          ...n.map((v, k) => [["Producers", "Herbivores", "Predators"][k], v]),
+        ],
       ];
     },
     answer:

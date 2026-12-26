@@ -28,8 +28,8 @@ import {
   cross,
 } from "../src/models.js";
 test("Complete course, unique IDs and all linked assets", () => {
-  assert.equal(modules.length, 12);
-  assert.equal(new Set([...lessons, ...modules].map((x) => x.id)).size, 84);
+  assert.equal(modules.length, 18);
+  assert.equal(new Set([...lessons, ...modules].map((x) => x.id)).size, 126);
   for (const [i, m] of modules.entries()) {
     assert.equal(m.number, i + 1);
     assert(labs[m.lab] && m.project && m.brief);
