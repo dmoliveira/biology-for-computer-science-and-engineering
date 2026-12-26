@@ -71,48 +71,85 @@ export const terms = Array.from({ length: 6 }, (_, i) =>
 export const findLesson = (id) => lessons.find((l) => l.id === id);
 export const findModule = (id) =>
   modules.find((m) => m.id === id || m.lessons.some((l) => l.id === id));
+export const tracks = {
+  course: {
+    title: "Whole course",
+    summary:
+      "Begin with the 12 main modules in order, then explore all six electives. The term plan shows where each elective fits.",
+    order: modules,
+  },
+  computing: {
+    title: "Computer science",
+    summary:
+      "From inheritance and information to networks, images and prediction. Build small programs to test your reasoning.",
+    order: [m1, m2, m3, m4, m6, m8, m10, m11, m12, m18],
+  },
+  engineering: {
+    title: "Engineering",
+    summary:
+      "Track materials, forces and signals. Use balances, sampling, mechanics and control to explain how organisms work.",
+    order: [m1, m2, m3, m5, m13, m6, m7, m15, m16, m11],
+  },
+  field: {
+    title: "Ecology & data",
+    summary:
+      "Study observations, population change and conservation decisions. Finish with field data and a visual measurement project.",
+    order: [m1, m3, m4, m5, m13, m8, m9, m12, m17, m18],
+  },
+};
 export const key = "lifestack.study.v1";
+export const rates = [0.75, 1, 1.25, 1.5];
 export function fresh() {
   return {
     version: 1,
     saved: [],
     done: [],
     projects: [],
-    trials: {},
     notes: {},
     reviews: {},
     last: null,
     list: false,
+    trials: {},
+    drafts: {},
+    scores: {},
+    attempts: {},
+    track: "course",
+    rate: 1,
+    large: false,
+    focus: false,
   };
 }
+const record = (value) =>
+  value !== null && typeof value === "object" && !Array.isArray(value);
+function entries(value) {
+  if (!record(value)) throw Error("Invalid study data");
+  return Object.entries(value);
+}
+const hasModule = (id) => modules.some((m) => m.id === id);
+const validCount = (n) => Number.isSafeInteger(n) && n >= 0 && n <= 1e9;
 export function restore(value) {
-  if (!value || value.version !== 1)
+  if (!record(value) || value.version !== 1)
     throw Error("Use a LifeStack version 1 backup.");
-  const result = fresh();
+  const out = fresh();
   for (const k of ["saved", "done", "projects"]) {
+    const valid =
+      k === "saved" ? findModule : k === "done" ? findLesson : hasModule;
     if (
       !Array.isArray(value[k]) ||
-      !value[k].every(
-        (id) =>
-          typeof id === "string" &&
-          (k === "projects"
-            ? modules.some((m) => m.id === id)
-            : k === "done"
-              ? findLesson(id)
-              : findModule(id)),
-      )
+      !value[k].every((id) => typeof id === "string" && valid(id))
     )
       throw Error("Unrecognized item in " + k);
-    result[k] = [...new Set(value[k])];
+    out[k] = [...new Set(value[k])];
   }
-  for (const [id, note] of Object.entries(value.notes)) {
+  for (const [id, note] of entries(value.notes)) {
     if (!findLesson(id) || typeof note !== "string" || note.length > 5000)
       throw Error("Invalid note");
-    result.notes[id] = note;
+    out.notes[id] = note;
   }
-  for (const [id, r] of Object.entries(value.reviews)) {
+  for (const [id, r] of entries(value.reviews)) {
     if (
       !findLesson(id) ||
+      !record(r) ||
       !Number.isInteger(r.stage) ||
       r.stage < 0 ||
       r.stage > 5 ||
@@ -121,12 +158,48 @@ export function restore(value) {
       r.due > 8640000000000000
     )
       throw Error("Invalid review");
-    result.reviews[id] = { stage: r.stage, due: r.due };
+    out.reviews[id] = { stage: r.stage, due: r.due };
   }
-  if ("trials" in value) result.trials = trialRecords(value.trials);
-  if (findLesson(value.last)) result.last = value.last;
-  result.list = value.list === true;
-  return result;
+  // These fields arrived after the original 60-lesson release. Older backups omit them.
+  if ("trials" in value) out.trials = trialRecords(value.trials);
+  if ("drafts" in value)
+    for (const [id, body] of entries(value.drafts)) {
+      if (!hasModule(id) || typeof body !== "string" || body.length > 10000)
+        throw Error("Invalid project");
+      out.drafts[id] = body;
+    }
+  if ("scores" in value)
+    for (const [id, marks] of entries(value.scores)) {
+      if (
+        !hasModule(id) ||
+        !Array.isArray(marks) ||
+        marks.length !== 4 ||
+        !marks.every((v) => [null, 0, 1, 2].includes(v))
+      )
+        throw Error("Invalid rubric");
+      out.scores[id] = [...marks];
+    }
+  if ("attempts" in value)
+    for (const [id, a] of entries(value.attempts)) {
+      if (
+        !findLesson(id) ||
+        !record(a) ||
+        !["checks", "hits", "tasks", "solved"].every((k) => validCount(a[k])) ||
+        a.checks < a.hits ||
+        a.tasks < a.solved ||
+        typeof a.retry !== "boolean"
+      )
+        throw Error("Invalid answers");
+      const { checks, hits, tasks, solved, retry } = a;
+      out.attempts[id] = { checks, hits, tasks, solved, retry };
+    }
+  if (findLesson(value.last)) out.last = value.last;
+  if (typeof value.track === "string" && Object.hasOwn(tracks, value.track))
+    out.track = value.track;
+  if (rates.includes(value.rate)) out.rate = value.rate;
+  for (const flag of ["list", "large", "focus"])
+    out[flag] = value[flag] === true;
+  return out;
 }
 export function schedule(st, id, right, now = Date.now()) {
   const old = st.reviews[id];
@@ -134,20 +207,76 @@ export function schedule(st, id, right, now = Date.now()) {
   const stage = right ? Math.min(5, (old?.stage ?? 0) + 1) : 0;
   st.reviews[id] = { stage, due: now + [0, 1, 3, 7, 14, 30][stage] * 86400000 };
 }
-export const due = (st) =>
-  lessons.filter((l) => st.reviews[l.id]?.due <= Date.now());
+export const due = (st, now = Date.now()) =>
+  lessons
+    .filter((l) => st.reviews[l.id]?.due <= now)
+    .sort((a, b) => st.reviews[a.id].due - st.reviews[b.id].due);
 export const toggle = (items, id) =>
   items.includes(id) ? items.filter((k) => k !== id) : [...items, id];
-export const resume = (st) =>
-  findLesson(st.last) && !st.done.includes(st.last)
-    ? st.last
-    : lessons.find((l) => !st.done.includes(l.id))?.id;
-export function choices(l) {
-  const a = [...l.distractors];
-  a.splice(
-    (lessons.indexOf(l) * 7 + Math.floor(lessons.indexOf(l) / 4) + 1) % 3,
+export const orderedLessons = (st) =>
+  tracks[st.track].order.flatMap((m) => m.lessons);
+export function resume(st) {
+  const list = orderedLessons(st);
+  const unfinished = (l) => !st.done.includes(l.id);
+  const last = list.findIndex((l) => l.id === st.last);
+  if (last !== -1) {
+    if (unfinished(list[last])) return st.last;
+    // Keep a learner in their chosen module, even when they began in the middle.
+    const m = findModule(st.last);
+    const next =
+      m.lessons.slice(m.lessons.indexOf(list[last]) + 1).find(unfinished) ??
+      m.lessons.find(unfinished);
+    if (next) return next.id;
+    const following = list.slice(last + 1).find(unfinished);
+    if (following) return following.id;
+  }
+  return list.find(unfinished)?.id;
+}
+export function choices(l, applied = false) {
+  const prompt = applied ? l.task : l;
+  const options = [...prompt.distractors];
+  const i = lessons.indexOf(l);
+  options.splice(
+    (i * 7 + Math.floor(i / 4) + (applied ? 2 : 1)) % 3,
     0,
-    l.answer,
+    prompt.answer,
   );
-  return a;
+  return options;
+}
+export function numericAnswer(raw) {
+  const normalized = String(raw).replaceAll("−", "-").trim().replace(",", ".");
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(normalized))
+    return null;
+  const v = Number(normalized);
+  return Number.isFinite(v) ? v : null;
+}
+export const matches = (actual, expected) =>
+  actual !== null && Math.abs(actual - expected) < 1e-8;
+export function recordAnswer(st, id, right, apply, now = Date.now()) {
+  const a = (st.attempts[id] ??= {
+    checks: 0,
+    hits: 0,
+    tasks: 0,
+    solved: 0,
+    retry: false,
+  });
+  if (apply) {
+    a.tasks++;
+    if (right) a.solved++;
+    a.retry = !right;
+  } else {
+    a.checks++;
+    if (right) a.hits++;
+    schedule(st, id, right, now);
+  }
+}
+export function totals(st) {
+  const stats = Object.values(st.attempts);
+  return {
+    checks: stats.filter((v) => v.hits > 0).length,
+    applied: stats.filter((v) => v.solved > 0).length,
+    review: due(st).length,
+    retry: stats.filter((v) => v.retry).length,
+    trials: Object.values(st.trials).reduce((n, runs) => n + runs.length, 0),
+  };
 }

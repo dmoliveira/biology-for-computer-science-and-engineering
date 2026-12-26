@@ -1,0 +1,471 @@
+.lesson-page {
+  padding-top: 28px;
+}
+.reader-location,
+.reading-tools,
+.muted-row,
+.jump-list,
+.calculation,
+.calculation label,
+.lab-action,
+.lab-icon,
+.mode-list a {
+  display: flex;
+  align-items: center;
+}
+.reader-location,
+.muted-row {
+  justify-content: space-between;
+  gap: 16px;
+}
+.reader-location {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.reader-location .crumb {
+  margin: 0;
+  line-height: 1.35;
+}
+.reader-location .action-row {
+  color: var(--sub);
+  font-weight: 580;
+  white-space: nowrap;
+  font-size: 0.89rem;
+  gap: 4px;
+}
+.reading {
+  margin-top: 38px;
+}
+.reading .sticky h3 {
+  margin: 10px 0 0;
+}
+.reading .sticky .chapter {
+  font-size: 0.93rem;
+  line-height: 1.34;
+  padding: 10px 8px;
+}
+.reading .sticky .side-link {
+  font-size: 0.93rem;
+  padding: 10px 0;
+}
+.muted-row {
+  color: var(--sub);
+  font-size: 0.86rem;
+  font-weight: 550;
+}
+.reading-tools {
+  gap: 10px;
+  margin: 20px 0 12px;
+  flex-wrap: wrap;
+  color: var(--accent);
+}
+.reading-tools .icon {
+  height: 36px;
+  width: 36px;
+  border-radius: 8px;
+}
+.reading-tools .icon[aria-pressed="true"] {
+  background: var(--mint);
+  box-shadow: 0 0 0 1px #a9c5b8;
+}
+.reading-tools .icon:hover {
+  background: var(--mint);
+}
+.reading-tools .book {
+  position: static;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.reading-tools .type-control {
+  font: 600 19px var(--serif);
+}
+.reading-tools select {
+  width: auto;
+  padding: 5px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  min-height: 34px;
+}
+.hair {
+  height: 20px;
+  width: 1px;
+  background: var(--line);
+  margin: 0 3px;
+}
+.jump-list {
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-bottom: 28px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.jump-list button {
+  font-size: 0.91rem;
+  font-weight: 570;
+  color: var(--sub);
+  border-bottom: 1px solid transparent;
+  padding: 6px 0;
+}
+.jump-list button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.lesson-page :where(#activity, #notes, #example, #knowledge, #further) {
+  scroll-margin-top: 26px;
+}
+.reading .opening {
+  font: 450 clamp(1.21rem, 1.65vw, 1.42rem)/1.62 var(--serif);
+  color: var(--ink);
+}
+.reading p.prose.opening {
+  font-size: clamp(1.21rem, 1.65vw, 1.42rem);
+  line-height: 1.62;
+  color: var(--ink);
+}
+.reading .definition {
+  border-left: 3px solid var(--accent);
+  margin: 25px 0 34px;
+  padding: 2px 0 2px 22px;
+}
+.reading .definition a {
+  color: var(--accent);
+  font-size: 1.05rem;
+  font-weight: 680;
+}
+.reading .definition p {
+  margin: 3px 0 0;
+}
+.reading .definition a:hover {
+  text-decoration: underline;
+}
+.reading .video-lesson {
+  margin-top: 34px;
+}
+.reading .video-lesson h2 {
+  margin: 10px 0;
+}
+.reading .spoken {
+  background: #feefd0;
+  border-radius: 4px;
+  box-shadow: 0 0 0 4px #feefd0;
+}
+.reading .lab-action {
+  border: 1px solid #c2d9c8;
+  border-radius: 14px;
+  padding: 22px;
+  background: #edf6ee;
+  margin: 28px 0;
+  gap: 18px;
+}
+.reading .lab-action:hover {
+  border-color: #36866b;
+}
+.lab-icon {
+  width: 46px;
+  height: 46px;
+  justify-content: center;
+  background: white;
+  border-radius: 50%;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.lab-action > svg {
+  margin-left: auto;
+}
+.lab-action h3 {
+  margin: 5px 0 0;
+}
+.lab-action .eyebrow {
+  font-size: 0.7rem;
+}
+#knowledge {
+  margin-top: 40px;
+}
+.quiz button {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+}
+.quiz button:disabled {
+  opacity: 1;
+}
+.quiz.options {
+  margin: 14px 0;
+}
+.application .eyebrow {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.application .solved {
+  width: auto;
+  height: auto;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--mint);
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.page .application h2 {
+  font-size: 23px;
+  line-height: 1.38;
+}
+.calculation {
+  gap: 11px 18px;
+  flex-wrap: wrap;
+}
+.calculation label {
+  gap: 10px;
+  color: var(--sub);
+  font-size: 0.96rem;
+  font-weight: 520;
+}
+.calculation input {
+  width: 135px;
+  min-width: 70px;
+  border: 1px solid #9cbbaa;
+  border-radius: 10px;
+  padding: 11px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.calculation input::placeholder {
+  color: #596761;
+}
+.application .solution {
+  margin-top: 7px;
+}
+.application p:empty {
+  display: none;
+}
+.page p.feedback {
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: #f7f3e8;
+  line-height: 1.65;
+  font-size: 1rem;
+  color: #24473b;
+}
+.page p.feedback.good {
+  background: #eaf4ec;
+}
+.page p.feedback.retry {
+  background: #fcf1e3;
+  color: #70350b;
+}
+.practice label {
+  gap: 15px;
+}
+.practice textarea {
+  resize: vertical;
+}
+.sources {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sources li {
+  margin-bottom: 10px;
+}
+.sources a {
+  line-height: 1.6;
+}
+.sources svg {
+  vertical-align: -2px;
+}
+.reading .finish {
+  margin: 38px 0 0;
+}
+.focus-mode .columns {
+  display: block;
+  max-width: 730px;
+  margin-inline: auto;
+}
+.focus-mode .reading aside {
+  display: none;
+}
+.focus-mode .reader-location {
+  max-width: 730px;
+  margin-inline: auto;
+}
+.large-type .reading article p:not(.source) {
+  font-size: 21px;
+  line-height: 1.77;
+}
+.large-type .reading .quiz button {
+  font-size: 19px;
+}
+.practice-hub .builder > h2 {
+  margin-top: 0;
+}
+.builder label {
+  display: block;
+  color: var(--sub);
+  font-weight: 600;
+  margin: 24px 0 9px;
+}
+.mode-list {
+  margin-top: 18px;
+}
+.mode-list a {
+  gap: 18px;
+  padding: 20px 9px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+.mode-list a:last-child {
+  border-bottom: 0;
+}
+.mode-list a:hover {
+  background: var(--mint);
+  border-radius: 10px;
+}
+.mode-list a > svg:last-child {
+  margin-left: auto;
+}
+.mode-list p {
+  font-size: 0.97rem;
+  color: var(--sub);
+  margin: 4px 0 0;
+}
+.mode-list h3 {
+  margin: 0;
+}
+.drill .actions,
+.practice-hub .actions {
+  margin-top: 24px;
+}
+.drill h1:focus {
+  outline: none;
+}
+.flash {
+  text-align: center;
+}
+.flash img {
+  max-height: 112px;
+  margin-bottom: 24px;
+  mix-blend-mode: multiply;
+}
+.flash .eyebrow,
+.flash .actions {
+  justify-content: center;
+}
+.drill .flash h2 {
+  font-size: clamp(1.65rem, 4vw, 2.3rem);
+  margin: 14px 0 24px;
+}
+.flash p {
+  font-size: 1.14rem;
+  max-width: 50ch;
+  margin-inline: auto;
+}
+@media (max-width: 800px) {
+  .lesson-page {
+    padding-top: 15px;
+  }
+  .reader-location .crumb {
+    font-size: 0.91rem;
+  }
+  .reading {
+    margin-top: 25px;
+  }
+  .reading-tools {
+    gap: 6px;
+  }
+  .jump-list {
+    gap: 4px 14px;
+    margin-bottom: 20px;
+  }
+  .jump-list button {
+    font-size: 0.86rem;
+  }
+  .reading .definition {
+    padding-inline-start: 14px;
+  }
+  .reading .lab-action {
+    gap: 12px;
+    padding: 17px;
+  }
+  .lab-action h3 {
+    font-size: 1.18rem;
+  }
+  .lab-action .eyebrow {
+    font-size: 0.64rem;
+  }
+  .application .eyebrow {
+    font-size: 11px;
+  }
+  .reading .sticky {
+    position: static;
+  }
+}
+@media (max-width: 440px) {
+  .reader-location {
+    gap: 5px;
+  }
+  .reader-location .action-row {
+    font-size: 0.78rem;
+    gap: 0;
+  }
+  .reader-location .icon {
+    width: 33px;
+  }
+  .reading .reading-tools {
+    gap: 5px;
+  }
+  .reading-tools .icon {
+    height: 32px;
+    width: 32px;
+  }
+  .reading-tools .text-btn {
+    font-size: 0.9rem;
+  }
+  .reading-tools .hair {
+    display: none;
+  }
+  .reading-tools select {
+    max-width: 73px;
+  }
+  .lab-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .mode-list a {
+    gap: 9px;
+    padding: 13px 0;
+  }
+  .mode-list p {
+    font-size: 0.9rem;
+  }
+  .practice label {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .reading .finish .btn {
+    width: 100%;
+  }
+}
+@media (max-width: 350px) {
+  .reading-tools .icon,
+  .reading .reading-tools .icon {
+    width: 29px;
+    height: 32px;
+  }
+  .reading .reading-tools {
+    gap: 3px;
+  }
+  .reading-tools select {
+    padding: 4px 0;
+  }
+  .reading-tools .text-btn {
+    gap: 4px;
+  }
+  .jump-list {
+    gap: 4px 8px;
+  }
+  .jump-list button {
+    font-size: 0.78rem;
+  }
+}

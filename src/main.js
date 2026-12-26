@@ -1,11 +1,18 @@
 import {
-  figure,
-  figureEvent,
-  plateFor,
-  plates,
-  atlasPage,
-  mountAtlas,
-} from "./atlas.js";
+  lessonPage,
+  readAloud,
+  stopAudio,
+  savedButton,
+  readingLinks,
+} from "./reader.js";
+import {
+  quiz,
+  assess,
+  practiceHub,
+  sessionPage,
+  mountSession,
+} from "./practice.js";
+import { figure, figureEvent, plates, atlasPage, mountAtlas } from "./atlas.js";
 import "./style.css";
 import "./atlas.css";
 import {
@@ -17,16 +24,15 @@ import {
   fresh,
   restore,
   toggle,
-  schedule,
   due,
   resume,
-  choices,
   terms,
   labFor,
 } from "./study.js";
 import { labs } from "./labs.js";
 import { mountLab } from "./lab-view.js";
 import "./lab.css";
+import "./reader.css";
 import { films } from "./films.js";
 import {
   icon,
@@ -100,8 +106,7 @@ const resumeLink = () =>
         "primary",
       )
     : link("#progress", "View progress", "primary");
-const book = (id) =>
-  `<button class="book icon" data-save="${id}" aria-label="Bookmark ${esc((findLesson(id) || findModule(id)).title)}" aria-pressed="${st.saved.includes(id)}" title="Toggle bookmark">${icon("Bookmark", 19)}</button>`;
+const book = (id) => savedButton(findLesson(id) || findModule(id), st);
 const crumb = (url, title) =>
   `<a class="crumb" href="#${url}">${icon("ChevronLeft", 16)} ${title}</a>`;
 function header(page) {
@@ -114,6 +119,7 @@ function header(page) {
       film: "labs",
       atlas: "learn",
       review: "progress",
+      practice: "practice",
     }[page] || page;
   $("header").innerHTML =
     `<div class="wrap top">${brand}<nav aria-label="Main">${[
@@ -146,10 +152,10 @@ function home() {
 <section class="wrap" id="catalog">${catalog()}</section>
 <section class="wrap strip"><div><h2>Study over six terms</h2><p>Follow a weekly reading and project plan, or choose a module above.</p></div>${link("#plan", "View study plan")}</section>`;
 }
-const reading = (m, l) =>
-  m.source === "stats"
-    ? '<a href="https://www.ebi.ac.uk/training/online/courses/biostatistics-introduction/">EMBL-EBI · Biostatistics ↗</a> · <a href="https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling">Sampling ↗</a>'
-    : `<a href="https://openstax.org/books/biology-2e/pages/${l?.chapter ?? m.source}-chapter-summary">OpenStax Biology 2e · Chapter ${l?.chapter ?? m.source} ↗</a>${m.number === 4 ? ' · <a href="https://www.genome.gov/genetics-glossary">NHGRI glossary ↗</a>' : ""}`;
+const reading = (m) =>
+  "<details><summary>Further reading</summary>" +
+  readingLinks(m.lessons.flatMap((l) => l.refs)) +
+  "</details>";
 const lessonRow = (l, i) =>
   `<div class="lessonrow"><a href="#lesson/${l.id}"><span>${st.done.includes(l.id) ? icon("CircleCheck") : num(i + 1)}</span>${l.title}${icon("ChevronRight", 18)}</a>${book(l.id)}</div>`;
 const sideLink = (url, i, title) =>
@@ -164,73 +170,7 @@ function moduleView(m) {
     .map((f) => sideLink("film/" + f.name, "Film", f.title))
     .join(
       "",
-    )}<p>${reading(m)}</p></div>${sideLink("community", "Users", "Share your project")}</aside></div></section>`;
-}
-const lecture = (l) => [l.title, l.body, l.example, l.exercise];
-function stopAudio() {
-  const old = playing;
-  playing = null;
-  if (old) window.speechSynthesis?.cancel();
-  if ($("#speak")) $("#speak").innerHTML = icon("Volume2") + " Listen";
-}
-function readAloud(l) {
-  if (playing) return stopAudio();
-  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance)
-    return toast("Speech is unavailable here. Try the narrated films in Labs.");
-  const parts = lecture(l).flatMap((s) => s.split(/(?<=[.?!])\s+(?=[A-Z])/));
-  const voice = window.speechSynthesis
-    .getVoices()
-    .find((v) => v.localService && v.lang.startsWith("en"));
-  function next() {
-    if (!parts.length) return stopAudio();
-    const u = new SpeechSynthesisUtterance(parts.shift());
-    u.lang = "en-US";
-    if (voice) u.voice = voice;
-    u.rate = 0.95;
-    playing = u;
-    u.onend = () => {
-      if (playing === u) next();
-    };
-    u.onerror = () => {
-      if (playing === u) {
-        stopAudio();
-        toast("Speech is unavailable. Open Labs for recorded narration.");
-      }
-    };
-    speechSynthesis.speak(u);
-  }
-  $("#speak").innerHTML = icon("Square", 15) + " Stop";
-  next();
-}
-function quiz(l) {
-  return `<section class="panel quiz" data-quiz="${l.id}"><div class="eyebrow">Knowledge check</div><h2>${l.question}</h2>${choices(
-    l,
-  )
-    .map(
-      (s, i) =>
-        `<button data-answer="${i}"><span>${"ABC"[i]}</span>${s}</button>`,
-    )
-    .join("")}<p role="status"></p></section>`;
-}
-function lesson(l) {
-  const m = findModule(l.id),
-    i = m.lessons.indexOf(l);
-  const done = st.done.includes(l.id),
-    next = m.lessons[i + 1];
-  const f = films.find((f) => f.lesson === l.id);
-  st.last = l.id;
-  save();
-  return `<section class="wrap page">${crumb("module/" + m.id, m.title)}
- <div class="columns reading"><article><div class="eyebrow">Module ${num(m.number)} &nbsp; / &nbsp; Lesson ${i + 1} of ${m.lessons.length}</div><h1>${l.title}</h1><div class="actions"><button class="btn secondary" id="speak">${icon("Volume2")} Listen</button>${book(l.id)}<button data-share class="textbtn">Copy link</button></div>
- <p class="prose">${l.body}</p><div class="example"><h2 class="worked">Worked example</h2><p>${l.example}</p></div>
- ${plateFor(l.id) ? figure(plateFor(l.id)) : ""}
- ${f ? filmPlayer(f) : ""}
- ${sideLink("lab/" + m.lab + "/" + l.id, "FlaskConical", "Try the lab · " + labs[m.lab].title)}
- ${quiz(l)}
- <section class="practice"><h2>Try it yourself</h2><p>${l.exercise}</p><label for="notes">Your notes <small>Saved on this browser</small></label>
- <textarea id="notes" maxlength="5000" placeholder="Write a prediction, calculation or question…">${esc(st.notes[l.id] || "")}</textarea><details><summary>Compare with a worked answer</summary><p>${l.solution}</p></details></section>
- <p class="source">Further reading · ${reading(m, l)}</p><div class="actions"><button class="btn ${done ? "secondary" : "primary"}" data-done="${l.id}">${icon("Check")}${done ? "Completed · Undo" : "Mark complete"}</button>${link(next ? "#lesson/" + next.id : "#module/" + m.id, next ? "Next lesson" : "Module project", done ? "primary" : "secondary")}</div>
- </article><aside><div class="panel sticky"><h3>${m.title}</h3>${bar(count(m), m.lessons.length)}${m.lessons.map((item, k) => `<a class="chapter" ${l === item ? 'aria-current="step"' : ""} href="#lesson/${item.id}">${st.done.includes(item.id) ? icon("Check", 16) : num(k + 1)} <span>${item.title}</span></a>`).join("")}${sideLink("module/" + m.id, "PencilLine", "Module project")}<a class="chapter" href="${discussion}/categories/q-a">Ask the community ↗</a></div></aside></div></section>`;
+    )}${reading(m)}</div>${sideLink("community", "Users", "Share your project")}</aside></div></section>`;
 }
 function labIndex() {
   return `<section class="wrap page">${intro("Interactive library", "Labs & films", "Change a model, check a prediction or watch a short narrated explanation.")}<h2>Interactive labs</h2><div class="cards labs">${Object.entries(
@@ -364,7 +304,17 @@ function render(scroll = true) {
       if (m) html = moduleView(m);
       break;
     case "lesson":
-      if (l) html = lesson(l);
+      if (l) {
+        if (st.last !== l.id) {
+          st.last = l.id;
+          save();
+        }
+        html = lessonPage(l, st);
+      }
+      break;
+    case "practice":
+      html = id ? sessionPage(id, back, st) : practiceHub(st);
+
       break;
     case "progress":
       html = progress();
@@ -387,6 +337,22 @@ function render(scroll = true) {
     '<section class="wrap page"><h1>Page not found</h1>' +
       link("#learn", "Go to course") +
       "</section>";
+  if ($("#round")) mountSession($("#round"), id, back, st);
+  if ($("#practice-scope")) {
+    const select = $("#practice-scope");
+    select.onchange = () =>
+      main
+        .querySelectorAll("[data-mode]")
+        .forEach(
+          (a) => (a.href = "#practice/" + a.dataset.mode + "/" + select.value),
+        );
+  }
+  if ($("#rate"))
+    $("#rate").onchange = () => {
+      stopAudio();
+      st.rate = Number($("#rate").value);
+      save();
+    };
   if ($("#specimen-study"))
     mountAtlas(
       $("#specimen-study"),
@@ -472,29 +438,40 @@ function search() {
   input.focus();
 }
 function check(b) {
-  const root = b.closest(".quiz"),
-    l = findLesson(root.dataset.quiz),
-    right = choices(l)[+b.dataset.answer] === l.answer;
-  b.classList.add(right ? "right" : "wrong");
-  schedule(st, l.id, right);
+  const result = assess(b, st);
+  if (!result) return;
   save();
-  const msg = root.querySelector("[role=status]");
-  msg.textContent = right
-    ? "Correct. This question is scheduled for review."
-    : "Try again. " + l.example;
-  if (right) {
-    root.querySelectorAll("button").forEach((el) => (el.disabled = true));
-    if (route()[0] === "review")
-      root.insertAdjacentHTML(
-        "afterend",
-        '<button class="btn primary" data-next>Continue review →</button>',
-      );
+  if (route()[0] === "review" && result.right) {
+    const root = b.closest(".quiz");
+    root.insertAdjacentHTML(
+      "afterend",
+      '<button class="btn primary" data-next>Continue review →</button>',
+    );
+    root.nextElementSibling.focus({ preventScroll: true });
   }
+  if ($("#round"))
+    $("#round").dispatchEvent(new CustomEvent("decision", { detail: result }));
 }
+document.addEventListener("submit", (e) => {
+  if (!e.target.matches("[data-apply]")) return;
+  e.preventDefault();
+  check(e.target);
+});
+document.addEventListener(
+  "play",
+  (e) => {
+    if (!e.target.matches("audio,video")) return;
+    stopAudio();
+    document.querySelectorAll("audio,video").forEach((el) => {
+      if (el !== e.target) el.pause();
+    });
+  },
+  true,
+);
 async function loadFile(file) {
   if (!file) return;
   try {
-    if (file.size > 2500000) throw Error("File too large");
+    if (file.size > 6000000) throw Error("File too large");
     const next = restore(JSON.parse(await file.text()));
     modal(
       "Restore progress?",
@@ -564,6 +541,7 @@ document.addEventListener("click", async (e) => {
     next.className = "btn " + (yes ? "primary" : "secondary");
     const m = findModule(id);
     $(".sticky progress").value = count(m);
+    $("#reader-count").textContent = count(m) + " / " + m.lessons.length;
     const curr = $("[aria-current=step]");
     curr.innerHTML =
       (yes ? icon("Check", 16) : num(m.lessons.indexOf(findLesson(id)) + 1)) +
@@ -572,9 +550,23 @@ document.addEventListener("click", async (e) => {
       "</span>";
     toast(yes ? "Lesson completed" : "Completion removed");
   }
-  if ("answer" in d) check(b);
+  if ("answer" in d || "option" in d || "solution" in d) check(b);
+  if (d.jump) {
+    const target = document.getElementById(d.jump);
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "start" });
+  }
+  if (d.setting) {
+    st[d.setting] = !st[d.setting];
+    save();
+    b.setAttribute("aria-pressed", String(st[d.setting]));
+    $(".lesson-page").classList.toggle(
+      d.setting === "large" ? "large-type" : "focus-mode",
+      st[d.setting],
+    );
+  }
   if ("next" in d) render();
-  if (b.id === "speak") readAloud(findLesson(id));
+  if (b.id === "speak") readAloud(findLesson(id), st.rate, toast);
   if ("share" in d) copyLink(location.href);
   if ("export" in d) {
     const a = document.createElement("a");
