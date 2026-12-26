@@ -11,6 +11,12 @@ import {
   mountWorkshop,
   syncWorkshop,
 } from "./workshops.js";
+import {
+  scenarioIndex,
+  scenarioPage,
+  scenarioQuestion,
+  assessScenario,
+} from "./scenarios.js";
 import { mathPage, mountMath } from "./math.js";
 import { cellPage, mountCell, disposeCell } from "./cell.js";
 import { offlinePanel } from "./offline.js";
@@ -56,6 +62,7 @@ import { visitKey } from "./navigation.js";
 import { mountLab } from "./lab-view.js";
 import "./lab.css";
 import "./reader.css";
+import "./scenarios.css";
 import "./library.css";
 import "./paths.css";
 import { films } from "./films.js";
@@ -93,7 +100,7 @@ window.addEventListener("storage", (event) => {
     if (
       !dialog.open &&
       !document.activeElement.matches("textarea,input,select") &&
-      ["progress", "saved", "workshops"].includes(route()[0])
+      ["progress", "saved", "workshops", "scenarios"].includes(route()[0])
     )
       render(false);
   } catch {
@@ -153,6 +160,8 @@ function header(page) {
       practice: "practice",
       code: "practice",
       math: "practice",
+      scenario: "practice",
+      scenarios: "practice",
     }[page] || page;
   $("header").innerHTML =
     `<div class="wrap top">${brand}<nav aria-label="Main">${[
@@ -303,6 +312,12 @@ function render(scroll = true) {
     case "code":
       if (!id || m) html = m ? codePage(m, st) : codeIndex(st);
       break;
+    case "scenarios":
+      html = scenarioIndex(st, id);
+      break;
+    case "scenario":
+      html = scenarioPage(st, id);
+      break;
     case "practice":
       html = id ? sessionPage(id, back, st) : practiceHub(st);
 
@@ -318,7 +333,7 @@ function render(scroll = true) {
       break;
     case "review": {
       const q = due(st);
-      html = `<section class="wrap page narrow">${crumb("progress", "My progress")}${intro("Spaced practice", "Review", q.length ? q.length + " questions due" : "You’re caught up.")}${q.length ? quiz(q[0]) + sideLink("lesson/" + q[0].id, "BookOpen", "Revisit lesson") : link("#progress", "My progress")}</section>`;
+      html = `<section class="wrap page narrow">${crumb("progress", "My progress")}${intro("Spaced practice", "Review", q.length ? q.length + " questions due" : "You’re caught up.")}${q.length ? (st.reviews[q[0].id].scenario ? scenarioQuestion(q[0], true) : quiz(q[0])) + sideLink("lesson/" + q[0].id, "BookOpen", "Revisit lesson") : link("#progress", "My progress")}</section>`;
       break;
     }
   }
@@ -399,7 +414,9 @@ function modal(title, html) {
 }
 const search = () => searchDialog(modal);
 function check(b) {
-  const result = assess(b, st);
+  const result = b.hasAttribute("data-decision")
+    ? assessScenario(b, st)
+    : assess(b, st);
   if (!result) return;
   save();
   if (route()[0] === "review" && result.right) {
@@ -513,7 +530,17 @@ document.addEventListener("click", async (e) => {
       "</span>";
     toast(yes ? "Lesson completed" : "Completion removed");
   }
-  if ("answer" in d || "option" in d || "solution" in d) check(b);
+  if ("newTry" in d) {
+    render();
+    $(".dilemma button")?.focus();
+  }
+  if ("copyScenario" in d)
+    copyLink(
+      new URL("#scenario/" + id, new URL("./", location.href)).href,
+      "Question link copied",
+    );
+  if ("answer" in d || "option" in d || "solution" in d || "decision" in d)
+    check(b);
   if (d.jump) {
     const target = document.getElementById(d.jump);
     target.focus({ preventScroll: true });

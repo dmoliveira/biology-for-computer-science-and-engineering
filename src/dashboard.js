@@ -1,3 +1,4 @@
+import { scenarioStats } from "./scenario-data.js";
 import { workshops, workshopIds } from "./workshop-data.js";
 import { mathStats } from "./math-state.js";
 import { reviewDays } from "./resources.js";
@@ -20,7 +21,8 @@ import "./dashboard.css";
 const nav = (url, symbol, title) =>
   `<a class="side-link" href="#${url}">${icon(symbol)}${esc(title)}${icon("ChevronRight", 16)}</a>`;
 function reviewPanel(st) {
-  const math = mathStats(st);
+  const math = mathStats(st),
+    scenarios = scenarioStats(st);
   const queue = due(st),
     upcoming = reviewDays(st),
     { retry } = totals(st);
@@ -39,9 +41,11 @@ function reviewPanel(st) {
          .join("")}</div>`
      : ""
  }
- <p>Concept checks return after 1, 3, 7, 14 and then 30 days. A missed check returns immediately.</p>
+ <p>Concept checks and new scenarios alternate after 1, 3, 7, 14 and then 30 days. A missed check returns immediately.</p>
  ${retry ? nav("practice/apply/retry", "RotateCcw", "Retry " + retry + " application" + (retry === 1 ? "" : "s")) : ""}
- ${nav("practice", "Brain", "Practice by topic")}${nav("math", "Calculator", "Math toolkit · " + math.solved + " / " + math.total)}</div>`;
+ ${nav("practice", "Brain", "Practice by topic")}
+ ${nav("scenarios", "Target", "Scenarios · " + scenarios.independent + " / " + scenarios.total + " independent")}
+ ${scenarios.revisit ? nav("scenarios/again", "RotateCcw", "Revisit " + scenarios.revisit + " scenario" + (scenarios.revisit === 1 ? "" : "s")) : ""}${nav("math", "Calculator", "Math toolkit · " + math.solved + " / " + math.total)}</div>`;
 }
 function backups() {
   return `<div class="panel backups" id="backups" tabindex="-1"><div class="eyebrow">${icon("Download", 16)} Study data</div>

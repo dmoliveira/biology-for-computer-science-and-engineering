@@ -1,4 +1,5 @@
 import { modules, lessons, findModule } from "./study.js";
+import { scenarios } from "./scenario-data.js";
 import { workshops } from "./workshop-data.js";
 import { methods } from "./methods.js";
 import { parts } from "./cell-syllabus.js";
@@ -55,6 +56,11 @@ function catalog() {
       "Programming JavaScript exercises editor tests algorithms",
     ],
     ["glossary", "Glossary", "definitions terminology vocabulary"],
+    [
+      "scenarios",
+      "Scenario practice",
+      "new unseen revisit independent applied reasoning explanations",
+    ],
     ["practice", "Practice", "flashcards exercises problem sets retrieval"],
     ["labs/films", "Short films", "audio videos MP3 caption transcripts"],
     [
@@ -167,6 +173,8 @@ function catalog() {
       ].join(" "),
       m.title,
     );
+    const q = scenarios[l.id];
+    add("Scenario", "scenario/" + l.id, q.title, q.prompt, l.title);
     add("Term", "glossary/" + l.id, l.term, l.definition, l.title);
   }
   return index;

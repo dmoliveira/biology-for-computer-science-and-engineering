@@ -1,3 +1,5 @@
+import { scenarioQuestion } from "./scenarios.js";
+import { scenarioStats } from "./scenario-data.js";
 import { methods } from "./methods.js";
 import { icon, num, art, esc } from "./ui.js";
 import {
@@ -127,6 +129,10 @@ const modes = {
   mixed: ["Mixed practice", "Alternate concept checks and applied problems."],
   quiz: ["Concepts", "Explain the mechanism behind each answer."],
   apply: ["Applications", "Solve numerical and interpretation problems."],
+  scenarios: [
+    "Scenarios",
+    "Make a decision in a new situation and compare the explanations.",
+  ],
   cards: ["Flashcards", "Recall a definition before turning over the card."],
 };
 function scopeList(scope, st) {
@@ -142,7 +148,8 @@ function scopeList(scope, st) {
 }
 export function practiceHub(st) {
   const q = due(st).length,
-    retries = totals(st).retry;
+    retries = totals(st).retry,
+    scenarios = scenarioStats(st);
   return `<section class="wrap page practice-hub"><div class="eyebrow">Retrieval practice</div><h1>Practice</h1>
  <div class="columns"><div class="panel builder"><h2>Build a session</h2><p>Choose a topic and a format. Each session draws up to six lessons without repeating one.</p>
  <label for="practice-scope">Draw questions from</label><select id="practice-scope">
@@ -154,12 +161,14 @@ export function practiceHub(st) {
  <div class="mode-list">${Object.entries(modes)
    .map(
      ([key, [title, desc]], i) =>
-       `<a data-mode="${key}" href="#practice/${key}/path">${icon(["Dices", "Lightbulb", "Calculator", "BookOpenText"][i], 23)}<div><h3>${title}</h3><p>${desc}</p></div>${icon("ArrowRight", 18)}</a>`,
+       `<a data-mode="${key}" href="#practice/${key}/path">${icon(["Dices", "Lightbulb", "Calculator", "Target", "BookOpenText"][i], 23)}<div><h3>${title}</h3><p>${desc}</p></div>${icon("ArrowRight", 18)}</a>`,
    )
    .join("")}</div></div>
  <aside><div class="panel"><div class="eyebrow">Due today</div><h2>${q} concept check${q === 1 ? "" : "s"}</h2><p>${q ? "Revisit the questions that are ready for another attempt." : "New questions enter your review queue when you answer a concept check."}</p>
  ${q ? '<a class="btn primary" href="#review">Begin review</a>' : ""}
  ${retries ? `<a class="side-link" href="#practice/apply/retry">Retry ${retries} application${retries === 1 ? "" : "s"} ${icon("ArrowRight", 17)}</a>` : ""}</div>
+ <a class="side-link" href="#scenarios">${icon("Target")}Scenarios · ${scenarios.independent} / ${scenarios.total} independent</a>
+ ${scenarios.revisit ? `<a class="side-link" href="#scenarios/again">${icon("RotateCcw")}Revisit ${scenarios.revisit} scenario${scenarios.revisit === 1 ? "" : "s"}</a>` : ""}
  <a class="side-link" href="#math">${icon("Calculator")} Math toolkit</a>
  <a class="side-link" href="#code">${icon("CodeXml")} JavaScript exercises</a>
  <a class="side-link" href="#glossary">${icon("BookMarked")} Browse definitions</a>
@@ -211,7 +220,7 @@ export function mountSession(host, mode, scope, st) {
    <button data-flip class="btn primary">Turn over</button>
    <div hidden data-back><p>${l.definition}</p><div class="actions"><button data-grade="0" class="btn secondary">Study again</button><button data-grade="1" class="btn primary">I knew it</button></div></div></div>`;
     host.innerHTML = `<div class="eyebrow">${m.title} · ${pos + 1} of ${queue.length}</div>${h1}<progress max="${queue.length}" value="${pos}" aria-label="Questions completed"></progress>
-   ${kind === "cards" ? card : kind === "apply" ? application(l, false, true) : quiz(l)}
+   ${kind === "cards" ? card : kind === "scenarios" ? scenarioQuestion(l) : kind === "apply" ? application(l, false, true) : quiz(l)}
    <div class="actions"><button class="btn primary" data-advance hidden>${pos + 1 === queue.length ? "See results" : "Next question"} ${icon("ArrowRight", 17)}</button>
    <a class="text-btn" href="#lesson/${l.id}">Read the lesson</a></div>`;
   }

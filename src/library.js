@@ -6,7 +6,7 @@ export function searchDialog(modal) {
   modal(
     "Search LifeStack",
     `<div class="search-input"><input type="search" maxlength="120" aria-label="Search lessons and labs" placeholder="Try leaf area, sampling, penguins…" id="query">
- <select aria-label="Search in" id="search-type"><option value="">All materials</option>${["Lesson", "Module", "Term", "Lab", "Workshop", "Atlas", "Film", "Project", "Exercise", "Method", "Case", "Guide"].map((s) => `<option value="${s}">${s === "Atlas" ? s : s + "s"}</option>`).join("")}</select></div>
+ <select aria-label="Search in" id="search-type"><option value="">All materials</option>${["Lesson", "Module", "Term", "Lab", "Workshop", "Scenario", "Atlas", "Film", "Project", "Exercise", "Method", "Case", "Guide"].map((s) => `<option value="${s}">${s === "Atlas" ? s : s + "s"}</option>`).join("")}</select></div>
  <p class="small" role="status" id="match-count"></p><div id="results"></div>`,
   );
   const input = document.getElementById("query"),

@@ -120,6 +120,7 @@ export function fresh() {
     attempts: {},
     math: {},
     workshops: {},
+    scenarios: {},
     track: "course",
     rate: 1,
     large: false,
@@ -165,9 +166,18 @@ export function restore(value) {
       r.due > 8640000000000000
     )
       throw Error("Invalid review");
+    if (r.scenario !== undefined && typeof r.scenario !== "boolean")
+      throw Error("Invalid review format");
     out.reviews[id] = { stage: r.stage, due: r.due };
+    if (r.scenario) out.reviews[id].scenario = true;
   }
   // These fields arrived after the original 60-lesson release. Older backups omit them.
+  if ("scenarios" in value)
+    for (const [id, mark] of entries(value.scenarios)) {
+      if (!findLesson(id) || ![1, 2, 3].includes(mark))
+        throw Error("Invalid scenario record");
+      out.scenarios[id] = mark;
+    }
   if ("workshops" in value) out.workshops = restoreWorkshops(value.workshops);
   if ("math" in value) out.math = readMath(value.math);
   if ("trials" in value) out.trials = trialRecords(value.trials);
@@ -234,11 +244,13 @@ export function restore(value) {
     out[flag] = value[flag] === true;
   return out;
 }
-export function schedule(st, id, right, now = Date.now()) {
+export function schedule(st, id, right, now = Date.now(), scenario = false) {
   const old = st.reviews[id];
   if (right && old && now < old.due) return;
   const stage = right ? Math.min(5, (old?.stage ?? 0) + 1) : 0;
   st.reviews[id] = { stage, due: now + [0, 1, 3, 7, 14, 30][stage] * 86400000 };
+  // Keep a missed prompt in the same format. Alternate after success.
+  if (right !== scenario) st.reviews[id].scenario = true;
 }
 export const due = (st, now = Date.now()) =>
   lessons

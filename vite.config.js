@@ -10,6 +10,7 @@ export default defineConfig({
           includeDependenciesRecursively: false,
           groups: [
             { name: "curriculum", test: /\/src\/course\/[^/]+\.json$/ },
+            { name: "scenarios", test: /\/src\/scenarios\/[^/]+\.json$/ },
             { name: "three-core", test: /\/three\/build\/three\.core\.js$/ },
             {
               name: "three-renderer",

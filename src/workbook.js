@@ -5,6 +5,7 @@ import {
   responseFields,
   fieldLabels,
 } from "./workshop-data.js";
+import { scenarios, scenarioMarks } from "./scenario-data.js";
 import { mathStats } from "./math-state.js";
 import { methods } from "./methods.js";
 import { modules, findModule, findLesson, labFor } from "./study.js";
@@ -227,6 +228,21 @@ export async function learningJournal(st, rubric) {
         ),
         quote(st.programs[m.id].source),
       );
+  }
+  if (Object.keys(st.scenarios).length) {
+    parts.push(
+      "## Scenario practice",
+      Object.keys(scenarios)
+        .filter((id) => st.scenarios[id])
+        .map(
+          (id) =>
+            "- " +
+            publicLink("scenario/" + id, scenarios[id].title) +
+            " · " +
+            scenarioMarks[st.scenarios[id]],
+        )
+        .join("\n"),
+    );
   }
   if (Object.keys(st.workshops).length) {
     parts.push("## Lab workshops");

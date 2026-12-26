@@ -3,6 +3,7 @@ import { findModule, labFor, rates } from "./study.js";
 import { figure, plateFor } from "./atlas.js";
 import { quiz, application } from "./practice.js";
 import { films } from "./films.js";
+import { scenarios } from "./scenario-data.js";
 import { workshops, workshopFor } from "./workshop-data.js";
 import { labs } from "./labs.js";
 import { icon, num, esc, discussion, filmPlayer } from "./ui.js";
@@ -80,6 +81,7 @@ export function lessonPage(l, st) {
  <label for="notes">Your notes <small>Saved in this browser</small></label>
  <textarea id="notes" maxlength="5000" placeholder="Write a prediction, calculation or question…">${esc(st.notes[l.id] || "")}</textarea>
  <details><summary>Compare with a worked answer</summary><p>${esc(l.solution)}</p></details></section>
+ <a class="side-link lesson-scenario" href="#scenario/${l.id}">${icon("Target", 18)}<span>Try a new scenario · ${esc(scenarios[l.id].title)}</span>${icon("ArrowRight", 17)}</a>
  <section id="further" tabindex="-1"><h2>Further reading</h2>${readingLinks(l.refs)}</section>
  <div class="actions finish"><button class="btn ${done ? "secondary" : "primary"}" data-done="${l.id}">${icon("Check")}${done ? "Completed · Undo" : "Mark complete"}</button>
  <a class="btn ${done ? "primary" : "secondary"}" href="#${next ? "lesson/" + next.id : "project/" + m.id}">${next ? "Next lesson" : "Module project"}${icon("ArrowRight", 18)}</a></div>
