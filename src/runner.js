@@ -13,10 +13,12 @@ export function interpreter(wasmLocation) {
 }
 export function runCase(engine, source, name, args, expected) {
   const ctx = engine.newContext();
-  const until = Date.now() + 250;
+  // Budget interpreter polls, so suspending a tab or sharing a slow device
+  // cannot consume a short, valid function's allowance between instructions.
+  let polls = 0;
   ctx.runtime.setMemoryLimit(6 * 1024 * 1024);
   ctx.runtime.setMaxStackSize(256 * 1024);
-  ctx.runtime.setInterruptHandler(() => Date.now() > until);
+  ctx.runtime.setInterruptHandler(() => ++polls > 100);
   try {
     const result = ctx.evalCode(
       '"use strict";\n' +
