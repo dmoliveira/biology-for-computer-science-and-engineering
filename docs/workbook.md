@@ -2,7 +2,7 @@
 
 [Course](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/) · [Six-term plan](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#plan) · [Discussion board](https://github.com/dmoliveira/biology-for-computer-science-and-engineering/discussions/categories/show-and-tell)
 
-Each module gives you five weekly questions, a lab week and a project week. Here are starting cases for the twelve projects. Use a spreadsheet, a sketch or code. All numbers below are teaching examples. In each project, keep the first prediction, the surprising result and the revision together.
+Each module pairs six lessons with a lab and a project. Use the first five weeks to build up the ideas, week six for the synthesis lesson and lab, and week seven to finish your project. Each term also offers a parallel elective. Use a spreadsheet, a sketch or code. Numbers are teaching examples except in the Palmer penguins field study. In each project, keep the first prediction, the surprising result and the revision together.
 
 ## 01 Map a living system
 
@@ -126,6 +126,74 @@ JS
 - **Check** that site D gives mean absolute errors of 2 and 4.875. A negative difference in the script favors the seasonal rule. Site C is a tie.
 - **Extend** the project to ten synthetic sites and twelve months. Generate two sites with a different seasonal pattern, reserve them for the final evaluation and do not tune on them.
 - **Submit** the generator, a data dictionary, the untouched evaluation rule, a plot of residuals and a statement about where the forecast might fail.
+
+## 13 Balance a leaf budget
+
+In [Leaf exchange](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/leaf), model a sunlit leaf on two days. Set light to 100% and use humidity values of 25% and 75%. Your leaf needs at least 6 carbon units while losing at most 4 water units per interval. Predict which day allows a wider range of pore openings.
+
+The teaching rule uses opening fraction g, light fraction L and humidity fraction H. Carbon gain is 12Lg/(0.5 + g) and water loss is 10g(1 − H). These are illustrative units. The model leaves out temperature, wind, internal storage and carbon used in respiration.
+
+- **Check** that at half opening and full light the carbon gain is 6. The water losses are 3.75 and 1.25. At full opening the drier day exceeds the budget.
+- **Extend** the comparison to 50% light. Prove from the formula whether any allowed opening can still meet the carbon target.
+- **Submit** a plot of feasible opening against humidity, two saved trials and an explanation of why maximizing a ratio alone can mislead.
+
+## 14 Reconstruct a lineage
+
+Begin with one cell A and the following ordered events. A divides into B and C. B divides into D and E. C divides into F and G. D divides into H and I. Assume the daughters equally share the parent’s volume and no material enters or leaves.
+
+Open [Cell lineages](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/lineage) and step through the record. Compare a tree of all identities with a list of only the current cells. Circle the most recent common ancestor of E and I.
+
+- **Check** that the current set is E, F, G, H and I. There are nine historical identifiers. The common ancestor is B. Starting with 800 volume units gives 200 each to E, F and G and 100 each to H and I.
+- **Extend** the log with a missing frame. If two divisions occur in that gap, can a list of final cell sizes always recover which parent divided first? Give a counterexample.
+- **Submit** a labeled tree, a table of current volume by step and a test that rejects a reused identifier.
+
+## 15 Find a sampling illusion
+
+In [Sampling and stripes](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/sampling), set the pattern to four cycles, the sensor count to four and phase to zero. Sensors sit at the left boundary of each equal interval on a repeating strip. Write the readings down before changing the sensor count.
+
+For sensor i from 0 to N − 1, use intensity 50 + 50 cos(2πfi/N + φ). Here f counts full cycles across the strip and φ is the phase in radians. The control shows phase in degrees.
+
+- **Check** that the four readings are all 100. A uniform bright field would yield the same result. At eight sensors and zero phase the values alternate between 100 and 0. At eight sensors and 90° phase they are all 50.
+- **Extend** to nine and sixteen sensors. Find a pair of distinct frequencies that match at a lower sampling rate. Explain the effects of phase and the limits of point sensing for a real retina.
+- **Submit** your two indistinguishable scenes, a sampling plan that separates them and one failed plan with an explanation.
+
+## 16 Explain a wing and a lever
+
+Use [Joint mechanics](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/lever) to balance a 10 N load 30 cm from a pivot with a perpendicular muscle pull 6 cm from the pivot. Make a prediction before changing the angle to 30°. Ignore limb weight.
+
+For a second comparison, consider two hypothetical birds with the same proportions and density. One is twice as long as the other. At equal gravity, the first bird’s 4 N weight and 0.08 m² wing area scale differently.
+
+- **Check** that the muscle force rises from 50 N to 100 N when the moment arm halves. The larger bird weighs 32 N and has 0.32 m² of wing. Wing loading rises from 50 to 100 N/m².
+- **Extend** to a lever with limb weight of 6 N at 15 cm. For the birds, calculate the speed ratio at fixed lift coefficient and explain why a real bird might change that coefficient.
+- **Submit** a torque diagram with units, two lab states and a short comparison of which quantities scale linearly and which do not.
+
+## 17 Choose a pair of reserves
+
+You can protect two of three fictional reefs. Counts for species a, b, c and d are A = [8,2,0,0], B = [5,5,0,0] and C = [0,1,4,5]. Use [Community diversity](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/diversity) to compare the sites one at a time. First choose a rule for what you value.
+
+Compare richness, the probability of drawing two different species with replacement and the union of species from each pair of sites. Keep raw counts alongside your summaries.
+
+- **Check** that the Gini–Simpson values are 0.32, 0.50 and 0.58. A and B together cover two species. Either paired with C covers four.
+- **Extend** the survey with an uncertain observation of species d at A. Ask which pair would be preferable if a second population of that species were a priority. Include a possible cost of isolation.
+- **Submit** your recommendation, the metric that most influenced it and a table showing whether your choice survives the revised survey. Explain what would justify changing it.
+
+## 18 Measure a wing from pixels
+
+In [Wing segmentation](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/pixels), inspect the synthetic wing, its underlying reference and the disagreement overlay. Pick three thresholds before reading their scores. Record false positives and false negatives as separate quantities.
+
+The model uses square pixels of 0.1 mm per side. Dark pixels with intensities strictly below the cutoff are selected. The clean geometric reference marks the wing’s full outline, including its pale regions.
+
+- **Check** your conversion on a 300-pixel mask. It covers 3 mm². For every threshold, the predicted count equals true positives plus false positives. The reference count equals true positives plus false negatives.
+- **Extend** by changing the illumination. Freeze a threshold chosen on the original image and report its performance on the new one before making adjustments. Compare area estimates and spatial overlap.
+- **Submit** annotated masks, a table of area and error rates and a recommendation about when a simple threshold becomes unreliable.
+
+## Field study with real observations
+
+Use the [penguins explorer](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/penguins) and the [dataset notes](https://github.com/dmoliveira/biology-for-computer-science-and-engineering/tree/main/public/data). Start with body mass versus flipper length for all species. Write a prediction about how the relationship will change for Adélie alone.
+
+- **Check** the plotted sample size against the selected total. Explain the two excluded rows and why requiring every field would remove nine additional observations.
+- **Extend** by comparing Adélie on the three islands. Describe what the island and species table makes impossible to compare directly. Record the filters and units needed to reproduce each result.
+- **Submit** two scatterplots, one descriptive conclusion, a reason it might not generalize and a complete data citation. Keep your report about this sample.
 
 ## Peer review and revision
 
