@@ -8,7 +8,8 @@ import {
 import { scenarios, scenarioMarks } from "./scenario-data.js";
 import { mathStats } from "./math-state.js";
 import { methods } from "./methods.js";
-import { modules, findModule, findLesson, labFor } from "./study.js";
+import { modules, findModule, findLesson, projectLabs } from "./study.js";
+import { portfolioFields, portfolioYears, yearOf } from "./portfolio-data.js";
 import { cases } from "./cases.js";
 import { labs } from "./labs.js";
 import { runLink, describeRun, replay } from "./trials.js";
@@ -44,9 +45,7 @@ export function readWorkbook(text) {
   return { sections, fieldStudy, rubric };
 }
 export const labPath = (id, m) => "#lab/" + id + "/project-" + m.id;
-export const projectLabs = (m) => [
-  ...new Set([m.lab, ...m.lessons.map(labFor)]),
-];
+export { projectLabs };
 // Rendering is deliberately limited to the controlled links and code blocks in our own workbook.
 export function blockHTML(body, m) {
   if (body.startsWith("```bash"))
@@ -189,6 +188,49 @@ export function workshopReport(id, st) {
     ].join("\n\n") + "\n"
   );
 }
+// Take the portfolio alone, never the rest of the study record.
+// Use a Code block for learner text so a pasted image or link stays inert in Markdown.
+export function portfolioMarkdown(portfolio, allDrafts = false) {
+  const out = [allDrafts ? "## Portfolio drafts" : "# My biology portfolio"];
+  const list = allDrafts
+    ? modules.filter(
+        (m) => portfolio.entries[m.id] || portfolio.choices[yearOf(m)] === m.id,
+      )
+    : portfolioYears
+        .map((year) => modules.find((m) => m.id === portfolio.choices[year]))
+        .filter(Boolean);
+  for (const m of list) {
+    const year = yearOf(m);
+    const entry = portfolio.entries[m.id] || {};
+    out.push(
+      (allDrafts ? "### " : "## ") + "Year " + year + " · " + m.project,
+      publicLink("project/" + m.id, m.title) +
+        (allDrafts && portfolio.choices[year] !== m.id
+          ? " · Unselected draft"
+          : ""),
+    );
+    for (const [key, label] of Object.entries(portfolioFields)) {
+      if (entry[key]?.trim()) out.push("**" + label + "**", quote(entry[key]));
+    }
+    if (entry.trial) {
+      const { lab } = entry.trial;
+      out.push(
+        publicLink(
+          runLink(lab, entry.trial).slice(1),
+          "Replay " + labs[lab].title,
+        ) +
+          " · " +
+          runSummary(lab, entry.trial),
+      );
+    }
+  }
+  if (portfolio.reflection.trim())
+    out.push(
+      (allDrafts ? "### " : "## ") + "Looking across projects",
+      quote(portfolio.reflection),
+    );
+  return out.join("\n\n") + "\n";
+}
 export async function learningJournal(st, rubric) {
   const parts = [
     "# My LifeStack journal",
@@ -197,6 +239,13 @@ export async function learningJournal(st, rubric) {
       st.projects.length +
       " projects complete",
   ];
+  if (
+    st.portfolio &&
+    (Object.keys(st.portfolio.entries).length ||
+      Object.keys(st.portfolio.choices).length ||
+      st.portfolio.reflection)
+  )
+    parts.push(portfolioMarkdown(st.portfolio, true));
   if (st.saved.length)
     parts.push(
       "## Bookmarks",

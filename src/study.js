@@ -1,3 +1,4 @@
+import { blankPortfolio, readPortfolio } from "./portfolio-data.js";
 import { restoreWorkshops } from "./workshop-data.js";
 import { readMath } from "./math-state.js";
 import { cases } from "./cases.js";
@@ -67,6 +68,9 @@ const specialized = {
   "senses-5": "sampling",
 };
 export const labFor = (l) => specialized[l.id] ?? findModule(l.id).lab;
+export const projectLabs = (m) => [
+  ...new Set([m.lab, ...m.lessons.map(labFor)]),
+];
 export const terms = Array.from({ length: 6 }, (_, i) =>
   modules.filter((m) => m.term === i + 1),
 );
@@ -121,6 +125,7 @@ export function fresh() {
     math: {},
     workshops: {},
     scenarios: {},
+    portfolio: blankPortfolio(),
     track: "course",
     rate: 1,
     large: false,
@@ -172,6 +177,8 @@ export function restore(value) {
     if (r.scenario) out.reviews[id].scenario = true;
   }
   // These fields arrived after the original 60-lesson release. Older backups omit them.
+  if ("portfolio" in value)
+    out.portfolio = readPortfolio(value.portfolio, modules, projectLabs);
   if ("scenarios" in value)
     for (const [id, mark] of entries(value.scenarios)) {
       if (!findLesson(id) || ![1, 2, 3].includes(mark))
