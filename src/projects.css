@@ -33,7 +33,7 @@
   font-size: 1.08rem;
   line-height: 1.72;
 }
-.project-steps > p a {
+.project-steps p a {
   text-decoration: underline;
   text-underline-offset: 4px;
   color: var(--accent);

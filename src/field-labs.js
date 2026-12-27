@@ -460,9 +460,9 @@ const iris = {
     ];
     return [
       graph,
-      `${irisSpecies[target]} · ${hits} hits · ${misses} misses · ${falseAlarms} false alarms`,
+      `${irisSpecies[target]} · ${hits} hit${hits === 1 ? "" : "s"} · ${misses} miss${misses === 1 ? "" : "es"} · ${falseAlarms} false alarm${falseAlarms === 1 ? "" : "s"}`,
       table,
-      `${correctRejections} correct rejections. Recall ${pct(recall)}. Precision ${precision === null ? "unavailable with no flags" : pct(precision)}. The dashed line includes the cutoff value.`,
+      `${correctRejections} correct rejection${correctRejections === 1 ? "" : "s"}. Recall ${pct(recall)}. Precision ${precision === null ? "unavailable with no flags" : pct(precision)}. The dashed line includes the cutoff value.`,
     ];
   },
   answer:

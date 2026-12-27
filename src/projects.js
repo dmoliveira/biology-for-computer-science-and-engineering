@@ -51,7 +51,7 @@ export function trialLinks(id, st, m) {
 }
 function projectTasks(s, m) {
   return `<div class="project-steps">${s.paragraphs.map((p) => blockHTML(p, m)).join("")}
- ${s.tasks.map(([k, text], i) => (i === 0 ? `<details><summary>Check your prediction</summary><p>Check ${esc(text)}</p></details>` : `<div class="task"><div class="eyebrow">${k === "Extend" ? "Go further" : "What to submit"}</div><p>${k} ${esc(text)}</p></div>`)).join("")}</div>`;
+ ${s.tasks.map(([k, text], i) => (i === 0 ? `<details><summary>Check your prediction</summary>${blockHTML("Check " + text, m)}</details>` : `<div class="task"><div class="eyebrow">${k === "Extend" ? "Go further" : "What to submit"}</div>${blockHTML(k + " " + text, m)}</div>`)).join("")}</div>`;
 }
 export function projectPage(m, st) {
   const complete = st.projects.includes(m.id),

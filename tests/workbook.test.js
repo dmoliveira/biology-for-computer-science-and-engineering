@@ -16,7 +16,7 @@ const text = readFileSync(
   "utf-8",
 );
 const { sections, fieldStudy, rubric } = readWorkbook(text);
-test("The 18 projects render the same checkpoints, links and rubric as the repository", () => {
+test("The 24 projects render the same checkpoints, links and rubric as the repository", () => {
   assert.equal(sections.length, modules.length);
   assert.equal(rubric.length, 4);
   assert.equal(fieldStudy.title, "Field study with real observations");
@@ -32,14 +32,18 @@ test("The 18 projects render the same checkpoints, links and rubric as the repos
       ["Check", "Extend", "Submit"],
     );
     assert.ok(s.tasks.every(([, text]) => text.length > 12));
-    const markup = s.paragraphs.map((p) => blockHTML(p, m)).join("");
+    const blocks = [
+      ...s.paragraphs,
+      ...s.tasks.map(([label, text]) => label + " " + text),
+    ];
+    const markup = blocks.map((p) => blockHTML(p, m)).join("");
     assert.doesNotMatch(markup, /\]\(|```|<\w+\s+on\w+=/);
     for (const [, id] of markup.matchAll(/href="#lab\/([a-z]+)\//g)) {
       assert.ok(projectLabs(m).includes(id), s.title + " links to " + id);
     }
     assert.equal(
       (markup.match(/<a /g) ?? []).length,
-      (s.paragraphs.join("").match(/\]\(/g) ?? []).length,
+      (blocks.join("").match(/\]\(/g) ?? []).length,
     );
   }
 });
