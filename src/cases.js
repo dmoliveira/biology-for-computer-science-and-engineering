@@ -230,4 +230,83 @@ export const cases = [
     lessons: ["systems-6", "data-4", "imaging-5"],
     lab: "pixels",
   },
+  {
+    theme: "Light, timing & messages",
+    title: "Does the pond have a clock?",
+    art: 19,
+    lead: "A camera follows a fictional alga near the surface of a pond. Its RNA signal peaks once a day, followed by a protein signal. At hour 24 the incoming light becomes constant. Compare a direct response to brightness with a clock that keeps time.",
+    setup:
+      "The alga stays at 2 m, where half the surface light reaches it. Each row is one observation, six hours after the previous one. All signals are in model units. The two candidate rules are an immediate response at a fixed local light level and an internal rhythm with a period close to one day.",
+    columns: ["Hour", "Surface light", "RNA", "Protein"],
+    rows: [
+      [0, 0, 0, 0],
+      [6, 80, 4, 0],
+      [12, 80, 0, 4],
+      [18, 0, 0, 2],
+      [24, 40, 0, 1],
+      [30, 40, 4, 0.5],
+      [36, 40, 0, 4.25],
+      [42, 40, 0, 2.125],
+      [48, 40, 0, 1.0625],
+      [54, 40, 4, 0.53125],
+      [60, 40, 0, 4.265625],
+    ],
+    asks: [
+      [
+        "Locate the light signal",
+        "What is the local light at hours 6, 12, 24 and 30? Can a single rule that uses only the current brightness predict all the RNA readings?",
+        "The readings are 40, 40, 20 and 20. Hours 6 and 12 have the same light but different RNA amounts. The same problem occurs at hours 24 and 30. One instantaneous mapping from brightness to RNA cannot produce both pairs.",
+      ],
+      [
+        "Explain the lag",
+        "Try the rule that half the current protein survives and the current RNA signal contributes to the next protein reading. Predict the value at hour 36, then check it against the table.",
+        "At hour 30 the protein reading is 0.5 and RNA is 4. The prediction for hour 36 is 0.5 × 0.5 + 4 = 4.25. The same rule also gives 2.125 at hour 42. The modeled lag fits these values. A slow detector is another possible source of a delay.",
+      ],
+      [
+        "Test the clock hypothesis",
+        "Which peaks support persistence under steady light? Identify one other possible cause and one observation that would help examine it.",
+        "RNA peaks at hours 6, 30 and 54. The last two peaks are 24 hours apart with the same light level throughout that interval. The record supports internal timing, but the room temperature or a sensor setting could also cycle. A longer record with an independent reference and environmental measurements would help.",
+      ],
+    ],
+    deliver:
+      "Plot the three signals against elapsed hours. Identify a pair of equal light readings with different RNA values, then annotate the delayed peak. Give a competing explanation and a measurement that could distinguish it.",
+    lessons: ["microbes-3", "expression-4", "rhythms-1"],
+    lab: "messages",
+  },
+  {
+    theme: "Behavior, variation & ancestry",
+    title: "Does feeding behavior change the tree?",
+    art: 22,
+    lead: "Four imaginary bird species visit feeding sites. A student wants to use the duration of visits as an evolutionary character. Compare that proposal with the tree preferred by three anatomical features.",
+    setup:
+      "A long visit lasts at least six minutes. Each row gives a species’ anatomical states and counts of observed visits. The student assigns behavior state 1 if at least half the visits were long. Compare the three unrooted splits with equal cost per change. Visits may include repeated sightings of the same bird.",
+    columns: ["Species", "Ridge", "Spur", "Crest", "Visits", "Long"],
+    rows: [
+      ["A", 1, 1, 1, 10, 8],
+      ["B", 1, 1, 0, 10, 2],
+      ["C", 0, 0, 1, 20, 16],
+      ["D", 0, 0, 0, 20, 4],
+    ],
+    asks: [
+      [
+        "Count the right denominator",
+        "Calculate the fraction of long visits in each species. Which species share each behavior state? Why would comparing counts alone mislead?",
+        "The long fractions in order are 0.8, 0.2, 0.8 and 0.2. A and C have state 1. B and D have state 0. C has twice as many long visits as A because twice as many visits were recorded. Repeated observations of a bird may also reduce the amount of independent evidence.",
+      ],
+      [
+        "Score the three trees",
+        "Find the minimum numbers of changes for the anatomy alone. Add the behavior column and report every tree that now shares the lowest cost.",
+        "Ridge and spur favor AB | CD. Crest favors AC | BD. The anatomy scores for AB | CD, AC | BD and AD | BC are 4, 5 and 6. Adding behavior contributes 2, 1 and 2 changes, respectively. The scores become 6, 6 and 8. The first two splits tie.",
+      ],
+      [
+        "Check the classification",
+        "If the threshold for state 1 rises to 90% of visits, which split wins? What would you want to know before using behavior as evidence for common descent?",
+        "All four groups fall below 90%. The new column is constant and adds zero to all scores. AB | CD again has the lowest cost. Estimate uncertainty in the fractions using independent birds where possible. Compare food availability and travel time because similar conditions can favor similar visits across unrelated species.",
+      ],
+    ],
+    deliver:
+      "Draw the competing splits and give both sets of scores. Record the decision threshold and one ecological explanation for shared feeding behavior. Explain which finding you would report if the tree depends on that threshold.",
+    lessons: ["behavior-5", "inference-1", "phylogeny-4"],
+    lab: "trees",
+  },
 ];

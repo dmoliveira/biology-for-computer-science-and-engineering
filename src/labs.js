@@ -1,4 +1,6 @@
 import { explorers } from "./explorers.js";
+import { fieldLabs } from "./field-labs.js";
+import { foundationLabs } from "./foundation-labs.js";
 import { randomStream } from "./experiments.js";
 import {
   ratio,
@@ -44,6 +46,8 @@ function chart(values, ref, label) {
 }
 export const labs = {
   ...explorers,
+  ...fieldLabs,
+  ...foundationLabs,
   drift: {
     title: "Genetic drift",
     art: 8,

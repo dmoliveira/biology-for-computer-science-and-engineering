@@ -17,6 +17,12 @@ import senses from "./scenarios/senses.json" with { type: "json" };
 import motion from "./scenarios/motion.json" with { type: "json" };
 import conservation from "./scenarios/conservation.json" with { type: "json" };
 import imaging from "./scenarios/imaging.json" with { type: "json" };
+import microbes from "./scenarios/microbes.json" with { type: "json" };
+import expression from "./scenarios/expression.json" with { type: "json" };
+import rhythms from "./scenarios/rhythms.json" with { type: "json" };
+import behavior from "./scenarios/behavior.json" with { type: "json" };
+import inference from "./scenarios/inference.json" with { type: "json" };
+import phylogeny from "./scenarios/phylogeny.json" with { type: "json" };
 
 export const scenarios = {
   ...life,
@@ -37,6 +43,12 @@ export const scenarios = {
   ...motion,
   ...conservation,
   ...imaging,
+  ...microbes,
+  ...expression,
+  ...rhythms,
+  ...behavior,
+  ...inference,
+  ...phylogeny,
 };
 export const scenarioMarks = [
   "Not yet tried",

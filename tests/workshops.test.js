@@ -13,15 +13,14 @@ import {
 } from "../src/workshop-data.js";
 import { fresh, restore, labFor, findLesson } from "../src/study.js";
 import { courseURL, workshopReport, learningJournal } from "../src/workbook.js";
-import { readSurvey } from "../src/experiments.js";
+import { datasets } from "../scripts/datasets.js";
 import { decodeRun, replay } from "../src/trials.js";
 import { labs } from "../src/labs.js";
 import { searchCourse } from "../src/search.js";
-const survey = readSurvey(readFileSync("public/data/penguins.csv", "utf8"));
 
 test("Each lab has a searchable workshop, a relevant lesson and two distinct reproducible trials", () => {
   assert.deepEqual(new Set(workshopIds), new Set(Object.keys(labs)));
-  assert.equal(searchCourse("", "Workshop").length, 20);
+  assert.equal(searchCourse("", "Workshop").length, 29);
   for (const [id, w] of Object.entries(workshops)) {
     assert.equal(labFor(findLesson(w.lesson)), id);
     assert.equal(searchCourse(w.title, "Workshop")[0].url, "workshop/" + id);
@@ -43,8 +42,8 @@ test("Each lab has a searchable workshop, a relevant lesson and two distinct rep
       const link = workshopLink(id, t);
       assert.ok(link.startsWith("#lab/" + id + "/workshop?run="));
       assert.deepEqual(decodeRun(id, link.split("?")[1]), t);
-      const result = replay(id, t, survey);
-      assert.deepEqual(result, replay(id, t, survey));
+      const result = replay(id, t, datasets[id]);
+      assert.deepEqual(result, replay(id, t, datasets[id]));
       assert.doesNotMatch(JSON.stringify(result), /NaN|undefined/);
       assert.ok(result[2].length > 1, id);
       return result;

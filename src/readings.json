@@ -35,6 +35,18 @@
     "OpenStax · 14.2 DNA Structure and Sequencing",
     "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
   ],
+  "15.1": [
+    "OpenStax · 15.1 The Genetic Code",
+    "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code"
+  ],
+  "15.3": [
+    "OpenStax · 15.3 Eukaryotic Transcription",
+    "https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription"
+  ],
+  "15.4": [
+    "OpenStax · 15.4 RNA Processing in Eukaryotes",
+    "https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes"
+  ],
   "15.5": [
     "OpenStax · 15.5 Ribosomes and Protein Synthesis",
     "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis"
@@ -42,6 +54,22 @@
   "16.1": [
     "OpenStax · 16.1 Regulation of Gene Expression",
     "https://openstax.org/books/biology-2e/pages/16-1-regulation-of-gene-expression"
+  ],
+  "16.3": [
+    "OpenStax · 16.3 Eukaryotic Epigenetic Gene Regulation",
+    "https://openstax.org/books/biology-2e/pages/16-3-eukaryotic-epigenetic-gene-regulation"
+  ],
+  "16.4": [
+    "OpenStax · 16.4 Eukaryotic Transcription Gene Regulation",
+    "https://openstax.org/books/biology-2e/pages/16-4-eukaryotic-transcription-gene-regulation"
+  ],
+  "16.5": [
+    "OpenStax · 16.5 Eukaryotic Post-transcriptional Gene Regulation",
+    "https://openstax.org/books/biology-2e/pages/16-5-eukaryotic-post-transcriptional-gene-regulation"
+  ],
+  "16.6": [
+    "OpenStax · 16.6 Eukaryotic Translational and Post-translational Gene Regulation",
+    "https://openstax.org/books/biology-2e/pages/16-6-eukaryotic-translational-and-post-translational-gene-regulation"
   ],
   "18.1": [
     "OpenStax · 18.1 Understanding Evolution",
@@ -83,6 +111,26 @@
     "OpenStax · 20.2 Determining Evolutionary Relationships",
     "https://openstax.org/books/biology-2e/pages/20-2-determining-evolutionary-relationships"
   ],
+  "22.1": [
+    "OpenStax · 22.1 Prokaryotic Diversity",
+    "https://openstax.org/books/biology-2e/pages/22-1-prokaryotic-diversity"
+  ],
+  "22.2": [
+    "OpenStax · 22.2 Structure of Prokaryotes: Bacteria and Archaea",
+    "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea"
+  ],
+  "22.3": [
+    "OpenStax · 22.3 Prokaryotic Metabolism",
+    "https://openstax.org/books/biology-2e/pages/22-3-prokaryotic-metabolism"
+  ],
+  "23.3": [
+    "OpenStax · 23.3 Groups of Protists",
+    "https://openstax.org/books/biology-2e/pages/23-3-groups-of-protists"
+  ],
+  "23.4": [
+    "OpenStax · 23.4 Ecology of Protists",
+    "https://openstax.org/books/biology-2e/pages/23-4-ecology-of-protists"
+  ],
   "3.2": [
     "OpenStax · 3.2 Carbohydrates",
     "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
@@ -114,6 +162,10 @@
   "30.5": [
     "OpenStax · 30.5 Transport of Water and Solutes in Plants",
     "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+  ],
+  "30.6": [
+    "OpenStax · 30.6 Plant Sensory Systems and Responses",
+    "https://openstax.org/books/biology-2e/pages/30-6-plant-sensory-systems-and-responses"
   ],
   "32.1": [
     "OpenStax · 32.1 Reproductive Development and Structure",
@@ -255,6 +307,10 @@
     "OpenStax · 45.6 Community Ecology",
     "https://openstax.org/books/biology-2e/pages/45-6-community-ecology"
   ],
+  "45.7": [
+    "OpenStax · 45.7 Behavioral Biology: Proximate and Ultimate Causes of Behavior",
+    "https://openstax.org/books/biology-2e/pages/45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior"
+  ],
   "46.1": [
     "OpenStax · 46.1 Ecology of Ecosystems",
     "https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems"
@@ -335,9 +391,17 @@
     "InformedHealth · The sense of balance",
     "https://www.ncbi.nlm.nih.gov/books/NBK279394/"
   ],
+  "behaviorRecord": [
+    "Kenyon College · The ethogram",
+    "https://biology.kenyon.edu/courses/biol261/Ethogram/EthoBody.htm"
+  ],
   "bits": [
     "Bankhead · Types and bit depths",
     "https://bioimagebook.github.io/chapters/1-concepts/3-bit_depths/bit_depths.html"
+  ],
+  "clocks": [
+    "NIGMS · Circadian rhythms",
+    "https://nigms.nih.gov/education/fact-sheets/Pages/circadian-rhythms"
   ],
   "connect": [
     "National Park Service · Wildlife connectivity",
@@ -350,6 +414,10 @@
   "cost": [
     "OpenStax · Work, energy and power",
     "https://openstax.org/books/college-physics-2e/pages/7-section-summary"
+  ],
+  "design": [
+    "OpenStax · Experimental design and ethics",
+    "https://openstax.org/books/introductory-statistics-2e/pages/1-4-experimental-design-and-ethics"
   ],
   "diversity": [
     "Biology LibreTexts · Measuring biodiversity",
@@ -375,6 +443,10 @@
     "NASA Glenn · Lift equation",
     "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation-2/"
   ],
+  "forage": [
+    "Charnov · The marginal value theorem (PDF)",
+    "https://quantitative.uw.edu/wp-content/uploads/sites/25/2020/03/CharnovMVT1976.pdf"
+  ],
   "frog": [
     "Frog metamorphosis and tissue responses",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047119/"
@@ -382,6 +454,14 @@
   "glide": [
     "MIT OpenCourseWare · The flight of birds (PDF)",
     "https://ocw.mit.edu/courses/3-a26-freshman-seminar-the-nature-of-engineering-fall-2005/238cf5d8509b40b0e79b5a8bccd4af3d_flght_of_brdv2ed.pdf#page=14"
+  ],
+  "habituation": [
+    "Rankin et al. · Habituation revisited",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2754195/"
+  ],
+  "hypothesis": [
+    "Penn State · Hypothesis testing and randomization",
+    "https://online.stat.psu.edu/stat200/Lesson05"
   ],
   "identifiability": [
     "Systems biology · Parameter identifiability",
@@ -391,6 +471,18 @@
     "Bankhead · Images and pixels",
     "https://bioimagebook.github.io/chapters/1-concepts/1-images_and_pixels/images_and_pixels.html"
   ],
+  "intervals": [
+    "OpenStax · Confidence intervals for a mean",
+    "https://openstax.org/books/introductory-statistics-2e/pages/8-1-a-single-population-mean-using-the-normal-distribution"
+  ],
+  "iris": [
+    "UCI Machine Learning Repository · Iris data and corrections",
+    "https://archive.ics.uci.edu/dataset/53/iris"
+  ],
+  "irisHistory": [
+    "R datasets · Edgar Anderson’s iris measurements",
+    "https://www.stat.ethz.ch/R-manual/R-devel/library/datasets/html/iris.html"
+  ],
   "islands": [
     "University of Georgia · Island biogeography (PDF)",
     "https://courses.ecology.uga.edu/ecol4000-fall2018/wp-content/uploads/sites/22/2018/11/Chapter-14-Island-biogeography.pdf"
@@ -398,6 +490,10 @@
   "joints": [
     "OpenStax · Forces and torques in muscles and joints",
     "https://openstax.org/books/college-physics-2e/pages/9-6-forces-and-torques-in-muscles-and-joints"
+  ],
+  "leafClock": [
+    "UC San Diego BioClock Studio · An introduction to chronobiology",
+    "https://bioclock.ucsd.edu/portfolio-item/an-introduction-to-chronobiology-part-i/"
   ],
   "leakage": [
     "scikit-learn · Data leakage",
@@ -411,6 +507,10 @@
     "Gerstner et al. · Integrate-and-fire models",
     "https://neuronaldynamics.epfl.ch/online/Ch1.S3.html"
   ],
+  "lightWater": [
+    "Australian Government · Underwater light and compensation depth (PDF)",
+    "https://www.agriculture.gov.au/sites/default/files/documents/ofr020.pdf#page=14"
+  ],
   "measures": [
     "Bankhead · Measurements and histograms",
     "https://bioimagebook.github.io/chapters/1-concepts/2-measurements/measurements.html"
@@ -423,6 +523,10 @@
     "OpenStax · Measures of center",
     "https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data"
   ],
+  "microbialLoop": [
+    "University of Hawaiʻi · Marine microplankton ecology (PDF)",
+    "https://www.soest.hawaii.edu/oceanography/courses_html/OCN201/laboratory/Lab_Readings/Microplankton_Reading.pdf#page=3"
+  ],
   "missing": [
     "RCSB PDB-101 · Missing coordinates",
     "https://pdb101.rcsb.org/learn/guide-to-understanding-pdb-data/missing-coordinates"
@@ -431,6 +535,10 @@
     "MIT Vision Book · Image sampling and aliasing",
     "https://visionbook.mit.edu/sampling_and_aliasing.html"
   ],
+  "oscillators": [
+    "Bell-Pedersen et al. · Circadian rhythms from multiple oscillators",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2735866/"
+  ],
   "penguinStudy": [
     "Gorman, Williams & Fraser · Palmer penguin study",
     "https://doi.org/10.1371/journal.pone.0090081"
@@ -438,6 +546,10 @@
   "penguins": [
     "Horst, Hill & Gorman · Penguin measurements",
     "https://allisonhorst.github.io/palmerpenguins/reference/penguins.html"
+  ],
+  "plankton": [
+    "Woods Hole Oceanographic Institution · Phytoplankton",
+    "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-life/ocean-plants/phytoplankton/"
   ],
   "precision": [
     "scikit-learn · Precision and recall",
@@ -459,13 +571,53 @@
     "SciPy · Jaccard dissimilarity",
     "https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.jaccard.html"
   ],
+  "shuffle": [
+    "UC Berkeley · A/B testing and permutation distributions",
+    "https://inferentialthinking.com/chapters/12/1/AB_Testing.html"
+  ],
+  "signals": [
+    "Stanford Encyclopedia of Philosophy · Animal communication",
+    "https://plato.stanford.edu/entries/animal-communication/"
+  ],
+  "spread": [
+    "OpenStax · Measures of spread",
+    "https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data"
+  ],
+  "standardError": [
+    "OpenStax · The sampling distribution of the mean",
+    "https://openstax.org/books/introductory-statistics-2e/pages/7-1-the-central-limit-theorem-for-sample-means-averages"
+  ],
   "threshold": [
     "Bankhead · Thresholding",
     "https://bioimagebook.github.io/chapters/2-processing/3-thresholding/thresholding.html"
   ],
+  "tinbergen": [
+    "Princeton University Press · Four questions about behavior (PDF)",
+    "https://assets.press.princeton.edu/chapters/s8107.pdf#page=3"
+  ],
+  "treeReading": [
+    "Gregory · Understanding evolutionary trees (PDF)",
+    "https://www.cs.cmu.edu/~durand/Phylogenetics/Readings/Gregory08.pdf"
+  ],
+  "treeSupport": [
+    "University of Maryland · Bootstrap support for evolutionary trees",
+    "https://science.umd.edu/labs/delwiche/MSyst/lec/bootstrap.html"
+  ],
+  "trees": [
+    "Stanford Encyclopedia of Philosophy · Phylogenetic inference",
+    "https://plato.stanford.edu/entries/phylogenetic-inference/"
+  ],
+  "turnover": [
+    "Csárdi et al. · RNA and protein abundance in yeast",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4423881/"
+  ],
   "validation": [
     "scikit-learn · Cross-validation",
     "https://scikit-learn.org/stable/modules/cross_validation.html"
+  ],
+  "vigilance": [
+    "Monitoring vigilance in a group of gulls",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2657747/"
   ],
   "vision": [
     "Webvision · Visual acuity",

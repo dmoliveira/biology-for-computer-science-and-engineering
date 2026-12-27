@@ -12,7 +12,7 @@ test("Search combines words, recognizes diacritics, and ranks exact titles", () 
     searchCourse("penguin Adélie", "Lab").some((x) => x.url === "lab/penguins"),
   );
   assert(searchCourse("shaded leaves").length);
-  assert.equal(glossaryMatches("", "").length, 108);
+  assert.equal(glossaryMatches("", "").length, 144);
   for (const l of lessons) {
     assert(glossaryMatches(l.term, "").includes(l));
     assert(

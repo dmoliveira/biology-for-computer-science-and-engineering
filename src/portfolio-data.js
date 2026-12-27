@@ -74,8 +74,32 @@ export const reflections = {
     "senses-3",
     "Could a thin wing edge fall between neighboring pixel centers? Compare the uncertainty from the sampling grid with the uncertainty from your threshold.",
   ],
+  microbes: [
+    "plants-4",
+    "Compare the depth of carbon balance in the pond with a leaf at low light. Which extra water cost matters to the leaf? Which parts of your pond model could you reuse?",
+  ],
+  expression: [
+    "systems-2",
+    "Two cells have equal RNA counts at the last observation. How could their earlier histories leave different protein stocks? Sketch a state variable that would retain that information.",
+  ],
+  rhythms: [
+    "senses-3",
+    "If a sensor looks once every 24 hours, would it see a peak moving through the day? Compare your time series with the stripes missed by a row of sensors. What sampling interval would you try?",
+  ],
+  behavior: [
+    "energy-6",
+    "Two birds gain the same amount of food per trip. Which bird has the higher average rate of energy gain? How would including the cost of flight change your comparison?",
+  ],
+  inference: [
+    "data-1",
+    "Suppose all eight observations came from two plants, with four leaves from each. What can you say about the variation among plants? Which labels could you exchange if the plants were the units assigned?",
+  ],
+  phylogeny: [
+    "evolution-6",
+    "Imagine that a shared trait evolved independently in two branches. Which column would you reexamine? How do the scores change if you set it aside and explain your reason?",
+  ],
 };
-export const portfolioYears = [1, 2, 3];
+export const portfolioYears = [1, 2, 3, 4];
 export const yearOf = (m) => Math.ceil(m.term / 2);
 export const blankPortfolio = () => ({
   choices: {},

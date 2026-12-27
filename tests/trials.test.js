@@ -1,8 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { labs } from "../src/labs.js";
-import { readFileSync } from "node:fs";
-import { readSurvey } from "../src/experiments.js";
+import { datasets } from "../scripts/datasets.js";
 import {
   defaults,
   runLink,
@@ -13,13 +12,15 @@ import {
 } from "../src/trials.js";
 import { csv } from "../src/files.js";
 test("Links replay every control and stay below the trial limit", () => {
-  const data = readSurvey(readFileSync("public/data/penguins.csv", "utf8"));
   for (const id of Object.keys(labs)) {
     const trial = defaults(id);
     if (id === "diffusion") trial.step = 100;
     const state = decodeRun(id, runLink(id, trial).split("?")[1]);
     assert.deepEqual(state, trial);
-    assert.deepEqual(replay(id, state, data), replay(id, trial, data));
+    assert.deepEqual(
+      replay(id, state, datasets[id]),
+      replay(id, trial, datasets[id]),
+    );
     assert(describeRun(id, state).length >= labs[id].fields.length);
   }
   assert.throws(() =>

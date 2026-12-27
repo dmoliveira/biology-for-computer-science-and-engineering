@@ -2,6 +2,7 @@ import {
   modules,
   terms,
   findLesson,
+  labFor,
   findModule,
   tracks,
   resume,
@@ -45,14 +46,14 @@ export function weeklyRows(track) {
       workshop ? courseURL + "#workshop/" + workshop : "",
     ];
     for (const [i, l] of m.lessons.entries()) {
-      const lab = i === 5;
+      const lab = i === 5 && labFor(l);
       rows.push(
         row(
           i + 1,
           l.title,
           "lesson/" + l.id,
-          lab ? labs[m.lab].title : "Practice",
-          lab ? "lab/" + m.lab : "practice/mixed/" + m.id,
+          lab ? labs[lab].title : "Practice",
+          lab ? "lab/" + lab + "/" + l.id : "practice/mixed/" + m.id,
           workshopFor(l),
         ),
       );
@@ -117,8 +118,8 @@ export function plan(st) {
  <div id="selected-path">${pathDetails(st)}</div>
  <h2>How to spend seven weeks</h2>
  <div class="panel cadence"><div><h3>Weeks 1–5</h3><p>Read one lesson each week. Follow a source, work the two checks and write your own explanation before opening the solution.</p></div><div><h3>Week 6</h3><p>Complete the sixth lesson. Try a <a href="#workshops">guided workshop</a> or predict a lab outcome, change one input and compare three saved trials. Try the module’s code exercise.</p></div><div><h3>Week 7</h3><p>Finish the project, score it against the rubric and ask for a critique. Keep a revision and revisit due questions.</p></div></div>
- <h2>Six terms over three years</h2>
- <p class="syllabus-lead">The full curriculum pairs two main modules in each 14-week term. Study an elective alongside them or save it for later. Finish each term with a case study that brings the ideas together.</p>
+ <h2>Eight terms over four years</h2>
+ <p class="syllabus-lead">Each 14-week term pairs two main modules with an elective. Finish with a case study that brings the ideas together. In the optional fourth year you’ll use evidence from cells, ponds, flowers and birds to test competing explanations.</p>
  <div class="term-grid">${terms
    .map(
      (
@@ -129,7 +130,7 @@ export function plan(st) {
  <a class="case-link" href="#case/${i + 1}">${art(cases[i])}<span><small>${st.investigations[i + 1]?.done ? "Completed case" : "Case study"}</small>${cases[i].title}</span>${icon("ArrowRight", 18)}</a></section>`,
    )
    .join("")}</div>
- <section class="strip"><div><h2>Final portfolio</h2><p>Choose a project from each year. Revisit your first model with a later technique. Compare the evidence, assumptions and uncertainty in all three.</p></div><a class="btn primary" href="#portfolio">Build my portfolio ${icon("ArrowRight", 17)}</a><a class="btn secondary" href="#projects">Project workbook</a></section>
+ <section class="strip"><div><h2>Final portfolio</h2><p>Choose a project from each year you studied. Revisit an early model with a later technique. What changes when you compare their assumptions?</p></div><a class="btn primary" href="#portfolio">Build my portfolio ${icon("ArrowRight", 17)}</a><a class="btn secondary" href="#projects">Project workbook</a></section>
  </section>`;
 }
 export function mountPlan(host, getState, save) {
@@ -186,7 +187,7 @@ export function casePage(id, st) {
  ${c.lessons.map((k) => `<a class="side-link" href="#lesson/${k}">${icon("BookOpen", 17)} ${esc(findLesson(k).title)} ${icon("ChevronRight", 16)}</a>`).join("")}
  <a class="side-link" href="#lab/${c.lab}/case-${id}">${icon("FlaskConical", 17)} ${labs[c.lab].title} ${icon("ChevronRight", 16)}</a>
  <p class="small">The data in this case are fictional. The lab demonstrates a related idea and uses its own assumptions.</p></div>
- <a class="side-link" href="#plan">${icon("Map")} All six terms ${icon("ArrowRight", 16)}</a></aside></div></section>`;
+ <a class="side-link" href="#plan">${icon("Map")} All eight terms ${icon("ArrowRight", 16)}</a></aside></div></section>`;
 }
 export function mountCase(host, id, getState, save) {
   const c = cases[id - 1],

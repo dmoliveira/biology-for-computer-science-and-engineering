@@ -22,6 +22,7 @@ const yearNames = [
   "Boundaries and scale",
   "Energy and signals",
   "Models and evidence",
+  "Evidence across scales",
 ];
 const back = (path, text) =>
   `<a class="crumb" href="#${path}">${icon("ChevronLeft", 16)}${text}</a>`;
@@ -79,7 +80,7 @@ function yearCard(y, st) {
 }
 function summary(p) {
   const n = selectedCount(p);
-  return `<div class="eyebrow">${icon("BookMarked", 16)} Portfolio selection</div><h2>${n} of 3 years</h2>
+  return `<div class="eyebrow">${icon("BookMarked", 16)} Portfolio selection</div><h2>${n} of ${portfolioYears.length} years</h2>
  <ul>${portfolioYears
    .map((y) => {
      const m = selected(p, y);
@@ -95,7 +96,7 @@ function compose(st) {
   return `<section class="wrap page portfolio">
  ${back("projects", "Project workbook")}
  <div class="intro"><div class="eyebrow">Final portfolio · Saved in this browser</div><h1>${title}</h1>
- <p>Pick one project from any or all three years. Write a short account for a classmate. Your private reports, code and scores stay separate.</p></div>
+ <p>Choose up to one project per year. Write a short account for a classmate and select a lab replay to illustrate your findings.</p></div>
  <div class="columns"><div>
  ${portfolioYears.map((y) => yearCard(y, st)).join("")}
  <section class="panel portfolio-year">

@@ -20,6 +20,9 @@ for edition in ["investigations", "teaching-notes"]:
     assert len(reader.outline) == len(reader.pages)
     assert path.stat().st_size < 3_000_000
     assert len(reader.pages[0]["/Annots"]) >= len(source)
+    credits = {ref.get_object().get("/A", {}).get("/URI") for ref in reader.pages[0]["/Annots"]}
+    assert "https://doi.org/10.24432/C56C76" in credits
+    assert "https://creativecommons.org/licenses/by/4.0/" in credits
     with TemporaryDirectory(dir=tmp) as directory:
         subprocess.run(
             [
@@ -36,7 +39,7 @@ for edition in ["investigations", "teaching-notes"]:
             page = reader.pages[n]
             text = page.extract_text()
             assert activity["title"] in text, (edition, key)
-            assert str(n).zfill(2) + " of 20" in text
+            assert str(n).zfill(2) + f" of {len(source)}" in text
             assert "�" not in text and "\x00" not in text
             if edition == "investigations":
                 assert (

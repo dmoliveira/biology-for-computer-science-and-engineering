@@ -1,4 +1,5 @@
 import test from "node:test";
+import { datasets } from "../scripts/datasets.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -27,7 +28,7 @@ function near(x, y) {
 }
 
 test("Every term has two main modules and an elective, every lesson has sources and usable practice", () => {
-  assert.equal(terms.length, 6);
+  assert.equal(terms.length, 8);
   for (const list of terms) {
     assert.equal(list.length, 3);
     assert.equal(list.filter((m) => m.elective).length, 1);
@@ -82,14 +83,14 @@ test("Palmer survey is unchanged and rejects missing data as measurements", () =
   assert.throws(() => readSurvey(raw.replace("39.1", "?")));
 });
 
-test("All twenty models expose matching table columns and valid output for every control", () => {
-  assert.equal(Object.keys(labs).length, 20);
-  for (const lab of Object.values(labs)) {
+test("All 29 models expose matching table columns and valid output for every control", () => {
+  assert.equal(Object.keys(labs).length, 29);
+  for (const [id, lab] of Object.entries(labs)) {
     const defaults = lab.fields.map((f) => f[3] ?? 0);
     for (const [i, [, lo, hi]] of lab.fields.entries())
       for (const v of Array.isArray(lo) ? lo.map((_, k) => k) : [lo, hi]) {
         const [svg, summary, table] = lab.draw(defaults.with(i, v), {
-          data: survey,
+          data: datasets[id],
         });
         assert(!/NaN|Infinity|undefined/.test(svg + summary), lab.title);
         assert(
@@ -107,6 +108,30 @@ test("All twenty models expose matching table columns and valid output for every
   labs.diffusion.draw([20, 4], a);
   assert.equal(a.t, 0);
 });
+test("A pH step is multiplicative and equal water potentials balance at the membrane", () => {
+  for (let a = 4; a <= 9; a++) {
+    for (let b = 4; b <= 9; b++) {
+      const [, , table] = labs.ph.draw([a, b]);
+      near(table[2][3], 10 ** (a - b));
+      near(table[2][2] / table[1][2], table[2][3]);
+    }
+  }
+  for (let i = 0; i <= 12; i++) {
+    for (let j = 0; j <= i; j++) {
+      const [graphic, summary, rows] = labs.osmosis.draw([
+        -j / 10,
+        -i / 10,
+        (i - j) / 10,
+      ]);
+      near(rows[1][3], rows[2][3]);
+      assert.match(summary, /No net flow/);
+      assert.doesNotMatch(graphic, /NaN|Infinity/);
+    }
+  }
+  assert.match(labs.osmosis.draw([-0.2, -0.8, 0])[1], /Water enters/);
+  assert.match(labs.osmosis.draw([-0.2, -0.8, 0.8])[1], /Water leaves/);
+});
+
 test("Geometry, sampling and physical balances agree with the workbook", () => {
   assert.deepEqual(leafExchange(50, 25, 100), {
     carbon: 6,

@@ -1,4 +1,5 @@
 import test from "node:test";
+import { datasets } from "../scripts/datasets.js";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import {
@@ -28,8 +29,8 @@ import {
   cross,
 } from "../src/models.js";
 test("Complete course, unique IDs and all linked assets", () => {
-  assert.equal(modules.length, 18);
-  assert.equal(new Set([...lessons, ...modules].map((x) => x.id)).size, 126);
+  assert.equal(modules.length, 24);
+  assert.equal(new Set([...lessons, ...modules].map((x) => x.id)).size, 168);
   for (const [i, m] of modules.entries()) {
     assert.equal(m.number, i + 1);
     assert(labs[m.lab] && m.project && m.brief);
@@ -150,12 +151,12 @@ test("Delay, leak, drift and held-out prediction", () => {
   );
 });
 test("Every lab renders at both control extremes", () => {
-  for (const lab of Object.values(labs))
+  for (const [id, lab] of Object.entries(labs))
     for (const max of [true, false]) {
       const params = lab.fields.map(([, lo, hi]) =>
         Array.isArray(lo) ? (max ? lo.length - 1 : 0) : max ? hi : lo,
       );
-      const [svg, summary] = lab.draw(params, {}, "step");
+      const [svg, summary] = lab.draw(params, { data: datasets[id] }, "step");
       assert(
         svg && summary && !/NaN|undefined|Infinity/.test(svg + summary),
         lab.title,

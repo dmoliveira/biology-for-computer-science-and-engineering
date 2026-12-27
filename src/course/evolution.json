@@ -5,6 +5,7 @@
   "blurb": "Separate selection from chance and learn to read a branching history.",
   "source": "19",
   "lab": "drift",
+  "relatedLabs": ["lineage"],
   "project": "Compare two histories",
   "brief": "Write a small simulation of inherited light and dark tokens. Compare random sampling alone with unequal chances of representation. Graph ten independent histories per case. Identify a result that either process could explain.",
   "lessons": [

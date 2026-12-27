@@ -21,6 +21,16 @@ export const guide = {
   lever: "Balance a joint at different angles of pull.",
   diversity: "Do two communities with equal richness tell the same story?",
   pixels: "Trace an insect wing and compare the mask to a reference.",
+  pond: "At what depth does photosynthesis balance respiration?",
+  messages: "How long does a protein signal last after its message fades?",
+  clock: "Follow a repeating peak across midnight.",
+  foraging: "When does the next minute of feeding reduce the average gain?",
+  shuffle:
+    "Count all 70 possible assignments for a simulated group comparison.",
+  iris: "How many flowers change classification when the cutoff moves?",
+  trees: "Which evolutionary splits require the fewest changes?",
+  ph: "How much does hydrogen ion activity change over a pH step?",
+  osmosis: "Can wall pressure cancel the effect of dissolved particles?",
 };
 export function template(topic, m) {
   const base = "[" + m.title + "](" + courseURL + "#module/" + m.id + ")";

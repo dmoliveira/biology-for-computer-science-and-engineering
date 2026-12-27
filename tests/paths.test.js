@@ -6,6 +6,7 @@ import {
   tracks,
   findModule,
   findLesson,
+  labFor,
   restore,
   fresh,
 } from "../src/study.js";
@@ -33,7 +34,9 @@ test("Weekly CSV has the lessons, labs, projects and code in the chosen order", 
           assert.ok(record[9].endsWith("#workshop/" + w[0]));
         } else assert.deepEqual(record.slice(8), ["", ""]);
       }
-      assert.equal(group[5][6], labs[m.lab].title);
+      const last = m.lessons.at(-1);
+      assert.equal(group[5][6], labs[labFor(last)].title);
+      assert.ok(group[5][7].endsWith("#lab/" + labFor(last) + "/" + last.id));
       assert.ok(group[6][7].endsWith("#code/" + m.id));
       assert.ok(group.every((r) => r[0] === m.title));
     }
@@ -45,7 +48,7 @@ test("Weekly CSV has the lessons, labs, projects and code in the chosen order", 
     assert.equal(pathSummary(st).next, undefined);
   }
 });
-test("Six end-of-term cases connect the three term modules to a complete dataset and worked reasoning", async () => {
+test("Eight end-of-term cases connect the three term modules to a complete dataset and worked reasoning", async () => {
   assert.equal(cases.length, terms.length);
   const st = fresh();
   for (const [i, c] of cases.entries()) {
@@ -65,7 +68,7 @@ test("Six end-of-term cases connect the three term modules to a complete dataset
     st.investigations[i + 1] = { done: true, body: "My private analysis " + i };
   }
   assert.deepEqual(restore(st), st);
-  assert.match(await learningJournal(st, []), /My private analysis 5/);
+  assert.match(await learningJournal(st, []), /My private analysis 7/);
   assert.throws(() =>
     restore({ ...st, investigations: { 0: { body: "", done: true } } }),
   );

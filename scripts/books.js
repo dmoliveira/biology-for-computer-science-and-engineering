@@ -1,8 +1,8 @@
-import { mkdtemp, mkdir, readFile, rm } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, rename, rm } from "node:fs/promises";
 import { resolve, join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { chromium } from "playwright";
-import { readSurvey } from "../src/experiments.js";
+import { datasets } from "./datasets.js";
 import { labs } from "../src/labs.js";
 import { findLesson } from "../src/study.js";
 import { replay } from "../src/trials.js";
@@ -20,7 +20,7 @@ import {
 
 // Run at repository root. The books use only the published course data.
 // Render the same SVG as the lab, including graphs with a seeded history.
-const survey = readSurvey(await readFile("public/data/penguins.csv", "utf8"));
+
 const font = await readFile(
   "node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
   "base64",
@@ -49,7 +49,7 @@ try {
       l = labs[id],
       runs = [];
     for (const [i, t] of workshopPair(id).entries()) {
-      const [graphic, summary] = replay(id, t, survey);
+      const [graphic, summary] = replay(id, t, datasets[id]);
       await page
         .locator("svg")
         .first()
@@ -87,11 +87,13 @@ try {
     await page.locator("img").screenshot({ path, type: "jpeg", quality: 94 });
     covers.push(path);
   }
-  const paths = [studentBook, teachingBook].map((p) => resolve("public", p));
+  const targets = [studentBook, teachingBook].map((p) => resolve("public", p));
+  const paths = targets.map((_, i) => join(tmp, "edition-" + i + ".pdf"));
   execFileSync(process.env.PYTHON || "python3", ["scripts/books.py"], {
     input: JSON.stringify({ covers, paths, courseURL, items }),
     stdio: ["pipe", "inherit", "inherit"],
   });
+  for (const [i, path] of paths.entries()) await rename(path, targets[i]);
 } finally {
   await browser.close();
   // This path is a new process-specific directory owned by this build.

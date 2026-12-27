@@ -92,7 +92,7 @@ export function workshopPage(st, id) {
  <button class="side-link" data-export-workshop>${icon("Download", 18)} Download my responses</button>
  <p class="small">The report includes only this workshop. Review your text before sharing.</p></div>
  <h3>Printable editions</h3>${books(n)}
- ${id === "penguins" ? '<p class="small">Palmer Station LTER and Kristen Gorman. Teaching data by Horst, Hill and Gorman. <a href="https://allisonhorst.github.io/palmerpenguins/reference/penguins.html">Dataset and citation</a>.</p>' : ""}
+ ${id === "iris" ? '<p class="small">Fisher (1936). <a href="https://doi.org/10.24432/C56C76">Iris · UCI Machine Learning Repository</a>. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Header added.</p>' : id === "penguins" ? '<p class="small">Palmer Station LTER and Kristen Gorman. Teaching data by Horst, Hill and Gorman. <a href="https://allisonhorst.github.io/palmerpenguins/reference/penguins.html">Dataset and citation</a>.</p>' : ""}
  </aside></div></section>`;
 }
 export function syncWorkshop(host, id, st) {

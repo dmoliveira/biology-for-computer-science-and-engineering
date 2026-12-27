@@ -21,6 +21,12 @@ import m15 from "./course/senses.json" with { type: "json" };
 import m16 from "./course/motion.json" with { type: "json" };
 import m17 from "./course/conservation.json" with { type: "json" };
 import m18 from "./course/imaging.json" with { type: "json" };
+import m19 from "./course/microbes.json" with { type: "json" };
+import m20 from "./course/expression.json" with { type: "json" };
+import m21 from "./course/rhythms.json" with { type: "json" };
+import m22 from "./course/behavior.json" with { type: "json" };
+import m23 from "./course/inference.json" with { type: "json" };
+import m24 from "./course/phylogeny.json" with { type: "json" };
 export const modules = [
   m1,
   m2,
@@ -40,16 +46,25 @@ export const modules = [
   m16,
   m17,
   m18,
+  m19,
+  m20,
+  m21,
+  m22,
+  m23,
+  m24,
 ];
 
 for (const m of modules) {
-  m.elective = m.number > 12;
+  m.elective ??= m.number > 12;
   m.level ??=
     m.number <= 3 ? "Foundations" : m.number <= 9 ? "Core" : "Advanced";
   m.term ??= Math.ceil(m.number / 2);
 }
 export const lessons = modules.flatMap((m) => m.lessons);
 const specialized = {
+  "chemistry-4": "ph",
+  "cells-4": "osmosis",
+  "plants-3": "osmosis",
   "physiology-2": "circulation",
   "ecology-6": "seasons",
   "systems-6": "euler",
@@ -57,7 +72,9 @@ const specialized = {
   "data-3": "penguins",
   "energy-5": "leaf",
   "energy-6": "lever",
-  "evolution-5": "lineage",
+  "evolution-5": "trees",
+  "heredity-2": "messages",
+  "inference-3": "iris",
   "life-6": "pixels",
   "plants-6": "seasons",
   "conservation-4": "feedback",
@@ -69,10 +86,11 @@ const specialized = {
 };
 export const labFor = (l) => specialized[l.id] ?? findModule(l.id).lab;
 export const projectLabs = (m) => [
-  ...new Set([m.lab, ...m.lessons.map(labFor)]),
+  ...new Set([m.lab, ...m.lessons.map(labFor), ...(m.relatedLabs ?? [])]),
 ];
-export const terms = Array.from({ length: 6 }, (_, i) =>
-  modules.filter((m) => m.term === i + 1),
+export const terms = Array.from(
+  { length: Math.max(...modules.map((m) => m.term)) },
+  (_, i) => modules.filter((m) => m.term === i + 1),
 );
 
 export const findLesson = (id) => lessons.find((l) => l.id === id);
@@ -82,26 +100,26 @@ export const tracks = {
   course: {
     title: "Whole course",
     summary:
-      "Begin with the 12 main modules in order, then explore all six electives. The term plan shows where each elective fits.",
+      "Start with the first 18 modules. The optional fourth year connects pond ecology, gene activity, clocks, behavior, statistics and evolutionary trees.",
     order: modules,
   },
   computing: {
     title: "Computer science",
     summary:
-      "From inheritance and information to networks, images and prediction. Build small programs to test your reasoning.",
-    order: [m1, m2, m3, m4, m6, m8, m10, m11, m12, m18],
+      "Trace a signal from a gene to a protein, analyze a field dataset and write a program to compare three evolutionary trees.",
+    order: [m1, m2, m3, m4, m6, m8, m10, m11, m12, m18, m20, m23, m24],
   },
   engineering: {
     title: "Engineering",
     summary:
-      "Track materials, forces and signals. Use balances, sampling, mechanics and control to explain how organisms work.",
-    order: [m1, m2, m3, m5, m13, m6, m7, m15, m16, m11],
+      "Study material balances, forces and feedback. Model a pond’s light gradient, a delayed protein signal and the drift of a biological clock.",
+    order: [m1, m2, m3, m5, m13, m6, m7, m15, m16, m11, m19, m20, m21],
   },
   field: {
     title: "Ecology & data",
     summary:
-      "Study observations, population change and conservation decisions. Finish with field data and a visual measurement project.",
-    order: [m1, m3, m4, m5, m13, m8, m9, m12, m17, m18],
+      "Compare species, survey sites and feeding decisions. Test a hypothesis with a randomized comparison and examine competing histories.",
+    order: [m1, m3, m4, m5, m13, m8, m9, m12, m17, m18, m19, m22, m23, m24],
   },
 };
 export const key = "lifestack.study.v1";

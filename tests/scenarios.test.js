@@ -19,14 +19,14 @@ import { searchCourse } from "../src/search.js";
 import { learningJournal } from "../src/workbook.js";
 
 test("Every lesson has one searchable scenario and three distinct explanations", () => {
-  assert.equal(lessons.length, 108);
+  assert.equal(lessons.length, 144);
   assert.deepEqual(
     Object.keys(scenarios),
     lessons.map((l) => l.id),
   );
-  assert.equal(new Set(Object.values(scenarios).map((q) => q.title)).size, 108);
+  assert.equal(new Set(Object.values(scenarios).map((q) => q.title)).size, 144);
   const index = searchCourse("", "Scenario");
-  assert.equal(index.length, 108);
+  assert.equal(index.length, 144);
   for (const l of lessons) {
     const q = scenarios[l.id],
       options = [q.correct, ...q.errors];
@@ -63,7 +63,7 @@ test("Every lesson has one searchable scenario and three distinct explanations",
     assert.equal(permutations.size, 6);
   }
 });
-test("Recalculate the 26 illustrated data questions from the rows shown to learners", () => {
+test("Recalculate the 37 illustrated data questions from the rows shown to learners", () => {
   const number = (v) => +String(v).replace("−", "-");
   const checked = [];
   const rows = (id, answer) => {
@@ -142,7 +142,58 @@ test("Recalculate the 26 illustrated data questions from the rows shown to learn
     [36, 12],
   ]);
   check("motion-2", /Pull B/, ([, f, d]) => (f * d) / 100, [0.6, 0.8]);
-  assert.equal(checked.length, 26);
+  check("microbes-3", /Profile B/, ([, surface, local]) => local / surface, [
+    0.25,
+    1 / 3,
+  ]);
+  check("microbes-4", /4 m/, ([, gain, loss]) => gain - loss, [2, 0, -1]);
+  check("microbes-6", /A by 6/, ([, light, dark]) => 2 * light - dark, [5, -1]);
+  check("expression-1", /Cell B/, ([, lost, final]) => final + lost, [20, 25]);
+  check("expression-2", /Sample A/, ([, n, withB]) => withB / n, [0.8, 0.6]);
+  check(
+    "expression-6",
+    /Cell B/,
+    ([, n, rate]) => (n * parseInt(rate, 10)) / 100,
+    [30, 40],
+  );
+  check(
+    "rhythms-2",
+    /Only the phase/,
+    ([, min, max, peak]) => [(max - min) / 2, parseInt(peak, 10)],
+    [
+      [4, 7],
+      [4, 13],
+    ],
+  );
+  check(
+    "behavior-1",
+    /Window B/,
+    ([, count, minutes]) => count / minutes,
+    [3, 5],
+  );
+  check(
+    "inference-3",
+    /22 errors/,
+    ([species, n, hits]) => (species === "Virginica" ? n - hits : hits),
+    [0, 22],
+  );
+  const [a, b, c, d] = rows("phylogeny-3", /Stripe/);
+  assert.deepEqual(
+    a
+      .slice(1)
+      .map(
+        (state, i) =>
+          state === c[i + 1] && b[i + 1] === d[i + 1] && state !== b[i + 1],
+      ),
+    [false, true, false],
+  );
+  const splits = rows("phylogeny-4", /AC \| BD/);
+  const columns = splits.reduce((n, row) => n + row[1], 0);
+  assert.deepEqual(
+    splits.map(([, matching]) => matching + 2 * (columns - matching)),
+    [11, 9, 10],
+  );
+  assert.equal(checked.length, 37);
   assert.deepEqual(
     new Set(checked),
     new Set(Object.keys(scenarios).filter((k) => scenarios[k].table)),
@@ -183,11 +234,11 @@ test("Scenario outcomes survive backups and are independent of standalone concep
   assert.equal(scenarioStats(st).solved, 0);
   recordScenario(st, id, true, false);
   assert.deepEqual(scenarioStats(st), {
-    total: 108,
+    total: 144,
     solved: 1,
     independent: 0,
     revisit: 1,
-    unseen: 107,
+    unseen: 143,
   });
   recordScenario(st, id, true, true);
   assert.equal(scenarioStats(st).independent, 1);

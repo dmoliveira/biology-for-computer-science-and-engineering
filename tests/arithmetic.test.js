@@ -146,8 +146,49 @@ const solutions = {
     300 * 0.1 ** 2,
     (100 * 200) / 250,
   ],
+  microbes: [
+    (5 / 25) * 60,
+    (100 * 15) / 20,
+    96 / 2 ** 3,
+    1.5 - 2,
+    32 - 20 - 5,
+    5 * 2 - 1 * 4,
+  ],
+  expression: [
+    13 + 8 - 6,
+    (100 * 27) / 45,
+    36 / 3 - 1,
+    14 / 2 + 3,
+    null,
+    120 / 4,
+  ],
+  rhythms: [
+    (77 - 5) / 3,
+    (16 - 4) / 2,
+    6 * (23.5 - 24),
+    4 * (45 - 30),
+    4 * 5,
+    mean([8, 8, 2, 2]),
+  ],
+  behavior: [
+    24 / 6,
+    null,
+    70 - 45,
+    (100 * (18 - 6)) / 30,
+    48 / 6,
+    100 * (1 - 0.5 ** 2),
+  ],
+  inference: [
+    6,
+    Math.sqrt(9),
+    (44 / 50) * 100,
+    10 / Math.sqrt(25),
+    (100 * 7) / 70,
+    8 - 2.5,
+  ],
+  phylogeny: [null, 4 + 1, 10 - 3 - 2, 3 + 2 * 4, 10 - 7, (100 * 180) / 240],
 };
-test("Independent calculations reproduce all 92 numerical answer keys", () => {
+test("Independent calculations reproduce all 125 numerical answer keys", () => {
   assert.equal(paired.length, 342);
   assert.equal(complete.length, 333);
   let checked = 0;
@@ -173,5 +214,5 @@ test("Independent calculations reproduce all 92 numerical answer keys", () => {
       checked++;
     });
   }
-  assert.equal(checked, 92);
+  assert.equal(checked, 125);
 });

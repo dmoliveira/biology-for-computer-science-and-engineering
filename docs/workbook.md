@@ -187,6 +187,54 @@ The model uses square pixels of 0.1 mm per side. Dark pixels with intensities st
 - **Extend** by changing the illumination. Freeze a threshold chosen on the original image and report its performance on the new one before making adjustments. Compare area estimates and spatial overlap.
 - **Submit** annotated masks, a table of area and error rates and a recommendation about when a simple threshold becomes unreliable.
 
+## 19 Find the depth of balance
+
+Use [Light in a pond](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/pond) with a surface gain of 8 carbon units per hour and a respiratory loss of 2. Compare half-depths of 1 and 2 metres. Calculate the light fraction and the net balance at 0, 2, 4 and 6 metres in both profiles. A cell is stationary during each reading.
+
+- **Check** that the balance occurs at 2 m in the first profile and 4 m in the second. At 4 m the two net rates are −1.5 and 0 units per hour.
+- **Extend** by following a drifting cell that spends one hour at 0 m and one at 4 m in the second profile. Compare its gain with two hours at the mean depth. Explain the difference.
+- **Submit** a plot with a labeled zero line, two reproducible trials and an explanation of how a change in respiratory loss could move the balance.
+
+## 20 Explain a delayed signal
+
+Use [RNA and protein signals](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/messages) with the short pulse. Start with a protein reading of zero. On each tick retain half of the current protein signal and add the current RNA reading to predict the next protein reading. Plot the two traces together. Repeat with 75% retention.
+
+- **Check** that the first four protein readings after the start are 4, 6, 3 and 1.5 with 50% retention. With 75% retention they are 4, 7, 5.25 and 3.9375.
+- **Extend** to the two-pulse example. Identify a time when the first pulse still contributes to the response to the second. Compare it with a model that has no persistence.
+- **Submit** a table, one recurrence and a paragraph distinguishing persistence of the measured signal from a claim about the activity of a protein.
+
+## 21 Track a drifting clock
+
+Open [A free-running clock](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/clock). Start at 06:00 on day one. Compare periods of 23 and 25 hours for seven intervals. Record elapsed time and clock time for each peak. Draw a separate 24-hour reference and mark where the dates of the peaks differ from it.
+
+- **Check** that after seven intervals the earlier rhythm peaks on day seven at 23:00 and the later rhythm on day eight at 13:00. Both are seven hours away from the reference in opposite directions.
+- **Extend** to a rhythmic signal that reaches its midpoint at noon every day. Sketch a sampling schedule that reports only the midpoint and another that reveals the variation.
+- **Submit** the peak table, a plot in elapsed hours and one example where discarding dates would give a misleading estimate of period.
+
+## 22 Decide when to leave a patch
+
+Use [Foraging and travel time](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/foraging) for a hummingbird visiting identical patches. Food gains per minute are 24, 22, 20 and so on down to 2 units. Compare travel times of 1, 3 and 9 minutes. First predict the best stay from the gain at one patch. Then calculate the rate for each complete trip.
+
+- **Check** that four feeding minutes give the best rate for a one-minute journey and six for a three-minute journey. At nine minutes of travel, eight and nine feeding minutes both give eight units per minute.
+- **Extend** by replacing the first two food gains with 8 and 4. Compare the first two stay lengths at one minute of travel. Explain what different tie rules would do.
+- **Submit** a table of departure times with rates, a rule that handles ties and one behavior that a simple food budget leaves unexplained.
+
+## 23 Test a difference in growth
+
+Use [Randomization test](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/shuffle) with the two-sided comparison. Eight simulated plants have growth values from 2 through 9 mm. Four were assigned to each group. Explain why the choice of four for A determines B. Compare assignment 70 with assignment 35.
+
+- **Check** that the mean differences are 4 and 2 mm. The corresponding counts at least as extreme are 2 of 70 and 24 of 70. State the no-effect assumption behind the calculation.
+- **Extend** with [Iris measurements](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/iris). Compare the two cutoffs at 5 and 5.5 cm of petal length for virginica. Report detected flowers, misses and false alarms. Explain why the real species labels have a different origin from the simulated assignments.
+- **Submit** the assignment distribution, a cutoff comparison with the dataset citation and a statement about the evidence you would need to generalize beyond either table.
+
+## 24 Test a four-species tree
+
+Use [Three possible trees](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/trees). Score four imaginary species for five characters in this order. Three columns are 0, 0, 1, 1 and two are 0, 1, 0, 1. Compare the cost of each possible split. Draw an unrooted tree and label the features that need two changes.
+
+- **Check** that the scores for AB | CD, AC | BD and AD | BC are 7, 8 and 10. Removing one column favoring AB | CD gives scores of 6, 6 and 8.
+- **Extend** by considering a sixth column, 0, 0, 0, 1. Explain its effect on every score. If D is an outgroup, mark where a root could be placed.
+- **Submit** the original character table, scores before and after changing the evidence, and an explanation of whether each conclusion survives the change.
+
 ## Field study with real observations
 
 Use the [penguins explorer](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/penguins) and the [dataset notes](https://github.com/dmoliveira/biology-for-computer-science-and-engineering/tree/main/public/data). Start with body mass versus flipper length for all species. Write a prediction about how the relationship will change for Adélie alone.

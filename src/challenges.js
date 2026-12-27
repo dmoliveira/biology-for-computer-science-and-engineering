@@ -542,6 +542,163 @@ export const challenges = {
       ],
     ],
   },
+  microbes: {
+    title: "A light reading at depth",
+    concept: "Exponential decay",
+    name: "lightAt",
+    params: "surface, halfDepth, depth",
+    prompt:
+      "A sensor reads surface light in model units. Every halfDepth metres of descent halves the remaining light. Return the predicted light at depth metres. The half-depth is positive and the depth can include a fraction of it.",
+    hint: "Compute the number of half-depths first. Use 0.5 raised to that power. At zero depth the factor must be one.",
+    starter:
+      "const intervals = depth / halfDepth;\n// Scale the surface measurement by the remaining fraction.\nreturn surface;",
+    solution:
+      "const intervals = depth / halfDepth;\nreturn surface * 0.5 ** intervals;",
+    explain:
+      "The model keeps a fixed fraction per metre. Its exponent can be fractional. Two equal depths in different waters can transmit very different amounts of light.",
+    extend:
+      "Find a pair of depths with a twofold light difference and a second pair with the same difference in light units. What makes those comparisons different?",
+    cases: [
+      [[80, 2, 0], 80],
+      [[80, 2, 6], 10],
+      [[24, 1, 2], 6],
+      [[100, 4, 2], 50 * Math.sqrt(2)],
+    ],
+  },
+  expression: {
+    title: "Read a delayed signal",
+    concept: "A running state",
+    name: "lastReading",
+    params: "inputs, retained",
+    prompt:
+      "A toy display starts at zero. Each input is a contribution in arbitrary units over one tick. At the next tick the display keeps a fraction retained of its old value and adds the new input. Return its final reading after all inputs. The retained fraction lies between 0 and 1.",
+    hint: "For each value, multiply the previous reading by retained before adding the indicated contribution. An empty array leaves the initial reading unchanged.",
+    starter:
+      "let value = 0;\nfor (const v of inputs) {\n  // Update the reading.\n}\nreturn value;",
+    solution:
+      "let value = 0;\nfor (const v of inputs) {\n  value = retained * value + v;\n}\nreturn value;",
+    explain:
+      "Two equally large contributions can leave different final readings if they arrive at different times. This recurrence is a model of persistence in a measured signal.",
+    extend:
+      "Compare [4, 0] and [0, 4] with retention of one half. What additional observation would tell these histories apart?",
+    cases: [
+      [[[], 0.5], 0],
+      [[[4, 4, 0, 0], 0.5], 1.5],
+      [[[6, 0, 3], 0], 3],
+      [[[1, 2, 3], 1], 6],
+    ],
+  },
+  rhythms: {
+    title: "Clock time after several cycles",
+    concept: "Remainders and elapsed time",
+    name: "peakHour",
+    params: "first, period, intervals",
+    prompt:
+      "A free-running clock peaks at the hour given by first on day one. Its next peak is period hours later. After the given number of intervals, return the time of day as a number in [0, 24). Inputs are nonnegative. A result of 3.5 means 03:30.",
+    hint: "Add the full elapsed duration before taking the remainder after division by 24. In JavaScript, % is the remainder operator.",
+    starter:
+      "const absolute = first + period * intervals;\n// Return the time on the 24-hour clock.\nreturn absolute;",
+    solution:
+      "const absolute = first + period * intervals;\nreturn absolute % 24;",
+    explain:
+      "Taking the remainder preserves the time of day while discarding the date. A sequence of clock hours alone can conceal the period.",
+    extend:
+      "Find two different periods that give the same clock time after twelve intervals. What extra field distinguishes them?",
+    cases: [
+      [[6, 23, 7], 23],
+      [[23, 25, 1], 0],
+      [[3, 23.5, 7], 23.5],
+      [[8, 24, 0], 8],
+    ],
+  },
+  behavior: {
+    title: "Choose a departure time",
+    concept: "Searching for a maximum",
+    name: "departure",
+    params: "gains, travel",
+    prompt:
+      "Each entry in a nonempty array gives the food gained in one successive minute of feeding. Travel takes a positive number of minutes between identical patches. Return the number of feeding minutes that maximizes total gain divided by feeding plus travel time. Break ties in favor of the earlier departure.",
+    hint: "Accumulate the food one minute at a time. At index i the feeding duration is i + 1. Replace the best duration only when the new rate is strictly larger.",
+    starter:
+      "let total = 0, best = -Infinity, duration = 1;\nfor (let i = 0; i < gains.length; i++) {\n  total += gains[i];\n  // Compare the average with the best so far.\n}\nreturn duration;",
+    solution:
+      "let total = 0, best = -Infinity, duration = 1;\nfor (let i = 0; i < gains.length; i++) {\n  total += gains[i];\n  const rate = total / (travel + i + 1);\n  if (rate > best) {\n    best = rate;\n    duration = i + 1;\n  }\n}\nreturn duration;",
+    explain:
+      "The best stopping time depends on the objective. Including travel can make it worthwhile to stay through a lower-yield minute.",
+    extend:
+      "Compare the rule with one that stops at the first decrease. Find a sequence where a later recovery makes the first decrease misleading.",
+    cases: [
+      [[[10, 4, 1], 1], 1],
+      [[[12, 9, 2], 2], 2],
+      [[[8, 4, 1], 1], 1],
+      [[[5, 1, 10], 3], 3],
+    ],
+  },
+  inference: {
+    title: "Count both tails",
+    concept: "Comparisons and ties",
+    name: "exactProbability",
+    params: "differences, observed",
+    prompt:
+      "An array lists one difference of means for every equally likely assignment in a small study. The observed value is included. Return the fraction of assignments with absolute difference greater than or equal to the magnitude of observed. Count duplicate differences separately.",
+    hint: "Use Math.abs on both numbers. Keep ties and divide by the length of the original array.",
+    starter:
+      "let extreme = 0;\nfor (const d of differences) {\n  // Count every result at least as extreme as observed.\n}\nreturn extreme / differences.length;",
+    solution:
+      "let extreme = 0;\nfor (const d of differences) {\n  if (Math.abs(d) >= Math.abs(observed)) extreme++;\n}\nreturn extreme / differences.length;",
+    explain:
+      "The denominator counts possible assignments. Several assignments can give one statistic. Under a no-effect model the fraction measures how often a result at least this extreme would occur.",
+    extend:
+      "What happens if you accidentally deduplicate the list? Construct a case where this changes the answer.",
+    cases: [
+      [[[-2, -1, 0, 1, 2], 2], 0.4],
+      [[[-1, 0, 0, 1], 0], 1],
+      [[[-3, -1, -1, 1, 1, 3], -1], 1],
+      [[[-2, -2, 0, 0, 2, 2], -2], 2 / 3],
+    ],
+  },
+  phylogeny: {
+    title: "Score an evolutionary split",
+    concept: "Character matrices",
+    name: "splitCost",
+    params: "columns, pairing",
+    prompt:
+      "Each column is an array of four 0 or 1 states in species order A, B, C, D. The pairing is a permutation of indices 0 to 3, with the first two forming one side of the tree and the last two the other. Return the sum of minimum changes. A constant column costs zero. A two-against-two pattern costs two if both pairs mix states. Every other nonconstant column costs one.",
+    hint: "Read the states in pairing order. A constant column has four equal values. A mixed pair has two different values. Check both pairs before adding the cost.",
+    starter:
+      "let total = 0;\nfor (const col of columns) {\n  const [a,b,c,d] = pairing.map(i => col[i]);\n  // Account for a constant column or a change.\n}\nreturn total;",
+    solution:
+      "let total = 0;\nfor (const col of columns) {\n  const [a,b,c,d] = pairing.map(i => col[i]);\n  if (a === b && b === c && c === d) continue;\n  total += a !== b && c !== d ? 2 : 1;\n}\nreturn total;",
+    explain:
+      "Mixed states on both sides require at least one change on each side. A split consistent with a two-against-two pattern needs only one change on its central edge.",
+    extend:
+      "Run the same matrix through all three pairings. Give an example of a tie and explain what would happen if an unknown observation were recorded as zero.",
+    cases: [
+      [[[[0, 0, 1, 1]], [0, 1, 2, 3]], 1],
+      [[[[0, 0, 1, 1]], [0, 2, 1, 3]], 2],
+      [
+        [
+          [
+            [1, 1, 1, 1],
+            [0, 1, 0, 0],
+          ],
+          [0, 3, 1, 2],
+        ],
+        1,
+      ],
+      [
+        [
+          [
+            [1, 1, 0, 0],
+            [1, 0, 1, 0],
+            [0, 1, 1, 0],
+          ],
+          [0, 2, 1, 3],
+        ],
+        5,
+      ],
+    ],
+  },
 };
 export const functionText = (c, solution = false) =>
   "function " +

@@ -61,6 +61,7 @@ def clean(value):
         str(value)
         .replace("µm⁻¹", "per µm")
         .replace("−", "-")
+        .replace("≈", "about")
         .replace("–", "-")
         .replace("—", "-")
     )
@@ -79,7 +80,7 @@ class Book:
         self.pdf.setTitle("LifeStack | " + self.name)
         self.pdf.setAuthor("LifeStack")
         self.pdf.setSubject(
-            "Twenty comparative biology workshops for computer science and engineering"
+            f"{len(rows)} comparative biology workshops for computer science and engineering"
         )
         self.pdf.setCreator("LifeStack workshop builder")
         self.pdf.setViewerPreference("DisplayDocTitle", "true")
@@ -169,7 +170,7 @@ class Book:
             self.text(
                 R,
                 814,
-                "Contents   /   " + str(item["number"]).zfill(2) + " of 20",
+                "Contents   /   " + str(item["number"]).zfill(2) + f" of {len(rows)}",
                 bold,
                 9,
                 soft,
@@ -202,9 +203,9 @@ class Book:
         )
         self.text(M, 138, title, serif, 35)
         lead = (
-            "Use these 20 comparisons to start a discussion. A useful explanation names the changed input, cites an observation and identifies one limit of the model."
+            f"Use these {len(rows)} comparisons to start a discussion. A useful explanation names the changed input, cites an observation and identifies one limit of the model."
             if self.teacher
-            else "Twenty investigations, each with two trials. Make a prediction, change a setting, then explain the result with numbers, a sketch or a short argument."
+            else f"{len(rows)} investigations, each with two trials. Make a prediction, change a setting, then explain the result with numbers, a sketch or a short argument."
         )
         self.paragraph(M, 169, lead, 330, regular, 12, 17)
         img = ImageReader(fields["covers"][int(self.teacher)])
@@ -228,35 +229,34 @@ class Book:
         assert self.paragraph(M + 16, 287, intro, C - 32, regular, 10.9, 14.8) <= 325
         self.text(M, 383, "Choose an investigation", serif, 23)
         self.text(R, 380, "SELECT A TITLE TO OPEN", bold, 8.5, soft, "right")
+        per_column = (len(rows) + 1) // 2
+        row_height = 310 / per_column
         for i, item in enumerate(rows):
-            x = M + (C + 19) / 2 * (i // 10)
+            x = M + (C + 19) / 2 * (i // per_column)
             w = (C - 19) / 2
-            y = 403 + 31 * (i % 10)
+            y = 403 + row_height * (i % per_column)
             self.line(x, y, x + w, y, faint)
-            self.text(x, y + 20, str(i + 1).zfill(2), bold, 10, self.accent)
+            self.text(x, y + 15, str(i + 1).zfill(2), bold, 10, self.accent)
             assert width(item["title"], bold, 10.9) < w - 25, item["title"]
-            self.text(x + 25, y + 20, item["title"], bold, 10.9)
+            self.text(x + 25, y + 15, item["title"], bold, 10.9)
             c.linkRect(
-                item["title"], item["id"], (x, H - y - 30, x + w, H - y), thickness=0
+                item["title"], item["id"], (x, H - y - row_height, x + w, H - y), thickness=0
             )
         self.line(M, 713, R, 713, faint)
-        self.paragraph(
-            M,
-            741,
-            "The models use illustrative values. Investigation 14 uses observations by Kristen Gorman and Palmer Station LTER, distributed by Horst, Hill and Gorman in palmerpenguins (CC0). The lesson links on each page lead to further reading. Print one sheet at a time or use the digital workshop to save responses.",
-            C,
-            regular,
-            9.8,
-            13.4,
-            soft,
-        )
-        self.link(
-            "https://allisonhorst.github.io/palmerpenguins/reference/penguins.html",
-            M,
-            745,
-            C,
-            17,
-        )
+        self.text(M, 736, "The models use illustrative values. Two investigations use field measurements.", regular, 9.8, soft)
+        credits = [
+            ("Penguins", "Kristen Gorman and Palmer Station LTER. Horst, Hill and Gorman, palmerpenguins (CC0).",
+             "https://allisonhorst.github.io/palmerpenguins/reference/penguins.html"),
+            ("Iris", "R. A. Fisher (1936). Iris, UCI Machine Learning Repository. Measurements by Edgar Anderson.",
+             "https://doi.org/10.24432/C56C76"),
+        ]
+        for i, (name, credit, url) in enumerate(credits):
+            y = 753 + i * 15
+            self.text(M, y, name, bold, 9.6, green)
+            self.link(url, M, y - 11, 48, 14)
+            self.text(M + 54, y, credit, regular, 9.6, soft)
+        self.text(M + 54, 783, "CC BY 4.0. Header added, blank line removed. Select the dataset name to open its source.", regular, 9.6, soft)
+        self.link("https://creativecommons.org/licenses/by/4.0/", M + 54, 771, 54, 14)
         self.footer()
 
     def heading(self, w):

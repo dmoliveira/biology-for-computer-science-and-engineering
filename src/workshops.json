@@ -296,5 +296,140 @@
     "pitfall": "High recall only says that most reference pixels were captured. Report precision and a reference area as well. The wing and shadow are synthetic.",
     "extend": "Keep shadow at 80 and lower the threshold. Which count cannot increase under this rule?",
     "check": "A lower cutoff can only remove predicted pixels from the current mask. Both true positives and false positives can stay constant or decrease."
+  },
+  "pond": {
+    "title": "Where light balances loss",
+    "lesson": "microbes-4",
+    "question": "The same cell holds its position at 4 m in two ponds. Doubling the half-depth lets light travel farther. Will its carbon balance change sign?",
+    "values": [
+      [1, 8, 2, 4],
+      [2, 8, 2, 4]
+    ],
+    "observe": "At 4 m record gross gain, respiratory loss and the net rate. Find the depth with a net rate of zero in each profile.",
+    "reason": "Count the halvings between the surface and 4 m. Show how the number of halvings determines the gain in each pond.",
+    "answer": "Four halvings leave 8 ÷ 16 = 0.5 units/h, giving a net loss of 1.5 units/h. Two halvings leave 8 ÷ 4 = 2 units/h, exactly balancing respiration. The balance moves from 2 m to 4 m.",
+    "pitfall": "This model assumes gain is proportional to light and respiration is constant. Both assumptions matter for the location of the balance.",
+    "extend": "Keep the second pond and raise respiration to 4 units/h. Predict the new balance depth.",
+    "check": "One halving brings the gain from 8 to 4 units/h. The balance is now at 2 m. The net rate at 4 m is −2 units/h."
+  },
+  "messages": {
+    "title": "A signal outlasts its source",
+    "lesson": "expression-4",
+    "question": "Two cells receive the same short pulse of RNA. At tick 4 the RNA reading is zero. How much protein signal can each cell retain?",
+    "values": [
+      [0, 50, 4],
+      [0, 75, 4]
+    ],
+    "observe": "Record RNA and protein at ticks 0, 1, 2 and 4. Locate the first time that both cells show zero RNA after the pulse.",
+    "reason": "Why do the readings first diverge at tick 2? Use the fraction retained to explain the difference at tick 4.",
+    "answer": "Tick 1 gives 4 in both cells. Tick 2 gives 4 + 2 = 6 or 4 + 3 = 7, even as RNA falls to zero. Two more steps leave 6 × 0.5² = 1.5 and 7 × 0.75² = 3.9375.",
+    "pitfall": "The protein reading represents an amount. A second measurement would be needed to tell how much of that amount is active.",
+    "extend": "Set retention to zero. At which tick does the protein signal first return to zero?",
+    "check": "At tick 2 the last RNA reading of 4 still contributes. At tick 3 the contribution from tick 2 is zero and none of the previous signal remains."
+  },
+  "clock": {
+    "title": "Two clocks cross midnight",
+    "lesson": "rhythms-3",
+    "question": "Two daily rhythms peak together at 06:00 on day one. After seven intervals, which will peak first? Predict the date and time of each peak.",
+    "values": [
+      [23, 6, 7],
+      [25, 6, 7]
+    ],
+    "observe": "Record elapsed hours, day, clock time and signed shift for cycle seven. Locate the peak of a 24-hour reference on the same day.",
+    "reason": "How far apart are the two peaks in elapsed hours? What error would you make by subtracting only their clock times?",
+    "answer": "The elapsed times are 7 × 23 = 161 and 7 × 25 = 175 hours. The peaks are 14 hours apart, at 23:00 on day seven and 13:00 on day eight. They are seven hours early and late relative to 06:00 on day eight.",
+    "pitfall": "Clock time wraps at midnight. The day number or an elapsed time is essential when comparing peaks across dates.",
+    "extend": "Try a 23.5-hour period. How many intervals bring the peak to midnight?",
+    "check": "Each interval moves the peak half an hour earlier. Twelve intervals bring it to 00:00 on day thirteen, six hours before the reference."
+  },
+  "foraging": {
+    "title": "When should a bird leave?",
+    "lesson": "behavior-5",
+    "question": "A bird feeds for four minutes at every patch. The journey to the next patch takes longer in the second landscape. Should it stay longer?",
+    "values": [
+      [1, 4],
+      [9, 4]
+    ],
+    "observe": "Record total gain and average gain per minute at four minutes of feeding. Find every feeding time with the highest rate in each table.",
+    "reason": "How can the same food gain lead to different choices? Compare the time spent traveling with the extra food from each minute of feeding.",
+    "answer": "Four feeding minutes yield 84 units. The average is 84 ÷ 5 = 16.8 or 84 ÷ 13 ≈ 6.46 units/min. Four minutes is best in A. In B, eight and nine minutes both give 8 units/min because 136 ÷ 17 = 144 ÷ 18.",
+    "pitfall": "A bird might also trade food for safety. The model treats patches as identical and counts travel time without a separate energy cost.",
+    "extend": "Set travel to three minutes. Compare five, six and seven feeding minutes.",
+    "check": "The rates are 100 ÷ 8 = 12.5, 114 ÷ 9 ≈ 12.67 and 126 ÷ 10 = 12.6 units/min. Six feeding minutes gives the highest average."
+  },
+  "shuffle": {
+    "title": "How unusual is the gap?",
+    "lesson": "inference-5",
+    "question": "Eight plants have the same growth values in both trials. Will a different allocation of the plants change the fraction of extreme results?",
+    "values": [
+      [70, 0],
+      [35, 0]
+    ],
+    "observe": "Record the mean difference and the number of assignments at least as far from zero. Include ties at the observed distance.",
+    "reason": "Why is the distribution of all 70 assignments unchanged? Explain which bars enter the two-sided count in each trial.",
+    "answer": "Both trials use the same set of possible groups. A gap of 4 mm counts the two assignments at ±4 mm, giving 2 ÷ 70 ≈ 0.029. A gap of 2 mm counts both tails from ±2 mm outward, giving 24 ÷ 70 ≈ 0.343.",
+    "pitfall": "The calculation keeps growth fixed under a no-effect assumption. The fraction describes the randomization rule for these plants.",
+    "extend": "For assignment 70, choose A higher. How many assignments now count?",
+    "check": "Only the assignment with a difference of +4 mm qualifies. The result is 1 ÷ 70 ≈ 0.014. The direction should be chosen before inspecting the outcome."
+  },
+  "iris": {
+    "title": "A cutoff for iris petals",
+    "lesson": "inference-3",
+    "question": "Flag a flower as virginica if its petal length meets or exceeds a cutoff. Which errors become more common as the cutoff rises?",
+    "values": [
+      [2, 5, 2],
+      [2, 5.5, 2]
+    ],
+    "observe": "Count hits, missed virginica flowers and false alarms. Use the 150 measurements to find flowers exactly at the higher cutoff.",
+    "reason": "Which errors disappear at 5.5 cm? How many correctly detected flowers does the stricter rule lose?",
+    "answer": "At 5 cm there are 44 hits, 6 misses and 2 false alarms. At 5.5 cm there are 28 hits, 22 misses and no false alarms. Removing two false alarms costs 16 detections in this sample.",
+    "pitfall": "Each species contributes 50 flowers. The mix in a meadow could differ, and performance on new flowers needs a separate assessment.",
+    "extend": "Keep 5.5 cm but require a length strictly greater than the cutoff. Recount the hits from the table.",
+    "check": "Three virginica flowers are exactly 5.5 cm. Excluding them leaves 25 hits, 25 misses and zero false alarms."
+  },
+  "trees": {
+    "title": "One character changes a tree",
+    "lesson": "phylogeny-4",
+    "question": "Five anatomical characters favor two different splits of four species. What happens to the preferred tree if one character is uncertain?",
+    "values": [
+      [3, 2, 0],
+      [2, 2, 0]
+    ],
+    "observe": "Record the minimum changes for each of the three splits. Underline all lowest scores. Note which kind of column was removed.",
+    "reason": "Why does removing one column lower one score by one and the others by two? Explain the tie in the second comparison.",
+    "answer": "A matching column costs one change. A conflicting one costs two. The costs for AB | CD, AC | BD and AD | BC are 7, 8 and 10. Without one AB | CD column they become 6, 6 and 8. Two trees now tie.",
+    "pitfall": "These scores compare unrooted histories under equal change costs. A short tree alone gives no date or direction for the changes.",
+    "extend": "Start from trial B. Add one column that favors AC | BD. Which split now has the lowest score?",
+    "check": "The costs become 8, 7 and 10. AC | BD now wins because the added column costs only one change on that split."
+  },
+  "ph": {
+    "title": "What does one pH unit mean?",
+    "lesson": "chemistry-4",
+    "question": "A pond sample changes from pH 6 to pH 5. A reference stays at pH 7. How does each sample compare with the reference?",
+    "values": [
+      [7, 6],
+      [7, 5]
+    ],
+    "observe": "Record the ratio B to A in both trials. Compare the distance between the markers with the activity labels above the axis.",
+    "reason": "How many times larger is the second sample’s activity than the first? Explain why equal steps on the axis give equal factors.",
+    "answer": "The reference has relative activity 1. At pH 6 the sample is 10 times as high. At pH 5 it is 100 times as high. The second sample therefore has 100 ÷ 10 = 10 times the activity of the first.",
+    "pitfall": "The two readings describe activity. A buffered sample and an unbuffered sample can share a pH but respond differently to a disturbance.",
+    "extend": "Keep A at pH 7 and set B to 6.7. Estimate the ratio using the fact that 2³ is close to 10.",
+    "check": "The difference is 0.3. Since 10 to the power 0.3 is about 2, the sample has nearly twice the reference activity."
+  },
+  "osmosis": {
+    "title": "Pressure at the cell wall",
+    "lesson": "cells-4",
+    "question": "Water can cross this membrane and solutes stay on their own sides. Can increasing the pressure inside the cell cancel the effect of the solutes?",
+    "values": [
+      [-0.2, -0.8, 0],
+      [-0.2, -0.8, 0.6]
+    ],
+    "observe": "Write down both water potentials and the flow direction. Check whether either solute term changes between trials.",
+    "reason": "How can water keep crossing the membrane even when there is no net transfer? Show which terms balance.",
+    "answer": "At zero inside pressure, water enters because −0.8 MPa inside is below −0.2 MPa outside. At 0.6 MPa, the inside total is −0.8 + 0.6 = −0.2 MPa. Equal flows in opposite directions give no net movement.",
+    "pitfall": "This snapshot fixes the solute and pressure terms. A real cell can change volume, altering both the concentration and the wall pressure.",
+    "extend": "Raise the inside pressure to 0.8 MPa. Predict the sign of outside minus inside.",
+    "check": "The inside reaches 0 MPa and the outside remains at −0.2 MPa. Outside minus inside is negative, so water leaves the cell."
   }
 }

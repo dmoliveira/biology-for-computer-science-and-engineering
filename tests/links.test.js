@@ -24,6 +24,7 @@ test("The README, teaching guide and workbook link to actual public pages and lo
     "docs/media.md",
     "docs/art.md",
     "public/data/README.md",
+    "public/data/iris.md",
   ]) {
     const doc = readFileSync(file, "utf8");
     for (const [, raw] of doc.matchAll(/\]\(([^\n\s)]+)\)/g)) {
