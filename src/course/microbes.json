@@ -1,0 +1,216 @@
+{
+  "id": "microbes",
+  "number": 19,
+  "title": "Microbial ecology",
+  "blurb": "Follow light and carbon through a pond. Compare cells, trace a food web and locate a depth where gains balance losses.",
+  "source": "22",
+  "lab": "pond",
+  "project": "Find the depth of balance",
+  "brief": "Model a column of water at two levels of clarity. Locate the depth at which photosynthesis balances respiration, then explain what a drifting cell would experience.",
+  "level": "Core",
+  "term": 7,
+  "elective": false,
+  "lessons": [
+    {
+      "id": "microbes-1",
+      "title": "How much life fits in a drop?",
+      "body": "Look at the edge of a pond. A patch of green water might contain many kinds of single-celled organisms. Some have a nucleus and chloroplasts. Others can capture light without either structure. The word microbe describes a scale of observation. It brings together organisms from distant branches of the tree of life.",
+      "example": "A microscope image shows a round cell 4 micrometres across. A second view clearly shows a membrane-bound nucleus. The first view supplies a size. The second supplies evidence of a eukaryote. Neither view by itself identifies the species.",
+      "question": "Which observation identifies a cell as eukaryotic?",
+      "answer": "A membrane-bound nucleus",
+      "distractors": [
+        "A diameter under 10 µm",
+        "Ribosomes in the cytoplasm"
+      ],
+      "exercise": "Draw a two-column record for a cell with a visible silica shell and an interior too blurry to interpret. Separate what the image shows from what you infer.",
+      "solution": "Record a shell with its measured dimensions and an unresolved interior. A diatom is a plausible interpretation if the shape agrees with a reference. A sharper view or an additional measurement would help. An unresolved interior leaves the presence of a nucleus unknown.",
+      "refs": [
+        "22.1",
+        "22.2",
+        "23.3",
+        "plankton"
+      ],
+      "term": "Prokaryote",
+      "definition": "A cell without a membrane-bound nucleus. Bacteria and archaea are the two domains of prokaryotic life.",
+      "heading": "Which evidence belongs to which cell?",
+      "detail": "A diatom is a eukaryotic alga. Many diatoms carry intricate shells made of silica. A cyanobacterium is a bacterium that can carry out oxygen-producing photosynthesis. Both can be small enough to drift with the water. Both use ribosomes to make proteins. An image of a tiny green dot tells you little about whether there is a nucleus inside. Even a real nucleus can disappear from a picture when the instrument cannot resolve it.",
+      "bridge": "Think of a database with columns for size, cell architecture, habitat and energy source. A label such as “tiny” fills only one column. A useful classification system lets the remaining columns stay unknown. Forcing every green object into one class hides both the uncertainty and the diversity behind the image.",
+      "hint": "Look for a compartment that separates DNA from the rest of the cell.",
+      "reason": "A nucleus encloses the cell’s main genome in a membrane. Both prokaryotes and eukaryotes use ribosomes, and their sizes can overlap.",
+      "task": {
+        "prompt": "A scale bar of 5 µm covers 25 pixels. A diatom spans 60 pixels along the same axis. What is its length?",
+        "explain": "One pixel represents 5 ÷ 25 = 0.2 µm. The length is 60 × 0.2 = 12 µm.",
+        "value": 12,
+        "unit": "µm",
+        "method": "scale",
+        "start": "Use the scale bar to convert one pixel to a length. Then count the pixels across the cell."
+      }
+    },
+    {
+      "id": "microbes-2",
+      "title": "Where do carbon and energy come from?",
+      "body": "A small green cell takes in carbon dioxide and absorbs light. A second cell absorbs light and takes up organic molecules released by its neighbors. Both use light as an energy source. Only the first example builds its organic carbon from inorganic carbon. Separating those two questions helps explain why so many kinds of life can share a drop of water.",
+      "example": "Imagine a sunlit community that incorporates 20 units of inorganic carbon and takes up 8 units of organic carbon in one hour. That is 28 units taken up altogether. The community total hides which cells used each source. It could represent two groups or organisms using both.",
+      "question": "Which observation supports a claim of autotrophy?",
+      "answer": "Organic matter is built from inorganic carbon",
+      "distractors": [
+        "A cell absorbs green light",
+        "A cell takes up dissolved sugar"
+      ],
+      "exercise": "Two cells both build new biomass from carbon dioxide. One captures light and the other uses energy from chemical reactions. Give the two a shared label and explain how to distinguish them.",
+      "solution": "Both are autotrophs. The light user is a photoautotroph. The other is a chemoautotroph. The shared label tracks carbon, while the distinguishing prefix tracks energy.",
+      "refs": [
+        "22.3",
+        "8.3"
+      ],
+      "term": "Autotroph",
+      "definition": "An organism that builds its organic matter from inorganic carbon, usually carbon dioxide or bicarbonate.",
+      "heading": "Two budgets in the same cell",
+      "detail": "The prefix photo refers to light as an energy source. The prefix chemo refers to energy released by chemical reactions. The ending troph describes nutrition. An autotroph obtains carbon from inorganic sources. A heterotroph uses organic carbon. The two distinctions can be combined. Some microbes even shift their use of resources as conditions change. A light measurement alone leaves the carbon source uncertain.",
+      "bridge": "Design separate input fields for energy and carbon. If your software uses one switch labeled “photosynthesis,” it cannot represent all four combinations. A simple check is to enter a cell that obtains energy from a chemical reaction and its carbon from carbon dioxide. Does the data structure have room for it?",
+      "hint": "Identify the source of the atoms that enter new organic matter.",
+      "reason": "Autotrophy concerns the origin of carbon. Energy may come from light or from chemical reactions.",
+      "task": {
+        "prompt": "A community takes up 15 carbon units from inorganic sources and 5 from organic sources. What percentage of the total uptake is inorganic?",
+        "explain": "The total is 20 carbon units. The inorganic share is 100 × 15 ÷ 20 = 75%.",
+        "value": 75,
+        "unit": "%",
+        "method": "percent",
+        "start": "Add the two sources to find the denominator for the percentage."
+      }
+    },
+    {
+      "id": "microbes-3",
+      "title": "How deep does light reach?",
+      "body": "Sunlight enters a pond from above. Water, suspended particles and dissolved substances absorb and scatter light. A drifting photosynthetic cell may receive a very different amount of light at the bottom of its path than at the top. A depth profile records how much light remains as you go down.",
+      "example": "With 80 light units at the surface and a half-depth of 2 m, the readings at 2, 4 and 6 m are 40, 20 and 10 units. The first drop is 40 units and the last is 10. Every 2 m the ratio of consecutive readings is one half.",
+      "question": "What stays constant over each half-depth in this model?",
+      "answer": "The fraction of incoming light transmitted",
+      "distractors": [
+        "The number of light units lost",
+        "The amount of light reaching the next layer"
+      ],
+      "exercise": "An observer measures 100, 50 and 25 light units at depths 0, 1 and 2 m. Predict the reading at 3 m if the fraction stays fixed. How would a linear decrease fail?",
+      "solution": "The constant fraction gives 12.5 units. A line based on a drop of 50 units per metre would predict zero at 2 m and a negative reading at 3 m. The observation at 2 m already rules out that linear rule.",
+      "refs": [
+        "lightWater",
+        "plankton"
+      ],
+      "term": "Attenuation",
+      "definition": "A decrease in the strength of a signal as it travels through a medium. In water, light is attenuated by absorption and scattering.",
+      "heading": "Why equal steps give unequal losses",
+      "detail": "Suppose each additional metre transmits half the light that reaches it. At one metre, half the surface light remains. At two metres, half of that half remains. The second metre removes fewer units than the first because less light reaches it. In this model, a constant fraction survives each step. Actual waters can vary by depth and wavelength.",
+      "bridge": "An array of light sensors can test the constant-fraction assumption. Compare readings at equal depth intervals. A changing ratio suggests that a single attenuation rule may be too simple. A bad sensor or a passing cloud could also change the ratios, so record a simultaneous surface reading.",
+      "hint": "Compare 80 to 40 with 40 to 20.",
+      "reason": "Each layer transmits one half of its own input. The absolute loss gets smaller with depth.",
+      "task": {
+        "prompt": "Surface light is 96 units. Each 2 m of water halves the remaining light. How many units reach 6 m?",
+        "explain": "Six metres covers three half-depths. The light falls from 96 to 48, 24 and then 12 units.",
+        "value": 12,
+        "unit": "units",
+        "method": "powers",
+        "start": "Divide the depth by the half-depth to count how many times to halve the starting value."
+      }
+    },
+    {
+      "id": "microbes-4",
+      "title": "The depth of carbon balance",
+      "body": "Photosynthesis takes carbon from the surroundings and incorporates it into organic matter. Respiration returns some carbon as carbon dioxide. A photosynthetic cell does both. At a particular depth these rates can balance over a chosen time interval. What should a sensor report there?",
+      "example": "If surface gain is 8 units per hour, a cell receiving a quarter of surface light gains 2. Respiration costs 2, so the net rate is zero. With a half-depth of 2 m, that fraction occurs at 4 m. Both flows are active there.",
+      "question": "What is true at compensation depth?",
+      "answer": "Gross gain equals respiratory loss",
+      "distractors": [
+        "Both processes have stopped",
+        "All incident light has disappeared"
+      ],
+      "exercise": "A sensor reports zero net gain in two layers. In the first, both rates are 1 unit per hour. In the second, both are 4. Which layer processes more carbon?",
+      "solution": "The second layer has four times the gross uptake and four times the loss. The net sensor reads zero in both. A separate measure of either flow distinguishes these cases.",
+      "refs": [
+        "lightWater",
+        "46.2"
+      ],
+      "term": "Compensation depth",
+      "definition": "A depth where photosynthetic carbon gain equals respiratory carbon loss over the specified interval.",
+      "heading": "Why zero can be busy",
+      "detail": "Choose a fixed one-hour interval and a cell that stays at one depth. Suppose that photosynthesis follows the fraction of light remaining and respiration consumes two carbon units each hour. The net balance is gross gain minus respiratory loss. A positive value indicates a gain over the hour. A negative value means this cell would draw on reserves under the stated assumptions.",
+      "bridge": "Build a plot that crosses a horizontal zero line. Keep the gross and respiratory rates available in the table. Two equal readings on a net sensor can hide very different flows. In real water, saturation at high light, changes in respiration and motion through the water can move or blur the boundary.",
+      "hint": "Think of two equal flows across a boundary.",
+      "reason": "A zero net balance follows from equal gain and loss, which can both be positive.",
+      "task": {
+        "prompt": "Gross carbon gain is 1.5 units per hour and respiration costs 2 units per hour. What is the signed net rate?",
+        "explain": "Subtract loss from gain. The result is 1.5 − 2 = −0.5 carbon units per hour.",
+        "value": -0.5,
+        "unit": "units/h",
+        "method": "balance",
+        "start": "Treat gross gain as a positive input and respiration as an output over the same hour."
+      }
+    },
+    {
+      "id": "microbes-5",
+      "title": "The food web you cannot see",
+      "body": "Imagine a diatom releasing dissolved organic matter. A small animal may struggle to eat individual dissolved molecules. Microbes can take up this material, turn some into cells and release some as carbon dioxide. Other organisms eat those cells. A path through the food web has opened that you could easily miss by counting only large prey.",
+      "example": "In an illustrative budget, bacteria take up 40 carbon units. They retain 15 in biomass and release 25 as carbon dioxide. A grazer consumes 6 units of that biomass. The bacterial stock retains 9 of the original 40 units. The budget closes with 25, 6 and 9.",
+      "question": "What can return some dissolved organic carbon to the food web?",
+      "answer": "Microbial uptake followed by grazing",
+      "distractors": [
+        "A change in the color of the water",
+        "A decrease in the number of measurements"
+      ],
+      "exercise": "Draw a second route from dissolved organic carbon to the atmosphere that bypasses the grazer. Which part of the route requires an additional observation?",
+      "solution": "Microbes can take up the dissolved material and release carbon dioxide through respiration. That gas can exchange with air. The direction and rate of exchange across the water surface require evidence beyond microbial uptake.",
+      "refs": [
+        "microbialLoop",
+        "46.3",
+        "23.4"
+      ],
+      "term": "Microbial loop",
+      "definition": "A pathway that brings dissolved organic material back into food webs through microbial uptake and grazing on microbes.",
+      "heading": "Tracking atoms through a loop",
+      "detail": "Carbon can move from a photosynthetic cell into dissolved material, then into a bacterium, a grazing protist and a larger consumer. It can also return to the water as carbon dioxide through respiration. The loop describes a set of possible routes. Which route a particular carbon atom takes depends on the organisms and the time interval.",
+      "bridge": "Use a directed graph whose edges point from donor to recipient. Keep the edge weights in carbon units per hour. A path from dissolved carbon to grazers indicates a possible transfer. To estimate its size, you also need rates and any changes in the intermediate stocks.",
+      "hint": "Look for the step that turns dissolved material into something a grazer can eat.",
+      "reason": "Microbes can incorporate dissolved organic carbon into biomass. Grazers can then consume that biomass.",
+      "task": {
+        "prompt": "A microbial group takes up 32 carbon units, releases 20 in respiration and loses 5 to grazers. No other flows occur. What is the change in its stock?",
+        "explain": "There are 32 units entering and 25 leaving. The stock increases by 7 units.",
+        "value": 7,
+        "unit": "units",
+        "method": "balance",
+        "start": "Use the microbes as your boundary. Count respiration and grazing as two separate losses."
+      }
+    },
+    {
+      "id": "microbes-6",
+      "title": "A drifting cell in changing light",
+      "body": "A pond depth profile describes places. A drifting cell experiences a sequence of places. Two cells can begin and end at the same depth and accumulate different amounts of carbon along the way. The question now is how to combine a rate at each depth with the time spent there.",
+      "example": "Suppose a cell spends two hours gaining 3 units per hour and six hours losing 1 unit per hour. It gains 6 and loses 6, so the net change is zero. An unweighted average of the two rates would give a gain of 1 per hour. The longer stay in the darker water matters.",
+      "question": "What should weight each rate when estimating the net change?",
+      "answer": "Time spent at that rate",
+      "distractors": [
+        "The order in which the depths appear",
+        "The number of decimal places recorded"
+      ],
+      "exercise": "You know the mean depth but cannot recover the path. Explain why applying the light model at that mean depth can give a different result from averaging the surface and deep readings.",
+      "solution": "At a half-depth of 2 m, a cell at 0 m receives 100% and one at 4 m receives 25%. Equal time at those depths gives 62.5% on average. At the average depth of 2 m the light is 50%. Attenuation is nonlinear.",
+      "refs": [
+        "lightWater",
+        "46.2"
+      ],
+      "term": "Time-weighted mean",
+      "definition": "An average in which each reading contributes in proportion to the duration it represents.",
+      "heading": "Follow the cell for a day",
+      "detail": "For a simple model, divide the path into intervals. Assume that the rate is constant within each interval. Multiply rate by elapsed time to get a signed amount. Add those amounts to find the change in the cell’s stock. This calculation holds for the model even when the path crosses the compensation depth several times.",
+      "bridge": "Design a log with start and end times, depth, rate and units. Check for gaps and overlapping time intervals before summing. If your sensor records more often near the surface, averaging the rows can exaggerate the contribution of bright water. A time-weighted average provides a check against this bias.",
+      "hint": "A rate times a duration gives an amount.",
+      "reason": "The two intervals can have different durations. The weighted sum represents the total amount gained or lost.",
+      "task": {
+        "prompt": "A cell gains 5 units per hour for 2 hours and loses 1 unit per hour for 4 hours. What is its net change over the six hours?",
+        "explain": "The two amounts are 5 × 2 = 10 and −1 × 4 = −4. Adding them gives 6 units.",
+        "value": 6,
+        "unit": "units",
+        "method": "products",
+        "start": "Find the amount gained or lost in each interval before adding the signed amounts."
+      }
+    }
+  ]
+}

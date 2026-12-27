@@ -1,0 +1,215 @@
+{
+  "id": "rhythms",
+  "number": 21,
+  "title": "Biological clocks",
+  "blurb": "Read a daily rhythm, distinguish a clock from a direct response and track a repeating signal across midnight.",
+  "source": "30",
+  "lab": "clock",
+  "project": "Track a drifting clock",
+  "brief": "Compare predicted peak times with a simulated time series. Estimate the period and the drift from a daily reference. Show how a sparse observation schedule can hide both.",
+  "level": "Advanced",
+  "term": 7,
+  "elective": true,
+  "lessons": [
+    {
+      "id": "rhythms-1",
+      "title": "A rhythm that lasts without sunrise",
+      "body": "A plant raises its leaves during the day and lowers them at night. Is it following the light or keeping time? The two explanations predict the same pattern on an ordinary day. The interesting observation is what happens when the daily changes in the surroundings disappear.",
+      "example": "A camera records leaf peaks at elapsed hours 6, 29, 52 and 75 in a constant environment. The three gaps are all 23 hours. The pattern persists for several days even though the light never cycles. A direct response to daily changes in light alone would struggle to explain these peaks.",
+      "question": "Which observation best supports an internal daily clock?",
+      "answer": "A near-daily pattern continues in constant conditions",
+      "distractors": [
+        "Leaves move when a lamp switches on",
+        "A single leaf opens at sunrise"
+      ],
+      "exercise": "A lab camera shows a daily peak even when the light is constant. Give one other possible source of the rhythm and a way to check it.",
+      "solution": "The room might warm each afternoon. Compare a temperature record with the peaks, and inspect a stationary reference in the same images. A cyclic signal from the camera itself would weaken a biological interpretation.",
+      "refs": [
+        "leafClock",
+        "clocks",
+        "oscillators"
+      ],
+      "term": "Circadian rhythm",
+      "definition": "A roughly 24-hour rhythm generated within an organism. It can persist in constant conditions and synchronize with environmental cycles.",
+      "heading": "What would count as evidence for a clock?",
+      "detail": "A leaf could move directly in response to light. An internal oscillator could also arrange the same movement ahead of dawn. A rhythm that persists over several cycles in steady surroundings supports an internal clock. Its period can differ slightly from 24 hours. Circadian clocks also tend to keep a fairly stable period across a range of temperatures, a property called temperature compensation.",
+      "bridge": "When designing a clock detector, specify how many cycles you need and how to estimate the time between peaks. Check the light and temperature logs for unseen periodic inputs. A regular signal can come from the sensor, the room or the organism.",
+      "hint": "Which prediction differs for an internal clock and a direct response to light?",
+      "reason": "Persistent cycles without a matching external cycle support an internal oscillator. One timed response is consistent with both explanations.",
+      "task": {
+        "prompt": "A trace has peaks at hours 5, 29, 53 and 77. What is the mean interval between consecutive peaks?",
+        "explain": "There are three gaps spanning 77 − 5 = 72 hours. Each averages 24 hours.",
+        "value": 24,
+        "unit": "h",
+        "method": "rates",
+        "start": "Count the gaps between peaks. Divide the time from the first to the last peak by that count."
+      }
+    },
+    {
+      "id": "rhythms-2",
+      "title": "Period, amplitude and phase",
+      "body": "Two oscillations can repeat at the same speed yet reach their peaks hours apart. A third can peak at the same time but move through a much smaller range. A useful description gives the period, the amplitude and a phase relative to a reference event.",
+      "example": "One trace ranges from 2 to 10 units and repeats every 24 hours. Its amplitude is 4 units. It peaks at 08:00, two hours after dawn at 06:00. A second trace of the same shape peaks at 14:00. The second peak is six hours later, a quarter of the cycle.",
+      "question": "Which change affects phase while preserving amplitude and period?",
+      "answer": "Move every peak two hours later",
+      "distractors": [
+        "Double the height above and below the midpoint",
+        "Increase the time between peaks"
+      ],
+      "exercise": "A signal peaks six hours after dawn on a 24-hour cycle. Express that offset as a fraction of a cycle and as an angle.",
+      "solution": "Six hours is 6 ÷ 24 = 1/4 of the cycle. One whole turn is 360 degrees, so the offset is 90 degrees. Give the reference and the direction of the offset along with the number.",
+      "refs": [
+        "leafClock",
+        "clocks"
+      ],
+      "term": "Phase",
+      "definition": "A position within a cycle. It can be expressed as a time offset or an angle relative to a chosen reference.",
+      "heading": "Which feature changed?",
+      "detail": "Period is the time for one complete repeat. In a simple sinusoidal model, amplitude is half the difference between maximum and minimum. The timing of a peak relative to dawn gives one possible phase marker. Changing the reference from dawn to noon changes the numerical offset without moving the peak.",
+      "bridge": "Record the reference with every phase estimate. A dashboard that stores only a number such as “2” cannot distinguish two hours after dawn from two hours after midnight. When comparing two sensors, make sure the clocks use the same reference and time zone.",
+      "hint": "Imagine sliding a repeating trace to the right without stretching it.",
+      "reason": "A horizontal shift changes the time relative to a reference. It leaves the vertical range and the gap between peaks unchanged.",
+      "task": {
+        "prompt": "A sinusoidal trace has a maximum of 16 units and a minimum of 4 units. What is its amplitude?",
+        "explain": "The full range is 16 − 4 = 12 units. Half that range is 6 units.",
+        "value": 6,
+        "unit": "units",
+        "method": "scale",
+        "start": "Find the vertical distance between the two extremes and take half of it."
+      }
+    },
+    {
+      "id": "rhythms-3",
+      "title": "A clock that gains an hour",
+      "body": "A clock with a 23-hour period reaches its next peak an hour earlier than a 24-hour reference. This difference accumulates. When the clock runs on its own, the time displayed by a wall clock can hide how far the two signals have separated.",
+      "example": "Begin at 06:00 with a 23-hour period. The next three peaks are at 05:00, 04:00 and 03:00 on successive days. On the seventh interval the clock reads 23:00. That peak falls on the preceding calendar date relative to the expected 06:00 reading.",
+      "question": "A free-running period is 25 hours. What happens relative to a 24-hour reference?",
+      "answer": "Each peak arrives one hour later per cycle",
+      "distractors": [
+        "Each peak arrives one hour earlier per cycle",
+        "The peaks stay locked to the reference"
+      ],
+      "exercise": "The first peak occurs at 02:00 on day one. The period is 23 hours. Give the clock time and the elapsed time of the third peak, counting the initial one as first.",
+      "solution": "The third peak follows two complete intervals, so 46 hours have passed. Starting at 02:00 on day one and adding 46 hours gives midnight at the start of day three.",
+      "refs": [
+        "oscillators",
+        "leafClock"
+      ],
+      "term": "Free-running period",
+      "definition": "The interval between equivalent phases of an internal rhythm without a periodic external cue.",
+      "heading": "Count intervals and keep the days",
+      "detail": "Use elapsed time for your first calculation. For a period P and initial peak at time t, peak number n after the initial one occurs at t + nP. Relative to a 24-hour reference, the accumulated shift is n times the difference between P and 24 hours. A negative shift means the peak arrives early.",
+      "bridge": "Keep two representations. The elapsed time preserves order and lets you estimate the period. The local time is useful for displaying a daily cycle. A time of 23:00 after a time of 00:00 can represent an earlier peak relative to the reference even though 23 is numerically greater than zero.",
+      "hint": "Compare the length of one interval on each clock.",
+      "reason": "The free-running clock takes one extra hour to complete each cycle. The difference accumulates.",
+      "task": {
+        "prompt": "A rhythm repeats every 23.5 hours. After 6 complete intervals, what is the signed shift from a 24-hour reference in hours? Use negative for early.",
+        "explain": "Each gap is 0.5 hour shorter than the reference. Six gaps give 6 × (23.5 − 24) = −3 hours.",
+        "value": -3,
+        "unit": "h",
+        "method": "products",
+        "start": "Find the signed difference between the two periods and multiply by the number of intervals."
+      }
+    },
+    {
+      "id": "rhythms-4",
+      "title": "How a clock follows the day",
+      "body": "Sunrise changes with the season. A biological clock that ran freely could gradually fall out of step with the day. A recurring environmental cue can adjust its timing so the organism keeps a stable relationship to the outside cycle. The same cue can also cause a short-lived response independent of the clock.",
+      "example": "Suppose an oscillator would run 30 minutes late each day in constant surroundings. In a simplified locked pattern, a daily cue advances it by 30 minutes each cycle. The two shifts cancel and the peak stays at a fixed offset from dawn. Actual responses can depend on the phase at which the cue arrives.",
+      "question": "What is evidence of entrainment?",
+      "answer": "A repeating peak keeps a stable phase relative to a periodic cue",
+      "distractors": [
+        "A single movement occurs during a light flash",
+        "A daily peak drifts two hours later each day"
+      ],
+      "exercise": "A trace shifts to a new time after a change in day length. What two observations would help you decide whether the clock itself shifted?",
+      "solution": "First look for a stable new relationship to the light cycle over several days. Then examine the timing of subsequent peaks without that daily cue. A persistent shift supports a change in internal timing.",
+      "refs": [
+        "clocks",
+        "oscillators",
+        "30.6"
+      ],
+      "term": "Entrainment",
+      "definition": "Synchronization of an internal rhythm with a repeating environmental cue, with a stable phase relationship between them.",
+      "heading": "A response now or a shift later?",
+      "detail": "Light is a common timing cue, sometimes called a zeitgeber. In an entrained pattern a peak can consistently occur two hours after dawn. A direct response to light can look similar. If an activity changes only while the light is present, the light may simply alter the observed output. Evidence of a lasting shift after the cue is removed supports a change in clock timing.",
+      "bridge": "Compare a clock that receives a timing correction with a display that is temporarily overwritten. Both may show the same time during the correction. A later measurement under steady conditions helps distinguish an altered clock from a changed display.",
+      "hint": "Compare the peak and the cue over several cycles.",
+      "reason": "A stable relationship across cycles is expected under entrainment. A one-time response alone leaves the underlying clock uncertain.",
+      "task": {
+        "prompt": "A simplified clock drifts 45 minutes later each day. A daily cue advances it by 30 minutes. What is the net shift after four cycles if both effects stay constant?",
+        "explain": "Each cycle adds 45 − 30 = 15 minutes of delay. Four cycles give 60 minutes.",
+        "value": 60,
+        "unit": "min",
+        "method": "balance",
+        "start": "Compute the signed shift per cycle before multiplying by four."
+      }
+    },
+    {
+      "id": "rhythms-5",
+      "title": "Why a daily sample can look flat",
+      "body": "A student records a plant’s leaf angle once a day at noon. Every reading is 40 degrees. A second student measures the same plant every six hours and records a repeating pattern. A clock can hide in plain sight when the sampling interval matches the rhythm.",
+      "example": "A signal is 40 degrees at noon, 60 at 18:00, 40 at midnight and 20 at 06:00. Noon-only sampling reports 40 every day. A six-hour schedule reveals the extremes in this example. A different phase could put both extremes between the readings.",
+      "question": "Why can noon-only readings miss a daily rhythm?",
+      "answer": "They can always land at the same phase",
+      "distractors": [
+        "The signal must be zero at noon",
+        "A daily reading measures every hour equally"
+      ],
+      "exercise": "A camera samples every 12 hours and reports the same value each time. Sketch a sinusoid that could pass through those observations while varying between them.",
+      "solution": "Draw a 24-hour wave whose midpoint is the reported value. Place the zero crossings relative to that midpoint at both sample times. Its high and low points fall six hours after the two readings.",
+      "refs": [
+        "nyquist",
+        "clocks"
+      ],
+      "term": "Aliasing in time",
+      "definition": "A sampling ambiguity in which different continuous signals give the same sequence of observations.",
+      "heading": "What happens between readings?",
+      "detail": "Take a signal with a 24-hour period and sample every 24 hours. Each observation lands at the same phase. A constant trace and a perfectly repeating trace can agree at every sampled time. A rhythm with a slightly different period may appear to change slowly as the sampling point slides around the cycle.",
+      "bridge": "Use a sampling schedule that resolves the shortest feature you need. If you expect a daily oscillation, sample several times per cycle and for several cycles. Then compare the inferred pattern with a deliberately coarser version. This tells you which conclusions depend on the timing of observations.",
+      "hint": "Imagine a clock hand photographed exactly once per revolution.",
+      "reason": "Each reading can repeat the same point in the cycle. The variation between those points remains invisible.",
+      "task": {
+        "prompt": "A recorder samples at hours 0, 6, 12 and 18 of every day for 5 days. How many observations does it collect?",
+        "explain": "There are four readings per day, giving 4 × 5 = 20 observations.",
+        "value": 20,
+        "unit": "readings",
+        "method": "counting",
+        "start": "Count the scheduled observations within one day. Multiply by the number of complete days."
+      }
+    },
+    {
+      "id": "rhythms-6",
+      "title": "When a population rhythm fades",
+      "body": "Imagine twenty cells that each produce a daily signal. When their peaks coincide, a sensor measuring the group sees a large swing. When peak times spread out, the same sensor may report almost no oscillation. To understand the group signal, you need to ask whether individual clocks are still running.",
+      "example": "Cell A reads 8, 5, 2 and 5 units at four equally spaced times. Cell B reads 2, 5, 8 and 5. Each has a range of 6 and an amplitude of 3. The mean at all four times is 5. A flat mean can coexist with rhythmic individuals.",
+      "question": "How can a strong rhythm disappear in a group mean?",
+      "answer": "The individuals peak at different phases",
+      "distractors": [
+        "Every sensor reads the same phase from every cell",
+        "The group acquires more cells with identical timing"
+      ],
+      "exercise": "A group trace is flat. Suggest one kind of record that would distinguish a loss of individual oscillation from a loss of synchrony.",
+      "solution": "Track the same individual cells over several cycles. If they still show large swings with scattered peaks, timing has spread out. If each trace has become flat, the individual oscillations have weakened.",
+      "refs": [
+        "oscillators",
+        "clocks"
+      ],
+      "term": "Synchrony",
+      "definition": "Alignment of the timing of events or phases across several oscillating systems.",
+      "heading": "Can stable oscillators cancel?",
+      "detail": "Suppose two cells show equal sinusoidal changes around a shared average. When one is above its midpoint by three units, the other is below by three. At the next reading the signs reverse. Averaging the two signals gives the same midpoint at both times. In this case the two cells have equal amplitudes and a half-cycle phase difference.",
+      "bridge": "Keep the individual traces alongside the aggregate. A falling group amplitude could reflect weaker oscillations in every cell or a loss of synchrony across cells. Use a phase plot or a table of peak times to decide which account fits, and note whether the same cells were followed.",
+      "hint": "Think about two equally strong signals that rise and fall in opposite directions.",
+      "reason": "Out-of-phase changes can cancel in the aggregate even when each individual remains rhythmic.",
+      "task": {
+        "prompt": "Four cells read 8, 8, 2 and 2 units at the same time. What is the group mean?",
+        "explain": "Sum the four readings to obtain 20. Divide by four for a mean of 5 units.",
+        "value": 5,
+        "unit": "units",
+        "method": "averages",
+        "start": "Use one weight per cell. Add all four observations before dividing."
+      }
+    }
+  ]
+}

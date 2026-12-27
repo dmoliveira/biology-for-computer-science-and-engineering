@@ -1,0 +1,130 @@
+{
+  "rhythms-1": {
+    "title": "A timer in the camera",
+    "prompt": "A camera reports a daily change in leaf position. A printed image of a leaf in the same frame shows the identical change. What should you examine first?",
+    "correct": [
+      "The imaging system and its surroundings",
+      "A print cannot actively move its leaves. The shared signal points to a possible measurement artifact."
+    ],
+    "errors": [
+      [
+        "The plant’s inherited period",
+        "A period estimate would include the unexplained signal in the motionless reference."
+      ],
+      [
+        "The number of leaves on the plant",
+        "Leaf number cannot explain why a fixed printed shape appears to move in the same way."
+      ]
+    ]
+  },
+  "rhythms-2": {
+    "title": "Two daily signals",
+    "prompt": "Both traces are sinusoidal and repeat every 24 hours. Compare the height of the oscillation and the time of the peaks. What differs between them?",
+    "correct": [
+      "Only the phase",
+      "Both signals range over 8 units, giving amplitude 4. The peaks are six hours apart."
+    ],
+    "errors": [
+      [
+        "Only the amplitude",
+        "Each trace has the same maximum and minimum. A later peak changes timing."
+      ],
+      [
+        "Both period and amplitude",
+        "The periods are specified as equal. The two vertical ranges also match."
+      ]
+    ],
+    "table": [
+      [
+        "Trace",
+        "Min",
+        "Max",
+        "Peak"
+      ],
+      [
+        "A",
+        2,
+        10,
+        "07:00"
+      ],
+      [
+        "B",
+        2,
+        10,
+        "13:00"
+      ]
+    ]
+  },
+  "rhythms-3": {
+    "title": "The calendar slips",
+    "prompt": "A peak was recorded at 23:00 on Monday and again at 01:00 on Wednesday. Suppose no peaks were missed. What interval separates these two peaks?",
+    "correct": [
+      "26 hours",
+      "From Monday at 23:00 to Tuesday at 23:00 is 24 hours. Two more hours reach Wednesday at 01:00."
+    ],
+    "errors": [
+      [
+        "2 hours",
+        "The two clock faces alone suggest two hours. There is also a full intervening day."
+      ],
+      [
+        "22 hours",
+        "Subtracting the displayed hours misses the direction of time and the intervening date."
+      ]
+    ]
+  },
+  "rhythms-4": {
+    "title": "The daily lamp",
+    "prompt": "A leaf rises whenever a lamp switches on. When the lamp stays off, leaf movement continues at nearly the same time for several days. Which explanation fits both observations best?",
+    "correct": [
+      "An internal rhythm may continue after the cue ends",
+      "Repeated movement in the absence of the lamp is evidence for a source of timing inside the organism."
+    ],
+    "errors": [
+      [
+        "Every rise requires a fresh light switch",
+        "The later movements occur without a switch event in the record."
+      ],
+      [
+        "The light determines the size of every movement",
+        "The observation describes timing. It supplies no comparison of movement amplitudes."
+      ]
+    ]
+  },
+  "rhythms-5": {
+    "title": "A deceptive record",
+    "prompt": "Three cameras observe a strictly 24-hour rhythm. Each records at a fixed interval for several days. Which interval can give the same phase on every visit?",
+    "correct": [
+      "24 hours",
+      "Each sample follows one full cycle. The clock returns to the original phase."
+    ],
+    "errors": [
+      [
+        "6 hours",
+        "This advances by a quarter of a cycle at each reading, so the phases differ."
+      ],
+      [
+        "10 hours",
+        "A ten-hour interval moves the observation point by a different fraction of a cycle each time."
+      ]
+    ]
+  },
+  "rhythms-6": {
+    "title": "The vanished rhythm",
+    "prompt": "A group of cells once peaked together. Now every cell still swings between 2 and 8 units but the peaks are spread around the day. Which change best fits the record?",
+    "correct": [
+      "Lower synchrony",
+      "Individual ranges persist while peak times spread. Contributions can cancel in the mean."
+    ],
+    "errors": [
+      [
+        "Lower amplitude in every cell",
+        "The endpoints still span six units in each trace, so the individual amplitude need not have decreased."
+      ],
+      [
+        "Loss of the daily period in every cell",
+        "A difference in phase among cells can occur even if the period of each remains 24 hours."
+      ]
+    ]
+  }
+}

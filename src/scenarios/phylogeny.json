@@ -1,0 +1,160 @@
+{
+  "phylogeny-1": {
+    "title": "The streamlined animal",
+    "prompt": "A dolphin and a fish have similar outlines in a silhouette image. Which observation would be most informative about shared ancestry?",
+    "correct": [
+      "Corresponding skeletal structures",
+      "Correspondence across several anatomical features can support a shared history despite similar demands from swimming."
+    ],
+    "errors": [
+      [
+        "The same swimming speed",
+        "Speed reflects size, behavior and water conditions as well as anatomy. It gives weak evidence of ancestry."
+      ],
+      [
+        "The same outline at higher resolution",
+        "A more detailed silhouette can still capture similarities caused by a shared environment."
+      ]
+    ]
+  },
+  "phylogeny-2": {
+    "title": "A misplaced ancestor",
+    "prompt": "An unrooted tree connects four living species. A viewer calls the leftmost tip the ancestor of the others. What would be needed to infer the direction of descent?",
+    "correct": [
+      "Evidence for a root",
+      "The same unrooted connections can be rotated on the page. A root requires evidence such as an appropriate outgroup."
+    ],
+    "errors": [
+      [
+        "A larger drawing",
+        "Enlarging the diagram changes the display without identifying the ancestral direction."
+      ],
+      [
+        "The longest species name",
+        "The text used to label a tip supplies no evidence about where the root belongs."
+      ]
+    ]
+  },
+  "phylogeny-3": {
+    "title": "A useful column",
+    "prompt": "Use the table to compare the three possible four-species trees. Which feature can favor AC | BD under a minimum-change model?",
+    "correct": [
+      "Stripe",
+      "A and C share one stripe state, B and D share the other. One internal change explains this pattern on AC | BD."
+    ],
+    "errors": [
+      [
+        "Rim",
+        "All four species share the same state. No change is needed on any of the trees."
+      ],
+      [
+        "Spur",
+        "Only A differs. One change on A’s terminal branch fits any pairing."
+      ]
+    ],
+    "table": [
+      [
+        "Species",
+        "Rim",
+        "Stripe",
+        "Spur"
+      ],
+      [
+        "A",
+        1,
+        0,
+        1
+      ],
+      [
+        "B",
+        1,
+        1,
+        0
+      ],
+      [
+        "C",
+        1,
+        0,
+        0
+      ],
+      [
+        "D",
+        1,
+        1,
+        0
+      ]
+    ]
+  },
+  "phylogeny-4": {
+    "title": "Competing splits",
+    "prompt": "Each column costs one change on the split it favors and two on the others. Which split requires the fewest changes across the following columns?",
+    "correct": [
+      "AC | BD",
+      "Its score is 3 + 2 × (1 + 2) = 9. The other splits cost 11 and 10."
+    ],
+    "errors": [
+      [
+        "AB | CD",
+        "It has only one matching column. Its five other columns each cost two."
+      ],
+      [
+        "AD | BC",
+        "Its two matching columns and four others cost 10, one more than the minimum."
+      ]
+    ],
+    "table": [
+      [
+        "Split",
+        "Columns"
+      ],
+      [
+        "AB | CD",
+        1
+      ],
+      [
+        "AC | BD",
+        3
+      ],
+      [
+        "AD | BC",
+        2
+      ]
+    ]
+  },
+  "phylogeny-5": {
+    "title": "A disputed character",
+    "prompt": "A tree receives two matching columns and a rival also receives two. A third split has none. If all columns have equal weight, what is the outcome?",
+    "correct": [
+      "The first two trees tie",
+      "Each of the first two needs six changes. The third requires eight, so two trees share the lowest cost."
+    ],
+    "errors": [
+      [
+        "The third tree wins",
+        "Every character costs two on the third split. That gives the largest cost."
+      ],
+      [
+        "The first tree wins by one",
+        "The first two trees each have two matching columns and the same number of conflicts."
+      ]
+    ]
+  },
+  "phylogeny-6": {
+    "title": "Two ways to count a tie",
+    "prompt": "A split is the unique winner in 16 of 25 resamples. It ties for first in 4 more. A report counts any appearance among the winners. What percentage should it show?",
+    "correct": [
+      "80%",
+      "There are 16 + 4 = 20 appearances. Twenty out of twenty-five gives 80%."
+    ],
+    "errors": [
+      [
+        "64%",
+        "This is the unique-winner fraction. The stated rule also counts tied appearances."
+      ],
+      [
+        "16%",
+        "This counts only ties and leaves out the unique wins."
+      ]
+    ]
+  }
+}

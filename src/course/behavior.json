@@ -1,0 +1,218 @@
+{
+  "id": "behavior",
+  "number": 22,
+  "title": "Animal behavior",
+  "blurb": "Turn field observations into evidence. Compare learning, communication and foraging decisions in changing surroundings.",
+  "source": "45",
+  "lab": "foraging",
+  "project": "Decide when to leave a patch",
+  "brief": "Compare feeding times under different travel costs. Build a rule for when a forager should leave, then find an observation that would make you revise it.",
+  "level": "Core",
+  "term": 8,
+  "elective": false,
+  "lessons": [
+    {
+      "id": "behavior-1",
+      "title": "What did the bird actually do?",
+      "body": "Two observers watch a bird on a branch. One writes “nervous.” The other writes “raised its head six times.” The second description gives both observers something they can check against the same recording. Studying behavior starts with deciding what can be recognized consistently.",
+      "example": "A five-minute observation contains 20 pecks and 90 seconds spent perched. The rate is 4 pecks per minute. The perching fraction is 90 divided by 300, or 30%. The two numbers describe different features of the observation.",
+      "question": "Which entry is easiest for a second observer to verify?",
+      "answer": "The bird raised its head three times",
+      "distractors": [
+        "The bird felt impatient",
+        "The bird wanted a different perch"
+      ],
+      "exercise": "Write an observable definition of “head up” that could be used on a video. Describe one frame you would leave unclassified.",
+      "solution": "A possible rule is that the bill points above a horizontal line and the entire head is visible. Use an indeterminate label when the bill is behind a leaf or the camera angle makes the direction impossible to tell.",
+      "refs": [
+        "behaviorRecord",
+        "45.7"
+      ],
+      "term": "Ethogram",
+      "definition": "A catalog of behaviors with observable definitions that let different observers classify the same actions.",
+      "heading": "Events and states need different records",
+      "detail": "A peck is a short event. Perching is a state that can last for minutes. Count the pecks and measure the duration of perching. If you sample the bird only once every minute, you may estimate the fraction of time spent in a long state but miss nearly all the short events. The choice of record depends on your question.",
+      "bridge": "Design a log with a distinct entry for missing visibility. A bird that disappears behind a branch cannot automatically be counted as resting. If you want a rate per visible minute, use the visible time in the denominator. Report how much time you lost.",
+      "hint": "Which description could be checked by replaying the recording?",
+      "reason": "Counting a defined movement gives the observers a common criterion. Feelings or intentions require further evidence.",
+      "task": {
+        "prompt": "An observer counts 24 pecks during 6 minutes of clear visibility. What is the rate per visible minute?",
+        "explain": "The event count divided by visible time is 24 ÷ 6 = 4 pecks per minute.",
+        "value": 4,
+        "unit": "pecks/min",
+        "method": "rates",
+        "start": "Use only the minutes when the bird could be seen. Divide the event count by that duration."
+      }
+    },
+    {
+      "id": "behavior-2",
+      "title": "Four questions about one behavior",
+      "body": "A bird sings before sunrise. One student asks what triggers the song today. Another asks how the bird learned the notes. A third asks how singing affects the bird’s chances of attracting a mate. A fourth compares songs across related species. These questions look at the same action from different timescales.",
+      "example": "Suppose a bird’s song starts earlier on brighter mornings. This observation suggests a possible trigger. If young birds with different tutors acquire different notes, that observation concerns development. The two findings could hold for the same song.",
+      "question": "Which question asks about the immediate mechanism of singing?",
+      "answer": "Which cue starts the song today?",
+      "distractors": [
+        "How many related species have a similar song?",
+        "Does the song affect the number of mates?"
+      ],
+      "exercise": "Write a question about the function of a bird’s alarm call and a question about its immediate trigger. Name one observation relevant to each.",
+      "solution": "For function, ask whether nearby birds escape more often after hearing the call. Compare escape outcomes under similar circumstances. For mechanism, ask which movement precedes the call. A time-stamped recording of the movement and call would help.",
+      "refs": [
+        "45.7",
+        "18.1",
+        "tinbergen"
+      ],
+      "term": "Proximate explanation",
+      "definition": "An account of the mechanisms and development that produce a behavior in an individual.",
+      "heading": "From a trigger to a history",
+      "detail": "The first question concerns the immediate mechanism. The second concerns development over the bird’s life. Together they ask how the behavior comes about. The third asks about a possible function, and the fourth about evolutionary history. A short-term mechanism and an evolutionary explanation can both contribute to understanding the same behavior.",
+      "bridge": "When you compare explanations, write down the output each one predicts. A model of dawn timing predicts when a song occurs. A model of learning predicts which notes occur. The models could fit different columns of the same table. An explanation of function may require a separate record of outcomes over a breeding season.",
+      "hint": "Focus on an event that could trigger singing in this individual.",
+      "reason": "A cue that triggers a song is part of its proximate mechanism. Comparisons across species or reproductive outcomes answer different questions.",
+      "task": {
+        "prompt": "Two young birds acquire different songs after hearing different tutors. Which question does this observation most directly address?",
+        "explain": "The comparison concerns changes over the birds’ lives and experience. It provides evidence about the development of song.",
+        "answer": "How does the song develop?",
+        "distractors": [
+          "Which fossil records the first song?",
+          "How much energy does singing cost?"
+        ]
+      }
+    },
+    {
+      "id": "behavior-3",
+      "title": "Learning from a repeated sound",
+      "body": "A sudden harmless sound makes a bird look up. After many repetitions the bird barely responds. This decreasing response may be a form of learning called habituation. Fatigue, a change in sound level or a loss of sensory sensitivity could produce a similar record.",
+      "example": "Across the first ten events, a bird looks up eight times. Across the last ten, it looks up twice. The observed response fraction falls from 80% to 20%. That is a decrease of 60 percentage points, or 75% relative to the starting fraction.",
+      "question": "What makes habituation a learning explanation?",
+      "answer": "Experience changes the response to a familiar stimulus",
+      "distractors": [
+        "The sound itself becomes quieter",
+        "The bird becomes unable to turn its head"
+      ],
+      "exercise": "Two birds respond to half of the sounds overall. Design two sequences of ten events with that same total but different patterns of learning.",
+      "solution": "One bird responds to all five early sounds and none of the last five. Another responds to alternating events throughout. Both totals are five. Only the first shows a clear decline across the session, and it still needs a check for other explanations.",
+      "refs": [
+        "45.7",
+        "35.2",
+        "habituation"
+      ],
+      "term": "Habituation",
+      "definition": "A learned decrease in response to a repeated stimulus that cannot be explained by fatigue or sensory adaptation alone.",
+      "heading": "The importance of a second observation",
+      "detail": "If the bird still responds strongly to a new sound, it can still make the movement. If the earlier response returns after a break, that adds another clue. Each observation helps narrow the explanations. Neither a decreasing line on a graph nor a single response to a new sound proves a particular mechanism by itself.",
+      "bridge": "A system that reacts less often may have changed its internal state, or its input may have changed. Check the recording of the original signal and preserve the event order. If you pool all twenty observations you get a 50% response fraction, losing the decline through time.",
+      "hint": "Look for a change that depends on repeated experience.",
+      "reason": "Habituation involves a change in the response to repetition. A weaker input or a fatigued muscle can also reduce visible responses.",
+      "task": {
+        "prompt": "A response fraction falls from 70% to 45%. What is the decrease in percentage points?",
+        "explain": "Subtract the later percentage from the earlier one. The decrease is 70 − 45 = 25 percentage points.",
+        "value": 25,
+        "unit": "points",
+        "method": "percent",
+        "start": "Both observations are percentages. Subtract them directly to find the difference in percentage points."
+      }
+    },
+    {
+      "id": "behavior-4",
+      "title": "Signals, cues and decisions",
+      "body": "A bird finds food by following the sound of seeds falling onto the ground. It also follows a call made by another bird near a feeding site. Both events carry information for the listener. A signal and a cue can differ in why the information is there.",
+      "example": "In 20 observed calls, listeners approach 12 times. In 20 quiet periods they approach 4 times. The approach fractions are 60% and 20%. The difference motivates further study. Food might independently attract both the caller and the listener.",
+      "question": "Which example is a cue in this account?",
+      "answer": "The sound of seeds landing",
+      "distractors": [
+        "A greeting call used during pair formation",
+        "A display specialized for attracting a mate"
+      ],
+      "exercise": "An observer says that birds follow calls because calls reliably announce food. Propose another explanation for the same association.",
+      "solution": "Birds might approach places where food is visible and calls might also be common in those places. The two events would then occur together even if the birds ignored the calls. Compare matched periods with similar food visibility.",
+      "refs": [
+        "45.7",
+        "18.1",
+        "signals"
+      ],
+      "term": "Signal",
+      "definition": "A feature or action that evolved in part because it influences the behavior of a receiver.",
+      "heading": "When does information count as communication?",
+      "detail": "A falling seed makes noise as a side effect of its motion. The noise can be useful to a bird even if it never evolved to inform the bird. That is a cue. A call can be a signal when its production and the receiver’s response have an evolutionary history of communication. Evidence about the receiver alone leaves that history uncertain.",
+      "bridge": "Compare observations at matched sites and times. Record which events were present before each approach, including visible food and nearby birds. If a model uses only the call to predict movement, it may work at familiar sites and fail where the food distribution changes.",
+      "hint": "Which event can provide information as a side effect?",
+      "reason": "The sound of a seed landing can inform a listener without having evolved for communication.",
+      "task": {
+        "prompt": "Listeners approach in 18 of 30 call periods and 6 of 30 quiet periods. What is the difference in approach percentages?",
+        "explain": "The percentages are 60% and 20%. Their difference is 40 percentage points.",
+        "value": 40,
+        "unit": "points",
+        "method": "percent",
+        "start": "Calculate each fraction using all periods of that type. Convert both to percentages before subtracting."
+      }
+    },
+    {
+      "id": "behavior-5",
+      "title": "When should a forager leave?",
+      "body": "A hummingbird visits a cluster of flowers. The first visits yield plenty of food. Later visits find more empty flowers. Flying to another cluster takes time. If the bird always leaves after a poor visit, it may spend much of the day traveling.",
+      "example": "Travel takes 2 minutes. The first three feeding minutes give a total of 30 units. The average is 30 ÷ 5 = 6 per minute. If the next minute gives 2 more, the average drops to 32 ÷ 6, about 5.3. Moving on after three feeding minutes does better in this simplified example.",
+      "question": "What should the denominator include when comparing repeated trips?",
+      "answer": "Feeding time plus travel time",
+      "distractors": [
+        "Only time at the best flower",
+        "Only the minutes spent flying"
+      ],
+      "exercise": "Two patches are identical. One is next to the previous patch, and the other requires a long flight. Predict how a longer travel time might change the best residence time.",
+      "solution": "Longer travel lowers the average rate for short visits. Staying longer spreads that cost over more feeding time. With diminishing returns and identical patches, the best time to leave often moves later. A real bird must also account for risk and the quality of the next patch.",
+      "refs": [
+        "forage",
+        "45.7"
+      ],
+      "term": "Marginal gain",
+      "definition": "The additional amount gained by spending one more unit of time or effort on an activity.",
+      "heading": "Compare the next minute with the whole trip",
+      "detail": "Imagine a series of identical patches with a fixed travel time between them. To compare strategies, divide the total food gathered by the entire cycle time, including travel. If the next minute brings more food than the current average per minute, staying for that minute raises the average. With steadily diminishing gains, this rule helps locate the best departure time.",
+      "bridge": "This is a scheduling problem. Define the objective and the cost of switching before comparing policies. A model that rewards total food per patch always favors a longer stay when each visit adds food. A model of long-run food per minute can favor leaving much earlier.",
+      "hint": "Which parts of the cycle use time?",
+      "reason": "Both travel and feeding take time. The average rate over many repeated trips includes both.",
+      "task": {
+        "prompt": "A bird gains 48 food units during 4 feeding minutes. Travel takes 2 minutes. What is the average gain per minute of the whole cycle?",
+        "explain": "The complete cycle lasts 4 + 2 = 6 minutes. Divide 48 by 6 to get 8 units per minute.",
+        "value": 8,
+        "unit": "units/min",
+        "method": "rates",
+        "start": "First add the feeding and travel times. Divide the food units by the total."
+      }
+    },
+    {
+      "id": "behavior-6",
+      "title": "What changes in a group?",
+      "body": "Birds feeding together face competing demands. Watching for a threat can take time away from eating. A larger flock may let each bird spend less time scanning. It can also mean more competitors at the same patch. To compare groups, identify whether the outcome belongs to the flock or to an individual.",
+      "example": "For two independent birds the probability that both miss is 0.75 × 0.75 = 0.5625. At least one notices with probability 0.4375. If they always look at the same place at the same time, they may effectively supply only one observation.",
+      "question": "What assumption lets you multiply two birds’ miss probabilities?",
+      "answer": "Their detections are independent",
+      "distractors": [
+        "Both birds always look in the same direction",
+        "One bird always copies the other"
+      ],
+      "exercise": "A larger group detects danger more often yet each member eats less. Describe a mechanism for each observation and one missing piece of evidence.",
+      "solution": "More observers may cover more directions, while more competitors share the food. Record how many individuals are looking in different directions and how much food is available per bird. A comparison of differently sized groups also needs similar habitat conditions.",
+      "refs": [
+        "45.7",
+        "forage",
+        "vigilance"
+      ],
+      "term": "Vigilance",
+      "definition": "Behavior involved in monitoring the surroundings for possible danger or other important events.",
+      "heading": "One pair of eyes or many?",
+      "detail": "Suppose each bird has a one-in-four chance of noticing a particular event during a brief interval. If the events are independent, the chance that none of four birds notices is three quarters multiplied by itself four times. If all the birds look in the same direction at the same time, their observations may be correlated. The independence calculation would then be misleading.",
+      "bridge": "This resembles combining sensors with overlapping blind spots. Two cameras with different viewing angles may add more information than two cameras pointed at the same patch. Compare the rate of jointly missed events with the value predicted from separate miss rates.",
+      "hint": "Ask whether one bird’s detection changes the probability for the other.",
+      "reason": "Independence means that learning about one observation leaves the probability of the second unchanged. Shared blind spots can violate it.",
+      "task": {
+        "prompt": "Each of two birds independently notices an event with probability 0.5. What is the probability that at least one notices, as a percentage?",
+        "explain": "Both miss with probability 0.5 × 0.5 = 0.25. The complement is 0.75, or 75%.",
+        "value": 75,
+        "unit": "%",
+        "method": "chance",
+        "start": "Compute the chance that both miss. Subtract it from one, then convert to a percentage."
+      }
+    }
+  ]
+}

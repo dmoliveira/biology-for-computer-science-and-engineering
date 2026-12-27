@@ -1,0 +1,216 @@
+{
+  "id": "inference",
+  "number": 23,
+  "title": "Statistical inference",
+  "blurb": "Compare real flowers and simulated experiments. Learn what a sample can say about a larger population and what random assignment adds.",
+  "source": "stats",
+  "lab": "shuffle",
+  "project": "Test a difference in growth",
+  "brief": "Compare the variation within groups with the difference between them. Enumerate all assignments in a small experiment, then apply the lesson to real iris measurements.",
+  "level": "Advanced",
+  "term": 8,
+  "elective": false,
+  "lessons": [
+    {
+      "id": "inference-1",
+      "title": "Who gets chosen and who gets assigned?",
+      "body": "A researcher wants to know how much a change in shade affects plant growth. First they decide which plants to include. Then they decide which of those plants go in each group. These choices answer different questions. They can each be random, and either can be biased.",
+      "example": "Suppose twelve plants come from a single greenhouse. A chance draw allocates six to each condition. A comparison can address the effect in this experiment if the design is sound. Extending the answer to plants from other climates needs additional evidence.",
+      "question": "What does random assignment determine?",
+      "answer": "Which included units receive each condition",
+      "distractors": [
+        "Which plants belong to the target population",
+        "How accurately a ruler measures growth"
+      ],
+      "exercise": "An experiment compares one bright room and one dim room, recording 40 plants in each. Name one alternative explanation for a difference and propose a stronger comparison.",
+      "solution": "The rooms may also differ in temperature. Many plants inside one room share its conditions. A stronger design would use multiple rooms in each group and assign conditions across rooms, with relevant environmental measurements recorded.",
+      "refs": [
+        "design",
+        "sampling"
+      ],
+      "term": "Random assignment",
+      "definition": "Allocation of experimental units to conditions by a chance rule defined before examining the outcomes.",
+      "heading": "Two different uses of chance",
+      "detail": "Random sampling selects units from a population. A good sample helps connect the observations to that population. Random assignment distributes the selected units among conditions. It can help reveal the effect of a condition by making the groups comparable on average. A single small experiment may still start with an imbalance.",
+      "bridge": "Store the sampling frame and the assignment rule separately. Record the unit that actually receives an intervention. If a whole tray receives one condition, the tray is the unit of assignment. Twenty measurements from a tray can improve your description of that tray while providing only one assignment.",
+      "hint": "Imagine the sample already selected and both groups still empty.",
+      "reason": "Assignment allocates sampled units to groups. Selection into the study is a different decision.",
+      "task": {
+        "prompt": "Six trays are assigned independently to two conditions. Each contains eight plants. How many units receive assignments?",
+        "explain": "Each tray receives one assignment. The experiment has six units of assignment with eight measurements nested in each.",
+        "value": 6,
+        "unit": "trays",
+        "method": "counting",
+        "start": "Count the objects that can receive different conditions independently."
+      }
+    },
+    {
+      "id": "inference-2",
+      "title": "The same mean, a different spread",
+      "body": "One set of flowers has petal lengths tightly clustered near its mean. Another set has the same mean and a much wider range. A report that includes only the mean makes these two groups look identical. A measure of spread helps describe how much individual readings vary.",
+      "example": "For the complete set 3, 3, 7, 7 cm, the mean is 5 cm. Each squared deviation is 4 square centimetres. Their mean is 4, so the population standard deviation is 2 cm. For the set 5, 5, 5, 5 cm the mean stays at 5 and the spread falls to zero.",
+      "question": "Which feature of the sample does standard deviation describe?",
+      "answer": "Spread around the mean",
+      "distractors": [
+        "The number of species represented",
+        "The difference between two group means"
+      ],
+      "exercise": "Give a four-value example with mean 5 cm and a larger spread than 3, 3, 7, 7 cm. Explain how you know.",
+      "solution": "The values 1, 1, 9, 9 cm also average 5. Each lies 4 cm from that mean. The population standard deviation is 4 cm, twice the earlier spread.",
+      "refs": [
+        "spread",
+        "median"
+      ],
+      "term": "Standard deviation",
+      "definition": "A measure of spread based on squared deviations from the mean. It has the same units as the observations.",
+      "heading": "Why square the differences?",
+      "detail": "The signed deviations from the mean sum to zero. Squaring them gives a positive contribution for each nonzero difference. For a complete population of N observations, divide the sum of squares by N and take the square root. When estimating population variance from a sample, a common formula divides by n − 1 before taking the square root for the sample standard deviation.",
+      "bridge": "When two tools disagree about a standard deviation, check which denominator they use. Then compare how they handle missing data. A single large deviation can dominate a sum of squares. A plot of the individual observations can reveal a pattern that one spread statistic misses.",
+      "hint": "Imagine changing two readings in opposite directions while preserving their average.",
+      "reason": "The mean can stay fixed while the deviations grow. Standard deviation measures this spread.",
+      "task": {
+        "prompt": "Treat 2, 2, 8 and 8 cm as an entire population. What is the population standard deviation in centimetres?",
+        "explain": "The mean is 5. Every squared deviation is 9. Their average is 9, whose square root is 3.",
+        "value": 3,
+        "unit": "cm",
+        "method": "averages",
+        "start": "Find the mean first. Each value lies the same distance from that mean in this example."
+      }
+    },
+    {
+      "id": "inference-3",
+      "title": "150 flowers and a disputed boundary",
+      "body": "A historical iris dataset records four measurements for each of 150 flowers. There are 50 observations each of Iris setosa, Iris versicolor and Iris virginica. All dimensions are in centimetres. Can a single cut in petal length separate the last two species?",
+      "example": "Try labeling a flower as virginica whenever its petal is at least 5.0 cm. Among the 50 virginica flowers, 44 qualify. Among the 50 versicolor flowers, 2 qualify. On these 100 records the rule makes 6 misses and 2 false alarms. A cutoff that performs well on this table can still fail on another sample.",
+      "question": "What does overlap of the two observed ranges imply?",
+      "answer": "Some lengths are compatible with both species",
+      "distractors": [
+        "The two species have identical means",
+        "All flowers have the same length"
+      ],
+      "exercise": "Why might the fraction of flagged flowers that are virginica change in a meadow where virginica is less common than in the sample?",
+      "solution": "Even with unchanged detection rates within species, a rarer target contributes fewer detections. Other species can contribute a larger fraction of the flagged flowers. The three equally sized samples give no estimate of the species mix in that meadow.",
+      "refs": [
+        "iris",
+        "irisHistory",
+        "precision"
+      ],
+      "term": "Overlap",
+      "definition": "The range of values shared by two groups. Overlap in measured ranges can occur even when group means are far apart.",
+      "heading": "Read the individual records",
+      "detail": "In the UCI edition of the dataset, versicolor petals range from 3.0 to 5.1 cm and virginica petals from 4.5 to 6.9 cm. The ranges overlap from 4.5 to 5.1 cm. A petal of 5.0 cm appears in both groups. The lab keeps repeated records and uses the UCI values, including the documented differences from Fisher’s published table.",
+      "bridge": "Keep the measurement, species label and cutoff rule separate. A rule of “greater than 5” leaves out flowers measuring exactly 5.0. A rule of “at least 5” includes them. Test both on identical observations, then evaluate any chosen rule on fresh data before estimating its predictive performance.",
+      "hint": "Look at the interval from 4.5 to 5.1 cm.",
+      "reason": "That interval belongs to both sample ranges. In this dataset some exact measurements occur in both groups.",
+      "task": {
+        "prompt": "The cutoff flags 44 of the 50 virginica observations. What percent of the virginica sample does it flag?",
+        "explain": "The denominator is the 50 known virginica observations. The fraction is 44 ÷ 50 = 0.88, or 88%.",
+        "value": 88,
+        "unit": "%",
+        "method": "percent",
+        "start": "Use all flowers of the target species as the denominator, including those below the cutoff."
+      }
+    },
+    {
+      "id": "inference-4",
+      "title": "How stable is a sample mean?",
+      "body": "If you sampled another set of flowers, you would probably obtain another mean. The variation among individual flowers is different from the variation among the means of repeated samples. The second kind of variation tells you how much precision to expect from a study of a given size.",
+      "example": "Suppose the population standard deviation is 6 mm. With 9 independent measurements, the standard error of the mean is 6 ÷ 3 = 2 mm. With 36 independent measurements, it is 6 ÷ 6 = 1 mm. Quadrupling the sample size halves the standard error.",
+      "question": "How many times as many independent observations are needed to halve the standard error of a mean?",
+      "answer": "Four times as many",
+      "distractors": [
+        "Twice as many",
+        "Half as many"
+      ],
+      "exercise": "An analyst treats 100 observations taken from one plant as 100 independent plants. Explain why the resulting standard error may be too small.",
+      "solution": "Measurements on the same plant share biology and growing conditions. They may move together, giving less independent information about variation across plants. A design with independent plants or an analysis that accounts for clustering would address the question better.",
+      "refs": [
+        "standardError",
+        "spread",
+        "sampling"
+      ],
+      "term": "Standard error",
+      "definition": "The standard deviation of a statistic over repeated samples taken under a specified sampling design.",
+      "heading": "The square-root rule",
+      "detail": "For independent observations drawn from the same population with finite variance, the standard error of the sample mean is the population standard deviation divided by the square root of the sample size. In practice the population spread is often unknown, so a sample estimate is used. Shared growing conditions can make observations dependent and change this calculation.",
+      "bridge": "Simulate repeated samples with a known mean. Save a single mean from each sample and compare the distribution of means with the original distribution of measurements. Sampling one hundred pixels from one leaf gives a different kind of information from measuring one hundred independent leaves.",
+      "hint": "The sample size appears under a square root.",
+      "reason": "Multiplying the sample size by four doubles its square root. The standard error is then halved.",
+      "task": {
+        "prompt": "An independent sample has 25 observations from a population with standard deviation 10 mm. What is the standard error of its mean?",
+        "explain": "The square root of 25 is 5. The standard error is 10 ÷ 5 = 2 mm.",
+        "value": 2,
+        "unit": "mm",
+        "method": "powers",
+        "start": "Take the square root of the sample size. Divide the population standard deviation by that result."
+      }
+    },
+    {
+      "id": "inference-5",
+      "title": "What would chance alone produce?",
+      "body": "In a simulated experiment eight plants produce eight growth readings. Four belong to group A and four to B. A difference in their means could reflect a real effect or the grouping itself. A randomization test asks how often a result at least this extreme would arise under a specified no-effect model.",
+      "example": "If the measurements are 2 through 9 mm, the largest possible difference is 4 mm. Only two allocations give a magnitude of 4. The four largest readings can go to A or to B. The two-sided p-value is 2 ÷ 70, about 0.029. This is a probability calculated under the null model.",
+      "question": "Which assignments count in this two-sided test?",
+      "answer": "Those with absolute difference at least as large as observed",
+      "distractors": [
+        "Only those with positive differences",
+        "Only those strictly larger than the observed difference"
+      ],
+      "exercise": "Why would shuffling labels between observations from the same plant give the wrong reference distribution if entire plants were assigned together?",
+      "solution": "The original assignment attached one label to each plant. Shuffling individual observations could split a plant between groups, producing arrangements that were never possible. Move whole plants with all their observations together.",
+      "refs": [
+        "shuffle",
+        "hypothesis",
+        "design"
+      ],
+      "term": "Randomization distribution",
+      "definition": "The distribution of a statistic across the assignments allowed by an experiment under a stated null hypothesis.",
+      "heading": "Count every possible allocation",
+      "detail": "Start with the sharp null hypothesis that changing the assigned group would leave every unit’s outcome unchanged. The readings then stay fixed across all possible assignments. With eight labeled plants and four places in group A, there are 70 equally likely choices. For a two-sided test, count every assignment with an absolute difference at least as large as the observed one. Include ties and the observed assignment.",
+      "bridge": "Test an enumerator against two invariants. Interchanging the groups reverses the sign of a difference. Each assignment has exactly one complementary assignment. These checks help catch duplicate layouts and off-by-one comparisons. A different assignment design calls for a different set of allowed permutations.",
+      "hint": "Think about switching every A label with a B label.",
+      "reason": "The magnitude measures extremeness in either direction. Equal magnitudes count as ties.",
+      "task": {
+        "prompt": "An exact two-sided test has 70 equally likely assignments. Seven are at least as extreme as the observed one. What is the p-value as a percentage?",
+        "explain": "Divide 7 by 70 to get 0.1. This is 10% under the specified null model.",
+        "value": 10,
+        "unit": "%",
+        "method": "chance",
+        "start": "Use the number of extreme assignments as the numerator and all possible assignments as the denominator."
+      }
+    },
+    {
+      "id": "inference-6",
+      "title": "An interval and a decision",
+      "body": "A measurement can be precise enough to answer one question and too imprecise for another. Suppose an estimate of the mean increase in leaf length is positive. A grower might care about whether it exceeds a particular size. The point estimate alone leaves both sampling uncertainty and the practical threshold out of view.",
+      "example": "A model gives a mean increase of 4 mm with a margin of error of 3 mm. The interval runs from 1 to 7 mm. It lies above zero but crosses a practical threshold of 5 mm. A conclusion about a positive difference is easier to support here than a claim that the difference exceeds 5 mm.",
+      "question": "What does the confidence level describe?",
+      "answer": "Long-run coverage of the procedure",
+      "distractors": [
+        "The fraction of individual observations inside the interval",
+        "The probability that the estimate is exactly the true value"
+      ],
+      "exercise": "A decision requires an increase of at least 3 cm. Two estimates are both 4 cm. One interval is 3.5 to 4.5 cm, the other is 1 to 7 cm. Compare their implications.",
+      "solution": "The first interval lies above the threshold and supports the required increase under the model. The second includes increases below 3 cm. Report the second result as uncertain for this decision even though the point estimate is the same.",
+      "refs": [
+        "intervals",
+        "hypothesis"
+      ],
+      "term": "Confidence interval",
+      "definition": "A range computed from a sample by a procedure with a specified long-run coverage under its assumptions.",
+      "heading": "What would repeated studies show?",
+      "detail": "A 95% confidence procedure is designed to cover the true parameter in 95% of repeated samples under the stated conditions. For an individual interval the parameter is fixed. A wider interval can include both effects that matter and effects too small to justify a decision. A narrow interval can still be biased if the measurements miss part of the population.",
+      "bridge": "Build a display with the estimate, the interval and the decision boundary. Keep the sampling assumptions visible. If the evidence crosses the boundary, describe what additional information could change the decision. Repeated readings of the same unit may help with measurement error while leaving sampling uncertainty largely unresolved.",
+      "hint": "Think about repeating the whole sampling and calculation process.",
+      "reason": "The specified coverage concerns the fraction of calculated intervals that include the fixed population parameter across repetitions.",
+      "task": {
+        "prompt": "A mean difference of 8 mm has a symmetric margin of error of 2.5 mm. What is the lower endpoint?",
+        "explain": "Subtract the margin from the point estimate. The lower endpoint is 8 − 2.5 = 5.5 mm.",
+        "value": 5.5,
+        "unit": "mm",
+        "method": "balance",
+        "start": "For a symmetric interval, subtract the margin of error from the estimate to find the lower endpoint."
+      }
+    }
+  ]
+}

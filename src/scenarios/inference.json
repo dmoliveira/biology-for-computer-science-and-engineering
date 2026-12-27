@@ -1,0 +1,127 @@
+{
+  "inference-1": {
+    "title": "Two gardeners",
+    "prompt": "One gardener samples plants from a single roof and randomly assigns conditions. The other samples across an entire town and compares plants in naturally sunny and shady areas. Which statement fits?",
+    "correct": [
+      "The first has random assignment and the second has broader sampling",
+      "The first design allocates conditions. The second has wider coverage but sunlight may be associated with other site features."
+    ],
+    "errors": [
+      [
+        "Both designs randomly assign sunlight",
+        "Only the first gardener allocates a condition by chance. The second observes existing differences."
+      ],
+      [
+        "The first design covers the whole town",
+        "The first gardener’s sample came from a single roof. Random allocation cannot expand the sampling frame."
+      ]
+    ]
+  },
+  "inference-2": {
+    "title": "A machine reports the mean",
+    "prompt": "Two measurement sets have the same mean and the same number of observations. The first set is constant. The second has at least two distinct values. Which comparison must hold?",
+    "correct": [
+      "The second has a larger standard deviation",
+      "The first has no deviations. The second has at least one nonzero deviation and therefore positive spread."
+    ],
+    "errors": [
+      [
+        "The standard deviations are equal",
+        "Equal means leave the distances between observations and the mean unconstrained."
+      ],
+      [
+        "The first has a larger standard deviation",
+        "A constant set has zero standard deviation. A nonconstant set has positive spread."
+      ]
+    ]
+  },
+  "inference-3": {
+    "title": "A different cutoff",
+    "prompt": "For a two-species comparison, a classifier flags any petal at least 5.5 cm long as virginica. The table gives the number flagged out of 50 in each group. How many errors does it make?",
+    "correct": [
+      "22 errors",
+      "The rule misses 50 − 28 = 22 virginica flowers and flags no versicolor flowers."
+    ],
+    "errors": [
+      [
+        "Zero errors",
+        "No false alarms occur, but the cutoff misses 22 virginica flowers."
+      ],
+      [
+        "50 errors",
+        "The comparison includes both correct and incorrect decisions. Only the 22 unflagged virginica observations are errors."
+      ]
+    ],
+    "table": [
+      [
+        "Species",
+        "Total",
+        "Flagged"
+      ],
+      [
+        "Versicolor",
+        50,
+        0
+      ],
+      [
+        "Virginica",
+        50,
+        28
+      ]
+    ]
+  },
+  "inference-4": {
+    "title": "Second thoughts about precision",
+    "prompt": "Two teams sample the same population independently. Team A measures 16 leaves and team B measures 64. Both designs satisfy the square-root rule. How does B’s standard error compare with A’s?",
+    "correct": [
+      "It is half as large",
+      "The denominator grows from 4 to 8. The standard error falls by a factor of two."
+    ],
+    "errors": [
+      [
+        "It is one quarter as large",
+        "That would happen if the denominator grew fourfold. Only its square grows fourfold."
+      ],
+      [
+        "It is the same",
+        "The population spread may be the same, but the two sample sizes give different precision."
+      ]
+    ]
+  },
+  "inference-5": {
+    "title": "The hidden ties",
+    "prompt": "A two-sided count includes 4 allocations with a larger absolute difference and 2 tied with the observed difference. There are 60 possible allocations in all. What is the exact p-value?",
+    "correct": [
+      "0.10",
+      "Count the four larger outcomes and the two ties. Six divided by sixty is 0.10."
+    ],
+    "errors": [
+      [
+        "0.067",
+        "This approximately equals 4 ÷ 60. It drops the two outcomes tied with the observation."
+      ],
+      [
+        "0.033",
+        "This counts just the two ties and omits the four more extreme outcomes."
+      ]
+    ]
+  },
+  "inference-6": {
+    "title": "One threshold, two claims",
+    "prompt": "A confidence interval for a mean gain spans 0.5 to 4.5 mm. A practical improvement requires at least 3 mm. Which reading of the interval is justified?",
+    "correct": [
+      "It supports a positive gain but leaves the 3 mm threshold uncertain",
+      "The interval lies above zero and straddles 3 mm. These are different comparisons."
+    ],
+    "errors": [
+      [
+        "Every plant gained at least 0.5 mm",
+        "The interval concerns a mean. Individual plants may lie outside the interval."
+      ],
+      [
+        "An improvement of at least 3 mm is established",
+        "Values below 3 mm remain within the interval. The practical threshold is unresolved."
+      ]
+    ]
+  }
+}

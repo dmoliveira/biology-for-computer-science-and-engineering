@@ -1,0 +1,127 @@
+{
+  "behavior-1": {
+    "title": "Two observation windows",
+    "prompt": "A recording includes a hidden interval. Which window has the higher peck rate per minute of visibility?",
+    "correct": [
+      "Window B",
+      "A has 12 ÷ 4 = 3 pecks per visible minute. B has 10 ÷ 2 = 5."
+    ],
+    "errors": [
+      [
+        "Window A",
+        "A has more recorded pecks, but the visible time is twice as long."
+      ],
+      [
+        "They have the same rate",
+        "The number of visible minutes differs, and the counts are not proportional to those minutes."
+      ]
+    ],
+    "table": [
+      [
+        "Window",
+        "Pecks",
+        "Visible min"
+      ],
+      [
+        "A",
+        12,
+        4
+      ],
+      [
+        "B",
+        10,
+        2
+      ]
+    ]
+  },
+  "behavior-2": {
+    "title": "An older song",
+    "prompt": "A researcher maps song features onto a tree of related species. They ask which common ancestor might have had a repeated note. Which question are they addressing?",
+    "correct": [
+      "Evolutionary history",
+      "The analysis compares present species to infer which traits ancestral populations may have shared."
+    ],
+    "errors": [
+      [
+        "Development in an individual",
+        "Development requires evidence about changes during a bird’s own lifetime."
+      ],
+      [
+        "An immediate sensory trigger",
+        "A trigger would require evidence about cues preceding the behavior in the present."
+      ]
+    ]
+  },
+  "behavior-3": {
+    "title": "The new sound",
+    "prompt": "A bird stops turning toward a repeated sound but turns quickly toward a different one. What does the new response establish?",
+    "correct": [
+      "The bird can still perform the movement",
+      "This weakens a general fatigue explanation. It leaves open why response to the first sound declined."
+    ],
+    "errors": [
+      [
+        "The first sound was silent",
+        "The second response gives no measurement of the first sound’s intensity."
+      ],
+      [
+        "Habituation is the only possible cause",
+        "Differences in sensitivity to the two sounds can also produce this pattern."
+      ]
+    ]
+  },
+  "behavior-4": {
+    "title": "A clue in the grass",
+    "prompt": "An animal follows the noise another animal makes while walking. The walker shows no specialized display. What can the observer conclude from that record?",
+    "correct": [
+      "The noise can serve as a cue",
+      "A receiver can use a side effect of movement as information. Evidence about the walker would be needed to infer a signal."
+    ],
+    "errors": [
+      [
+        "The walker must be trying to attract a follower",
+        "A listener’s response alone does not establish intent or an evolved communication function."
+      ],
+      [
+        "The walker and listener must be related",
+        "Following a sound can be useful between unrelated animals or even different species."
+      ]
+    ]
+  },
+  "behavior-5": {
+    "title": "The next minute",
+    "prompt": "A bird has gained 30 units in 3 minutes of feeding after 2 minutes of travel. The next minute would add 8 units. How does staying for that minute affect the average rate?",
+    "correct": [
+      "The rate increases",
+      "The current rate is 6 units per minute. The next minute adds 8, raising the average to 38 ÷ 6."
+    ],
+    "errors": [
+      [
+        "The rate decreases",
+        "The extra minute has a higher yield than the current cycle average, so it raises that average."
+      ],
+      [
+        "The rate stays at 6",
+        "A gain of exactly 6 would leave the average unchanged. The next minute yields 8."
+      ]
+    ]
+  },
+  "behavior-6": {
+    "title": "Two identical views",
+    "prompt": "Two birds always watch the same direction, and they either both notice an event or both miss it. Each notices 40% of events. What fraction does the pair detect?",
+    "correct": [
+      "40%",
+      "Perfectly aligned observations give the pair the same record as either bird."
+    ],
+    "errors": [
+      [
+        "64%",
+        "That would follow from independent misses. Here the two birds share every outcome."
+      ],
+      [
+        "80%",
+        "Adding two probabilities counts the same detected events twice."
+      ]
+    ]
+  }
+}

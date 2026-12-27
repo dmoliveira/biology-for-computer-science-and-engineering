@@ -1,0 +1,216 @@
+{
+  "id": "expression",
+  "number": 20,
+  "title": "Gene expression & regulation",
+  "blurb": "Read a message from a cell, trace its processing and explain why protein abundance can lag behind RNA.",
+  "source": "16",
+  "lab": "messages",
+  "project": "Explain a delayed signal",
+  "brief": "Compare two time series of RNA and protein in a simplified eukaryotic cell. Test a model of protein persistence and identify a second explanation for the same reading.",
+  "level": "Advanced",
+  "term": 7,
+  "elective": false,
+  "lessons": [
+    {
+      "id": "expression-1",
+      "title": "From an instruction to a message",
+      "body": "Picture a cell in the young leaf of a plant. Its nuclear DNA contains many genes. At any instant only some of those genes are being used to make RNA. A cell in a root may use a different set. To understand the difference, it helps to follow one message before trying to interpret a whole set of measurements.",
+      "example": "At the start of one interval a cell contains 10 messages for a gene. The count rises to 14. It could have made 4 messages and lost none, or made 9 and lost 5. Both histories give the same observation.",
+      "question": "What is produced directly by transcription?",
+      "answer": "An RNA molecule",
+      "distractors": [
+        "A folded protein",
+        "A second chromosome"
+      ],
+      "exercise": "Two cells each contain 30 messages. What additional observation would help you tell which cell has the higher rate of transcription?",
+      "solution": "One could compare the number of newly made messages over the same interval in both cells. If only net changes are available, an independent estimate of loss is also needed. Equal stocks can coexist with different turnover rates.",
+      "refs": [
+        "15.3",
+        "16.1"
+      ],
+      "term": "Transcription",
+      "definition": "The process of making an RNA copy of information from a DNA template.",
+      "heading": "What a message count measures",
+      "detail": "For a nuclear gene that encodes a protein, an enzyme called RNA polymerase reads one DNA strand as a template. The resulting RNA is a separate molecule. Many RNA molecules can come from the same gene. Some RNAs serve as messages for protein synthesis, while others have roles of their own. The count in a snapshot reflects both the arrival of new molecules and the disappearance of older ones.",
+      "bridge": "An event log records individual arrivals and removals. A snapshot records a total. The total is useful for comparing two times, but reconstructing all events from two totals is an underdetermined problem. Look for an additional measurement that distinguishes the candidate histories.",
+      "hint": "Which molecule represents the first copy of the information in this example?",
+      "reason": "Transcription makes RNA from a DNA template. Translation uses a message to build a chain of amino acids.",
+      "task": {
+        "prompt": "A cell begins with 13 messages, gains 8 and loses 6 during one interval. What is its final count?",
+        "explain": "The final stock is 13 + 8 − 6 = 15 messages.",
+        "value": 15,
+        "unit": "messages",
+        "method": "balance",
+        "start": "Use the initial count as your starting stock. Add arrivals and subtract removals."
+      }
+    },
+    {
+      "id": "expression-2",
+      "title": "One gene, several messages",
+      "body": "An initial RNA copy from a eukaryotic gene often includes pieces that will be removed. The remaining pieces join together. In some genes, different combinations of pieces occur in mature messages. A single gene can therefore contribute to several distinct RNA products.",
+      "example": "Of 100 messages, 60 contain A followed by B and C. The remaining 40 contain just A and C. A tally of block A gives 100. A tally of B gives 60. With these two forms and complete records, 60% of the messages include B.",
+      "question": "What can alternative splicing change?",
+      "answer": "The combination of regions in a mature RNA",
+      "distractors": [
+        "The number of chromosomes in a cell",
+        "The amount of light reaching a leaf"
+      ],
+      "exercise": "Suppose every message contains A and C, but only some have B. You see equal counts of A in two cells. Explain how the cells can still have different proportions of the two message forms.",
+      "solution": "Both forms contribute to the A count. One cell could contain 45 long and 5 short messages, the other 5 long and 45 short. A shared-block count is 50 in each. A count specific to B separates them under these assumptions.",
+      "refs": [
+        "15.4",
+        "16.5"
+      ],
+      "term": "Alternative splicing",
+      "definition": "The processing of a precursor RNA into different mature messages through different choices of which parts to join.",
+      "heading": "What is present after processing?",
+      "detail": "The parts retained in a mature message are exons. Intervening regions removed by splicing are introns. Some exons include regions that the ribosome never translates. Imagine three blocks labeled A, B and C in a simplified drawing. If two messages contain A and C, counting either shared block alone cannot tell you whether B was included.",
+      "bridge": "Store a message as an ordered list of blocks. A set would lose the order. A total count would lose which blocks occurred together. When comparing two measurements, ask which representation preserves the distinction you care about. The labels here stand for regions, with no information about their molecular sequences.",
+      "hint": "Follow the RNA after the initial copy has been made.",
+      "reason": "Splicing changes the RNA product. The DNA copy in the chromosome can stay the same.",
+      "task": {
+        "prompt": "In a simplified record, 27 of 45 mature messages include the middle block. What percentage include it?",
+        "explain": "Use the messages as the denominator. The inclusion fraction is 27 ÷ 45 = 0.6, or 60%.",
+        "value": 60,
+        "unit": "%",
+        "method": "percent",
+        "start": "Divide the included messages by all messages in the sample and multiply by 100."
+      }
+    },
+    {
+      "id": "expression-3",
+      "title": "Reading a message in groups of three",
+      "body": "For a message encoding a protein, a ribosome reads groups of three RNA bases. Each group is called a codon. In the standard genetic code, most codons correspond to amino acids. A stop codon signals the end of translation. To estimate the length of the resulting chain, you need to know which part is read and how it is divided into groups.",
+      "example": "An annotated message contains a region of 30 bases that begins with a start codon and ends with one stop codon. The ribosome reads ten groups. Nine contribute amino acids, including the first group, and the last signals release. The resulting chain has nine amino acids before any later processing.",
+      "question": "How many possible groups of three are there with four choices at each position?",
+      "answer": "64",
+      "distractors": [
+        "12",
+        "16"
+      ],
+      "exercise": "Two different messages produce the same chain of amino acids. What feature of the genetic code makes that possible? Give a second reason the messages could differ.",
+      "solution": "Several codons can specify the same amino acid. The messages could also differ in untranslated regions outside the part read into a chain. In either case, chain identity alone leaves the original message ambiguous.",
+      "refs": [
+        "15.1",
+        "15.5"
+      ],
+      "term": "Codon",
+      "definition": "A group of three bases in a messenger RNA that specifies an amino acid or a translation signal.",
+      "heading": "How can several symbols mean the same thing?",
+      "detail": "Four possible bases in each of three positions give 4 × 4 × 4 = 64 possible codons. The standard code assigns 61 of them to amino acids and three to stop signals. Several codons can specify the same amino acid. The code is therefore a many-to-one mapping. Some organisms and organelles use variants of this code.",
+      "bridge": "Represent the mapping as a lookup table. Its inverse is a set of possibilities. If you have only the chain of amino acids, you generally cannot recover a unique original message. An annotation giving a length also omits the untranslated regions on either side.",
+      "hint": "Multiply the number of choices for each independent position.",
+      "reason": "There are four choices for each of three positions. The number of ordered groups is 4 cubed, or 64.",
+      "task": {
+        "prompt": "A translated region has 36 bases, including one terminal stop codon. The other codons each contribute one amino acid. How long is the initial chain?",
+        "explain": "Divide 36 by 3 to get 12 codons. Subtract the terminal stop to obtain 11 amino acids.",
+        "value": 11,
+        "unit": "amino acids",
+        "method": "counting",
+        "start": "Count all triplets first. Remove the one that signals the end of the chain."
+      }
+    },
+    {
+      "id": "expression-4",
+      "title": "Why RNA and protein counts diverge",
+      "body": "A plant cell may contain many copies of a message and relatively little of the protein it encodes. Another cell may show the reverse. A ribosome can read a message more than once. Protein molecules also persist for differing lengths of time. These processes make a snapshot of RNA an incomplete predictor of a snapshot of protein.",
+      "example": "A cell has 12 units of protein. By the next reading half of that stock remains, and the new contribution is 5 units. The next reading is 11. The next interval adds nothing and again retains half, giving 5.5 units. A drop in incoming signal leaves a measurable tail.",
+      "question": "Which observation can explain protein after the RNA signal falls?",
+      "answer": "Protein from earlier intervals persists",
+      "distractors": [
+        "A ribosome stores an entire chromosome",
+        "All RNA must be translated exactly once"
+      ],
+      "exercise": "Two proteins appear in equal amounts at noon. One loses half of its signal by every subsequent reading, the other loses one quarter. Compare their readings after two intervals with no new contributions.",
+      "solution": "Relative to the initial amount, the first retains 0.5 × 0.5 = 0.25. The second retains 0.75 × 0.75 = 0.5625. Equal starting amounts can lead to quite different later observations.",
+      "refs": [
+        "15.5",
+        "turnover",
+        "16.6"
+      ],
+      "term": "Translation",
+      "definition": "The process in which a ribosome uses a messenger RNA to assemble a chain of amino acids.",
+      "heading": "The lag after a pulse",
+      "detail": "Think of a short pulse of messages followed by an interval with no new signal. The protein already present may remain. In a simple accounting model, the next protein reading includes a fraction of the previous reading plus a contribution from the current message signal. This is a model of abundance in arbitrary units. A real protein must also fold and may undergo further changes before it functions.",
+      "bridge": "An instrument may also respond slowly. Compare a model of slow protein turnover with a model of sensor delay. Both can give a tail after a pulse. Independent information about the instrument helps you avoid assigning all the delay to the cell.",
+      "hint": "Which stock can survive after its input falls?",
+      "reason": "Previously made protein can remain for some time. Its removal rate and the timing of translation influence the later reading.",
+      "task": {
+        "prompt": "A model retains half its previous protein signal and adds 3 units from the current interval. The previous signal was 14. What is the next reading?",
+        "explain": "Half of 14 is 7. Add 3 to get 10 units.",
+        "value": 10,
+        "unit": "units",
+        "method": "steps",
+        "start": "Compute the part of the old stock that remains, then add the new contribution."
+      }
+    },
+    {
+      "id": "expression-5",
+      "title": "Different cells read different parts",
+      "body": "In a plant, a leaf cell and a root cell can carry much of the same genetic information and carry out different jobs. Their differences arise in part from when and where genes are expressed. Some contributions start with how accessible DNA is. Others affect the fate of RNA or the activity of a protein that already exists.",
+      "example": "Two tissues each have 100 cells. In one tissue, 80 cells show a detectable message. In the other, 20 do. Counting the cells with a signal tells you its prevalence. It does not tell you how many messages the active cells contain.",
+      "question": "Which observation supports a difference in gene activity between two tissues?",
+      "answer": "Different amounts of a particular RNA",
+      "distractors": [
+        "An identical chromosome count",
+        "The same number of cells in each tissue"
+      ],
+      "exercise": "Write two explanations for a lower RNA count in one cell type. Which further measurement would distinguish them?",
+      "solution": "The cell could make less RNA per hour or remove it more quickly. With comparable starting amounts, a separate observation of new RNA production or RNA loss helps separate these explanations.",
+      "refs": [
+        "16.3",
+        "16.4",
+        "16.1"
+      ],
+      "term": "Transcription factor",
+      "definition": "A protein that helps regulate transcription, often by binding DNA or interacting with other proteins at regulatory regions.",
+      "heading": "What makes a region accessible?",
+      "detail": "Nuclear DNA is packaged with proteins into chromatin. Its organization influences how easily regulatory proteins and the transcription machinery reach a region. A transcription factor can help increase or decrease the rate at which a gene is copied into RNA. Access alone rarely settles what happens next. Different combinations of factors and signals can matter in different kinds of cells.",
+      "bridge": "For a model of a tissue, make two measurements explicit. One is the fraction of cells with detectable RNA. The other is the mean amount among those cells. A single total can hide a difference in either quantity. A threshold for detection can also move cells between the visible and invisible groups.",
+      "hint": "Look for a product of gene expression that the two tissues might make in different amounts.",
+      "reason": "RNA abundance can reflect different activity or turnover. Equal chromosome counts and cell numbers alone leave activity unknown.",
+      "task": {
+        "prompt": "Tissue A has 20 responding cells with 5 signal units each. Tissue B has 50 responding cells with 2 units each. What can you infer?",
+        "explain": "Both sums are 100 units. Their contributions per responding cell differ, so the totals conceal how the signal is distributed.",
+        "answer": "The totals match but the distributions differ",
+        "distractors": [
+          "Tissue B has a larger total",
+          "Every cell in both tissues must carry 5 units"
+        ]
+      }
+    },
+    {
+      "id": "expression-6",
+      "title": "When does a protein become active?",
+      "body": "An abundance measurement counts how much protein is present. It cannot tell you, by itself, whether each molecule is working. A protein may be in the wrong compartment, lack a binding partner or be in a state that changes its activity. To explain a cell’s response you may need to distinguish the stock from the fraction that is active.",
+      "example": "Suppose one reading has 80 total protein units and 25% are active. Another has 50 total units and 80% active. The active amounts are 20 and 40 units. The cell with the smaller stock has the larger active amount in this model.",
+      "question": "What can change while the total amount of a protein stays constant?",
+      "answer": "The fraction in an active state",
+      "distractors": [
+        "The definition of a codon",
+        "The number of bases in a chromosome"
+      ],
+      "exercise": "Imagine a detector that sees only the active form. List two changes that could double its reading and give a measurement that helps distinguish them.",
+      "solution": "The total could double at a fixed active fraction. Alternatively, the active fraction could double at a fixed total, if it started at one half or less. A separate reading of the full stock would help distinguish those explanations.",
+      "refs": [
+        "16.6",
+        "turnover"
+      ],
+      "term": "Post-translational modification",
+      "definition": "A chemical change to a protein after the amino acid chain has been made. It can affect the protein’s activity, location or lifetime.",
+      "heading": "The same amount, a different response",
+      "detail": "One kind of modification is phosphorylation, the addition of a phosphate group. It can change how a protein interacts with other molecules. Its effect depends on the protein and the site of the change. A change in response can also arise from transport between compartments. Each explanation predicts a different pattern of observations.",
+      "bridge": "Compare the active fraction with the absolute amount, just as you would compare machine utilization with throughput. Include the denominator on any display of a fraction. A high percentage of a tiny population may still represent a very small output.",
+      "hint": "Imagine moving existing molecules between active and inactive states.",
+      "reason": "The same number of molecules can occupy states with different activities or locations.",
+      "task": {
+        "prompt": "A sample contains 120 units of protein. One quarter of the measured amount is active. How many active units does it contain?",
+        "explain": "Multiply the total by the fraction active. One quarter of 120 is 30 units.",
+        "value": 30,
+        "unit": "units",
+        "method": "products",
+        "start": "Convert one quarter to 0.25 and multiply by the entire measured stock."
+      }
+    }
+  ]
+}

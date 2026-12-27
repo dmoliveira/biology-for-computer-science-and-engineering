@@ -1,0 +1,161 @@
+{
+  "expression-1": {
+    "title": "The equal snapshots",
+    "prompt": "Two cells start with the same message count. Each finishes with 18. Which cell made more messages during the interval?",
+    "correct": [
+      "Cell B",
+      "Starting counts match. With the same final count, the cell that lost more messages must have made more."
+    ],
+    "errors": [
+      [
+        "Cell A",
+        "Fewer losses mean fewer new messages are needed to reach the same final count from a shared start."
+      ],
+      [
+        "The cells made equal numbers",
+        "That would require equal losses when both the initial and final counts match."
+      ]
+    ],
+    "table": [
+      [
+        "Cell",
+        "Lost",
+        "Final"
+      ],
+      [
+        "A",
+        2,
+        18
+      ],
+      [
+        "B",
+        7,
+        18
+      ]
+    ]
+  },
+  "expression-2": {
+    "title": "Two forms of a message",
+    "prompt": "Every message in this example has blocks A and C. Some also contain B. Which sample has a higher percentage of messages containing B?",
+    "correct": [
+      "Sample A",
+      "A has 16 of 20, or 80%. B has 24 of 40, or 60%. Compare fractions rather than counts."
+    ],
+    "errors": [
+      [
+        "Sample B",
+        "B has the larger count of B-containing messages, but its total is twice as large."
+      ],
+      [
+        "The percentages match",
+        "The B counts grow by a factor of 1.5 while the totals double. The ratios differ."
+      ]
+    ],
+    "table": [
+      [
+        "Sample",
+        "Total",
+        "With B"
+      ],
+      [
+        "A",
+        20,
+        16
+      ],
+      [
+        "B",
+        40,
+        24
+      ]
+    ]
+  },
+  "expression-3": {
+    "title": "The uncounted region",
+    "prompt": "A mature message has 80 bases. Its annotation says that 33 bases are read from the start through the stop codon. How many amino acids are in the initial chain under the standard code?",
+    "correct": [
+      "10",
+      "The annotated region has eleven triplets. The final triplet is a stop, leaving ten amino acids."
+    ],
+    "errors": [
+      [
+        "11",
+        "That counts all the triplets in the annotated region, including the stop signal."
+      ],
+      [
+        "26",
+        "This estimate tries to translate almost the entire message. The annotation identifies only 33 bases for this calculation."
+      ]
+    ]
+  },
+  "expression-4": {
+    "title": "A delayed maximum",
+    "prompt": "An RNA signal is highest at hour 1. The protein reading keeps rising through hour 3. Which explanation is compatible with the two observations?",
+    "correct": [
+      "An earlier contribution persists while more arrives",
+      "A stock can grow while its input declines as long as the input still exceeds the loss."
+    ],
+    "errors": [
+      [
+        "RNA and protein must peak together",
+        "A peak in input and a peak in stock need not occur at the same instant."
+      ],
+      [
+        "The protein can only be from a second gene",
+        "The observations alone already fit a lag in the abundance of the first gene’s product."
+      ]
+    ]
+  },
+  "expression-5": {
+    "title": "The quiet half",
+    "prompt": "A tissue has 100 cells. Half of them each contain 4 signal units and the rest contain zero. A second tissue has 2 units in every cell. Which observation distinguishes the tissues?",
+    "correct": [
+      "The distribution of signals across cells",
+      "A per-cell distribution shows two groups in the first tissue and a single signal level in the second."
+    ],
+    "errors": [
+      [
+        "The total signal",
+        "Both tissues produce a total of 200 units. A total loses the pattern across cells."
+      ],
+      [
+        "The mean over all cells",
+        "The two tissue means both equal 2 units. This average hides the different mixtures."
+      ]
+    ]
+  },
+  "expression-6": {
+    "title": "The hidden denominator",
+    "prompt": "Which cell contains the greatest active amount if the reported percentages apply to the entire protein stock?",
+    "correct": [
+      "Cell B",
+      "Cell A has 40 × 0.75 = 30 active units. Cell B has 100 × 0.4 = 40."
+    ],
+    "errors": [
+      [
+        "Cell A",
+        "Its active fraction is greater, but the available stock is smaller. Compare the products."
+      ],
+      [
+        "The amounts are equal",
+        "The two fractions have different denominators. They produce 30 and 40 active units."
+      ]
+    ],
+    "table": [
+      [
+        "Cell",
+        "Total",
+        "Active"
+      ],
+      [
+        "A",
+        40,
+        "75%"
+      ],
+      [
+        "B",
+        100,
+        "40%"
+      ]
+    ]
+  }
+}

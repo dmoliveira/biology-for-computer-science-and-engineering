@@ -1,0 +1,215 @@
+{
+  "id": "phylogeny",
+  "number": 24,
+  "title": "Evolutionary trees",
+  "blurb": "Compare anatomical characters, score competing trees and measure how much one observation can change a conclusion.",
+  "source": "20",
+  "lab": "trees",
+  "project": "Test a four-species tree",
+  "brief": "Build a character table for four imaginary species. Score all three unrooted trees, identify competing evidence and test how one uncertain observation affects the preferred split.",
+  "level": "Advanced",
+  "term": 8,
+  "elective": true,
+  "lessons": [
+    {
+      "id": "phylogeny-1",
+      "title": "A shared bone in a wing and a flipper",
+      "body": "A bat wing and a whale flipper do very different jobs. Both have an upper arm bone, a pair of bones in the forearm and a set of digits. Their arrangement supplies a clue about descent. A different question arises when you compare a bat wing with an insect wing. Both allow flight, but the structures have different histories.",
+      "example": "Imagine coding a table with a row for a bat, a whale and an insect. A column for powered flight groups the bat and insect. A column for the inherited tetrapod forelimb groups the bat and whale. The columns answer different biological questions.",
+      "question": "Which comparison best illustrates homology?",
+      "answer": "The bones of a bat forelimb and a whale forelimb",
+      "distractors": [
+        "Flight in insects and bats",
+        "The speed of two flying animals"
+      ],
+      "exercise": "Why could a bird and a bat be similar for one evolutionary comparison and different for another?",
+      "solution": "Their forelimbs share bones inherited from an ancestor. The particular adaptations for powered flight arose separately. Specifying the feature and the level of comparison resolves the apparent conflict.",
+      "refs": [
+        "20.2",
+        "treeReading"
+      ],
+      "term": "Homology",
+      "definition": "Similarity of a feature due to inheritance from a common ancestor.",
+      "heading": "Name the feature before comparing it",
+      "detail": "As forelimbs, bird and bat wings share an inherited skeletal plan. As specialized wings for powered flight, they evolved independently. A comparison needs a precise statement of what is being compared. Common function can arise by convergence. Similar position, connections to neighboring structures and development can help identify features that share a history.",
+      "bridge": "Before writing a similarity function, decide which observations count as the same character. A nearest neighbor based on function may differ from one based on anatomy. A useful audit gives the reader the original measurements and a reason for each comparison.",
+      "hint": "Look for a shared structure inherited from an ancestor.",
+      "reason": "The tetrapod forelimb has a shared history. A common function can evolve independently.",
+      "task": {
+        "prompt": "A researcher uses a single column for “can fly” to group birds, bats and insects. What evidence would best test whether the grouping reflects ancestry?",
+        "explain": "A comparison of corresponding structures and their origins can distinguish shared ancestry from independent solutions to flight.",
+        "answer": "The arrangement and history of their structures",
+        "distractors": [
+          "Their flight speeds alone",
+          "The number of times they fly each day"
+        ]
+      }
+    },
+    {
+      "id": "phylogeny-2",
+      "title": "Which way does the tree point?",
+      "body": "Draw four names joined by branches, with no arrow and no marked beginning. Your drawing can describe a split into two pairs. It cannot yet say where the common ancestor of all four belongs. Placing a root adds a direction to the history.",
+      "example": "Consider an unrooted split written AB | CD. It puts A and B on one side of the internal edge and C and D on the other. If D is the outgroup, rooting on the branch to D gives the rooted pattern (D,(C,(A,B))). The split alone would also allow a root on another edge.",
+      "question": "What does a root add to an evolutionary tree?",
+      "answer": "A direction for descent",
+      "distractors": [
+        "A measured age for every branch",
+        "An alphabetical order for the tips"
+      ],
+      "exercise": "In the split AB | CD, root the tree on the branch to C. Write the nested grouping and identify the pair that shares the most recent common ancestor.",
+      "solution": "The grouping is (C,(D,(A,B))) up to rotations of the drawing. A and B still form the closest pair within the study group. The placement of C changes which lineage branches off first.",
+      "refs": [
+        "20.1",
+        "20.2",
+        "treeReading"
+      ],
+      "term": "Outgroup",
+      "definition": "A lineage outside the group being studied, used as a reference for interpreting relationships or character changes within it.",
+      "heading": "What the root contributes",
+      "detail": "In a rooted tree you can follow branches from an inferred ancestor toward its descendants. In an unrooted tree the connections alone leave the ancestral direction unspecified. If an outgroup is known independently to lie outside all the sampled members of the study group, placing the root on the branch leading to it gives a hypothesis about direction. The outgroup is a relative with its own history.",
+      "bridge": "An undirected graph can store a tree without assigning parents. A root lets a traversal assign a parent to each nonroot node. Store the original edges and the chosen root separately so a different rooting hypothesis can be tested on the same connections.",
+      "hint": "Which information is missing from an undirected graph?",
+      "reason": "The root identifies the ancestral direction. Dates require additional evidence and a time scale.",
+      "task": {
+        "prompt": "A fully resolved unrooted tree has four tips, four terminal edges and one internal edge. How many edges could you choose as a location for a root?",
+        "explain": "There are four terminal edges plus the internal edge, giving five possible edges.",
+        "value": 5,
+        "unit": "edges",
+        "method": "counting",
+        "start": "Count each terminal edge once and add the edge connecting the two internal nodes."
+      }
+    },
+    {
+      "id": "phylogeny-3",
+      "title": "Which observations can distinguish trees?",
+      "body": "Four imaginary shell-bearing species have been scored for several anatomical features. For each feature, the labels 0 and 1 record two possible states. A character can describe a real difference and still give no preference among the three possible unrooted trees for these species.",
+      "example": "Read the states in order A, B, C, D. The pattern 0, 0, 1, 1 favors AB | CD under an equal-cost model. The pattern 1, 0, 1, 0 favors AC | BD. The pattern 0, 0, 0, 1 distinguishes D but cannot select a pairing of the other three.",
+      "question": "Which binary pattern can favor one of the three splits for four species?",
+      "answer": "0, 1, 0, 1",
+      "distractors": [
+        "1, 1, 1, 1",
+        "0, 0, 0, 1"
+      ],
+      "exercise": "A fossil has a damaged edge. Give two alternative codings for the presence of a flange there. What would justify choosing one of them?",
+      "solution": "Use unknown if the damaged area is needed to decide. Use absent only if enough of the relevant structure survives to show that the flange was missing. A different view or a better-preserved specimen might settle the question.",
+      "refs": [
+        "20.2",
+        "trees"
+      ],
+      "term": "Character matrix",
+      "definition": "A table that records character states for each taxon, such as the presence or absence of a particular anatomical feature.",
+      "heading": "Look for two pairs",
+      "detail": "In a simple four-species comparison, a character shared by all four needs no change. A character present in only one species can be explained by one change on its terminal branch in any of the three trees. A character with two species in each state can favor a split that keeps the matching pairs together. The labels 0 and 1 alone do not specify which state came first.",
+      "bridge": "Keep unknown observations distinct from observed absence. If a shell is broken where a ridge might have been, record an unknown state. Giving it a zero can create apparent support for a split. Preserve the source image or note beside the coding decision.",
+      "hint": "Look for two species in each state.",
+      "reason": "A two-against-two pattern can be explained by a single change on one internal edge. A singleton fits every split equally well.",
+      "task": {
+        "prompt": "A character table contains 3 constant columns, 2 columns with one exceptional species and 5 columns with two species in each state. How many columns can distinguish the three splits?",
+        "explain": "Only the five two-against-two columns can prefer one split in this model.",
+        "value": 5,
+        "unit": "columns",
+        "method": "counting",
+        "start": "Ignore constant columns and columns where only one species differs. Count the remainder."
+      }
+    },
+    {
+      "id": "phylogeny-4",
+      "title": "Scoring three possible histories",
+      "body": "For a set of observed features, one evolutionary tree may require fewer changes than another. A simple scoring rule chooses the tree or trees with the smallest total number of changes. This method gives you a way to compare hypotheses using the same evidence.",
+      "example": "Suppose four columns favor AB | CD, two favor AC | BD and one favors AD | BC. The first tree needs 4 × 1 + 3 × 2 = 10 changes. The others need 12 and 13. All columns have equal weight. The lowest score belongs to AB | CD.",
+      "question": "What is the minimum cost of 0, 0, 1, 1 on AB | CD?",
+      "answer": "One change",
+      "distractors": [
+        "Zero changes",
+        "Four changes"
+      ],
+      "exercise": "One more feature is observed in only a single species. How does it affect the three scores in the example? Does it change which split is preferred?",
+      "solution": "It adds one change to each score, giving 11, 13 and 14. AB | CD remains the lowest. The new character distinguishes a species but supplies no information about which pair should be grouped.",
+      "refs": [
+        "20.2",
+        "trees"
+      ],
+      "term": "Maximum parsimony",
+      "definition": "A criterion for preferring trees that require the fewest changes to explain the observed character states under the chosen cost rule.",
+      "heading": "Why one change can become two",
+      "detail": "Consider states 0, 0, 1, 1 in order A, B, C, D. On AB | CD, assign state 0 to the internal node beside A and B and state 1 to the node beside C and D. A single change on the middle edge explains the pattern. On AC | BD each pair contains both states. At least one change is needed within each pair. Two changes suffice.",
+      "bridge": "Enumerate the three candidate splits and score each character separately. Check that reversing the labels 0 and 1 leaves every cost unchanged. This shortcut applies to these complete binary characters on four tips. Larger trees need more general algorithms for assigning states to internal nodes.",
+      "hint": "Can a change along the internal edge explain the two groups?",
+      "reason": "The two sides can inherit different states after one change across the central edge.",
+      "task": {
+        "prompt": "Three columns each cost one change on a tree. Four others each cost two. What is the total score?",
+        "explain": "The score is 3 × 1 + 4 × 2 = 11 changes.",
+        "value": 11,
+        "unit": "changes",
+        "method": "products",
+        "start": "Find the cost for each group of columns, then add the two costs."
+      }
+    },
+    {
+      "id": "phylogeny-5",
+      "title": "A tie is a result",
+      "body": "Two researchers score the same four species. One reports a single winning tree. The other finds two equally good trees. Their difference comes down to one disputed character. Showing what happens when that observation is removed can be more informative than selecting a winner by the order of a list.",
+      "example": "Start with three informative columns favoring AB | CD and two favoring AC | BD. The scores are 7 and 8. Removing one of the first three leaves a tie at 6. Removing one of the other two widens the difference. Both checks reveal how much the original decision depends on individual columns.",
+      "question": "What should a program report when two trees share the lowest score?",
+      "answer": "Both tied trees",
+      "distractors": [
+        "Only the first tree in memory",
+        "The tree with the longest branch"
+      ],
+      "exercise": "Three correlated measurements all describe a single ridge. How might you test whether the result depends on counting that ridge three times?",
+      "solution": "Repeat the scoring with a single defensible ridge character in place of the three related observations. Compare the best split, any ties and the gap to the next best score. Explain why you chose that coding.",
+      "refs": [
+        "trees",
+        "20.2"
+      ],
+      "term": "Homoplasy",
+      "definition": "Similarity that arose independently or through a reversal, rather than being inherited unchanged from the relevant common ancestor.",
+      "heading": "How stable is the preferred split?",
+      "detail": "If a feature evolved more than once, it can favor a grouping that conflicts with the historical tree. Several measurements may also describe parts of one feature. Counting all those measurements as independent characters could give one evolutionary change too much influence. A sensitivity check repeats the comparison under another defensible way to code or count the evidence.",
+      "bridge": "Return a list of all minimum-cost trees. If an implementation keeps only the first, changing the order of candidates can change its reported conclusion. Include a test that reverses the order and checks that the set of winners stays the same.",
+      "hint": "Which conclusion is supported by the criterion alone?",
+      "reason": "Equal lowest costs provide no preference between those trees under this model.",
+      "task": {
+        "prompt": "A tree needs 7 changes and the next best tree needs 10. What is the difference in cost?",
+        "explain": "The second score exceeds the first by 10 − 7 = 3 changes.",
+        "value": 3,
+        "unit": "changes",
+        "method": "balance",
+        "start": "Subtract the lowest cost from the next lowest cost."
+      }
+    },
+    {
+      "id": "phylogeny-6",
+      "title": "How much support does a branch have?",
+      "body": "One tree can win a comparison by a single character. Would it win again if you had observed a different set of characters? A bootstrap analysis explores sensitivity to the observed columns by repeatedly drawing from them with replacement and building a tree for each draw.",
+      "example": "In 100 resampled tables, a split is the unique winner 74 times, ties for first 8 times and loses 18 times. Counting only unique winners gives 74% support. Counting every appearance among the winners gives 82%. Different rules describe different summaries of the same output.",
+      "question": "How should a four-species character table be resampled in this example?",
+      "answer": "Draw whole character columns with replacement",
+      "distractors": [
+        "Draw each individual cell of the table separately",
+        "Move the species names to different rows"
+      ],
+      "exercise": "Explain why 90% bootstrap support does not guarantee that a grouping is historically true. Name one limitation of the original character table that could matter.",
+      "solution": "The percentage describes repeated analyses using resamples of the original evidence. If several columns record the same underlying feature or one lineage was poorly sampled, that limitation can persist in the resamples. A new kind of evidence could alter the conclusion.",
+      "refs": [
+        "treeSupport",
+        "trees"
+      ],
+      "term": "Bootstrap support",
+      "definition": "The fraction of resampled data sets in which a specified grouping appears under a stated analysis and rule for handling ties.",
+      "heading": "Sample columns, keep species together",
+      "detail": "For each resampled table, draw as many columns as in the original table. A character can appear more than once, and some may be absent. Keep all the states for a given character together. Rebuild the tree using the same method. Then count how often the split appears. State what happens when a resampled table produces several equally good trees.",
+      "bridge": "Record the random seed, character definitions, number of resamples and tie rule. Inspect whether some columns measure the same underlying feature. Resampling closely related columns as if they were independent can make an analysis look more stable than the evidence warrants. The frequency measures stability under the chosen procedure.",
+      "hint": "Which values must stay together to preserve the meaning of a character?",
+      "reason": "The states for all four species belong to a single character. Resampling the whole column preserves that relationship.",
+      "task": {
+        "prompt": "A grouping occurs in 180 of 240 bootstrap results under a fixed counting rule. What is its support as a percentage?",
+        "explain": "Divide 180 by 240 to get 0.75. Expressed as a percentage, this is 75%.",
+        "value": 75,
+        "unit": "%",
+        "method": "percent",
+        "start": "Divide the number of results containing the grouping by the number of resampled tables."
+      }
+    }
+  ]
+}
