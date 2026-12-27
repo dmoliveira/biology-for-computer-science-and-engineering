@@ -1,8 +1,8 @@
 # 🧭 LifeStack project workbook
 
-[Course](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/) · [Six-term plan](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#plan) · [Discussion board](https://github.com/dmoliveira/biology-for-computer-science-and-engineering/discussions/categories/show-and-tell)
+[Course](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/) · [Eight-term plan](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#plan) · [Discussion board](https://github.com/dmoliveira/biology-for-computer-science-and-engineering/discussions/categories/show-and-tell)
 
-Each module pairs six lessons with a lab and a project. Use the first five weeks to build up the ideas, week six for the synthesis lesson and lab, and week seven to finish your project. Each term also offers a parallel elective. Use a spreadsheet, a sketch or code. Numbers are teaching examples except in the Palmer penguins field study. In each project, keep the first prediction, the surprising result and the revision together.
+Each module pairs six lessons with lab investigations and a project. Use the first five weeks to build up the ideas, week six for the synthesis lesson and lab, and week seven to finish your project. Each term also offers a parallel elective. Use a spreadsheet, a sketch or code. The Palmer penguins and Iris datasets contain observations. Other numerical examples are illustrative. In each project, keep the first prediction, the surprising result and the revision together.
 
 ## 01 Map a living system
 
@@ -81,7 +81,7 @@ Use [Feedback controller](https://dmoliveira.github.io/biology-for-computer-scie
 
 In [Genetic drift](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/drift), use populations of 10 and 100. For each size, compare weights 1 and 1.1 using seeds 1 through 10. Begin each run with a dark fraction of one half. Each seed selects one repeatable stream of draws.
 
-- **Check** that a population containing only one color stays that way. The model has no source of new colors.
+- **Check** that a population containing only one color stays that way. The model has no source of new colors. A cell lineage saved with this project offers a different comparison. Follow individual divisions in that tree and contrast them with changes in the population’s color frequency.
 - **Extend** to 100 seeds. Count how often dark tokens disappear by generation 40 under each condition. Report a fraction, its denominator and the full parameter set.
 - **Submit** the histories and a counterexample to any claim that a single rising trajectory establishes selection.
 
@@ -224,7 +224,7 @@ Use [Foraging and travel time](https://dmoliveira.github.io/biology-for-computer
 Use [Randomization test](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/shuffle) with the two-sided comparison. Eight simulated plants have growth values from 2 through 9 mm. Four were assigned to each group. Explain why the choice of four for A determines B. Compare assignment 70 with assignment 35.
 
 - **Check** that the mean differences are 4 and 2 mm. The corresponding counts at least as extreme are 2 of 70 and 24 of 70. State the no-effect assumption behind the calculation.
-- **Extend** with [Iris measurements](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/iris). Compare the two cutoffs at 5 and 5.5 cm of petal length for virginica. Report detected flowers, misses and false alarms. Explain why the real species labels have a different origin from the simulated assignments.
+- **Extend** with [Iris measurements](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/iris). Compare the two cutoffs at 5 and 5.5 cm of petal length for virginica. Report detected flowers, misses and false alarms. Explain why the real species labels have a different origin from the simulated assignments. Use [the Iris data citation](https://github.com/dmoliveira/biology-for-computer-science-and-engineering/blob/main/public/data/iris.md) in your report.
 - **Submit** the assignment distribution, a cutoff comparison with the dataset citation and a statement about the evidence you would need to generalize beyond either table.
 
 ## 24 Test a four-species tree

@@ -15,6 +15,8 @@ Choose a [study path](https://dmoliveira.github.io/biology-for-computer-science-
 | Engineering | [Change the angle of a muscle pull](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/lever) at constant load. | Can a smaller integration step change your conclusion about [feedback stability](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/euler)? |
 | Ecology and data | [Select two measurements from the penguin survey](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/penguins). Count the complete pairs. | Would a different mixture of species alter the pattern? Which comparisons are missing? |
 
+In a lesson, read the question on **Open the lab** and write a prediction. The link sets up the starting comparison. Change one control, record a result with units, then open **Check your reasoning**. For example, in [water across a membrane](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/osmosis/cells-4), keep the solute terms fixed and vary the pressure. Find the point where the direction changes. Use the table to explain how two different solute terms can give the same water potential.
+
 You can begin with a pencil. To follow the numerical work, be comfortable dividing quantities, reading axes and substituting numbers into a formula. The [code exercises](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#code) are optional. Their introductory example shows how to write and run a function.
 
 ### Practice a method before the lesson
@@ -59,6 +61,8 @@ Allocate weeks 1–7 to one module and weeks 8–14 to the other. The first five
 | 4 | How can a change in who was sampled alter a conclusion? | [A corrected headline supported by four group means](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#case/4) |
 | 5 | Which connections survive uncertainty in the coordinates? | [Three graphs and a measurement priority](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#case/5) |
 | 6 | Which errors arise in an organism model and which arise in its measurement? | [An evaluation on held-out data](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#case/6) |
+| 7 | Can a light reading alone account for RNA and protein signals? | [A time series with a delayed peak](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#case/7) |
+| 8 | Does a single behavioral observation change the preferred tree? | [Two competing splits and a sensitivity check](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#case/8) |
 
 Use the **Weekly plan CSV** on the study plan to make a spreadsheet for your chosen modules. Each row has a module-week number and links to the lesson or project and a related activity. Schedule electives separately if time is limited.
 
@@ -103,9 +107,22 @@ Each [project](https://dmoliveira.github.io/biology-for-computer-science-and-eng
 
 Ask a peer to try a replay link and compare one row of the exported CSV with the result shown in the lab. Retain the original answer when you revise.
 
+## A 40-minute investigation with real data
+
+Show [Where to draw the line](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#film/iris) and pause before the cutoff moves. Have students predict what happens to the two error counts. Give each pair the [iris measurements](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#lab/iris) or [the CSV](../public/data/iris.csv). One student chooses a rule, the other audits its mistakes. Start with virginica as the target and petal length as the measurement. Have both students write down which mistake matters most before seeing the results.
+
+| Time | Question | Evidence to collect |
+| --- | --- | --- |
+| 0–8 min | What counts as a hit? | A petal at least 5 cm long is flagged. A hit is a flagged virginica. Count the 50 target flowers and the 100 others. |
+| 8–18 min | What is the cost of moving the cutoff to 5.5 cm? | At 5 cm the rule finds 44 of 50 and flags two others. At 5.5 cm it finds 28 and flags no others. Identify the three target flowers sitting exactly on the new line. |
+| 18–28 min | What does the rule cost if missing a target counts twice as much as a false alarm? | At 5 cm the cost is 2 × 6 + 2 = 14. At 5.5 cm it is 2 × 22 + 0 = 44. A different cost rule can change which threshold the pair chooses. |
+| 28–40 min | Where would you test the chosen rule next? | Describe how to select new flowers and record errors. Explain how the observed species mix affects the fraction of flags that are true hits. |
+
+Ask one pair to defend the lower cutoff and another to defend the higher one. A student who wants to avoid every false alarm in this sample can choose 5.5 cm. A student who prioritizes finding as many targets as possible may choose a lower cutoff. Keep the [dataset citation and version](../public/data/iris.md) with the calculation. The [paired workshop](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#workshop/iris) has a shorter version for class.
+
 ## Build a portfolio for peer review
 
-Open [My biology portfolio](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#portfolio) and choose one project from any year. The selection can grow to three. Use the reflection prompt to revisit an assumption from a different subject. If the work spans all three years, ask for a single question that connects the three projects.
+Open [My biology portfolio](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#portfolio) and choose one project from any year. The selection can grow to four. Use the reflection prompt to revisit an assumption from a different subject. Ask for a single question that connects the selected projects.
 
 Suppose a student asks **“When do the same observations fit different stories?”**
 
@@ -114,6 +131,7 @@ Suppose a student asks **“When do the same observations fit different stories?
 | 1 | [Reconstruct a lineage](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#project/development) | “One region became two between frames. A division fits, but a change in the image boundary could also explain the split.” |
 | 2 | [Compare spike codes](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#project/neural) | “I counted four spikes in each one-second window. Both rates are 4 Hz. My decoder discarded the time between spikes, so it lost the difference between a burst and even spacing.” |
 | 3 | [Measure a wing from pixels](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#project/imaging) | “The edge moved when I changed the threshold. I would apply both thresholds to the original cell images before committing to a branch in the tree.” |
+| 4 | [Test a four-species tree](https://dmoliveira.github.io/biology-for-computer-science-and-engineering/#project/phylogeny) | “Removing one uncertain character gives two trees with the same score. I would show both and check how the uncertain feature was measured.” |
 
 Ask the reviewer to reproduce one calculation, name one rival explanation and suggest a measurement that would distinguish it. Have the author revise a sentence in response. A recorded model trial can be attached using **Replay link**. The portfolio holds a copy of its settings. To remove that link, choose **No replay** in the editor.
 
