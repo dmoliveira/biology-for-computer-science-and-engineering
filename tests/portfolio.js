@@ -61,6 +61,8 @@ export async function checkPortfolio(page, url, file) {
   await page.fill("#revision-neural", "I would compare spike timing.");
   await page.selectOption("#year-3", "imaging");
   await page.fill("#evidence-imaging", "An edge moved by two pixels.");
+  await page.selectOption("#year-4", "phylogeny");
+  await page.fill("#evidence-phylogeny", "Two trees cost six changes each.");
   await page.fill("#comparison", "The same sensor can hide changes.");
   await page.reload();
   assert.equal(await page.inputValue("#trial-plants"), trial);
@@ -70,7 +72,7 @@ export async function checkPortfolio(page, url, file) {
   await contrast();
   await page.click('.selection a[href="#portfolio/preview"]');
   await page.waitForSelector(".portfolio-paper");
-  assert.equal(await page.locator(".portfolio-paper").count(), 4);
+  assert.equal(await page.locator(".portfolio-paper").count(), 5);
   assert.equal(await page.locator(".portfolio-paper b").count(), 0);
   assert.equal(
     await page.locator(".portfolio-paper .text-btn").getAttribute("href"),
@@ -87,6 +89,7 @@ export async function checkPortfolio(page, url, file) {
     /earlier version|My water budget|function stored|5 \/ 8 points/,
   );
   assert.match(expected, /Separate the two flows/);
+  assert.match(expected, /Two trees cost six changes each/);
   await narrow();
   await contrast();
   await page.emulateMedia({ media: "print" });
@@ -128,6 +131,6 @@ export async function checkPortfolio(page, url, file) {
   assert.equal(saved.portfolio.entries.plants.trial, undefined);
   await page.setViewportSize(size);
   console.log(
-    "PASS portfolio prompts, 3-year selection, private drafts, replays, print, snapshots and backup",
+    "PASS portfolio prompts, 4-year selection, private drafts, replays, print, snapshots and backup",
   );
 }

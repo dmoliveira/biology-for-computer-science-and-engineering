@@ -128,7 +128,12 @@ try {
     if (id === "diffusion") await click("[data-step]");
     else if ((await first.evaluate((el) => el.tagName)) === "SELECT")
       await first.selectOption("1");
-    else await first.press("End");
+    else {
+      const atEnd = await first.evaluate(
+        (input) => Number(input.value) === Number(input.max),
+      );
+      await first.press(atEnd ? "Home" : "End");
+    }
     assert((await page.locator(".stage").innerHTML()) !== old, id);
     await click("[data-record]");
     const record = (await study()).trials[id][0];
@@ -154,7 +159,7 @@ try {
         null,
       );
     }
-    if (id === "penguins") {
+    if (id === "penguins" || id === "iris") {
       const [file] = await Promise.all([
         page.waitForEvent("download"),
         click("[data-csv]"),
@@ -162,10 +167,11 @@ try {
       const table = readFileSync(await file.path(), "utf8")
         .trim()
         .split("\r\n");
-      assert.equal(table.length, 343);
+      const count = id === "penguins" ? 342 : 150;
+      assert.equal(table.length, count + 1);
       assert.equal(
         await page.locator("[data-model-table] tbody tr").count(),
-        342,
+        count,
       );
     }
   }
@@ -242,6 +248,11 @@ try {
       "lab/contacts",
       "lab/diffusion",
       "lab/penguins",
+      "lab/iris",
+      "lab/osmosis",
+      "lesson/phylogeny-4",
+      "case/7",
+      "case/8",
       "lab/pixels",
       "progress",
       "saved",

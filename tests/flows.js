@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { key, findLesson, choices } from "../src/study.js";
+import { key, findLesson, choices, tracks } from "../src/study.js";
 import plates from "../src/plates.json" with { type: "json" };
 
 export async function checkNavigation(page, url) {
@@ -22,8 +22,9 @@ export async function checkNavigation(page, url) {
   await go("plan", "[data-path]");
   await page.click("[data-path=computing]");
   assert.equal((await state()).track, "computing");
-  assert.equal(await page.locator(".path-order a").count(), 10);
-  assert.equal((await rows("[data-weeks]")).length, 71);
+  const count = tracks.computing.order.length;
+  assert.equal(await page.locator(".path-order a").count(), count);
+  assert.equal((await rows("[data-weeks]")).length, 1 + count * 7);
   await page.reload();
   await page.waitForSelector("[data-path=computing][aria-pressed=true]");
   await page.click('a[href="#case/4"]');
@@ -36,6 +37,19 @@ export async function checkNavigation(page, url) {
   await page.click('a[href="#case/4"]');
   assert.match(await page.inputValue("#case-notes"), /Private observation/);
   assert.equal(await page.locator("#response b").count(), 0);
+  await go("case/7", "#case-notes");
+  assert.equal((await rows("[data-observations]")).length, 12);
+  await page.click('a[href="#lab/messages/case-7"]');
+  await page.waitForSelector("#model-summary");
+  await page.click(".crumb");
+  await page.waitForSelector("#case-notes");
+  await go("case/8", "#case-notes");
+  assert.equal((await rows("[data-observations]")).length, 5);
+  await page.locator(".case-ask summary").nth(1).click();
+  assert.match(
+    await page.innerText(".case-ask:nth-of-type(2) details"),
+    /6, 6 and 8/,
+  );
   await go("community/plants", "#topic-module");
   assert.equal(await page.inputValue("#topic-module"), "plants");
   assert.equal(await page.inputValue("#topic"), "show-and-tell");
@@ -70,6 +84,22 @@ export async function checkNavigation(page, url) {
     "PASS plans, case data, notes, community privacy, filters and keyboard search",
   );
 
+  await go("lesson/cells-2", "#activity");
+  const question = await page.innerText("#activity p");
+  await page.click("#activity");
+  await page.waitForSelector("#model-summary");
+  assert.equal(await page.innerText(".intro p"), question);
+  assert.match(await page.innerText("#model-summary"), /Water enters/);
+  await page.locator(".controls input").last().press("End");
+  assert.match(await page.innerText("#model-summary"), /Water leaves/);
+  await page.click('button[type="reset"]');
+  assert.match(await page.innerText("#model-summary"), /Water enters/);
+  await page.click(".lab-solution summary");
+  assert.match(await page.innerText(".lab-solution p"), /0.6 MPa/);
+  await page.click(".crumb");
+  await page.waitForSelector("#activity");
+  await go("lab/osmosis/cells-2", "#model-summary");
+  assert.match(await page.innerText("#model-summary"), /Water enters/);
   await go("lesson/plants-4", "#notes");
   await page.click('[data-setting="large"]');
   await page.click('[data-setting="focus"]');

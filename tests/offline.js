@@ -200,6 +200,27 @@ test(
     await page.goto(url + "#lab/penguins");
     await page.waitForSelector("#model-summary");
     assert.match(await page.innerText("#model-summary"), /342/);
+    await page.goto(url + "#lesson/inference-3");
+    await page.click("#activity");
+    await page.waitForSelector(".lab-solution");
+    assert.match(await page.innerText(".intro p"), /false alarms/);
+    await page.waitForSelector("#model-summary");
+    assert.match(
+      await page.innerText("#model-summary"),
+      /44 hits · 6 misses · 2 false alarms/,
+    );
+    await page.click("[data-model-table] summary");
+    await page.waitForSelector("[data-model-table] tbody tr");
+    assert.equal(
+      await page.locator("[data-model-table] tbody tr").count(),
+      150,
+    );
+    await page.goto(url + "#lab/clock");
+    await page.waitForSelector("#model-summary");
+    assert.match(
+      await page.innerText("#model-summary"),
+      /Day 7 · 23:00 · 7 h early/,
+    );
     await page.goto(url + "#workshop/penguins");
     await page.fill("[data-response=prediction]", "An offline comparison");
     await page.click(".workshop-key summary");

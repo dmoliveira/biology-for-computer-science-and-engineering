@@ -36,10 +36,10 @@ try {
   };
   await page.goto(url + "#code");
   await page.locator(".challenge-item").first().waitFor();
-  assert.equal(await page.locator(".challenge-item").count(), 18);
+  assert.equal(await page.locator(".challenge-item").count(), modules.length);
   for (const m of modules) {
     const c = challenges[m.id];
-    if (remote && m.number !== 1 && m.number !== 18) continue;
+    if (remote && m.number !== 1 && m.number < 18) continue;
     await page.goto(url + "#code/" + m.id);
     await page.waitForFunction(
       (t) => document.querySelector("h1")?.textContent === t,
@@ -74,6 +74,11 @@ try {
     );
     assert.equal((await state()).programs[m.id].passed, true);
   }
+  await page.goto(url + "#code/imaging");
+  await page.waitForFunction(
+    (t) => document.querySelector("h1")?.textContent === t,
+    challenges.imaging.title,
+  );
   await page.reload();
   await page.waitForSelector("#source");
   assert.equal(

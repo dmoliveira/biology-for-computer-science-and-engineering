@@ -70,7 +70,18 @@ export async function checkScenarios(page, url, file) {
   for (const [id, q] of Object.entries(scenarios)) {
     if (
       process.env.SITE_URL &&
-      !["cells-3", "neural-6", "plants-4", "imaging-6"].includes(id)
+      ![
+        "cells-3",
+        "neural-6",
+        "plants-4",
+        "imaging-6",
+        "microbes-4",
+        "expression-2",
+        "rhythms-2",
+        "behavior-5",
+        "inference-3",
+        "phylogeny-4",
+      ].includes(id)
     )
       continue;
     await page.goto(url + "#scenario/" + id);

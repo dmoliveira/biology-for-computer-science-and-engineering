@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { readSurvey } from "../src/experiments.js";
+import { datasets } from "../scripts/datasets.js";
 import { courseURL } from "../src/workbook.js";
 import {
   workshopPair,
@@ -16,7 +15,7 @@ export async function checkWorkshops(page, url, file) {
   await page.goto(url + "#labs");
   await page.click('main a[href="#workshops"]');
   await page.waitForSelector(".workshop-tile");
-  assert.equal(await page.locator(".workshop-tile").count(), 20);
+  assert.equal(await page.locator(".workshop-tile").count(), 29);
   const prediction =
     "Water loss will fall.\n</textarea><b>Private workshop thought</b>";
   const input = "[data-response=prediction]";
@@ -73,13 +72,13 @@ export async function checkWorkshops(page, url, file) {
   await page.waitForSelector('main a[href="#workshops"]');
   assert.match(
     await page.innerText('main a[href="#workshops"]'),
-    /1 \/ 20 workshops/,
+    /1 \/ 29 workshops/,
   );
   const saved = JSON.parse(await file("[data-export]"));
   assert.equal(saved.workshops.leaf.prediction, prediction);
   assert.equal(saved.workshops.leaf.done, true);
   await page.setViewportSize({ width: 320, height: 820 });
-  const data = readSurvey(readFileSync("public/data/penguins.csv", "utf8"));
+
   for (const [i, id] of workshopIds.entries()) {
     await page.goto(url + "#workshop/" + id);
     await page.waitForFunction(
@@ -103,7 +102,7 @@ export async function checkWorkshops(page, url, file) {
     await page.waitForSelector(".model-check figure");
     assert.deepEqual(
       await page.locator(".model-check figure p").allTextContents(),
-      presets.map((t) => replay(id, t, data)[1]),
+      presets.map((t) => replay(id, t, datasets[id])[1]),
       id,
     );
     assert.ok(
@@ -116,6 +115,6 @@ export async function checkWorkshops(page, url, file) {
   }
   await page.reload();
   console.log(
-    "PASS all 20 workshop comparisons, response privacy, print and exports",
+    "PASS all 29 workshop comparisons, response privacy, print and exports",
   );
 }
