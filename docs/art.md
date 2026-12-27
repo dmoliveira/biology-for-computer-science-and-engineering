@@ -2,7 +2,7 @@
 
 These decorative illustrations were generated with the built-in GPT Image tool. The cell cutaway is schematic. Positions, proportions, molecular details and colors are illustrative. Use the lesson readings for scientific reference. The module artwork is a set of visual cues, including a stylized molecule, rather than chemical structures to interpret.
 
-The [workshop books](../public/output/pdf/) reuse the animal cell and leaf plates on their contents pages. The forty trial figures in the teaching notes come directly from the JavaScript models at the linked settings.
+The [workshop books](../public/output/pdf/) reuse the animal cell and leaf plates on their contents pages. The 58 trial figures in the teaching notes come directly from the JavaScript models at the linked settings.
 
 ## Cell · public/art/cell.webp
 
@@ -52,3 +52,15 @@ Bottom left: one magnificent ruby-throated hummingbird with ruby throat and emer
 Bottom center: a single beautiful blooming blue-purple iris showing three graceful tall inner petals, three large folded outer segments with yellow and white veining, an upright green stem and two long swordlike leaves. Entire plant vignette in frame, no pot.
 Bottom right: an exquisitely detailed spiral ammonite fossil in amber ochre limestone with well defined coiled ribs, stippled sand-colored shadows and creamy highlights, isolated on the paper, tilted a little to reveal its depth. No rock slab.
 Each subject fully visible within its own square. Strictly THREE across and TWO down. No background, no letters and no title.
+
+### Individual cover revisions
+
+The two updated plates use the original square crops as GPT Image references. The final covers are 512-pixel WebP files.
+
+**[Diatoms](../public/art/19.webp)**
+
+Polish this existing standalone natural history watercolor of three diatoms for a square biology course cover. Preserve exactly the three distinctive specimens, their relative arrangement, color and fine engraving detail. The upper large oval green diatom has a lattice of dark striations. The amber boat-shaped diatom sits at lower left and the perforated circular disk sits at lower right. Remove the small stray amber mark intruding from the extreme right border of the input. Restore the complete square white paper background around the three isolated forms. Keep generous white margins all around and a small clear gap between the specimens. No touching the frame, no lettering, labels, borders, other objects or extra specimens. Use the same even bright natural history illustration lighting and fine dark crosshatching as the reference.
+
+**[Ribosome](../public/art/20.webp)**
+
+Prepare a square standalone biology course cover plate using the supplied watercolor ribosome illustration. Preserve the original blue and teal upper lobe, purple lower lobe, orange RNA ribbon, exact coloring and crosshatching, perspective and distinctive textured surface. Keep the ribosome centered on a clean white background. The illustration should fit comfortably inside a square with white padding on all four sides. The stray tips of blue-purple petals along the bottom of the input are from another image. Remove those fragments completely. Recreate the full orange RNA strand so that both ends taper naturally to a stop within the picture. The strand must be entirely visible and must not run off either edge. Only the single schematic ribosome and its single orange strand belong on the sheet. No text, labels, arrows, border, typography or shadows outside the specimen. Match the original natural-history brushwork and white paper. Do not add other objects or decorative features.
