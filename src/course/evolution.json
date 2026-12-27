@@ -41,6 +41,10 @@
         "unit": "%",
         "method": "percent",
         "start": "Each plant contributes two copies. Count two A copies from AA, one from Aa and zero from aa."
+      },
+      "investigation": {
+        "question": "In a population of 40, dark tokens start at 50%. How many are dark initially? What does a final fraction of 100% tell you about the next generation?",
+        "answer": "Twenty start dark. At the end all 40 are dark. With only copying from that population, the next generation also has only dark tokens. Mutation and migration could change that conclusion."
       }
     },
     {
@@ -74,6 +78,14 @@
         "unit": "%",
         "method": "percent",
         "start": "The question uses the second group as the reference. Divide the first contribution by the second."
+      },
+      "investigation": {
+        "question": "With a weight of 1.5, what is the chance of drawing a dark token first? How does it compare with the fraction in generation one?",
+        "answer": "The dark share of the weight is 1.5 ÷ (1.5 + 1) = 0.6. Generation 1 contains 23 dark tokens out of 40, a fraction of 0.575. A probability of 0.6 does not guarantee exactly 24 dark tokens.",
+        "trial": {
+          "values": [40, 7, 1.5],
+          "step": 0
+        }
       }
     },
     {
@@ -107,6 +119,14 @@
         "unit": "points",
         "method": "percent",
         "start": "One of the 20 positions changes color. Convert that change in fraction to percentage points."
+      },
+      "investigation": {
+        "question": "Set population to four and weight to one. Compare seeds 1 and 7. Can a neutral rule eliminate either color?",
+        "answer": "Seed 1 ends with only dark tokens. Seed 7 ends with only light tokens. Both outcomes arise without an advantage for either color.",
+        "trial": {
+          "values": [4, 1, 1],
+          "step": 0
+        }
       }
     },
     {
@@ -141,6 +161,14 @@
         "unit": "%",
         "method": "averages",
         "start": "Weight the local frequency by three quarters and the outsider frequency by one quarter. Add the contributions."
+      },
+      "investigation": {
+        "question": "Use four tokens and seed 7. If a dark token arrives after the last generation and replaces a light one, how would its frequency change?",
+        "answer": "The simulated population ends with no dark tokens. The replacement would restore one in four, or 25%. A model with migration needs a source outside this population.",
+        "trial": {
+          "values": [4, 7, 1],
+          "step": 0
+        }
       }
     },
     {
@@ -175,6 +203,11 @@
         "unit": "tips",
         "method": "counting",
         "start": "Find the smallest matching pair of parentheses that contains both A and C. Count all the letters inside."
+      },
+      "lab": "trees",
+      "investigation": {
+        "question": "Read the lowest-cost split. If D were the outgroup and the root sat on its branch, which two tips would share the nearest ancestor?",
+        "answer": "AB | CD costs seven changes. Rooting on the branch leading to D places A and B together inside the group containing A, B and C. The unrooted split alone cannot identify an outgroup."
       }
     },
     {
@@ -209,6 +242,15 @@
           "Inherited features from one recent ancestor",
           "Random reordering of tips"
         ]
+      },
+      "lab": "trees",
+      "investigation": {
+        "question": "Suppose two features favor AB | CD but a similar behavior favors AC | BD. What happens when you remove the behavior?",
+        "answer": "With counts 2, 1 and 0 the scores are 4, 5 and 6. Without the behavior they are 2, 4 and 4. The preference for AB | CD survives. Shared behavior could have evolved independently.",
+        "trial": {
+          "values": [2, 1, 0],
+          "step": 0
+        }
       }
     }
   ]

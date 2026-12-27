@@ -42,6 +42,10 @@
         "unit": "messages",
         "method": "balance",
         "start": "Use the initial count as your starting stock. Add arrivals and subtract removals."
+      },
+      "investigation": {
+        "question": "Use the short pulse. At which ticks does the RNA reading precede a rise in the protein reading?",
+        "answer": "The RNA readings at ticks 0 and 1 precede rises to 4 and then 6 protein units. The delay is part of the rule. A signal trace alone does not identify which step set the message count."
       }
     },
     {
@@ -75,6 +79,10 @@
         "unit": "%",
         "method": "percent",
         "start": "Divide the included messages by all messages in the sample and multiply by 100."
+      },
+      "investigation": {
+        "question": "The short and long pulses both begin with two RNA readings of 4. Could the graph tell whether the messages include different blocks?",
+        "answer": "Both produce the same initial protein readings. The model stores only a total RNA signal. To distinguish splice forms, you would need separate measurements of messages with and without the block."
       }
     },
     {
@@ -108,6 +116,14 @@
         "unit": "amino acids",
         "method": "counting",
         "start": "Count all triplets first. Remove the one that signals the end of the chain."
+      },
+      "investigation": {
+        "question": "With zero retention, compare the RNA at tick 0 and protein at tick 1. Can the number of amino acids in a chain be inferred from either value?",
+        "answer": "Both readings are 4 signal units. A chain length depends on the number of translated codons before the stop. The signal units describe amounts and carry no information about sequence length.",
+        "trial": {
+          "values": [0, 0, 1],
+          "step": 0
+        }
       }
     },
     {
@@ -142,6 +158,10 @@
         "unit": "units",
         "method": "steps",
         "start": "Compute the part of the old stock that remains, then add the new contribution."
+      },
+      "investigation": {
+        "question": "Keep the short pulse. Raise retention from 50% to 75%. How much of the signal remains at tick 4 in each trial?",
+        "answer": "The two readings are 1.5 and 3.9375. The RNA has fallen to zero by tick 2 in both trials. The difference comes from how much existing protein remains on each step."
       }
     },
     {
@@ -177,6 +197,14 @@
           "Tissue B has a larger total",
           "Every cell in both tissues must carry 5 units"
         ]
+      },
+      "investigation": {
+        "question": "Compare the long and short pulses at tick 3. If these were two cell types, what could you infer about the regulation of their messages?",
+        "answer": "One cell has zero RNA and the other has four units. Different transcription rates or different rates of message loss could contribute. A measurement of RNA alone cannot identify the regulator.",
+        "trial": {
+          "values": [0, 50, 3],
+          "step": 0
+        }
       }
     },
     {
@@ -210,6 +238,14 @@
         "unit": "units",
         "method": "products",
         "start": "Convert one quarter to 0.25 and multiply by the entire measured stock."
+      },
+      "investigation": {
+        "question": "At tick 2 the model shows six protein units. If only half are active, how many active units are present? Which part of the graph would change?",
+        "answer": "There are three active units under that assumption. The graph tracks total protein, so its reading stays at six. You would need a second trace to compare total and active amounts.",
+        "trial": {
+          "values": [0, 50, 2],
+          "step": 0
+        }
       }
     }
   ]

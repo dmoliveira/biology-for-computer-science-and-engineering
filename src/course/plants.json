@@ -41,6 +41,15 @@
         "unit": "g per hour",
         "method": "rates",
         "start": "Divide the combined hourly flow equally across the three bundles. Keep the time unit unchanged."
+      },
+      "lab": "circulation",
+      "investigation": {
+        "question": "Set the two paths in parallel with resistances 3 and 6. Does one pressure drop give them equal flows? How far does this analogy go for xylem and phloem?",
+        "answer": "The flows are 4 and 2 units under the same drop of 12. Separate conduits can carry different fluxes. The plant’s two transport tissues carry different cargo and need their own driving forces.",
+        "trial": {
+          "values": [12, 3, 6, 0],
+          "step": 0
+        }
       }
     },
     {
@@ -74,6 +83,11 @@
         "unit": "mm²",
         "method": "scale",
         "start": "Find the extra surface contributed by all the hairs. Add it to the original exposed surface."
+      },
+      "lab": "osmosis",
+      "investigation": {
+        "question": "Imagine the outside is soil water near a root hair. Change the outside solute term from −0.2 to −0.1 MPa. Which direction does water move?",
+        "answer": "The inside remains at −0.2 MPa. The outside now has the higher potential, so water enters. The lab describes a single interface. More root hair area could change the total exchange rate."
       }
     },
     {
@@ -107,6 +121,11 @@
         "unit": "MPa",
         "method": "balance",
         "start": "Write the change from soil to leaf, keeping both minus signs. The magnitude is its absolute value."
+      },
+      "lab": "osmosis",
+      "investigation": {
+        "question": "Hold the solute terms fixed. If evaporation lowers cell pressure from 0.6 to 0.4 MPa, what happens to the direction of water movement?",
+        "answer": "The inside potential falls from −0.2 to −0.4 MPa. The outside remains at −0.2 MPa. Water enters the cell. Moving water up a tree also involves height and a continuous path through the xylem."
       }
     },
     {
@@ -140,6 +159,10 @@
         "unit": "carbon units per water unit",
         "method": "rates",
         "start": "The word “per” identifies the denominator. Put carbon in the numerator and water in the denominator."
+      },
+      "investigation": {
+        "question": "Move the pore from 50% to 100% at full light and 25% humidity. How much extra carbon does the leaf gain for each extra unit of water lost?",
+        "answer": "Carbon gain rises from 6 to 8 while water loss rises from 3.75 to 7.5. The extra gain per extra water unit is 2 ÷ 3.75, about 0.53. The wider opening exceeds the water budget."
       }
     },
     {
@@ -173,6 +196,10 @@
         "unit": "units",
         "method": "balance",
         "start": "Both local use and storage remove sugar from the amount available to export."
+      },
+      "investigation": {
+        "question": "With the pore half open, compare full light and half light. Suppose the leaf uses 4 carbon units itself. When is there a surplus for export?",
+        "answer": "The gain is 6 at full light and 3 at half light. The simplified balances are +2 and −1. The second case requires stored carbon or an import. The lab gives no actual phloem flow."
       }
     },
     {
@@ -206,6 +233,15 @@
         "unit": "seeds",
         "method": "chance",
         "start": "First find the expected number pollinated. Apply the conditional seed probability only to that group."
+      },
+      "lab": "seasons",
+      "investigation": {
+        "question": "Move the insect start to day 8. How many of the twelve flowering days are now shared? Does this guarantee seed production?",
+        "answer": "With both starts at day 8, the nine insect days all fall within the flower period. That is 75% of flowering days. Successful pollination also depends on encounters and pollen transfer.",
+        "trial": {
+          "values": [8, 12, 8, 9],
+          "step": 0
+        }
       }
     }
   ]

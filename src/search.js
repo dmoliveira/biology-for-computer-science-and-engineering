@@ -187,6 +187,7 @@ function catalog() {
         l.bridge,
         l.exercise,
         l.task.prompt,
+        l.investigation.question,
       ].join(" "),
       m.title,
     );

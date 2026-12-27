@@ -40,6 +40,11 @@
         "unit": "bits",
         "method": "powers",
         "start": "Two choices per bit give 2 raised to the number of bits possible codes. Find the first whole bit count that gives enough codes."
+      },
+      "lab": "messages",
+      "investigation": {
+        "question": "Compare the short and long pulses at tick 4. Which readings could change while the original DNA stays the same?",
+        "answer": "At tick 4 the short pulse has ended and the long pulse is still present. The RNA and protein readings can both vary with timing. The model holds the contribution per message fixed and contains no DNA sequence."
       }
     },
     {
@@ -74,6 +79,15 @@
         "unit": "products",
         "method": "balance",
         "start": "Start with the original stock. Give gains a positive sign and losses a negative sign."
+      },
+      "lab": "messages",
+      "investigation": {
+        "question": "Use the short pulse and set retained protein to zero. At what tick does the protein first disappear after the RNA does?",
+        "answer": "The RNA first reads zero at tick 2. The protein still reads 4 from the preceding message, then reaches zero at tick 3. Even this simple model needs a time index for each stage.",
+        "trial": {
+          "values": [0, 0, 2],
+          "step": 0
+        }
       }
     },
     {
@@ -108,6 +122,15 @@
         "unit": "chromatids",
         "method": "counting",
         "start": "Copying produces two sister chromatids for each chromosome. Count chromatids before the sisters separate."
+      },
+      "lab": "lineage",
+      "investigation": {
+        "question": "Follow the first division of cell A. Did this event halve the number of chromosomes in each daughter? Which quantity actually halves in the model?",
+        "answer": "The starting volume of 800 splits into 400 for B and 400 for C. The model gives no chromosome counts. A volume split alone cannot distinguish mitosis from meiosis.",
+        "trial": {
+          "values": [1, 800],
+          "step": 0
+        }
       }
     },
     {
@@ -142,6 +165,10 @@
         "unit": "percent",
         "method": "chance",
         "start": "Both events are required and independent. Multiply their probabilities, then convert to a percentage."
+      },
+      "investigation": {
+        "question": "Change parent 2 from Aa to aa. What new chance does each offspring have of receiving two copies of a?",
+        "answer": "The first parent supplies a in half of the outcomes. The second always supplies it. Two of four equally likely pairs are aa, so the probability rises from one quarter to one half."
       }
     },
     {
@@ -176,6 +203,10 @@
           "One half",
           "One quarter"
         ]
+      },
+      "investigation": {
+        "question": "Suppose one A makes a flower red. With both parents Aa, what fraction of the red outcomes have two A copies?",
+        "answer": "Three of the four equally likely pairs include A. Only one of those three is AA. The conditional probability is one third. The color alone leaves the other two outcomes possible."
       }
     },
     {
@@ -209,6 +240,10 @@
         "unit": "percent",
         "method": "chance",
         "start": "Imagine keeping the rows marked 1 in the first column. Under independence, half of those also have a 1 in the second column."
+      },
+      "investigation": {
+        "question": "Use the Aa × Aa grid to predict the number of aa offspring in 40 births. What would you need to test whether a second trait is linked to this one?",
+        "answer": "The expected count is 40 × 0.25 = 10. A linkage test needs joint outcomes at a second locus and information about parental allele combinations. The one-locus grid lacks those data."
       }
     }
   ]

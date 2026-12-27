@@ -43,6 +43,14 @@
         "unit": "h",
         "method": "rates",
         "start": "Count the gaps between peaks. Divide the time from the first to the last peak by that count."
+      },
+      "investigation": {
+        "question": "Start at 06:00. Compare the peaks after seven intervals of 24 and 23 hours. Can either run establish that an organism has a circadian clock?",
+        "answer": "The 24-hour run stays at 06:00. The 23-hour run reaches 23:00 on day seven. The model supplies the period in advance. Evidence for an internal rhythm would require observations under steady conditions.",
+        "trial": {
+          "values": [24, 6, 7],
+          "step": 0
+        }
       }
     },
     {
@@ -76,6 +84,14 @@
         "unit": "units",
         "method": "scale",
         "start": "Find the vertical distance between the two extremes and take half of it."
+      },
+      "investigation": {
+        "question": "Set the period to 24 hours. Change the first peak from 06:00 to 12:00. Which property shifts? What remains fixed?",
+        "answer": "Every peak shifts six hours later. The period stays 24 hours. The plot marks peak times and gives no amplitude. You would need the signal values between peaks to estimate it.",
+        "trial": {
+          "values": [24, 6, 7],
+          "step": 0
+        }
       }
     },
     {
@@ -109,6 +125,10 @@
         "unit": "h",
         "method": "products",
         "start": "Find the signed difference between the two periods and multiply by the number of intervals."
+      },
+      "investigation": {
+        "question": "At 23 hours per cycle, compare cycles 6 and 7. Has time reversed when the clock jumps from midnight to 23:00?",
+        "answer": "Cycle 6 falls at 00:00 on day seven. Cycle 7 follows 23 hours later, at 23:00 on that same day. Elapsed time keeps increasing while the clock face wraps."
       }
     },
     {
@@ -143,6 +163,14 @@
         "unit": "min",
         "method": "balance",
         "start": "Compute the signed shift per cycle before multiplying by four."
+      },
+      "investigation": {
+        "question": "Compare a 25-hour period with a 24-hour one over seven intervals. How large a daily correction could keep the 25-hour clock aligned?",
+        "answer": "The 25-hour peaks fall one hour later on each cycle. A one-hour daily advance could compensate in this simple arithmetic. The free-running model has no cue that could deliver such a correction.",
+        "trial": {
+          "values": [25, 6, 7],
+          "step": 0
+        }
       }
     },
     {
@@ -176,6 +204,14 @@
         "unit": "readings",
         "method": "counting",
         "start": "Count the scheduled observations within one day. Multiply by the number of complete days."
+      },
+      "investigation": {
+        "question": "Imagine a camera records one frame at 06:00 each day. Compare a rhythm with a 24-hour period and one with a 23-hour period. Which one can look constant?",
+        "answer": "At 24 hours the camera always observes the peak. At 23 hours the peak moves an hour earlier each cycle, so the camera sees different phases. A constant daily sample can hide changes within a day.",
+        "trial": {
+          "values": [24, 6, 7],
+          "step": 0
+        }
       }
     },
     {
@@ -209,6 +245,10 @@
         "unit": "units",
         "method": "averages",
         "start": "Use one weight per cell. Add all four observations before dividing."
+      },
+      "investigation": {
+        "question": "Two cells peak together at the start. Give them periods of 23 and 25 hours. How far apart are their peaks seven intervals later?",
+        "answer": "One arrives after 161 hours and the other after 175. Their separation is 14 hours. If their signals had the same amplitude, their average could still weaken as their phases separate."
       }
     }
   ]

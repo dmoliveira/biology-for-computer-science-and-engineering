@@ -41,6 +41,14 @@
         "unit": "mm",
         "method": "scale",
         "start": "Find physical length per pixel using the scale bar. Multiply by the number of pixels along the feature."
+      },
+      "investigation": {
+        "question": "Use threshold 170 and no shadow. If the pixel width doubled in a new calibration, how would the reported area change for the same 406 pixels?",
+        "answer": "At 0.1 mm per edge the area is 4.06 mm². At 0.2 mm it would be 16.24 mm². Both dimensions double. Keep a record of the calibration with the image.",
+        "trial": {
+          "values": [170, 0, 2],
+          "step": 0
+        }
       }
     },
     {
@@ -74,6 +82,14 @@
         "unit": "%",
         "method": "percent",
         "start": "Measure how far 80 lies above the lower limit. Compare that difference with the width of the display window."
+      },
+      "investigation": {
+        "question": "At a cutoff of 255 the whole grid is selected. Could any cutoff recover the original brightness of two clipped pixels?",
+        "answer": "The mask covers 10.56 mm². A threshold relabels stored values. If clipping had combined two intensities into one value, their original difference would be lost.",
+        "trial": {
+          "values": [255, 0, 1],
+          "step": 0
+        }
       }
     },
     {
@@ -107,6 +123,11 @@
         "unit": "mm",
         "method": "scale",
         "start": "Each pixel covers the same linear distance. Multiply the number of pixels across the patch by that distance."
+      },
+      "lab": "sampling",
+      "investigation": {
+        "question": "Compare four and sixteen sensors at four cycles. If a blurred lens had removed all contrast before sampling, would adding sensors reveal the stripes?",
+        "answer": "The ideal samples go from uniform to a range of 100. Extra sensors can resolve the given pattern. A lens that removes the contrast would leave a flat input for every grid. The lab assumes perfect optics."
       }
     },
     {
@@ -139,6 +160,14 @@
         "unit": "intensity units",
         "method": "averages",
         "start": "The center pixel receives a value based on all three samples. Add them and divide by three."
+      },
+      "investigation": {
+        "question": "Use the error view at 150 with no shadow. Could smoothing remove isolated dark specks? What might it do to the thin wing edge?",
+        "answer": "The unfiltered mask captures 323 of 406 wing pixels. A median filter could suppress isolated specks, but a thin feature could disappear when most neighbors are background. The lab compares thresholds on the original grid.",
+        "trial": {
+          "values": [150, 0, 0],
+          "step": 0
+        }
       }
     },
     {
@@ -172,6 +201,14 @@
         "unit": "mm²",
         "method": "scale",
         "start": "Find the area of one square pixel by squaring its edge length. Multiply that area by the mask count."
+      },
+      "investigation": {
+        "question": "Try thresholds of 150 and 170 with no shadow. Which rule includes more wing pixels? Do pixels selected at 150 remain selected?",
+        "answer": "The estimated area rises from 3.23 to 4.06 mm². All pixels below 150 also lie below 170. Raising this threshold can add pixels to the mask without removing any.",
+        "trial": {
+          "values": [150, 0, 1],
+          "step": 0
+        }
       }
     },
     {
@@ -205,6 +242,10 @@
         "unit": "%",
         "method": "percent",
         "start": "The reference positives form the denominator of recall. Background pixels added by the mask affect precision instead."
+      },
+      "investigation": {
+        "question": "At threshold 150, raise shadow strength from 35 to 80. Can a higher recall coincide with a worse area estimate?",
+        "answer": "Recall rises from 96.8% to 99.5%. The area changes from 3.93 to 5.11 mm², moving farther from the true 4.06 mm². The stronger shadow creates extra detections."
       }
     }
   ]

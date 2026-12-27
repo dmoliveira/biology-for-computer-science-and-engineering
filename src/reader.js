@@ -1,5 +1,5 @@
 import readings from "./readings.json" with { type: "json" };
-import { findModule, labFor, rates } from "./study.js";
+import { findModule, labFor, lessonLab, rates } from "./study.js";
 import { figure, plateFor } from "./atlas.js";
 import { quiz, application } from "./practice.js";
 import { films } from "./films.js";
@@ -27,6 +27,8 @@ export const lessonText = (l) => [
   l.example,
   "Engineering connection.",
   l.bridge,
+  "In the lab.",
+  l.investigation.question,
   "Try it yourself.",
   l.exercise,
 ];
@@ -73,11 +75,11 @@ export function lessonPage(l, st) {
  <section class="example" id="example" tabindex="-1"><h2 class="worked" data-say="5">Worked example</h2><p data-say="6">${esc(l.example)}</p></section>
  <h2 data-say="7">Engineering connection</h2><p class="prose" data-say="8">${esc(l.bridge)}</p>
  ${f ? `<div class="video-lesson"><div class="eyebrow">${icon("Film", 17)} Field Notes · ${f.length} seconds</div><h2>${f.title}</h2>${filmPlayer(f)}</div>` : ""}
- <a class="lab-action" id="activity" href="#lab/${lab}/${l.id}"><div class="lab-icon">${icon("FlaskConical", 25)}</div><div><div class="eyebrow">Open the lab · ${labs[lab].mode}</div><h3>${labs[lab].title}</h3></div>${icon("ArrowRight", 21)}</a>
+ <a class="lab-action" id="activity" href="#${lessonLab(l)}"><div class="lab-icon">${icon("FlaskConical", 25)}</div><div><div class="eyebrow" data-say="9">Open the lab · ${labs[lab].mode}</div><h3>${labs[lab].title}</h3><p data-say="10">${esc(l.investigation.question)}</p></div>${icon("ArrowRight", 21)}</a>
  ${workshop ? `<a class="side-link lesson-workshop" href="#workshop/${workshop}">${icon("ClipboardList", 19)}<span>Workshop · ${esc(workshops[workshop].title)}</span>${icon("ArrowRight", 17)}</a>` : ""}
  </div>
  <div id="knowledge" tabindex="-1">${quiz(l)}${application(l, st.attempts[l.id]?.solved > 0)}</div>
- <section class="practice"><h2 data-say="9">Try it yourself</h2><p data-say="10">${esc(l.exercise)}</p>
+ <section class="practice"><h2 data-say="11">Try it yourself</h2><p data-say="12">${esc(l.exercise)}</p>
  <label for="notes">Your notes <small>Saved in this browser</small></label>
  <textarea id="notes" maxlength="5000" placeholder="Write a prediction, calculation or question…">${esc(st.notes[l.id] || "")}</textarea>
  <details><summary>Compare with a worked answer</summary><p>${esc(l.solution)}</p></details></section>

@@ -42,6 +42,10 @@
         "unit": "trays",
         "method": "counting",
         "start": "Count the objects that can receive different conditions independently."
+      },
+      "investigation": {
+        "question": "Read the two groups for assignment 70 and then 1. Would you use the same calculation for eight leaves from only two independently assigned plants?",
+        "answer": "Each allocation assigns four of eight plants to A. At assignment 1 the groups reverse relative to assignment 70. If whole plants received treatments, exchanging individual leaf labels would break the assignment rule."
       }
     },
     {
@@ -75,6 +79,11 @@
         "unit": "cm",
         "method": "averages",
         "start": "Find the mean first. Each value lies the same distance from that mean in this example."
+      },
+      "lab": "iris",
+      "investigation": {
+        "question": "Compare the spread of petal lengths in setosa with the spread in virginica. What changes if you move the classification cutoff?",
+        "answer": "Setosa ranges from 1.0 to 1.9 cm and virginica from 4.5 to 6.9 cm. Moving the cutoff changes the flags. The measurements, and therefore the standard deviations within each species, stay fixed."
       }
     },
     {
@@ -109,6 +118,11 @@
         "unit": "%",
         "method": "percent",
         "start": "Use all flowers of the target species as the denominator, including those below the cutoff."
+      },
+      "lab": "iris",
+      "investigation": {
+        "question": "At 5 cm, identify the two false alarms. Raise the cutoff to 5.5 cm. Which group accounts for the new misses?",
+        "answer": "Two versicolor flowers reach 5 cm. Neither reaches 5.5 cm. The target is virginica, so increasing the cutoff raises its missed count from six to 22."
       }
     },
     {
@@ -143,6 +157,10 @@
         "unit": "mm",
         "method": "powers",
         "start": "Take the square root of the sample size. Divide the population standard deviation by that result."
+      },
+      "investigation": {
+        "question": "Keep the eight growth measurements fixed. Try several assignments. Where does variation in the group mean difference come from?",
+        "answer": "The same observed values can give differences from −4 to +4 mm. Group membership changes. This is an assignment distribution for a fixed set of plants. Estimating a population mean’s standard error requires a sampling model."
       }
     },
     {
@@ -177,6 +195,14 @@
         "unit": "%",
         "method": "chance",
         "start": "Use the number of extreme assignments as the numerator and all possible assignments as the denominator."
+      },
+      "investigation": {
+        "question": "At assignment 35, switch from a two-sided comparison to A higher. Which assignments leave the count?",
+        "answer": "The observed difference is +2 mm. The two-sided count includes 12 assignments in each tail. Choosing A higher leaves the 12 with differences of +2 mm or greater.",
+        "trial": {
+          "values": [35, 0],
+          "step": 0
+        }
       }
     },
     {
@@ -210,6 +236,10 @@
         "unit": "mm",
         "method": "balance",
         "start": "For a symmetric interval, subtract the margin of error from the estimate to find the lower endpoint."
+      },
+      "investigation": {
+        "question": "The difference for assignment 70 is 4 mm. Is the two-sided p-value enough to show that the effect exceeds a practical threshold of 3 mm?",
+        "answer": "The test counts 2 of 70 assignments against a no-effect hypothesis. The observed gap exceeds 3 mm. A decision about the effect also needs an interval or a test that addresses that threshold."
       }
     }
   ]

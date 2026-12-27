@@ -39,6 +39,11 @@
         "unit": "trees per hectare",
         "method": "rates",
         "start": "Distribute the tree count over the surveyed area. Your units should be trees divided by hectares."
+      },
+      "lab": "diversity",
+      "investigation": {
+        "question": "Treat the ten fish as a complete count in a 5 m² plot. What is their density? How would it change in a 10 m² plot with the same count?",
+        "answer": "Ten fish in 5 m² give 2 fish per square metre. In 10 m² the density is 1. The count panel omits plot size, so you must supply the area."
       }
     },
     {
@@ -73,6 +78,11 @@
         "unit": "individuals per year",
         "method": "steps",
         "start": "First compute the fraction of capacity still unused, 1 − N/K. Multiply the unrestricted rate rN by that fraction."
+      },
+      "lab": "diversity",
+      "investigation": {
+        "question": "Double each of the two nonzero counts. Does a constant diversity score mean the population reached a limit?",
+        "answer": "The total doubles from 10 to 20, with the same 90% and 10% shares. The score stays at 18%. A carrying capacity would need evidence about population change and resources over time."
       }
     },
     {
@@ -107,6 +117,10 @@
         "unit": "paths",
         "method": "counting",
         "start": "List the possible middle nodes. Check that each receives an arrow from grass and sends one to fox."
+      },
+      "investigation": {
+        "question": "Treat the three levels as nodes of a directed graph. If the first transfer doubles, which nodes receive more energy in this model?",
+        "answer": "At 20% and 10%, the herbivores receive 200 and the predators receive 20. At 40% and 10% they receive 400 and 40. The producer input stays fixed at 1,000."
       }
     },
     {
@@ -140,6 +154,10 @@
         "unit": "%",
         "method": "percent",
         "start": "Use herbivore production as the output and plant production as the input. Take their ratio before converting to percent."
+      },
+      "investigation": {
+        "question": "Swap the two transfer percentages. Which level changes its energy budget, and which final result stays the same?",
+        "answer": "The intermediate level changes from 200 to 100 units. The top still receives 20 units because 20% × 10% and 10% × 20% give the same 2%."
       }
     },
     {
@@ -173,6 +191,15 @@
         "unit": "tonnes",
         "method": "balance",
         "start": "Find the net gain each year, apply it for three years and add that change to the initial stock."
+      },
+      "lab": "pond",
+      "investigation": {
+        "question": "At 2 m and 6 m, find the net rates for a cell in the pond. If each location holds a cell for one hour, what is their combined stock change?",
+        "answer": "The rates are +2 and −1 units per hour. For one hour the combined change is +1 unit. This calculation covers two cells, with no losses to other parts of the food web.",
+        "trial": {
+          "values": [2, 8, 2, 2],
+          "step": 0
+        }
       }
     },
     {
@@ -207,6 +234,11 @@
         "unit": "days",
         "method": "sets",
         "start": "The overlap begins at the later start and stops at the earlier end. The ending day is excluded."
+      },
+      "lab": "seasons",
+      "investigation": {
+        "question": "The flowers start on day 8 and last twelve days. Delay the insect start from day 15 to day 20. Is there still a shared day?",
+        "answer": "Initially days 15 through 19 overlap. Day 20 is the first day outside the flowering interval. The revised schedules have zero overlap."
       }
     }
   ]

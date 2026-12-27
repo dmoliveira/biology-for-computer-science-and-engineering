@@ -41,6 +41,15 @@
           "A typical animal muscle cell",
           "A bacterial cell"
         ]
+      },
+      "lab": "scale",
+      "investigation": {
+        "question": "Compare a cube with edges of 2 and 6 µm. Does the enclosed space grow as fast as the membrane area?",
+        "answer": "The inside grows from 8 to 216 µm³, a factor of 27. The surface grows from 24 to 216 µm², a factor of 9. An organelle’s inner folds can provide extra area within that space.",
+        "trial": {
+          "values": [2, 32],
+          "step": 0
+        }
       }
     },
     {
@@ -76,6 +85,15 @@
           "Only inward movement",
           "Only outward movement"
         ]
+      },
+      "lab": "osmosis",
+      "investigation": {
+        "question": "Start with no pressure difference. What can cross the membrane? What changes when inside pressure reaches 0.6 MPa?",
+        "answer": "Water enters while the solutes stay on their original sides. At 0.6 MPa the potentials match. Water continues exchanging in both directions and its net transfer is zero.",
+        "trial": {
+          "values": [-0.2, -0.8, 0],
+          "step": 0
+        }
       }
     },
     {
@@ -109,6 +127,10 @@
         "unit": "seconds",
         "method": "powers",
         "start": "Find the ratio of the two distances. Undo the square root by squaring the ratio before scaling the time."
+      },
+      "investigation": {
+        "question": "Take one 50-step jump, then continue to 500 steps. How many particles reach the right half? Would you expect the same count with a new seed?",
+        "answer": "With the starting seed there are 5 on the right at step 50 and 57 at step 500. Seed 3 gives 4 and 60. Different paths can produce a similar overall trend."
       }
     },
     {
@@ -144,6 +166,11 @@
           "Toward the first side",
           "Neither direction on average"
         ]
+      },
+      "lab": "osmosis",
+      "investigation": {
+        "question": "Start at balance. Set inside pressure to 0.4 MPa and then to 0.8 MPa. Can water reverse direction while the solute terms stay fixed?",
+        "answer": "The inside moves from −0.2 to −0.4 and then to 0 MPa. Outside it stays at −0.2 MPa. Water first enters and then leaves as the pressure crosses the balance point."
       }
     },
     {
@@ -179,6 +206,10 @@
           "The cell interior",
           "The nuclear interior"
         ]
+      },
+      "investigation": {
+        "question": "Track particle 1 across 50 steps. Does the model give it a destination? What would you need to describe a cargo vesicle on a motor track?",
+        "answer": "The table shows a new position after the walk. Each jump is random. To model directed delivery, add a track, a direction of travel and a rule for stopping or unloading at a destination."
       }
     },
     {
@@ -211,6 +242,14 @@
         "unit": "µm per second",
         "method": "rates",
         "start": "Sum the distances and divide by the entire elapsed time, including the pause."
+      },
+      "investigation": {
+        "question": "Compare particle 1 after 50 steps with two different seeds. Can a single displacement establish directed motion?",
+        "answer": "A new seed produces a different path. In this model the jumps are random even when one particle travels far. Compare many tracks and look for a consistent directional bias.",
+        "trial": {
+          "values": [15, 42],
+          "step": 50
+        }
       }
     }
   ]

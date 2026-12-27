@@ -43,6 +43,14 @@
           "Their flight speeds alone",
           "The number of times they fly each day"
         ]
+      },
+      "investigation": {
+        "question": "Give AB | CD one column and the other splits zero. What would happen if the shared feature were common to all four species instead?",
+        "answer": "With one informative column the scores are 1, 2 and 2. A feature present in all four costs zero on every split. It could still reflect common ancestry without resolving the relationships among these tips.",
+        "trial": {
+          "values": [1, 0, 0],
+          "step": 0
+        }
       }
     },
     {
@@ -77,6 +85,10 @@
         "unit": "edges",
         "method": "counting",
         "start": "Count each terminal edge once and add the edge connecting the two internal nodes."
+      },
+      "investigation": {
+        "question": "Use AB | CD. Imagine placing the root next to D, then next to A. Which pair lies together on the far side of the internal edge?",
+        "answer": "With D outside, A and B form the pair. With A outside, C and D form the pair. Rerooting leaves the unrooted cost unchanged. The diagram alone gives no evidence for a particular root."
       }
     },
     {
@@ -110,6 +122,14 @@
         "unit": "columns",
         "method": "counting",
         "start": "Ignore constant columns and columns where only one species differs. Count the remainder."
+      },
+      "investigation": {
+        "question": "A binary character reads 0, 1, 0, 1 in order A through D. Enter one column for the matching split. Which grouping requires only one change?",
+        "answer": "A and C share one state, B and D the other. AC | BD needs one change. The two rivals each need two. An unknown reading would require a different way to score the column.",
+        "trial": {
+          "values": [0, 1, 0],
+          "step": 0
+        }
       }
     },
     {
@@ -143,6 +163,10 @@
         "unit": "changes",
         "method": "products",
         "start": "Find the cost for each group of columns, then add the two costs."
+      },
+      "investigation": {
+        "question": "Trace the costs of three columns supporting AB | CD and two supporting AC | BD. Why does the third tree need ten changes?",
+        "answer": "The first two trees cost 3 + 4 = 7 and 6 + 2 = 8. All five columns conflict with AD | BC, so each costs two on that tree."
       }
     },
     {
@@ -176,6 +200,14 @@
         "unit": "changes",
         "method": "balance",
         "start": "Subtract the lowest cost from the next lowest cost."
+      },
+      "investigation": {
+        "question": "Start with AB | CD and AC | BD tied. Two columns favoring AC | BD describe the same feature. What happens if you count it once?",
+        "answer": "Reducing the count to one leaves scores of 4, 5 and 6. AB | CD becomes the unique winner. Duplicating a trait can change the conclusion.",
+        "trial": {
+          "values": [2, 2, 0],
+          "step": 0
+        }
       }
     },
     {
@@ -209,6 +241,14 @@
         "unit": "%",
         "method": "percent",
         "start": "Divide the number of results containing the grouping by the number of resampled tables."
+      },
+      "investigation": {
+        "question": "Try a resample with counts of 1, 4 and 0. Compare its winner with the original counts of 3, 2 and 0. Why repeat the resampling?",
+        "answer": "AC | BD now costs 6, compared with 9 and 10 for its rivals. The original favors AB | CD. Repeating the procedure would show how often each split wins under the chosen resampling rule.",
+        "trial": {
+          "values": [1, 4, 0],
+          "step": 0
+        }
       }
     }
   ]

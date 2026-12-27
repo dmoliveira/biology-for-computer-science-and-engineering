@@ -231,14 +231,50 @@ function moduleView(m) {
       "",
     )}${reading(m)}</div>${sideLink("community/" + m.id, "Users", "Share your project")}</aside></div></section>`;
 }
-function labView(id, back) {
+function labView(id, back, task) {
   const l = labs[id],
     project = modules.find((m) => back === "project-" + m.id),
-    caseId = cases.findIndex((_, i) => back === "case-" + (i + 1)) + 1;
-  return `<section class="wrap page">${back === "workshop" ? crumb("workshop/" + id, "Back to workshop") : caseId ? crumb("case/" + caseId, "Back to case study") : project ? crumb("project/" + project.id, "Back to project") : findLesson(back) ? crumb("lesson/" + back, "Back to lesson") : crumb("labs", "All labs")}${intro(l.mode + " interactive lab", l.title, l.intro)}<div id="model"></div>${id === "iris" ? `<div class="lab-links"><a download href="./data/iris.csv">Download measurements (CSV)</a><a href="${repo}/blob/main/public/data/iris.md">Data notes and license ↗</a><a href="#lesson/inference-3">Read the flower study</a></div><p class="small">R. A. Fisher (1936). Iris. UCI Machine Learning Repository. Measurements by Edgar Anderson. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Header added and blank line removed.</p>` : id === "penguins" ? `<div class="lab-links"><a download href="./data/penguins.csv">Download original CSV</a><a href="${repo}/tree/main/public/data">Sources and CC0 license ↗</a><a href="#lesson/data-6">Read the field study</a></div><p class="small">Kristen Gorman and Palmer Station LTER · 2007–2009 · Teaching data by Horst, Hill and Gorman</p>` : id === "prediction" ? '<p><a download href="./counts.csv">Download the synthetic counts (CSV)</a></p>' : ""}<details><summary>Explain the result</summary><p>${l.answer}</p></details>${back === "workshop" ? crumb("workshop/" + id, "Back to workshop") : sideLink("workshop/" + id, "ClipboardList", "Try the guided workshop")}<h2>Related modules</h2>${modules
-    .filter((m) => m.lessons.some((l) => labFor(l) === id))
-    .map((m) => sideLink("module/" + m.id, "BookOpen", m.title))
-    .join("")}</section>`;
+    caseId = cases.findIndex((_, i) => back === "case-" + (i + 1)) + 1,
+    lesson = findLesson(back);
+  const description = task ? esc(task.question) : l.intro;
+  const hint = task
+    ? `<details class="lab-solution"><summary>Check your reasoning</summary><p>${esc(task.answer)}</p></details>`
+    : "";
+  const origin =
+    back === "workshop"
+      ? crumb("workshop/" + id, "Back to workshop")
+      : caseId
+        ? crumb("case/" + caseId, "Back to case study")
+        : project
+          ? crumb("project/" + project.id, "Back to project")
+          : lesson
+            ? crumb("lesson/" + back, "Back to lesson")
+            : crumb("labs", "All labs");
+  const source =
+    id === "iris"
+      ? `<div class="lab-links">
+        <a download href="./data/iris.csv">Download measurements (CSV)</a>
+        <a href="${repo}/blob/main/public/data/iris.md">Data notes and license ↗</a>
+        <a href="#lesson/inference-3">Read the flower study</a></div>
+        <p class="small">R. A. Fisher (1936). Iris. UCI Machine Learning Repository. Measurements by Edgar Anderson. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Header added and blank line removed.</p>`
+      : id === "penguins"
+        ? `<div class="lab-links">
+          <a download href="./data/penguins.csv">Download original CSV</a>
+          <a href="${repo}/tree/main/public/data">Sources and CC0 license ↗</a>
+          <a href="#lesson/data-6">Read the field study</a></div>
+          <p class="small">Kristen Gorman and Palmer Station LTER · 2007–2009 · Teaching data by Horst, Hill and Gorman</p>`
+        : id === "prediction"
+          ? '<p><a download href="./counts.csv">Download the synthetic counts (CSV)</a></p>'
+          : "";
+  return `<section class="wrap page">${origin}
+    ${intro(l.mode + " interactive lab", l.title, description)}
+    <div id="model"></div>${hint}${source}
+    <details><summary>How the model works</summary>${task ? `<p>${l.intro}</p>` : ""}<p>${l.answer}</p></details>
+    ${back === "workshop" ? origin : sideLink("workshop/" + id, "ClipboardList", "Try the guided workshop")}
+    <h2>Related modules</h2>${modules
+      .filter((m) => m.lessons.some((lesson) => labFor(lesson) === id))
+      .map((m) => sideLink("module/" + m.id, "BookOpen", m.title))
+      .join("")}</section>`;
 }
 function filmView(f) {
   return `<section class="wrap page narrow">${crumb("labs", "Labs & films")}${intro("Short film · " + f.length + " seconds", f.title, f.summary)}${filmPlayer(f)}${sideLink("lesson/" + f.lesson, "BookOpen", findLesson(f.lesson).title)}</section>`;
@@ -252,7 +288,7 @@ function render(scroll = true) {
     m = modules.find((m) => m.id === id),
     l = findLesson(id),
     f = films.find((f) => f.name === id);
-  let html;
+  let html, activity;
   switch (page) {
     case "":
     case "learn":
@@ -294,7 +330,11 @@ function render(scroll = true) {
       html = labIndex(st, id);
       break;
     case "lab":
-      if (Object.hasOwn(labs, id)) html = labView(id, back);
+      if (Object.hasOwn(labs, id)) {
+        const lesson = findLesson(back);
+        if (lesson && labFor(lesson) === id) activity = lesson.investigation;
+        html = labView(id, back, activity);
+      }
       break;
     case "film":
       if (f) html = filmView(f);
@@ -386,6 +426,7 @@ function render(scroll = true) {
     );
   if ($("#model"))
     mountLab($("#model"), id, {
+      start: activity?.trial,
       getTrials: () => st.trials[id] || [],
       setTrials: (list) => {
         if (list.length) st.trials[id] = list;

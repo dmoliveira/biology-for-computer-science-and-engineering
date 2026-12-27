@@ -3,8 +3,9 @@ import { datasets } from "../scripts/datasets.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { modules, lessons, terms, labFor } from "../src/study.js";
+import { modules, lessons, terms, labFor, lessonLab } from "../src/study.js";
 import { labs } from "../src/labs.js";
+import { decodeRun, defaults, replay } from "../src/trials.js";
 import readings from "../src/readings.json" with { type: "json" };
 import {
   divisions,
@@ -54,6 +55,29 @@ test("Every term has two main modules and an elective, every lesson has sources 
     Object.keys(labs).length,
   );
   for (const m of modules) assert(m.lessons.some((l) => labFor(l) === m.lab));
+});
+
+test("Lesson investigations have distinct prompts, valid starting settings and reproducible results", () => {
+  assert.equal(
+    new Set(lessons.map((l) => l.investigation.question)).size,
+    lessons.length,
+  );
+  for (const l of lessons) {
+    const { question, answer, trial } = l.investigation;
+    const id = labFor(l);
+    const [path, params] = lessonLab(l).split("?");
+    assert.equal(path, "lab/" + id + "/" + l.id);
+    assert.ok(question.endsWith("?") && answer.length > 65, l.id);
+    const decoded = decodeRun(id, params);
+    assert.deepEqual(decoded, trial ?? null, l.id);
+    const [graphic, summary, table] = replay(
+      id,
+      decoded || defaults(id),
+      datasets[id],
+    );
+    assert.doesNotMatch(graphic + summary, /NaN|Infinity|undefined/, l.id);
+    assert.ok(table.length >= 2 && summary.length > 0, l.id);
+  }
 });
 
 test("Palmer survey is unchanged and rejects missing data as measurements", () => {

@@ -42,6 +42,14 @@
         "unit": "pecks/min",
         "method": "rates",
         "start": "Use only the minutes when the bird could be seen. Divide the event count by that duration."
+      },
+      "investigation": {
+        "question": "At a four-minute visit, how many units arrive in the last minute? What would you have to record to estimate a peck rate from a video?",
+        "answer": "The fourth minute contributes 18 units. To estimate pecks per minute, specify what counts as a peck and record the number of pecks and visible time. Food units alone do not give a behavior count.",
+        "trial": {
+          "values": [3, 4],
+          "step": 0
+        }
       }
     },
     {
@@ -77,6 +85,14 @@
           "Which fossil records the first song?",
           "How much energy does singing cost?"
         ]
+      },
+      "investigation": {
+        "question": "Compare travel times of one and nine minutes. Does the change in the best feeding time tell you how a bird learns to leave?",
+        "answer": "The best time shifts from four minutes to eight or nine. The calculation compares potential payoffs. To explain learning, track how a bird changes its decisions with experience.",
+        "trial": {
+          "values": [1, 4],
+          "step": 0
+        }
       }
     },
     {
@@ -111,6 +127,11 @@
         "unit": "points",
         "method": "percent",
         "start": "Both observations are percentages. Subtract them directly to find the difference in percentage points."
+      },
+      "lab": "signal",
+      "investigation": {
+        "question": "Keep the input constant while the trace runs. Does the interval between spikes lengthen? What pattern would you seek in a study of habituation?",
+        "answer": "The model spikes every nine ticks. It resets in the same way each time. A study of habituation would look for a declining response to repeated stimulation and consider alternatives such as fatigue."
       }
     },
     {
@@ -145,6 +166,15 @@
         "unit": "points",
         "method": "percent",
         "start": "Calculate each fraction using all periods of that type. Convert both to percentages before subtracting."
+      },
+      "lab": "signal",
+      "investigation": {
+        "question": "Raise the input from 1 to 2. Could the spike count distinguish an evolved signal from an incidental cue?",
+        "answer": "The count rises from zero to eleven. This gives a response rule. To distinguish a signal from a cue, examine the source, the receiver and how the trait affects their behavior.",
+        "trial": {
+          "values": [1, 13],
+          "step": 0
+        }
       }
     },
     {
@@ -178,6 +208,10 @@
         "unit": "units/min",
         "method": "rates",
         "start": "First add the feeding and travel times. Divide the food units by the total."
+      },
+      "investigation": {
+        "question": "With three minutes of travel, compare feeding for five, six and seven minutes. When does another minute lower the average?",
+        "answer": "Five minutes give 12.5 units per trip minute. Six give about 12.67. Seven give 12.6. The seventh minute adds food but lowers the average."
       }
     },
     {
@@ -212,6 +246,10 @@
         "unit": "%",
         "method": "chance",
         "start": "Compute the chance that both miss. Subtract it from one, then convert to a percentage."
+      },
+      "investigation": {
+        "question": "Suppose the bird must spend an extra minute watching for danger on each trip. Use travel time as a time cost. Does the best feeding time change from the three-minute case?",
+        "answer": "The best stay changes from six minutes at a cost of three to seven at a cost of four. This treats vigilance as a fixed overhead. Watching for danger during feeding could change the gain curve itself."
       }
     }
   ]

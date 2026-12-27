@@ -3,6 +3,7 @@ import {
   terms,
   findLesson,
   labFor,
+  lessonLab,
   findModule,
   tracks,
   resume,
@@ -53,7 +54,7 @@ export function weeklyRows(track) {
           l.title,
           "lesson/" + l.id,
           lab ? labs[lab].title : "Practice",
-          lab ? "lab/" + lab + "/" + l.id : "practice/mixed/" + m.id,
+          lab ? lessonLab(l) : "practice/mixed/" + m.id,
           workshopFor(l),
         ),
       );

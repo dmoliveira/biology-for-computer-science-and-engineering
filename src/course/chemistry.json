@@ -39,6 +39,10 @@
         "unit": "elementary units",
         "method": "balance",
         "start": "Each proton contributes one positive charge. Each electron contributes one negative charge. Neutrons contribute zero."
+      },
+      "investigation": {
+        "question": "Switch between water and carbon dioxide. Count the atoms in the table. Which information would you still need to calculate an ion’s charge?",
+        "answer": "Both models contain three atoms. The table gives positions and element labels. To find net charge, compare the total number of protons with the total number of electrons."
       }
     },
     {
@@ -73,6 +77,14 @@
           "A single neutral point",
           "A list of atomic masses alone"
         ]
+      },
+      "investigation": {
+        "question": "Compare water with carbon dioxide. Rotate each until two atoms appear to overlap. Which molecule keeps a nonzero dipole?",
+        "answer": "Water stays bent at 104.5°. The two bond contributions reinforce one another along the bisector. In linear carbon dioxide the equal contributions cancel. A change of viewpoint leaves the geometry intact.",
+        "trial": {
+          "values": [0, 0, 0],
+          "step": 0
+        }
       }
     },
     {
@@ -108,6 +120,10 @@
           "Cohesion",
           "Ionization"
         ]
+      },
+      "investigation": {
+        "question": "Find the oxygen and both hydrogens of water. Where could a second water molecule approach to form a hydrogen bond?",
+        "answer": "A hydrogen of the second molecule can approach the first molecule’s oxygen. The two bonds drawn within one water molecule are covalent. The viewer shows only one molecule, so you have to imagine its neighbor."
       }
     },
     {
@@ -141,6 +157,11 @@
         "unit": "times",
         "method": "powers",
         "start": "Each drop of one pH unit means a tenfold increase in hydrogen ion activity. Count the steps from 7 to 4."
+      },
+      "lab": "ph",
+      "investigation": {
+        "question": "Keep A at pH 7. Change B from pH 6 to pH 6.7. Which sample has higher activity, and by what factor?",
+        "answer": "At pH 6, B has ten times the activity of A. At pH 6.7 the ratio is 10 raised to 0.3, about 2. The lower pH still belongs to B."
       }
     },
     {
@@ -176,6 +197,11 @@
         "unit": "chains",
         "method": "counting",
         "start": "Choosing the position of the single B fixes the rest of the chain. Reading direction matters here."
+      },
+      "lab": "contacts",
+      "investigation": {
+        "question": "Trace the chain in order from point 1 to point 6. Which distant positions appear next to each other in the folded shape?",
+        "answer": "The first and last positions are neighbors in space. The contact table marks 1 with 6 even at a cutoff of 1.1. A chain’s sequence alone does not specify all its spatial neighbors."
       }
     },
     {
@@ -209,6 +235,15 @@
         "unit": "units per litre",
         "method": "averages",
         "start": "Multiply each concentration by its volume to get an amount. Pool amounts, then divide by the total volume."
+      },
+      "lab": "scale",
+      "investigation": {
+        "question": "Imagine 24 particles in a cube. Change the edge from 2 to 4 µm without adding particles. How does their concentration change?",
+        "answer": "The volume grows from 8 to 64 µm³. The concentration falls from 3 to 0.375 particles per cubic micrometre. Doubling the edge divides concentration by eight.",
+        "trial": {
+          "values": [2, 32],
+          "step": 0
+        }
       }
     }
   ]

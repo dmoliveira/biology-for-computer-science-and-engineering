@@ -40,6 +40,15 @@
         "unit": "spikes per second",
         "method": "rates",
         "start": "Divide the number of spikes by the observed fraction of a second. A per-second rate will exceed the short-window count."
+      },
+      "lab": "signal",
+      "investigation": {
+        "question": "Suppose a receptor supplies input of 1 or 2 per tick. At threshold 13, can a silent output distinguish no stimulus from a weak one?",
+        "answer": "Input of 1 gives no spikes. At 2 there are eleven. A silent output alone cannot distinguish zero from some weaker inputs. The model starts after the conversion of a stimulus into a signal.",
+        "trial": {
+          "values": [1, 13],
+          "step": 0
+        }
       }
     },
     {
@@ -74,6 +83,10 @@
           "More blur before detection",
           "Pooling every receptor into one value"
         ]
+      },
+      "investigation": {
+        "question": "Move from four to eight sensors on a strip with four cycles. Can the same stripes give a uniform or an alternating pattern?",
+        "answer": "Four sensors all read 100. Eight at phase zero alternate between 100 and 0. The grid represents sampling on a retina. It omits the optics that form the image."
       }
     },
     {
@@ -108,6 +121,14 @@
           "6 samples per millimetre",
           "4 samples per millimetre"
         ]
+      },
+      "investigation": {
+        "question": "At eight sensors and four cycles, turn the phase from 0° to 90°. What does the sensor row report even though the stripes remain?",
+        "answer": "The readings change from alternating 100 and 0 to a uniform 50. Each sensor now lands halfway between a light and a dark extreme.",
+        "trial": {
+          "values": [4, 8, 0],
+          "step": 0
+        }
       }
     },
     {
@@ -141,6 +162,14 @@
         "unit": "Hz",
         "method": "rates",
         "start": "Convert the period to seconds and take its reciprocal to find the number of cycles per second."
+      },
+      "investigation": {
+        "question": "With sixteen sensors, compare two and four cycles. How many sensors span one cycle? How does this analogy differ from hearing?",
+        "answer": "Two cycles give eight sensors per cycle. Four give four. Here the labels indicate locations on a strip. In the cochlea, location along the membrane helps distinguish sound frequencies.",
+        "trial": {
+          "values": [2, 16, 0],
+          "step": 0
+        }
       }
     },
     {
@@ -174,6 +203,14 @@
         "unit": "channels",
         "method": "counting",
         "start": "Every four input channels form one output. Count how many whole groups fit into the array."
+      },
+      "investigation": {
+        "question": "Imagine each pair of neighboring sensors feeds one output that averages their readings. At eight sensors and phase zero, how much contrast would remain?",
+        "answer": "Each pair contains a 100 and a 0. Every average is 50, leaving no contrast across the four outputs. A larger receptive field can obscure fine detail even when the individual sensors resolve it.",
+        "trial": {
+          "values": [4, 8, 0],
+          "step": 0
+        }
       }
     },
     {
@@ -207,6 +244,11 @@
         "unit": "degrees",
         "method": "products",
         "start": "Multiply the bias per second by elapsed seconds. The time units cancel and leave degrees."
+      },
+      "lab": "signal",
+      "investigation": {
+        "question": "Imagine a sensor reports a movement using the first spike. With the same threshold, which input gives an earlier report, 2 or 4?",
+        "answer": "The first spikes occur at ticks 9 and 4, respectively. A faster response alone says little about balance. A model of head movement would also need the direction and type of motion."
       }
     }
   ]

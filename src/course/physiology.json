@@ -39,6 +39,14 @@
         "unit": "J",
         "method": "balance",
         "start": "Write an arrow for heat entering storage and another for heat leaving. If the outward arrow is larger the change is negative."
+      },
+      "investigation": {
+        "question": "Start eight units above the target. Set gain to zero, then to 0.5 with immediate response. What does a working effector change?",
+        "answer": "With zero gain the error stays at 8. At 0.5 the first two corrections reduce it to 4 and 2. A sensor can report an error even when an effector does nothing.",
+        "trial": {
+          "values": [0, 0],
+          "step": 0
+        }
       }
     },
     {
@@ -72,6 +80,15 @@
         "unit": "flow units",
         "method": "rates",
         "start": "Parallel paths share the same pressure drop. Compute the flow in one path and add three equal contributions."
+      },
+      "lab": "circulation",
+      "investigation": {
+        "question": "Keep the pressure drop at 12. Compare two parallel paths with resistances 3 and 6. Which carries more flow?",
+        "answer": "Both paths experience a drop of 12. Path A carries 12 ÷ 3 = 4 units and B carries 12 ÷ 6 = 2 units. In parallel the flows add to 6.",
+        "trial": {
+          "values": [12, 3, 6, 0],
+          "step": 0
+        }
       }
     },
     {
@@ -106,6 +123,15 @@
         "unit": "units per second",
         "method": "products",
         "start": "Write the area and pressure changes as multiplicative factors. Apply both factors to the original rate."
+      },
+      "lab": "diffusion",
+      "investigation": {
+        "question": "Compare the left and right counts after 500 steps. If the dots stood for one gas, which missing measurement would let you discuss partial pressure?",
+        "answer": "The counts are 183 and 57. The walk represents a concentration imbalance in equal volumes. To infer partial pressure in a gas mixture, you would also need the gas fraction and the total pressure.",
+        "trial": {
+          "values": [15, 42],
+          "step": 500
+        }
       }
     },
     {
@@ -140,6 +166,15 @@
         "unit": "minutes",
         "method": "powers",
         "start": "Halve 64 repeatedly until you reach 4. Divide the elapsed time by the number of halvings."
+      },
+      "lab": "messages",
+      "investigation": {
+        "question": "The short pulse stops contributing after tick 1. At 50% retention, how long does the stock take to halve from its peak?",
+        "answer": "It peaks at 6 on tick 2, then reads 3 at tick 3. With no further input the half-life is one tick. The model describes persistence and gives no time in minutes or hours.",
+        "trial": {
+          "values": [0, 50, 2],
+          "step": 0
+        }
       }
     },
     {
@@ -174,6 +209,14 @@
         "unit": "error units",
         "method": "steps",
         "start": "The new error is the old error times (1 − gain). Update three times, keeping the sign at every step."
+      },
+      "investigation": {
+        "question": "Keep the response immediate. If gain rises from 0.5 to 1.5, how do the first two corrections change?",
+        "answer": "The two traces are 8, 4, 2 and 8, −4, 2. Both cut the magnitude in half per tick. The larger gain crosses the target on each step.",
+        "trial": {
+          "values": [0.5, 0],
+          "step": 0
+        }
       }
     },
     {
@@ -207,6 +250,15 @@
         "unit": "days",
         "method": "errors",
         "start": "Compare elapsed times measured from each curve’s own starting point. Subtract the shorter interval from the longer one."
+      },
+      "lab": "messages",
+      "investigation": {
+        "question": "Show two pulses with 50% retention. Compare protein at ticks 1 and 5. Does a larger second response require a change in the response rule?",
+        "answer": "Tick 1 gives 4 and tick 5 gives 4.75. A remainder from the first pulse explains the larger reading. Demonstrating immune memory would require evidence about the responding immune cells as well.",
+        "trial": {
+          "values": [2, 50, 5],
+          "step": 0
+        }
       }
     }
   ]

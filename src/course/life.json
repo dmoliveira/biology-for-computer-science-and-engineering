@@ -41,6 +41,14 @@
           "False negative",
           "Correct detection"
         ]
+      },
+      "investigation": {
+        "question": "Imagine a cube that doubles in size. Set the edge to 2 and then 4 µm. Is growth alone sufficient evidence of life?",
+        "answer": "The volume rises from 8 to 64 cubic micrometres. A growing crystal could do that too. To argue for life, look for processes such as energy use, regulation and inherited information.",
+        "trial": {
+          "values": [2, 32],
+          "step": 0
+        }
       }
     },
     {
@@ -75,6 +83,11 @@
         "unit": "units per hour",
         "method": "rates",
         "start": "Find the hourly loss for each group of leaves separately. Add the two rates at the end."
+      },
+      "lab": "leaf",
+      "investigation": {
+        "question": "Keep a pore half open and move humidity from 25% to 75%. What happens to the water released by ten identical pores?",
+        "answer": "One pore loses 3.75 units at first and 1.25 units later. Ten independent copies would lose 37.5 and 12.5. In a real canopy the pores can affect one another’s humidity."
       }
     },
     {
@@ -109,6 +122,10 @@
         "unit": "mm⁻¹",
         "method": "scale",
         "start": "Both faces are exposed. Add their areas before dividing by the volume. Square millimetres divided by cubic millimetres gives inverse millimetres."
+      },
+      "investigation": {
+        "question": "Double the edge from 3 to 6 µm. How does the surface available to each unit of volume change?",
+        "answer": "Area rises from 54 to 216 µm² and volume rises from 27 to 216 µm³. Each unit of volume now has half as much surface. The ratio falls from 2 to 1 per micrometre."
       }
     },
     {
@@ -143,6 +160,11 @@
         "unit": "minutes",
         "method": "rates",
         "start": "How many minutes of outflow would add up to the full volume? Divide the stock by the flow rate."
+      },
+      "lab": "leaf",
+      "investigation": {
+        "question": "Suppose the roots supply 3 water units during this interval. With the pore half open, what change in stored water follows at 25% and at 75% humidity?",
+        "answer": "At 25% humidity the leaf loses 3.75 units, so the stock changes by −0.75. At 75% humidity it loses 1.25, so storage rises by 1.75. This assumes no other flows."
       }
     },
     {
@@ -176,6 +198,11 @@
         "unit": "cm²",
         "method": "errors",
         "start": "Pair each prediction with its own measurement. Keep the sign when averaging the three differences."
+      },
+      "lab": "prediction",
+      "investigation": {
+        "question": "A student claims that a seasonal model always predicts better. Look at sites A and D. Can one of them overturn the claim?",
+        "answer": "On A the seasonal error is about 2.06 versus 3.91 for the baseline. On D the seasonal error is 4.88 versus 2.00. One counterexample is enough to reject the word “always”."
       }
     },
     {
@@ -209,6 +236,15 @@
         "unit": "µm",
         "method": "scale",
         "start": "Start with micrometres per pixel on the reference bar. Use that same conversion for the object."
+      },
+      "lab": "pixels",
+      "investigation": {
+        "question": "Use the reference mask. Each square spans 0.1 mm on a side. How many squares cover the wing? What area do they represent?",
+        "answer": "The outline covers 406 squares. One square has area 0.1 × 0.1 = 0.01 mm². The total is 4.06 mm². Enlarging the picture leaves this calibration intact.",
+        "trial": {
+          "values": [170, 0, 2],
+          "step": 0
+        }
       }
     }
   ]

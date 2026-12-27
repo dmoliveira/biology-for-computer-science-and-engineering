@@ -40,6 +40,10 @@
         "unit": "kJ",
         "method": "balance",
         "start": "Subtract the work and the increase in storage from incoming energy. Everything remaining must leave as heat."
+      },
+      "investigation": {
+        "question": "The first transfer sends 200 of 1,000 units onward. How many units remain after a second transfer of 10%? Where could the rest go?",
+        "answer": "The top level receives 20 units. Of the original 1,000, the other 980 can include energy in material left uneaten, waste or energy dispersed as heat. The model gives no breakdown."
       }
     },
     {
@@ -73,6 +77,10 @@
         "unit": "events",
         "method": "balance",
         "start": "Try whole event counts in 17 − 6 × count. Stop when the result first crosses below zero."
+      },
+      "investigation": {
+        "question": "Compare 20% followed by 10% with the reverse order. What does a ledger of positive transfers omit about energy coupling?",
+        "answer": "Both orders deliver 20 units. A coupling calculation instead needs signed free-energy changes and a mechanism that links two processes. The transfer ledger cannot establish that either reaction is favorable."
       }
     },
     {
@@ -107,6 +115,15 @@
           "Make only the forward reaction possible",
           "Remove all molecular motion"
         ]
+      },
+      "lab": "signal",
+      "investigation": {
+        "question": "Start with input 1 and threshold 13. Lower the threshold to 4. How does a smaller barrier affect this toy signal?",
+        "answer": "The output rises from 0 to 20 spikes in 100 ticks. This illustrates sensitivity to a threshold. An enzyme changes the activation barrier of a reaction, whereas the spike model holds a signal and resets it.",
+        "trial": {
+          "values": [1, 13],
+          "step": 0
+        }
       }
     },
     {
@@ -141,6 +158,11 @@
         "unit": "percent",
         "method": "percent",
         "start": "Remove the protons using other paths from the total. The original total is still the denominator."
+      },
+      "lab": "pond",
+      "investigation": {
+        "question": "Set surface gain to 8 and respiration to 2. At 4 m gross gain equals loss. Does that mean respiration has stopped?",
+        "answer": "Both rates are 2 units per hour. Their difference is zero even though both processes continue. A net carbon reading cannot tell you how many protons crossed a membrane."
       }
     },
     {
@@ -175,6 +197,11 @@
         "unit": "carbon units",
         "method": "balance",
         "start": "Count both intervals of respiration as carbon leaving the plant. Only daylight fixation adds carbon here."
+      },
+      "lab": "leaf",
+      "investigation": {
+        "question": "Set light to zero while keeping the pore open. Which model outputs become zero? What process might still release carbon dioxide?",
+        "answer": "The modeled carbon gain falls to zero. Water loss stays at 3.75 units because the pore is held half open. Respiration can still release carbon dioxide and is outside this two-rate model."
       }
     },
     {
@@ -208,6 +235,11 @@
         "unit": "percent",
         "method": "percent",
         "start": "Divide work delivered by chemical energy used. The result is a fraction until you multiply by 100."
+      },
+      "lab": "lever",
+      "investigation": {
+        "question": "A stationary joint balances a torque of 3 N·m. Is it doing external mechanical work? What if it turned through one radian at the same torque?",
+        "answer": "The stationary joint has zero angular displacement and does no external work. One radian at constant torque would require 3 J of work. Holding a pose can still cost metabolic energy."
       }
     }
   ]

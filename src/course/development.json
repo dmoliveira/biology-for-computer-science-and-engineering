@@ -41,6 +41,14 @@
         "unit": "volume units",
         "method": "powers",
         "start": "Each complete round doubles the cell count while total volume stays fixed. Divide the total volume by the final count."
+      },
+      "investigation": {
+        "question": "Start with one cell of volume 800. Advance to four divisions. How many cells are present? Does each division double the population?",
+        "answer": "There are five present cells. Each event replaces one cell with two, adding one. Only a round in which every current cell divides would double the whole population.",
+        "trial": {
+          "values": [0, 800],
+          "step": 0
+        }
       }
     },
     {
@@ -74,6 +82,14 @@
         "unit": "cells",
         "method": "counting",
         "start": "In one division a parent leaves the active list and two daughters join it. Apply this net change once per event."
+      },
+      "investigation": {
+        "question": "After four divisions, which ancestor is shared most recently by E and I? What about E and F?",
+        "answer": "I descends from D, which shares parent B with E. F descends from C. E and F share A, one step farther back than B.",
+        "trial": {
+          "values": [4, 800],
+          "step": 0
+        }
       }
     },
     {
@@ -108,6 +124,10 @@
           "The direct gap between edges",
           "The radius of the curved strip"
         ]
+      },
+      "investigation": {
+        "question": "At three divisions, sketch E, D, F and G as a flat sheet. Could you fold the sheet into a tube without changing any entry in the table?",
+        "answer": "Yes. The four surviving cells and their parents can remain the same. A lineage records descent. To follow a fold you would need cell positions, boundaries and neighbors."
       }
     },
     {
@@ -142,6 +162,11 @@
           "Equal sampling times",
           "Identical labels on the image axes"
         ]
+      },
+      "lab": "messages",
+      "investigation": {
+        "question": "Compare short and long pulses at tick 4. Could two cells with the same genome carry different amounts of a protein?",
+        "answer": "The short pulse leaves 1.5 units and the long pulse leaves 7.5 at 50% retention. A change in expression over time could produce that difference. The trace alone cannot identify a cell type."
       }
     },
     {
@@ -174,6 +199,14 @@
         "unit": "%",
         "method": "percent",
         "start": "Use the full head-to-tail length as your denominator. Express the fraction from the head as a percentage."
+      },
+      "investigation": {
+        "question": "At four divisions, locate the two descendants of D. Can the parent table tell which one lies closer to the head of an embryo?",
+        "answer": "H and I share parent D. The tree’s layout shows ancestry. To place either cell along a body axis you need spatial observations tied to an orientation.",
+        "trial": {
+          "values": [4, 800],
+          "step": 0
+        }
       }
     },
     {
@@ -208,6 +241,14 @@
         "unit": "mm",
         "method": "balance",
         "start": "Sum the body and tail lengths at each time point. Subtract the initial total from the final total."
+      },
+      "investigation": {
+        "question": "Compare the records at divisions two and four. Could the same count of present cells describe two very different stages of a body plan?",
+        "answer": "The counts grow from three to five. Even at a fixed count the model permits many shapes. To describe a transformation, record the arrangement and function of tissues across stages.",
+        "trial": {
+          "values": [2, 800],
+          "step": 0
+        }
       }
     }
   ]

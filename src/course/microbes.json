@@ -44,6 +44,11 @@
         "unit": "µm",
         "method": "scale",
         "start": "Use the scale bar to convert one pixel to a length. Then count the pixels across the cell."
+      },
+      "lab": "pixels",
+      "investigation": {
+        "question": "A diatom spans 36 pixels in an image with a 5 µm bar spanning 20 pixels. How long is it? Could the wing grid resolve that shape?",
+        "answer": "The organism spans 36 × 5 ÷ 20 = 9 µm. The wing grid uses 0.1 mm per pixel, or 100 µm. That pixel size is too coarse to resolve the diatom’s shape."
       }
     },
     {
@@ -77,6 +82,14 @@
         "unit": "%",
         "method": "percent",
         "start": "Add the two sources to find the denominator for the percentage."
+      },
+      "investigation": {
+        "question": "Set the depth to zero. What happens to the net rate when light-driven gain falls from 8 to 2 units per hour? What does the model assume about the carbon source?",
+        "answer": "The net rate falls from +6 to zero. This model represents photosynthetic carbon gain with a fixed respiratory cost. A cell that uses organic carbon could have another input.",
+        "trial": {
+          "values": [2, 8, 2, 0],
+          "step": 0
+        }
       }
     },
     {
@@ -110,6 +123,14 @@
         "unit": "units",
         "method": "powers",
         "start": "Divide the depth by the half-depth to count how many times to halve the starting value."
+      },
+      "investigation": {
+        "question": "With a half-depth of 2 m, compare the light fractions at 2 and 6 m. How many halvings separate those two readings?",
+        "answer": "At 2 m half the surface light remains. At 6 m one eighth remains. The two additional halvings reduce the first reading to one quarter of its value.",
+        "trial": {
+          "values": [2, 8, 2, 2],
+          "step": 0
+        }
       }
     },
     {
@@ -143,6 +164,10 @@
         "unit": "units/h",
         "method": "balance",
         "start": "Treat gross gain as a positive input and respiration as an output over the same hour."
+      },
+      "investigation": {
+        "question": "At the starting settings find the balance depth. Increase respiration from 2 to 4 units per hour. Which way does the balance move?",
+        "answer": "At 4 m one quarter of the surface gain remains, giving 2 units per hour. With the larger loss, half the surface gain is needed. That happens at 2 m."
       }
     },
     {
@@ -177,6 +202,11 @@
         "unit": "units",
         "method": "balance",
         "start": "Use the microbes as your boundary. Count respiration and grazing as two separate losses."
+      },
+      "lab": "flow",
+      "investigation": {
+        "question": "Compare the initial pyramid with one in which the first transfer falls to 10%. Which route for material is missing from this simple food web?",
+        "answer": "The top receives 20 units at first and 10 after the change. The diagram lacks a route from discarded material to microbes and their grazers. Some material can reenter a food web by that route."
       }
     },
     {
@@ -210,6 +240,14 @@
         "unit": "units",
         "method": "products",
         "start": "Find the amount gained or lost in each interval before adding the signed amounts."
+      },
+      "investigation": {
+        "question": "Compare one hour at the surface and one at 4 m with two hours at 2 m. Which route gives the greater gain?",
+        "answer": "The surface rate is +6 and the 4 m rate is zero. The two-hour total is 6 units. Two hours at 2 m give 4 units. The light curve bends, so the mean depth need not give the mean gain.",
+        "trial": {
+          "values": [2, 8, 2, 0],
+          "step": 0
+        }
       }
     }
   ]

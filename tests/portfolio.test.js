@@ -46,6 +46,15 @@ test("Each year offers six projects, cross-module questions and only related lab
   }
 });
 
+test("An earlier evolution portfolio can still replay a cell lineage", () => {
+  const st = fresh();
+  st.portfolio.choices[2] = "evolution";
+  st.portfolio.entries.evolution = {
+    trial: { lab: "lineage", values: [4, 800], step: 0 },
+  };
+  assert.deepEqual(restore(st).portfolio, st.portfolio);
+});
+
 test("A portfolio excludes private work, unselected reflections and other lab trials", async () => {
   const st = fresh();
   st.notes["life-1"] = "Private lesson";

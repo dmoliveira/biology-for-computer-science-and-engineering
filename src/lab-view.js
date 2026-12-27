@@ -38,7 +38,7 @@ function controls(id, lab) {
 export async function mountLab(
   host,
   id,
-  { getTrials, setTrials, notify, copy },
+  { getTrials, setTrials, notify, copy, start = defaults(id) },
 ) {
   const lab = labs[id];
   let data;
@@ -51,7 +51,7 @@ export async function mountLab(
       host.innerHTML =
         '<p role="alert">The field table could not load. Check your connection and retry.</p><button class="btn secondary">Retry</button>';
       host.querySelector("button").onclick = () =>
-        mountLab(host, id, { getTrials, setTrials, notify, copy });
+        mountLab(host, id, { getTrials, setTrials, notify, copy, start });
       return;
     }
     if (!host.isConnected) return;
@@ -181,7 +181,7 @@ export async function mountLab(
   };
   host.querySelector("form").onreset = (e) => {
     e.preventDefault();
-    load(defaults(id));
+    load(start);
   };
   host.oninput = () => {
     stop();
@@ -273,6 +273,6 @@ export async function mountLab(
   } catch {
     notify("Invalid lab settings. Showing the starting example.");
   }
-  load(run || defaults(id));
+  load(run || start);
   compare();
 }

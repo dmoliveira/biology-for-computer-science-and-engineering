@@ -2,7 +2,7 @@ import { blankPortfolio, readPortfolio } from "./portfolio-data.js";
 import { restoreWorkshops } from "./workshop-data.js";
 import { readMath } from "./math-state.js";
 import { cases } from "./cases.js";
-import { trialRecords } from "./trials.js";
+import { runKey, trialRecords } from "./trials.js";
 import m1 from "./course/life.json" with { type: "json" };
 import m2 from "./course/chemistry.json" with { type: "json" };
 import m3 from "./course/cells.json" with { type: "json" };
@@ -61,30 +61,12 @@ for (const m of modules) {
   m.term ??= Math.ceil(m.number / 2);
 }
 export const lessons = modules.flatMap((m) => m.lessons);
-const specialized = {
-  "chemistry-4": "ph",
-  "cells-4": "osmosis",
-  "plants-3": "osmosis",
-  "physiology-2": "circulation",
-  "ecology-6": "seasons",
-  "systems-6": "euler",
-  "data-6": "penguins",
-  "data-3": "penguins",
-  "energy-5": "leaf",
-  "energy-6": "lever",
-  "evolution-5": "trees",
-  "heredity-2": "messages",
-  "inference-3": "iris",
-  "life-6": "pixels",
-  "plants-6": "seasons",
-  "conservation-4": "feedback",
-  "conservation-6": "penguins",
-  "motion-6": "scale",
-  "senses-1": "signal",
-  "senses-2": "sampling",
-  "senses-5": "sampling",
-};
-export const labFor = (l) => specialized[l.id] ?? findModule(l.id).lab;
+export const labFor = (l) => l.lab ?? findModule(l.id).lab;
+export function lessonLab(l) {
+  const path = "lab/" + labFor(l) + "/" + l.id;
+  const { trial } = l.investigation;
+  return trial ? path + "?run=" + runKey(trial) : path;
+}
 export const projectLabs = (m) => [
   ...new Set([m.lab, ...m.lessons.map(labFor), ...(m.relatedLabs ?? [])]),
 ];

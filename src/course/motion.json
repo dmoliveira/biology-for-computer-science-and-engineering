@@ -41,6 +41,10 @@
         "unit": "N",
         "method": "balance",
         "start": "Represent the upward force by a positive value and the downward force by a negative one. Add the signed forces."
+      },
+      "investigation": {
+        "question": "Find the downward load and the angled pull. What force is missing from the diagram if the whole lever is to stay at rest?",
+        "answer": "At 90° the muscle pulls up with 50 N and the 10 N load pulls down. The pivot must exert 40 N downward to balance forces. Its line of action passes through the pivot, so it contributes no torque there."
       }
     },
     {
@@ -74,6 +78,10 @@
         "unit": "N·m",
         "method": "products",
         "start": "Convert the perpendicular moment arm from centimetres to metres before multiplying by force."
+      },
+      "investigation": {
+        "question": "Keep the attachment at 6 cm. Reduce the angle from 90° to 30°. How does the effective moment arm change?",
+        "answer": "The perpendicular arm changes from 6 to 3 cm. The same 3 N·m torque then requires 100 N instead of 50 N. The attachment itself stays at 6 cm."
       }
     },
     {
@@ -107,6 +115,10 @@
         "unit": "N",
         "method": "products",
         "start": "Balance the two opposing torque magnitudes. The same distance unit can be used on both sides."
+      },
+      "investigation": {
+        "question": "Double the attachment radius from 6 to 12 cm at 90°. Which pull balances a 10 N load at 30 cm?",
+        "answer": "The load torque remains 3 N·m. The new arm is 0.12 m. Dividing 3 by 0.12 gives a balancing pull of 25 N, half the original value."
       }
     },
     {
@@ -140,6 +152,10 @@
         "unit": "W",
         "method": "rates",
         "start": "Power is energy transferred per unit time. A joule per second is one watt."
+      },
+      "investigation": {
+        "question": "Use the displayed torque for a hypothetical turn through half a radian in 0.25 s. What are the work and average power?",
+        "answer": "At a constant torque of 3 N·m, the work is 3 × 0.5 = 1.5 J. The average power is 1.5 ÷ 0.25 = 6 W. This calculation adds motion to an otherwise static model."
       }
     },
     {
@@ -173,6 +189,15 @@
         "unit": "N per m²",
         "method": "rates",
         "start": "Divide weight in newtons by wing area in square metres. Here the area is smaller than one square metre."
+      },
+      "lab": "scale",
+      "investigation": {
+        "question": "Use the cube as a scaling exercise. If a bird’s weight follows volume and its wing area follows surface area, what happens to wing loading when length doubles?",
+        "answer": "Volume increases eightfold and area fourfold. Weight per wing area therefore doubles. This uses geometric similarity and constant density. The cube itself is only a way to compare exponents.",
+        "trial": {
+          "values": [2, 32],
+          "step": 0
+        }
       }
     },
     {
@@ -206,6 +231,15 @@
         "unit": "times",
         "method": "scale",
         "start": "Both dimensions of a patch of wing grow by the same factor. Multiply the two length factors for the area factor."
+      },
+      "lab": "scale",
+      "investigation": {
+        "question": "Change the edge from 2 to 6. If a flying animal kept the same shape, which factor would describe the increase in its weight per unit of wing area?",
+        "answer": "Area grows by a factor of nine and volume by 27. Under constant density the loading rises by a factor of three. Different wing proportions would change that prediction.",
+        "trial": {
+          "values": [2, 32],
+          "step": 0
+        }
       }
     }
   ]

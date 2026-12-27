@@ -40,6 +40,10 @@
           "Which neurons share a connection",
           "How many input nodes there are"
         ]
+      },
+      "investigation": {
+        "question": "With input 2 and threshold 13, where is the first spike? Which parts of a neuron would you need to model propagation?",
+        "answer": "The first spike arrives at tick 9. The model keeps one signal value. A propagation model needs a path along the axon and a way to pass activity between successive positions."
       }
     },
     {
@@ -74,6 +78,10 @@
         "unit": "mV",
         "method": "balance",
         "start": "Swapping the two terms in a difference reverses its sign while preserving its magnitude."
+      },
+      "investigation": {
+        "question": "Read the signals at ticks 1 and 2. If each tick adds two units, where did the missing 0.16 go?",
+        "answer": "Tick 1 gives 2. Only 92% remains at tick 2, so 1.84 + 2 gives 3.84. The decay term removes 0.16. The units in this toy trace have no millivolt calibration."
       }
     },
     {
@@ -108,6 +116,10 @@
         "unit": "spikes per second",
         "method": "rates",
         "start": "One second contains 1,000 milliseconds. Count how many minimum intervals fit in one second for a sustained train."
+      },
+      "investigation": {
+        "question": "Read the first two spike times. After the first spike, how quickly can the signal build again? Does the trace include a separate refractory clock?",
+        "answer": "Spikes appear at ticks 9 and 18. The reset sends the internal value to zero, and input resumes at the next tick. A separate refractory period would require an additional rule."
       }
     },
     {
@@ -141,6 +153,14 @@
         "unit": "model units",
         "method": "balance",
         "start": "Sum the two positive inputs and then include the negative input. There is no extra loss in this interval."
+      },
+      "investigation": {
+        "question": "A source delivers 1 unit per tick. Add an equal source by increasing input from 1 to 2. Does doubling the input simply double the spike count?",
+        "answer": "At threshold 13 the count rises from zero to eleven. The threshold gives a nonlinear response. In a real cell, the timing and location of each input can also matter.",
+        "trial": {
+          "values": [1, 13],
+          "step": 0
+        }
       }
     },
     {
@@ -175,6 +195,10 @@
         "unit": "spikes per second",
         "method": "rates",
         "start": "Use the duration of the burst in seconds. Exclude the later silence from this particular rate."
+      },
+      "investigation": {
+        "question": "Keep input at 2. At thresholds of 13 and 20, how many spikes occur in 100 ticks? How long is the first interval between spikes?",
+        "answer": "At 13 there are eleven spikes with an interval of nine ticks. At 20 there are five with an interval of twenty ticks. The recorded rate and interval answer different questions."
       }
     },
     {
@@ -208,6 +232,10 @@
         "unit": "ms",
         "method": "rates",
         "start": "Distance divided by speed gives seconds. Convert to milliseconds before adding the other delays."
+      },
+      "investigation": {
+        "question": "Find the first spike at inputs of 2 and 4 with threshold 13. If both signals take three more ticks to travel, when could a receiver use both?",
+        "answer": "The first spikes occur at ticks 9 and 4. They arrive at ticks 12 and 7. A receiver that requires both has to wait until tick 12."
       }
     }
   ]

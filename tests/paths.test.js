@@ -7,6 +7,7 @@ import {
   findModule,
   findLesson,
   labFor,
+  lessonLab,
   restore,
   fresh,
 } from "../src/study.js";
@@ -36,7 +37,7 @@ test("Weekly CSV has the lessons, labs, projects and code in the chosen order", 
       }
       const last = m.lessons.at(-1);
       assert.equal(group[5][6], labs[labFor(last)].title);
-      assert.ok(group[5][7].endsWith("#lab/" + labFor(last) + "/" + last.id));
+      assert.ok(group[5][7].endsWith("#" + lessonLab(last)));
       assert.ok(group[6][7].endsWith("#code/" + m.id));
       assert.ok(group.every((r) => r[0] === m.title));
     }

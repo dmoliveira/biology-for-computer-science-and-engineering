@@ -39,6 +39,15 @@
         "unit": "cm",
         "method": "averages",
         "start": "The unit carrying equal weight is a tree. Give each of the two reported means half of the total weight."
+      },
+      "lab": "penguins",
+      "investigation": {
+        "question": "Filter to Torgersen Island. How many independent sites does this selection give you for comparing islands?",
+        "answer": "There are 51 complete pairs among 52 records on Torgersen. They represent one island. Treating them as 51 independent islands would confuse the individual bird with the site.",
+        "trial": {
+          "values": [0, 0, 0, 3, 0],
+          "step": 0
+        }
       }
     },
     {
@@ -71,6 +80,15 @@
         "unit": "units",
         "method": "averages",
         "start": "There are an even number of observations. Locate the two middle values in the sorted list and average just those two."
+      },
+      "lab": "iris",
+      "investigation": {
+        "question": "Sort the 50 versicolor petal lengths. Compare the most common value with the median. Do they mark the same length?",
+        "answer": "The most common length is 4.5 cm, with seven flowers. The two middle observations are 4.3 and 4.4 cm. Their average is 4.35 cm, so the mode and median differ.",
+        "trial": {
+          "values": [2, 4.5, 1],
+          "step": 0
+        }
       }
     },
     {
@@ -104,6 +122,11 @@
         "unit": "kg",
         "method": "averages",
         "start": "Reconstruct the total mass of each group. Pool the masses, then divide by the total number of birds."
+      },
+      "lab": "penguins",
+      "investigation": {
+        "question": "Compare flipper length and mass for all species, then for Adélie alone. Which potential confounder have you held fixed?",
+        "answer": "The correlation falls from about 0.87 to 0.47. Restricting the comparison to Adélie holds species fixed. The remaining association can still reflect other differences between birds."
       }
     },
     {
@@ -137,6 +160,14 @@
         "unit": "counts",
         "method": "errors",
         "start": "Find the absolute distance from 5 for each count. Include the exact match when dividing by the number of predictions."
+      },
+      "investigation": {
+        "question": "Hold out site D. What would go wrong if the seasonal averages included its observations? Which prediction is better on the untouched site?",
+        "answer": "The seasonal mean would partly depend on the outcome it is supposed to predict. On the held-out site, the baseline error is 2.00 and the seasonal error is about 4.88.",
+        "trial": {
+          "values": [3],
+          "step": 0
+        }
       }
     },
     {
@@ -171,6 +202,10 @@
           "Whether the original file has the same bytes",
           "Which font the chart used"
         ]
+      },
+      "investigation": {
+        "question": "Change the test site from A to C and record both errors. Which detail belongs in a report that someone else could reproduce?",
+        "answer": "At A the seasonal model improves on the baseline. At C both errors round to 4.56. Record the held-out site, the training rule and the loss measure alongside the data."
       }
     },
     {
@@ -204,6 +239,11 @@
         "unit": "birds",
         "method": "sets",
         "start": "Every complete row also qualifies for the paired plot. Subtract the size of that subset from the larger set."
+      },
+      "lab": "penguins",
+      "investigation": {
+        "question": "Start with all years and then restrict the display to 2008. What fraction of the selected records has both measurements in each case?",
+        "answer": "Across all years, 342 of 344 are complete for these two variables. In 2008 all 114 are complete. Changing the variables can change the definition of a complete pair."
       }
     }
   ]

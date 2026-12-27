@@ -41,6 +41,10 @@
         "unit": "species",
         "method": "sets",
         "start": "Count distinct species with at least one observation. Each such species contributes one, regardless of abundance."
+      },
+      "investigation": {
+        "question": "Take one fish from A and count it as species C instead. Does total abundance change? How does richness respond?",
+        "answer": "The counts become 8, 1, 1 and 0. Total abundance remains ten. Richness rises from two to three because another species is represented."
       }
     },
     {
@@ -74,6 +78,10 @@
         "unit": "index units",
         "method": "chance",
         "start": "For each species square its proportion for two independent draws. Add the squares and take the complement."
+      },
+      "investigation": {
+        "question": "Compare a 9-to-1 sample with a 5-to-5 sample. What is the probability of two draws of the same species in each?",
+        "answer": "Subtract the displayed different-species probability from 100%. The results are 82% and 50%. Both samples contain exactly two species."
       }
     },
     {
@@ -107,6 +115,14 @@
         "unit": "index units",
         "method": "sets",
         "start": "Compute the union by adding both site counts and subtracting the overlap once. Divide the shared count by the union."
+      },
+      "investigation": {
+        "question": "Compare species A and B in one reef with B and C in a second. Give each present species five fish. Can the two diversity scores tell you how much the reefs overlap?",
+        "answer": "Each reef has a diversity score of 50%. Only B occurs in both, while A, B and C form the union. Jaccard similarity is one third. The score alone loses species identity.",
+        "trial": {
+          "values": [5, 5, 0, 0],
+          "step": 0
+        }
       }
     },
     {
@@ -140,6 +156,15 @@
         "unit": "species",
         "method": "steps",
         "start": "Set arrival rate equal to loss rate. Collect the two terms containing S on one side."
+      },
+      "lab": "feedback",
+      "investigation": {
+        "question": "Imagine a difference between current and target counts. At gain one, can the delayed response produce an apparent recovery followed by another deficit?",
+        "answer": "At tick 1 the error reaches zero. At ticks 2 and 3 it is −8. A zero error means the target was reached. Local extinction would require a count of zero and a population model.",
+        "trial": {
+          "values": [1, 1],
+          "step": 0
+        }
       }
     },
     {
@@ -174,6 +199,11 @@
         "unit": "groups",
         "method": "sets",
         "start": "Erase C and all edges touching C. An isolated surviving node is a connected group of size one."
+      },
+      "lab": "contacts",
+      "investigation": {
+        "question": "Treat the six points as habitat patches with a corridor for each contact. Can patch 1 reach patch 4 indirectly at 1.1? What changes at 1.8?",
+        "answer": "At 1.1 there is a route through 2 and 3. At 1.8 all 15 pairs have direct links. A connected graph gives possible routes. You would need movement observations to estimate actual transfers."
       }
     },
     {
@@ -207,6 +237,15 @@
         "unit": "%",
         "method": "chance",
         "start": "Compute the chance of missing the species on one visit, then multiply that probability by itself."
+      },
+      "lab": "penguins",
+      "investigation": {
+        "question": "Start with Gentoo on Biscoe. Switch to Torgersen. What does an empty selection tell you about the chance of detecting a bird?",
+        "answer": "The Torgersen filter returns no Gentoo records. Biscoe has Gentoo observations. This table lacks a series of documented searches with failures and successes, so it cannot estimate detection probability.",
+        "trial": {
+          "values": [0, 0, 3, 1, 0],
+          "step": 0
+        }
       }
     }
   ]
