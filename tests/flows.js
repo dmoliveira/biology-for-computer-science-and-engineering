@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { key, findLesson, choices, tracks } from "../src/study.js";
+import { films } from "../src/films.js";
 import plates from "../src/plates.json" with { type: "json" };
 
 export async function checkNavigation(page, url) {
@@ -65,7 +66,7 @@ export async function checkNavigation(page, url) {
   assert.equal(await page.locator(".labcard").count(), 3);
   await page.click('a[href="#labs/films"]');
   await page.waitForSelector(".film");
-  assert.equal(await page.locator(".film").count(), 6);
+  assert.equal(await page.locator(".film").count(), films.length);
   await go("glossary", "#glossary-input");
   await page.selectOption("#glossary-scope", "imaging");
   assert.equal(await page.locator(".term-card").count(), 6);

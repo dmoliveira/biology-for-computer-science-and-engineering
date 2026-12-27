@@ -97,4 +97,59 @@ export const films = [
       [26.7, 30.7, "On the right, where the numbers are more even."],
     ],
   },
+  {
+    name: "driftclock",
+    title: "A leaf on a 23-hour clock",
+    lesson: "rhythms-3",
+    summary:
+      "Follow a 23-hour rhythm from a morning peak through midnight. Keep the date to see the true interval.",
+    length: 32,
+    cues: [
+      [
+        0.35,
+        4.55,
+        "Suppose a leaf reaches its highest point at six in the morning.",
+      ],
+      [
+        4.9,
+        8.85,
+        "In steady light, its rhythm repeats every twenty-three hours.",
+      ],
+      [9.2, 13, "Tomorrow it peaks at five. Then four. Then three."],
+      [13.45, 16.7, "Each day, the peak comes an hour earlier."],
+      [17.1, 21, "After six cycles, the peak falls at midnight."],
+      [21.35, 25.95, "The next one is eleven that night, still on day seven."],
+      [
+        26.35,
+        31.4,
+        "Keep the date and the time. The gap is still twenty-three hours.",
+      ],
+    ],
+  },
+  {
+    name: "iris",
+    title: "Where to draw the line",
+    lesson: "inference-3",
+    summary:
+      "Compare two petal length cutoffs on 150 measured iris flowers. Count the hits and the mistakes.",
+    length: 34,
+    cues: [
+      [0.35, 3.9, "Here are a hundred and fifty iris flowers."],
+      [4.25, 8.1, "Each dot shows the length of one flower’s petal."],
+      [
+        8.5,
+        13.1,
+        "Can we spot the fifty virginica flowers using length alone?",
+      ],
+      [13.55, 17.75, "At five centimetres or more, we find forty-four."],
+      [18.1, 21.25, "Two other flowers also pass that test."],
+      [21.6, 25.25, "Raise the cutoff to five and a half centimetres."],
+      [
+        25.55,
+        30,
+        "Both false alarms disappear. So do sixteen correct matches.",
+      ],
+      [30.6, 33.5, "Which mistake would cost you more?"],
+    ],
+  },
 ];

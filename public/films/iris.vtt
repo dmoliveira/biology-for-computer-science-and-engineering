@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.900
+Here are a hundred and fifty iris flowers.
+
+00:00:04.250 --> 00:00:08.100
+Each dot shows the length of one flower’s petal.
+
+00:00:08.500 --> 00:00:13.100
+Can we spot the fifty virginica flowers using length alone?
+
+00:00:13.550 --> 00:00:17.750
+At five centimetres or more, we find forty-four.
+
+00:00:18.100 --> 00:00:21.250
+Two other flowers also pass that test.
+
+00:00:21.600 --> 00:00:25.250
+Raise the cutoff to five and a half centimetres.
+
+00:00:25.550 --> 00:00:30.000
+Both false alarms disappear. So do sixteen correct matches.
+
+00:00:30.600 --> 00:00:33.500
+Which mistake would cost you more?

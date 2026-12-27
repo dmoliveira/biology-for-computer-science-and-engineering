@@ -73,8 +73,10 @@ test("Complete course, unique IDs and all linked assets", () => {
     for (const ext of [".mp4", ".mp3", ".jpg", ".vtt"])
       assert(existsSync("public/films/" + f.name + ext));
     const captions = readFileSync("public/films/" + f.name + ".vtt", "utf8");
+    let last = 0;
     for (const [start, end, words] of f.cues) {
-      assert(start < end && end <= f.length);
+      assert(start >= last && start < end && end <= f.length);
+      last = end;
       assert(captions.includes(words));
     }
   }

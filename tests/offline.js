@@ -291,6 +291,14 @@ test(
     await page.waitForFunction(
       () => document.querySelector(".pin-map img")?.naturalWidth > 0,
     );
+    for (const name of ["iris", "driftclock"]) {
+      await page.goto(url + "#film/" + name);
+      await page.waitForSelector(".player");
+      await page.click(".player summary");
+      assert.ok(await page.locator(".player audio").isVisible());
+      const file = await page.locator(".player video").getAttribute("src");
+      assert.ok(stored.list.includes(new URL(file, scope).href));
+    }
     await page.goto(url + "#film/stripe");
     await page.waitForSelector("video");
     for (const ext of ["mp3", "mp4"]) {

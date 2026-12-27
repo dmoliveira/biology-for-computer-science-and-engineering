@@ -1,9 +1,11 @@
 // Render the short lessons locally. Requires ffmpeg and the published narration tracks.
-import { createCanvas } from "@napi-rs/canvas";
+import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { writeFileSync } from "node:fs";
 import { films } from "../src/films.js";
+import { clockPeaks, irisThreshold } from "../src/observations.js";
+import { datasets } from "./datasets.js";
 const width = 960,
   height = 540,
   fps = 24;
@@ -402,11 +404,203 @@ function reef(t) {
   );
 }
 
+// These two short films share the lab calculations and the checked-in field data.
+// Keep the lower band clear for captions.
+const peaks = clockPeaks(23, 6, 7);
+const peakTimes = [0, 9.3, 11.3, 12.4, 13.8, 15.4, 18, 22.5];
+
+function leaf(t) {
+  ctx.save();
+  ctx.translate(142, 343);
+  ctx.rotate(-0.3 - 0.45 * ease(t, 0, 3.3));
+  ctx.fillStyle = "#6cae7b";
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.bezierCurveTo(23, -116, 121, -115, 233, -55);
+  ctx.bezierCurveTo(166, 57, 67, 60, 0, 0);
+  ctx.fill();
+  ctx.fillStyle = "#32775c";
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.bezierCurveTo(63, -22, 122, -37, 233, -55);
+  ctx.bezierCurveTo(166, 57, 67, 60, 0, 0);
+  ctx.fill();
+  stroke(0, 0, 228, -54, 4, "#e4f2c9");
+  for (let i = 1; i <= 5; i++) {
+    const x = i * 34,
+      y = (-x * 54) / 228;
+    const span = 53 - Math.abs(3 - i) * 10;
+    stroke(x, y, x + 22, y - span, 2, "#e4f2c9");
+    stroke(x, y, x + 38, y + span, 2, "#e4f2c9");
+  }
+  ctx.restore();
+  stroke(142, 343, 112, 394, 8, green);
+  const tip = t < 4.8 ? "Leaf movement" : "23 hours between peaks";
+  label(tip, 292, 414, 25, green);
+}
+
+function timeDial(t, cycle) {
+  const current = peaks[cycle];
+  const x = 696,
+    y = 244,
+    radius = 123;
+  const start = Math.max(0, cycle - 1);
+  const angle = (hour) => (hour / 24 - 0.25) * Math.PI * 2;
+  const selected = 6 - start - (cycle ? ease(t, peakTimes[cycle], 0.5) : 0);
+  disk(x, y, radius + 4, green);
+  disk(x, y, radius, "#ecf4e8");
+  for (let hour = 0; hour < 24; hour++) {
+    const a = angle(hour);
+    const outer = radius - 7;
+    const inner = outer - (hour % 6 ? 7 : 16);
+    const dx = Math.cos(a),
+      dy = Math.sin(a);
+    stroke(
+      x + dx * inner,
+      y + dy * inner,
+      x + dx * outer,
+      y + dy * outer,
+      hour % 6 ? 2 : 4,
+      green,
+    );
+    if (hour % 6 === 0)
+      label(String(hour).padStart(2, "0"), x + dx * 88, y + dy * 88 + 6, 18);
+  }
+  // A fixed reference marks the first peak. The pointer moves one hour per cycle.
+  disk(x + radius, y, 8, "#ccae66");
+  const a = angle(selected);
+  stroke(x, y, x + Math.cos(a) * 69, y + Math.sin(a) * 69, 6, ochre);
+  disk(x, y, 8, ochre);
+  const clock = String(current.local).padStart(2, "0") + ":00";
+  label("Day " + current.day + "   ·   " + clock, x, 408, 30, ochre);
+  label(current.elapsed + " hours elapsed", x, 441, 21, green);
+}
+
+function driftclock(t) {
+  const cycle = peakTimes.filter((time) => t >= time).length - 1;
+  if (cycle === 0) leaf(t);
+  else {
+    box(70, 112, 430, 328, 17, "#edf4e8");
+    for (const [x, title] of [
+      [136, "Day"],
+      [262, "Peak"],
+      [411, "Elapsed"],
+    ])
+      label(title, x, 146, 20, green);
+    peaks.slice(0, cycle + 1).forEach((p, i) => {
+      const y = 182 + i * 34;
+      const active = cycle === i;
+      if (active) box(84, y - 24, 402, 32, 7, "#f7e2bb");
+      const c = active ? ochre : ink;
+      label(p.day, 136, y, 21, c);
+      label(String(p.local).padStart(2, "0") + ":00", 262, y, 21, c);
+      label(p.elapsed + " h", 411, y, 21, c);
+    });
+    if (cycle === 7) {
+      stroke(94, 380, 94, 419, 3, ochre);
+      disk(94, 380, 4, ochre);
+      disk(94, 419, 4, ochre);
+    }
+  }
+  timeDial(t, cycle);
+}
+
+const irisRows = irisThreshold(datasets.iris, 2, 5, 2);
+const irisStrict = irisThreshold(datasets.iris, 2, 5.5, 2);
+const flower =
+  process.argv.length === 2 || process.argv.includes("iris")
+    ? await loadImage("public/art/23.webp")
+    : null;
+
+function iris(t) {
+  if (t < 4.1) {
+    const scale = 1 + ease(t, 0, 4) * 0.05;
+    ctx.save();
+    ctx.translate(240, 264);
+    ctx.scale(scale, scale);
+    ctx.drawImage(flower, -188, -136, 376, 272);
+    ctx.restore();
+    label("150 flowers", 676, 234, 46, green);
+    label("Three species", 676, 284, 32);
+    label("One measurement per flower", 676, 340, 23, ochre);
+    label("Iris · R. A. Fisher (1936) · UCI · CC BY 4.0", 676, 390, 18, green);
+    return;
+  }
+  const selected = t >= 25.2 ? irisStrict : irisRows;
+  const x = (cm) => 174 + cm * 92;
+  const cutoff = 5 + 0.5 * ease(t, 22.4, 2.8);
+  const visible = t >= 13.3;
+  const target = "#644590";
+  const base = "#246e58";
+  const points = selected.groups;
+  label("Petal length (cm)", 492, 121, 21, green);
+  for (let i = 0; i <= 7; i++) {
+    stroke(x(i), 132, x(i), 355, 1.3, "#bfcdc1");
+    label(i, x(i), 379, 20);
+  }
+  if (visible) {
+    const edge = x(cutoff) - 4.6;
+    ctx.fillStyle = "#f3e4c7";
+    ctx.fillRect(edge, 133, x(7) - edge, 220);
+    ctx.save();
+    ctx.setLineDash([7, 5]);
+    stroke(edge, 131, edge, 353, 3, ochre);
+    ctx.restore();
+    label("≥ " + cutoff.toFixed(1) + " cm", edge + 77, 120, 20, ochre);
+  }
+  points.forEach((g, index) => {
+    const y = 191 + index * 78;
+    const focus = index === 2 && t >= 8.3;
+    label(g.species, 92, y - 15, 21, focus ? target : ink);
+    label(
+      focus ? "Target · 50" : "50 flowers",
+      92,
+      y + 8,
+      17,
+      focus ? target : green,
+    );
+    stroke(x(0), y + 5, x(7), y + 5, 1.5, "#bccbbe");
+    const n = new Map();
+    g.values.forEach((v, i) => {
+      const tier = n.get(v) || 0;
+      n.set(v, tier + 1);
+      const shown = ease(t, 4.05 + i * 0.025 + index * 0.26, 0.65);
+      if (!shown) return;
+      const classified = visible && v >= cutoff;
+      const color = classified ? (focus ? target : ochre) : base;
+      disk(x(v), y - tier * 4.6, 3.55 * shown, color);
+    });
+  });
+  if (t < 8.3) label("One dot per measured flower", 480, 423, 25, green);
+  else if (!visible)
+    label("Can length separate all 50 target flowers?", 480, 423, 25, target);
+  else if (t < 22.5 || t >= 25.2) {
+    const hits = selected.hits,
+      misses = selected.misses,
+      alarms = selected.falseAlarms;
+    label(hits + " hits", 210, 423, 26, target);
+    label(misses + " misses", 473, 423, 26, green);
+    label(alarms + " false alarms", 743, 423, 26, ochre);
+  } else label("Move the cutoff to the right", 480, 423, 24, ochre);
+}
+
+const scenes = {
+  diffusion: [walk, 240],
+  scale: [scale, 243],
+  selection: [selection, 200],
+  stripe: [stripe, 540],
+  lever: [lever, 415],
+  reef: [reef, 350],
+  driftclock: [driftclock, 564],
+  iris: [iris, 441],
+};
+
 const time = (t) => "00:00:" + t.toFixed(3).padStart(6, "0");
 for (const [i, f] of films.entries()) {
   if (process.argv.length > 2 && !process.argv.slice(2).includes(f.name))
     continue;
   const path = "public/films/" + f.name;
+  const [scene, poster] = scenes[f.name];
   writeFileSync(
     path + ".vtt",
     "WEBVTT\n\n" +
@@ -434,6 +628,8 @@ for (const [i, f] of films.entries()) {
       path + ".mp3",
       "-c:v",
       "libx264",
+      "-threads",
+      "3",
       "-preset",
       "fast",
       "-crf",
@@ -461,10 +657,10 @@ for (const [i, f] of films.entries()) {
       green,
     );
     label(f.title, 480, 85, 38);
-    [walk, scale, selection, stripe, lever, reef][i](t);
+    scene(t);
     ctx.fillStyle = green;
     ctx.fillRect(0, height - 6, (width * t) / f.length, 6);
-    if (j === [240, 243, 200, 540, 415, 350][i])
+    if (j === poster)
       writeFileSync(path + ".jpg", canvas.toBuffer("image/jpeg", 90));
     if (!proc.stdin.write(canvas.data())) await once(proc.stdin, "drain");
   }

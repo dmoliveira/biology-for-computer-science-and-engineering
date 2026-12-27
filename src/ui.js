@@ -152,5 +152,9 @@ export const num = (n) => String(n).padStart(2, "0");
 export const art = (m) =>
   `<img src="./art/${m.number ?? m.art}.webp" alt="" loading="lazy">`;
 export function filmPlayer(f) {
-  return `<div class="player"><video controls playsinline preload="none" poster="./films/${f.name}.jpg" aria-label="${f.title}" src="./films/${f.name}.mp4"><track kind="captions" default srclang="en" label="English" src="./films/${f.name}.vtt"></video><details><summary>Transcript &amp; audio</summary><p>${f.summary}</p><p>${f.cues.map((c) => c[2]).join(" ")}</p><audio controls preload="none" src="./films/${f.name}.mp3"></audio></details></div>`;
+  const credit =
+    f.name === "iris"
+      ? `<p class="small">R. A. Fisher (1936). Iris, UCI Machine Learning Repository. Measurements by Edgar Anderson. <a href="${repo}/blob/main/public/data/iris.md">Data notes</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>`
+      : "";
+  return `<div class="player"><video controls playsinline preload="none" poster="./films/${f.name}.jpg" aria-label="${f.title}" src="./films/${f.name}.mp4"><track kind="captions" default srclang="en" label="English" src="./films/${f.name}.vtt"></video><details><summary>Transcript &amp; audio</summary><p>${f.summary}</p><p>${f.cues.map((c) => c[2]).join(" ")}</p>${credit}<audio controls preload="none" src="./films/${f.name}.mp3"></audio></details></div>`;
 }
